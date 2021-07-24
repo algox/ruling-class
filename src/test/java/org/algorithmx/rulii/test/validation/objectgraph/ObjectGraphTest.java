@@ -1,9 +1,15 @@
 package org.algorithmx.rulii.test.validation.objectgraph;
 
+import org.algorithmx.rulii.annotation.Validate;
+import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotations;
 import org.algorithmx.rulii.test.validation.Car;
 import org.algorithmx.rulii.test.validation.Person;
+import org.algorithmx.rulii.validation.beans.BeanHolder;
+import org.algorithmx.rulii.validation.beans.SourceHolder;
+import org.algorithmx.rulii.validation.graph.GraphNode;
+import org.algorithmx.rulii.validation.graph.ObjectGraph;
 import org.junit.Test;
 
 import java.lang.annotation.Annotation;
@@ -43,6 +49,16 @@ public class ObjectGraphTest {
     }
 
     @Test
+    public void test1() {
+        Person data = Person.createPerson1();
+        SourceHolder holder = new BeanHolder(data, TestClass.class, null, true);
+        GraphNode node = new GraphNode(data, holder);
+        ObjectGraph graph = new ObjectGraph(ValidationMarker.class, Validate.class);
+
+        graph.traverse(node, new ObjectPrintingVisitor());
+    }
+
+    //@Test
     public void test3() throws NoSuchFieldException {
         Field field = TestClass.class.getDeclaredField("anotherMap");
         AnnotatedType at = field.getAnnotatedType();
@@ -65,7 +81,7 @@ public class ObjectGraphTest {
         return sb.toString();
     }
 
-    @Test
+    //@Test
     public void test4() throws NoSuchFieldException {
         Field field = TestClass.class.getDeclaredField("map");
         Annotation[] annotations = AnnotationUtils.getAnnotations(field.getAnnotatedType());

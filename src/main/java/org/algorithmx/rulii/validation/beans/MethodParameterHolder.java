@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.core.model.ParameterDefinition;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
 import java.lang.reflect.Method;
@@ -33,6 +34,8 @@ public class MethodParameterHolder implements SourceHolder<Method> {
     public MethodParameterHolder(Method method, ParameterDefinition parameterDefinition,
                                  AnnotatedTypeDefinition typeDefinition, Object value) {
         super();
+        Assert.notNull(method, "method cannot be null.");
+        Assert.notNull(parameterDefinition, "parameterDefinition cannot be null.");
         this.method = method;
         this.parameterDefinition = parameterDefinition;
         this.typeDefinition = typeDefinition;

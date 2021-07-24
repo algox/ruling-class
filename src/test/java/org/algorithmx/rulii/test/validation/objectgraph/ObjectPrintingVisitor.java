@@ -18,5 +18,29 @@
 
 package org.algorithmx.rulii.test.validation.objectgraph;
 
-public interface B {
+import org.algorithmx.rulii.validation.graph.GraphNode;
+import org.algorithmx.rulii.validation.graph.ObjectVisitor;
+
+public class ObjectPrintingVisitor implements ObjectVisitor {
+
+    public ObjectPrintingVisitor() {
+        super();
+    }
+
+    @Override
+    public boolean visitRoot(GraphNode rootNode) {
+        System.err.println("XXX Root [" + rootNode + "]");
+        return true;
+    }
+
+    @Override
+    public boolean visitCandidate(GraphNode node) {
+        System.err.println("XXX Candidate [" + node + "]");
+        return true;
+    }
+
+    @Override
+    public void traversalComplete() {
+        System.err.println("XXX Done");
+    }
 }

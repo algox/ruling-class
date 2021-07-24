@@ -39,7 +39,7 @@ public class MethodValidationTest {
         super();
     }
 
-    @Test
+    //@Test
     public void test1() throws NoSuchMethodException {
         Method method = TestService.class.getMethod("addCustomer", String.class, String.class, Integer.class);
         RuleContext context = RuleContextBuilder.empty();

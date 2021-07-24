@@ -30,36 +30,34 @@ import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Arrays;
-import java.util.Comparator;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
-import java.util.function.Predicate;
 
 public class AnnotatedBeanTypeDefinitionBuilder {
 
     private final Class<?> type;
     private final BeanInfo beanInfo;
 
-    private final Class<? extends Annotation> introspectionAnnotationType;
     private final Class<? extends Annotation> markerAnnotationType;
+    private final Class<? extends Annotation> introspectionAnnotationType;
 
     private final Map<Field, FieldHolder> fieldDefinitions = new LinkedHashMap<>();
     private final Map<PropertyDescriptor, PropertyHolder> propertyDefinitions = new LinkedHashMap<>();
     private final Map<Method, MethodHolder> methodDefinitions = new LinkedHashMap<>();
 
-    private AnnotatedBeanTypeDefinitionBuilder(Class<?> type, Class<? extends Annotation> introspectionAnnotationType,
-                                               Class<? extends Annotation> markerAnnotationType) {
+    private AnnotatedBeanTypeDefinitionBuilder(Class<?> type,
+                                               Class<? extends Annotation> markerAnnotationType,
+                                               Class<? extends Annotation> introspectionAnnotationType) {
         super();
         Assert.notNull(type, " type cannot be null.");
-        Assert.notNull(introspectionAnnotationType, " introspectionAnnotationType cannot be null.");
         Assert.notNull(markerAnnotationType, " markerAnnotationType cannot be null.");
+        Assert.notNull(introspectionAnnotationType, " introspectionAnnotationType cannot be null.");
         this.type = type;
         this.beanInfo = org.algorithmx.rulii.util.reflect.ReflectionUtils.loadBeanInfo(type);
-        this.introspectionAnnotationType = introspectionAnnotationType;
         this.markerAnnotationType = markerAnnotationType;
+        this.introspectionAnnotationType = introspectionAnnotationType;
     }
 
     public static AnnotatedBeanTypeDefinitionBuilder with(Class<?> type,
@@ -102,13 +100,12 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder loadFields(Predicate<Field> filter, Comparator<Field> comparator) {
-        Set<Field> fields = comparator != null ? new TreeSet<>(comparator) : new HashSet<>();
+    public AnnotatedBeanTypeDefinitionBuilder loadFields() {
+        Set<Field> fields = new LinkedHashSet<>();
 
         ReflectionUtils.doWithFields(type,
                 field -> {
-                        boolean add = filter != null ? filter.test(field) : true;
-                        if (add) fields.add(field);
+                        fields.add(field);
                 });
 
         fields.stream().forEach(
@@ -122,16 +119,9 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder loadProperties(Predicate<PropertyDescriptor> filter,
-                                                             Comparator<PropertyDescriptor> comparator) {
-        Set<PropertyDescriptor> properties = comparator != null
-                ? new TreeSet<>(comparator)
-                : new HashSet<>();
-
-        properties.addAll(Arrays.asList(beanInfo.getPropertyDescriptors()));
-
-        properties.stream()
-                .filter(d -> filter != null ? filter.test(d) : true)
+    public AnnotatedBeanTypeDefinitionBuilder loadProperties() {
+        Arrays.asList(beanInfo.getPropertyDescriptors()).stream()
+                .filter(d -> d.getReadMethod() != null)
                 .forEach(d -> {
                     AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
                             .with(d.getReadMethod().getAnnotatedReturnType(),
@@ -142,36 +132,21 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder loadMethods(Predicate<Method> filter, Comparator<Method> comparator) {
-        Set<Method> getters = new HashSet<>();
+    public AnnotatedBeanTypeDefinitionBuilder loadMethods() {
+        ReflectionUtils.doWithMethods(type, method -> {
+            AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
+                    .with(method.getAnnotatedReturnType(), introspectionAnnotationType, markerAnnotationType);
 
-        Arrays.stream(beanInfo.getPropertyDescriptors())
-                .filter(d -> d.getReadMethod() != null)
-                .forEach(d -> getters.add(d.getReadMethod()));
+            method(method, builder.build());
 
-        Set<Method> methods = comparator != null ? new TreeSet<>(comparator) : new HashSet<>();
+            AnnotatedType[] annotatedTypes = method.getAnnotatedParameterTypes();
 
-        ReflectionUtils.doWithMethods(type,
-                method -> {
-                    boolean add = !getters.contains(method) && (filter != null ? filter.test(method) : true);
-                    if (add) methods.add(method);
-                });
-
-        methods.stream()
-                .forEach(method -> {
-                    AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
-                            .with(method.getAnnotatedReturnType(), introspectionAnnotationType, markerAnnotationType);
-
-                    method(method, builder.build());
-
-                    AnnotatedType[] annotatedTypes = method.getAnnotatedParameterTypes();
-
-                    for (int i = 0; i < annotatedTypes.length; i++) {
-                        AnnotatedTypeDefinitionBuilder parameterDefinitionBuilder = AnnotatedTypeDefinitionBuilder
-                                .with(annotatedTypes[i], introspectionAnnotationType, markerAnnotationType);
-                        methodParameter(method, i, parameterDefinitionBuilder.build());
-                    }
-                });
+            for (int i = 0; i < annotatedTypes.length; i++) {
+                AnnotatedTypeDefinitionBuilder parameterDefinitionBuilder = AnnotatedTypeDefinitionBuilder
+                        .with(annotatedTypes[i], introspectionAnnotationType, markerAnnotationType);
+                methodParameter(method, i, parameterDefinitionBuilder.build());
+            }
+        });
 
         return this;
     }

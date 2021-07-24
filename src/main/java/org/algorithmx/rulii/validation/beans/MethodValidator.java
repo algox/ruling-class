@@ -89,11 +89,11 @@ public class MethodValidator {
                 .with(methodDefinition.getReturnTypeDefinition().getAnnotatedType(),
                         getIntrospectionAnnotation(), getMarkerAnnotation())
                 .build();
-        MethodReturnTypeHolder holder = new MethodReturnTypeHolder(methodDefinition.getMethod(),
-                methodDefinition.getReturnTypeDefinition(), typeDefinition, result);
+        //MethodReturnTypeHolder holder = new MethodReturnTypeHolder(methodDefinition.getMethod(),
+        //        methodDefinition.getReturnTypeDefinition(), typeDefinition, result);
         BeanValidator beanValidator = new BeanValidator();
 
-        return beanValidator.validate(context, result, holder);
+        return beanValidator.validate(context, result, null);
     }
 
     public RuleViolations validateParam(RuleContext context, MethodDefinition methodDefinition, int index, Object value) {
@@ -101,11 +101,11 @@ public class MethodValidator {
                 .with(methodDefinition.getParameterDefinition(index).getAnnotatedType(),
                         getIntrospectionAnnotation(), getMarkerAnnotation())
                 .build();
-        MethodParameterHolder holder = new MethodParameterHolder(methodDefinition.getMethod(),
-                methodDefinition.getParameterDefinition(index), typeDefinition, value);
+        //MethodParameterHolder holder = new MethodParameterHolder(methodDefinition.getMethod(),
+        //        methodDefinition.getParameterDefinition(index), typeDefinition, value);
         BeanValidator beanValidator = new BeanValidator();
 
-        return beanValidator.validate(context, value, holder);
+        return beanValidator.validate(context, value, null);
     }
 
     protected Bindings createRootMethodScope(MethodDefinition definition, Object...args) {
@@ -119,7 +119,7 @@ public class MethodValidator {
 
         return result;
     }
-
+    
     protected void bindResult(Bindings bindings, Object result) {
         bindings.bind("result", result);
     }

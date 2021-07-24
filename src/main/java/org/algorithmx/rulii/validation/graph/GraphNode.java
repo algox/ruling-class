@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.validation.graph;
 
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.beans.SourceHolder;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
@@ -37,6 +38,7 @@ public class GraphNode {
 
     public GraphNode(Object target, SourceHolder holder) {
         super();
+        Assert.notNull(holder, "holder cannot be null.");
         this.id = count.addAndGet(1);
         this.target = target;
         this.holder = holder;

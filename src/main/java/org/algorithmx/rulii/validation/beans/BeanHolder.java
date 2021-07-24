@@ -18,17 +18,27 @@
 
 package org.algorithmx.rulii.validation.beans;
 
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
 public class BeanHolder implements SourceHolder<Class> {
 
     private final Object bean;
     private final Class<?> type;
+    private final AnnotatedTypeDefinition definition;
+    private final boolean introspectionRequired;
 
     public BeanHolder(Object bean, Class<?> type) {
+        this(bean, type, null, true);
+    }
+
+    public BeanHolder(Object bean, Class<?> type, AnnotatedTypeDefinition definition, boolean introspectionRequired) {
         super();
+        Assert.notNull(type, "type cannot be null.");
         this.bean = bean;
         this.type = type;
+        this.definition = definition;
+        this.introspectionRequired = introspectionRequired;
     }
 
     @Override
@@ -36,9 +46,13 @@ public class BeanHolder implements SourceHolder<Class> {
         return type;
     }
 
+    public boolean isIntrospectionRequired() {
+        return true;
+    }
+
     @Override
     public AnnotatedTypeDefinition getDefinition() {
-        return null;
+        return definition;
     }
 
     @Override

@@ -2,12 +2,13 @@ package org.algorithmx.rulii.test.validation;
 
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.core.Identifiable;
+import org.algorithmx.rulii.validation.actions.rules.Rules;
 import org.algorithmx.rulii.validation.rules.min.Min;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
 
 public class Address implements Identifiable {
 
-    @NotNull
+    @NotNull @Rules(ruleSet = "addressRules")
     private String id;
     @Min(50)
     private String streetNumber;

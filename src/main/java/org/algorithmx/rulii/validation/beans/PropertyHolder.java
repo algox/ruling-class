@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 

@@ -18,47 +18,14 @@
 
 package org.algorithmx.rulii.validation.beans;
 
-import org.algorithmx.rulii.annotation.Validate;
-import org.algorithmx.rulii.annotation.ValidationMarker;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.load.FieldBindingLoader;
-import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
-import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.RunnableComparator;
-import org.algorithmx.rulii.util.reflect.ObjectFactory;
-import org.algorithmx.rulii.util.reflect.ReflectionUtils;
-import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
-import org.algorithmx.rulii.validation.graph.AbstractObjectVisitor;
 import org.algorithmx.rulii.validation.graph.GraphNode;
 import org.algorithmx.rulii.validation.graph.ObjectGraph;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
-import org.algorithmx.rulii.validation.types.MarkedAnnotation;
+import org.algorithmx.rulii.validation.graph.ObjectVisitor;
 
-import java.beans.FeatureDescriptor;
-import java.beans.PropertyDescriptor;
-import java.lang.annotation.Annotation;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.Predicate;
-
-public class BeanValidator extends AbstractObjectVisitor {
-
-    private static final Map<AnnotatedTypeDefinition, RuleSet> RULE_CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
+public class BeanValidator implements ObjectVisitor {
 
     private RuleContext context;
     private RuleViolations violations;
@@ -74,35 +41,25 @@ public class BeanValidator extends AbstractObjectVisitor {
         this.context = context;
         this.violations = new RuleViolations();
 
-        Bindings rootBeanScope = createRootBeanScope(bean, violations);
-        context.getBindings().addScope("rootBeanScope", rootBeanScope);
+        //Bindings rootBeanScope = createRootBeanScope(bean, violations);
+        //context.getBindings().addScope("rootBeanScope", rootBeanScope);
         GraphNode candidate = new GraphNode(bean, source);
 
         try {
             ObjectGraph graph = new ObjectGraph();
-            graph.traverse(candidate, this);
+            //graph.traverse(new PrintCommand(candidate, bean), this);
         } catch (BeanValidationException e) {
             throw e;
         } catch (Exception e) {
             throw new BeanValidationException(candidate, violations, "Error trying to validate [" + candidate + "]", e);
         } finally {
-            context.getBindings().removeScope(rootBeanScope);
+            //context.getBindings().removeScope(rootBeanScope);
         }
 
         return violations;
     }
 
-    @Override
-    protected Class<? extends Annotation> getIntrospectionAnnotation() {
-        return Validate.class;
-    }
-
-    @Override
-    public Collection<GraphNode> visitCandidate(GraphNode node) {
-        return process(node);
-    }
-
-    protected Collection<GraphNode> process(GraphNode node) {
+    /*protected Collection<GraphNode> process(GraphNode node) {
         List<GraphNode> result = Collections.emptyList();
         RuleViolations violations = new RuleViolations();
         Bindings beanScope = null;
@@ -113,7 +70,7 @@ public class BeanValidator extends AbstractObjectVisitor {
             getContext().getBindings().addScope("beanScope", beanScope);
             getContext().getBindings().addScope("candidateScope", createNodeScope("$value", node.getTarget()));
 
-            runRules(getContext(), node.getTypeDefinition(), "$value");
+            //runRules(getContext(), node.getRules());
             decorateAndTransferViolations(violations, this.violations, node);
 
             if (isIntrospectionRequired(node)) {
@@ -127,64 +84,20 @@ public class BeanValidator extends AbstractObjectVisitor {
         }
 
         return result;
-    }
+    }*/
 
     protected boolean isIntrospectionRequired(GraphNode candidate) {
-        if (candidate.getTypeDefinition() == null) return true;
-        Validate validate = (Validate) candidate.getTypeDefinition().getIntrospectionAnnotation();
-        //return validate != null && (validate.includeAnnotatedRules() || StringUtils.hasText(validate.using()));
-        return validate != null;
+        return candidate.getSourceHolder().isIntrospectionRequired();
     }
 
-    protected void runRules(RuleContext context, AnnotatedTypeDefinition definition, String bindingName) {
-        if (definition == null) return;
-
-        RuleSet rules = getAnnotatedRules(context.getObjectFactory(), definition, bindingName);
-
-        if (rules == null) {
-            // TODO : Log
-        } else {
+    /*protected void runRules(RuleContext context, RuleSet rules) {
+        Assert.notNull(context, "context cannot be null.");
+        if (rules == null) return;
+        try {
             rules.run(context);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-    }
-
-    protected RuleSet getAnnotatedRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition,
-                                        String bindingName) {
-        return definition != null
-                ? RULE_CACHE.computeIfAbsent(definition, d -> createAnnotatedRules(objectFactory, d, bindingName))
-                : null;
-    }
-
-    protected RuleSet createAnnotatedRules(ObjectFactory objectFactory,
-                                           AnnotatedTypeDefinition definition,
-                                           String bindingName) {
-        Assert.notNull(bindingName, "bindingName cannot be null.");
-
-        if (definition == null || !definition.hasDeclaredRules()) return null;
-
-        RuleSetBuilder result = RuleSetBuilder.with(bindingName + "ValidationRules");
-        List<Runnable> runnables = new ArrayList<>();
-
-        for (MarkedAnnotation marker : definition.getDeclaredRuleAnnotations()) {
-            ValidationMarker validationRule = (ValidationMarker) marker.getMarker();
-
-            if (validationRule == null) {
-                // TODO : log it
-                continue;
-            }
-
-            AnnotatedRunnableBuilder builder = objectFactory.create(validationRule.value(), false);
-            Runnable runnable = builder.build(marker.getOwner(), bindingName);
-
-            if (runnable != null) {
-                runnables.add(runnable);
-            }
-        }
-
-        // Sort them in case order was specified
-        Collections.sort(runnables, new RunnableComparator());
-        result.addAll(runnables);
-        return result.size() > 0 ? result.build() : null;
     }
 
     protected Bindings createRootBeanScope(Object bean, RuleViolations violations) {
@@ -229,7 +142,7 @@ public class BeanValidator extends AbstractObjectVisitor {
                         target.add(v);
                     });
         }
-    }
+    }*/
 
     protected RuleContext getContext() {
         return context;
@@ -239,36 +152,4 @@ public class BeanValidator extends AbstractObjectVisitor {
         return violations;
     }
 
-    @Override
-    protected Predicate<Class<?>> getClassFilter() {
-        return c -> !ReflectionUtils.isJavaCoreClass(c);
-    }
-
-    @Override
-    protected Predicate<Field> getFieldFilter() {
-        return f -> !Modifier.isStatic(f.getModifiers());
-    }
-
-    @Override
-    protected Comparator<Field> getFieldComparator() {
-        return Comparator.comparing(Field::getName);
-    }
-
-    @Override
-    protected Predicate<PropertyDescriptor> getPropertyFilter() { return p -> p.getReadMethod() != null; }
-
-    @Override
-    protected Comparator<PropertyDescriptor> getPropertyComparator() {
-        return Comparator.comparing(FeatureDescriptor::getName);
-    }
-
-    @Override
-    protected Predicate<Method> getMethodFilter() {
-        return m -> !Modifier.isStatic(m.getModifiers());
-    }
-
-    @Override
-    protected Comparator<Method> getMethodComparator() {
-        return Comparator.comparing(Method::getName);
-    }
 }

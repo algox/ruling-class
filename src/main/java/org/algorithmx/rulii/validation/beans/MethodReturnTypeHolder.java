@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.core.model.ReturnTypeDefinition;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
 import java.lang.reflect.Method;
@@ -33,6 +34,8 @@ public class MethodReturnTypeHolder implements SourceHolder<Method> {
     public MethodReturnTypeHolder(Method method, ReturnTypeDefinition returnTypeDefinition,
                                   AnnotatedTypeDefinition typeDefinition, Object value) {
         super();
+        Assert.notNull(method, "method cannot be null.");
+        Assert.notNull(returnTypeDefinition, "returnTypeDefinition cannot be null.");
         this.method = method;
         this.returnTypeDefinition = returnTypeDefinition;
         this.typeDefinition = typeDefinition;

@@ -38,7 +38,8 @@ public abstract class AbstractAnnotatedTypeDefinition<T extends AnnotatedType> i
     private final boolean childrenRequireIntrospection;
     private AnnotatedTypeDefinition parent;
 
-    protected AbstractAnnotatedTypeDefinition(T annotatedType, AnnotatedTypeKind kind,
+    protected AbstractAnnotatedTypeDefinition(T annotatedType,
+                                              AnnotatedTypeKind kind,
                                               Extract extractAnnotation,
                                               Annotation introspectionAnnotation,
                                               MarkedAnnotation[] ruleAnnotations,
@@ -106,6 +107,7 @@ public abstract class AbstractAnnotatedTypeDefinition<T extends AnnotatedType> i
         boolean result = false;
 
         for (AnnotatedTypeDefinition typeArgument : types) {
+            if (typeArgument == null) continue;
             result = typeArgument.hasDeclaredRules() || typeArgument.childrenHaveRules();
             if (result) break;
         }
@@ -117,6 +119,7 @@ public abstract class AbstractAnnotatedTypeDefinition<T extends AnnotatedType> i
         if (types == null) return;
 
         for (AnnotatedTypeDefinition typeDefinition : types) {
+            if (typeDefinition == null) continue;
             ((AbstractAnnotatedTypeDefinition) typeDefinition).setParent(parent);
         }
     }
@@ -128,6 +131,7 @@ public abstract class AbstractAnnotatedTypeDefinition<T extends AnnotatedType> i
         boolean result = false;
 
         for (AnnotatedTypeDefinition typeArgument : types) {
+            if (typeArgument == null) continue;
             result = typeArgument.isIntrospectionRequired() || typeArgument.childrenRequireIntrospection();
             if (result) break;
         }

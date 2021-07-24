@@ -26,9 +26,13 @@ public interface SourceHolder<T> {
 
     AnnotatedTypeDefinition getDefinition();
 
+    default boolean isIntrospectionRequired() {
+        return getDefinition() != null ? getDefinition().isIntrospectionRequired() : false;
+    }
+
     String getName();
 
-    SourceHolder<T> copy(AnnotatedTypeDefinition  definition);
-
     Object getValue(Object target);
+
+    SourceHolder<T> copy(AnnotatedTypeDefinition  definition);
 }

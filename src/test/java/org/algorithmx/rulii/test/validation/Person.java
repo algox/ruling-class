@@ -20,9 +20,6 @@ package org.algorithmx.rulii.test.validation;
 
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.test.validation.objectgraph.Expression;
-import org.algorithmx.rulii.test.validation.objectgraph.Or;
-import org.algorithmx.rulii.validation.actions.rules.Rules;
 import org.algorithmx.rulii.validation.rules.min.Min;
 import org.algorithmx.rulii.validation.rules.notempty.NotEmpty;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
@@ -34,7 +31,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Rules(ruleSet =  "")
 public class Person implements Identifiable {
 
     @NotNull
@@ -43,11 +39,11 @@ public class Person implements Identifiable {
     private String firstName;
     @Annotation5
     private String lastName;
-    @Expression(or = @Or) @Validate @Rules(ruleSet = "addressRules")
+    @Validate
     private Address address;
     @Annotation3 @Validate
     private List<@NotNull @Validate Car> cars;
-    @Annotation1(integer = 4, fraction = 5) @Validate @Rules(ruleSet = "jobRules")
+    @Annotation1(integer = 4, fraction = 5) @Validate //@Rules(ruleSet = "jobRules")
     private Employment[] jobs;
     @NotNull
     private Map<@NotNull String, Map<@NotNull String, List<@Min(5) Integer>>> attributes;
@@ -135,6 +131,14 @@ public class Person implements Identifiable {
         key1.put("age", Arrays.asList(50));
         attributes.put("age", key1);
         Person result = new Person("person:1", "Michael", "Jordan", address1, cars, jobs, attributes);
+        return result;
+    }
+
+    public static Person createPerson2() {
+        Car car1 = new Car("car:1","Ferrari ", "275 GTB", 1964);
+        Car car2 = new Car("car:2","Tesla ", "Model S", 2020);
+        List<Car> cars = Arrays.asList(car1, car2);
+        Person result = new Person(null, null, null, null, cars, null, null);
         return result;
     }
 
