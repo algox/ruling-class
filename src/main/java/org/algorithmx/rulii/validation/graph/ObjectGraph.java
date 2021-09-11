@@ -17,7 +17,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -38,6 +40,7 @@ public class ObjectGraph {
     private ObjectFactory objectFactory = ObjectFactory.create();
 
     private final Deque<GraphNode> candidates = new ArrayDeque<>();
+    private final Map<Object, GraphNode> introspectedCandidates = new IdentityHashMap();
 
     public ObjectGraph(Class<? extends Annotation> markerAnnotation, Class<? extends Annotation> introspectionAnnotation) {
         super();
@@ -64,17 +67,24 @@ public class ObjectGraph {
 
                 if (candidate.getTypeDefinition() != null && candidate.getTypeDefinition().isIntrospectionRequired()) {
                     addCandidates(introspectCandidate(candidate, getExtractorRegistry(), getObjectFactory()), true);
+                    introspected(candidate);
                 }
+
             }
         } finally {
             visitor.traversalComplete();
+            candidates.clear();
+            introspectedCandidates.clear();
         }
     }
 
     protected List<GraphNode> introspectCandidate(GraphNode candidate,
                                                      ExtractorRegistry extractorRegistry,
                                                      ObjectFactory objectFactory) {
+        // Target is null; nothing to introspect
         if (candidate.isNull()) return Collections.emptyList();
+        // Looks like we have already introspected this object
+        if (isIntrospected(candidate)) return Collections.emptyList();
 
         if (candidate.getTypeDefinition() != null
                 && !candidate.getTypeDefinition().isIntrospectionRequired()) return Collections.emptyList();
@@ -163,8 +173,18 @@ public class ObjectGraph {
         }
     }
 
-    protected Deque<GraphNode> getCandidates() {
+    private Deque<GraphNode> getCandidates() {
         return candidates;
+    }
+
+    protected void introspected(GraphNode candidate) {
+        if (candidate == null || candidate.getTarget() == null) return;
+        introspectedCandidates.putIfAbsent(candidate.getTarget(), candidate);
+    }
+
+    protected boolean isIntrospected(GraphNode candidate) {
+        if (candidate == null) return true;
+        return introspectedCandidates.containsKey(candidate.getTarget());
     }
 
     public Class<? extends Annotation> getMarkerAnnotation() {
