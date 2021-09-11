@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.test.validation;
+package org.algorithmx.rulii.test.validation.objectgraph;
 
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.core.Identifiable;
@@ -41,14 +41,13 @@ public class Person implements Identifiable {
     private String lastName;
     @Validate
     private Address address;
-    @Annotation3 @Validate
+    @Annotation3
+    @Validate
     private List<@NotNull @Validate Car> cars;
     @Annotation1(integer = 4, fraction = 5) @Validate //@Rules(ruleSet = "jobRules")
     private Employment[] jobs;
     @NotNull
     private Map<@NotNull String, Map<@NotNull String, List<@Min(5) Integer>>> attributes;
-
-    //private Map<String, Map<String, List<Integer>>> attributes;
 
     public Person(String firstName, String lastName) {
         super();

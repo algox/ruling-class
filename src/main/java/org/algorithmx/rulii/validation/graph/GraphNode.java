@@ -101,6 +101,10 @@ public class GraphNode {
         return result;
     }
 
+    public static void resetCounter() {
+        count.set(0);
+    }
+
     @Override
     public String toString() {
         return "TraversalCandidate{" +

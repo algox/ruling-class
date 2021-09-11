@@ -20,6 +20,7 @@ package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
 import java.lang.reflect.Field;
@@ -60,7 +61,7 @@ public class FieldHolder implements SourceHolder<Field> {
 
     public Object getValue(Object parent) {
         try {
-            // TODO : setAccessible() ?
+            ReflectionUtils.makeAccessible(field);
             return field.get(parent);
         } catch (IllegalAccessException e) {
             throw new UnrulyException("Unable to get field value for field [" + field.getName()

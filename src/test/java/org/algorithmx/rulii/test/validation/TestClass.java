@@ -1,5 +1,7 @@
 package org.algorithmx.rulii.test.validation;
 
+import org.algorithmx.rulii.test.validation.objectgraph.Annotation1;
+import org.algorithmx.rulii.test.validation.objectgraph.BaseClass;
 import org.algorithmx.rulii.validation.rules.min.DecimalMin;
 import org.algorithmx.rulii.validation.rules.min.Min;
 import org.algorithmx.rulii.validation.rules.notempty.NotEmpty;

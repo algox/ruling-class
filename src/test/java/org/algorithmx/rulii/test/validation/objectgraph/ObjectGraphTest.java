@@ -2,25 +2,17 @@ package org.algorithmx.rulii.test.validation.objectgraph;
 
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.annotation.ValidationMarker;
-import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
-import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotations;
-import org.algorithmx.rulii.test.validation.Car;
-import org.algorithmx.rulii.test.validation.Person;
 import org.algorithmx.rulii.validation.beans.BeanHolder;
 import org.algorithmx.rulii.validation.beans.SourceHolder;
 import org.algorithmx.rulii.validation.graph.GraphNode;
 import org.algorithmx.rulii.validation.graph.ObjectGraph;
+import org.algorithmx.rulii.validation.graph.ObjectVisitor;
+import org.junit.Assert;
 import org.junit.Test;
 
-import java.lang.annotation.Annotation;
-import java.lang.reflect.AnnotatedParameterizedType;
-import java.lang.reflect.AnnotatedType;
-import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class ObjectGraphTest {
 
@@ -28,65 +20,65 @@ public class ObjectGraphTest {
         super();
     }
 
-    private static TestClass create() {
-        TestClass result = new TestClass();
-        Map<String, Map<Person, Car[]>> map = new HashMap<>();
-
-        Person person = new Person("Kobe", "Bryant");
-        person.setId("person1");
-
-        Car car1 = new Car("car1", "Honda", "Accord", 1991);
-        Car car2 = new Car("car2", "Infiniti", "QX4", 2001);
-        Car[] cars = new Car[2];
-        cars[0] = car1;
-        cars[1] = car2;
-        Map<Person, Car[]> personMap = new HashMap<>();
-        personMap.put(person, cars);
-        map.put("person1", personMap);
-        result.setMap(map);
-
-        return result;
-    }
-
     @Test
     public void test1() {
+        GraphNode.resetCounter();
+
         Person data = Person.createPerson1();
         SourceHolder holder = new BeanHolder(data, TestClass.class, null, true);
         GraphNode node = new GraphNode(data, holder);
         ObjectGraph graph = new ObjectGraph(ValidationMarker.class, Validate.class);
+        graph.setFieldComparator(Comparator.comparing(SourceHolder::getName));
+        List<GraphNode> nodes = new ArrayList<>();
 
-        graph.traverse(node, new ObjectPrintingVisitor());
-    }
+        graph.traverse(node, new ObjectVisitor() {
 
-    //@Test
-    public void test3() throws NoSuchFieldException {
-        Field field = TestClass.class.getDeclaredField("anotherMap");
-        AnnotatedType at = field.getAnnotatedType();
-        formatType(at);
-    }
+            @Override
+            public boolean visitCandidate(GraphNode node) {
+                //System.err.println("XXX Node [" + node + "]");
+                nodes.add(node);
+                return true;
+            }
 
-    private static String formatType(AnnotatedType type) {
-        System.err.println(type.getClass() + " : " + type.getType());
-        StringBuilder sb = new StringBuilder();
-        Annotation[] annotations = AnnotationUtils.getAnnotations(type);
-        for (Annotation a : annotations) sb.append(a).append(' ');
+        });
 
-        if (type instanceof AnnotatedParameterizedType) {
-            AnnotatedParameterizedType apt = (AnnotatedParameterizedType) type;
-            sb.append(((ParameterizedType)type.getType()).getRawType().getTypeName());
-            sb.append(Stream.of(apt.getAnnotatedActualTypeArguments())
-                    .map(ObjectGraphTest::formatType).collect(Collectors.joining(",\n", "<", ">")));
-        } else sb.append(type.getType().getTypeName());
-
-        return sb.toString();
-    }
-
-    //@Test
-    public void test4() throws NoSuchFieldException {
-        Field field = TestClass.class.getDeclaredField("map");
-        Annotation[] annotations = AnnotationUtils.getAnnotations(field.getAnnotatedType());
-        MergedAnnotations.from(field.getAnnotatedType(), MergedAnnotations.SearchStrategy.DIRECT)
-                .stream()
-                .forEach(a -> System.err.println(a.synthesize()));
+        Assert.assertTrue(nodes.get(0).getId() == 2
+                && nodes.get(0).getName().equals("attributes") && nodes.get(0).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(1).getId() == 3
+                && nodes.get(1).getName().equals("attributes") && nodes.get(1).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(2).getId() == 4
+                && nodes.get(2).getName().equals("attributes") && nodes.get(2).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(3).getId() == 5
+                && nodes.get(3).getName().equals("attributes") && nodes.get(3).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(4).getId() == 6
+                && nodes.get(4).getName().equals("cars") && nodes.get(4).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(5).getId() == 7
+                && nodes.get(5).getName().equals("cars") && nodes.get(5).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(6).getId() == 13
+                && nodes.get(6).getName().equals("id") && nodes.get(6).getParent().getId() == 7);
+        Assert.assertTrue(nodes.get(7).getId() == 14
+                && nodes.get(7).getName().equals("make") && nodes.get(7).getParent().getId() == 7);
+        Assert.assertTrue(nodes.get(8).getId() == 15
+                && nodes.get(8).getName().equals("model") && nodes.get(8).getParent().getId() == 7);
+        Assert.assertTrue(nodes.get(9).getId() == 16
+                && nodes.get(9).getName().equals("year") && nodes.get(9).getParent().getId() == 7);
+        Assert.assertTrue(nodes.get(10).getId() == 8
+                && nodes.get(10).getName().equals("cars") && nodes.get(10).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(11).getId() == 17
+                && nodes.get(11).getName().equals("id") && nodes.get(11).getParent().getId() == 8);
+        Assert.assertTrue(nodes.get(12).getId() == 18
+                && nodes.get(12).getName().equals("make") && nodes.get(12).getParent().getId() == 8);
+        Assert.assertTrue(nodes.get(13).getId() == 19
+                && nodes.get(13).getName().equals("model") && nodes.get(13).getParent().getId() == 8);
+        Assert.assertTrue(nodes.get(14).getId() == 20
+                && nodes.get(14).getName().equals("year") && nodes.get(14).getParent().getId() == 8);
+        Assert.assertTrue(nodes.get(15).getId() == 9
+                && nodes.get(15).getName().equals("firstName") && nodes.get(15).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(16).getId() == 10
+                && nodes.get(16).getName().equals("id") && nodes.get(16).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(17).getId() == 11
+                && nodes.get(17).getName().equals("jobs") && nodes.get(17).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(18).getId() == 12
+                && nodes.get(18).getName().equals("lastName") && nodes.get(18).getParent().getId() == 1);
     }
 }

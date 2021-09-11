@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.test.validation;
+package org.algorithmx.rulii.test.validation.objectgraph;
 
 import java.math.BigDecimal;
 import java.util.Arrays;

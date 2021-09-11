@@ -4,46 +4,40 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.beans.AnnotatedBeanTypeDefinition;
 import org.algorithmx.rulii.validation.beans.AnnotatedBeanTypeDefinitionFactory;
-import org.algorithmx.rulii.validation.beans.FieldHolder;
-import org.algorithmx.rulii.validation.beans.PropertyHolder;
 import org.algorithmx.rulii.validation.beans.SourceHolder;
 import org.algorithmx.rulii.validation.extract.AnnotatedTypeValueExtractor;
 import org.algorithmx.rulii.validation.extract.ExtractedTypeValue;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 
-import java.beans.PropertyDescriptor;
 import java.lang.annotation.Annotation;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 public class ObjectGraph {
 
-    private Class<? extends Annotation> markerAnnotation;
-    private Class<? extends Annotation> introspectionAnnotation;
-    private Predicate<Class<?>> classFilter;
-    private Predicate<Field> fieldFilter;
-    private Predicate<PropertyDescriptor> propertyFilter;
-    private Predicate<Method> methodFilter;
-    private Comparator<Field> fieldComparator;
-    private Comparator<PropertyDescriptor> propertyComparator;
-    private Comparator<Method> methodComparator;
+    private static final Predicate<Class<?>> STANDARD_CLASS_FILTER = c -> c.getClassLoader() != null
+            && (c.getPackage() != null && !c.getPackage().getName().startsWith("java"))
+            && !Objects.equals(Thread.class.getClassLoader(), c.getClassLoader());
+
+    private final Class<? extends Annotation> markerAnnotation;
+    private final Class<? extends Annotation> introspectionAnnotation;
+
+    private Predicate<Class<?>> classFilter = STANDARD_CLASS_FILTER;
+    private Predicate<SourceHolder> fieldFilter;
+    private Comparator<SourceHolder> fieldComparator;
 
     private ExtractorRegistry extractorRegistry = ExtractorRegistry.create();
     private ObjectFactory objectFactory = ObjectFactory.create();
 
     private final Deque<GraphNode> candidates = new ArrayDeque<>();
-
-    public ObjectGraph() {
-        super();
-    }
 
     public ObjectGraph(Class<? extends Annotation> markerAnnotation, Class<? extends Annotation> introspectionAnnotation) {
         super();
@@ -94,12 +88,6 @@ public class ObjectGraph {
         result.addAll(findCandidates(typeDefinition.getFields(), candidate, extractorRegistry, objectFactory));
         result.addAll(findCandidates(typeDefinition.getProperties(), candidate, extractorRegistry, objectFactory));
 
-        /*if (candidate.getTypeDefinition() != null) {
-            AnnotatedTypeDefinition rootTypeDefinition = createRootAnnotatedTypeDefinition(candidate, true);
-            GraphNode rootNode = rootCandidate(candidate, rootTypeDefinition);
-            if (rootNode != null) result.add(rootNode);
-        }*/
-
         return result;
     }
 
@@ -109,15 +97,12 @@ public class ObjectGraph {
                                                 ObjectFactory objectFactory) {
         List<GraphNode> result = new ArrayList<>();
 
+        // Sort before proceeding
+        if (fieldComparator != null) Arrays.sort(fields, fieldComparator);
+
         for (SourceHolder holder : fields) {
-
-            if (fieldFilter != null && holder instanceof FieldHolder) {
-                if (!fieldFilter.test(((FieldHolder) holder).getSource())) continue;
-            }
-
-            if (propertyFilter != null && holder instanceof PropertyHolder) {
-                if (!propertyFilter.test(((PropertyHolder) holder).getSource())) continue;
-            }
+            // Filter out unwanted fields
+            if (fieldFilter != null && !fieldFilter.test(holder)) continue;
 
             List<GraphNode> candidates = extractCandidates(holder,
                     holder.getValue(candidate.getTarget()),
@@ -145,9 +130,9 @@ public class ObjectGraph {
         List<GraphNode> result = new ArrayList<>();
 
         for (ExtractedTypeValue extractedValue : extractedValues) {
-
+            // Skip
             if (extractedValue.getDefinition() == null) continue;
-
+            // Add only if the node has Rules
             if (extractedValue.getDefinition().hasDeclaredRules()) {
                 result.add(new GraphNode(extractedValue.getValue(), sourceHolder.copy(extractedValue.getDefinition())));
             }
@@ -164,6 +149,7 @@ public class ObjectGraph {
         if (candidates == null || candidates.size() == 0) return;
 
         if (top) Collections.reverse(candidates);
+
         candidates.stream()
                 .filter(c -> c != null)
                 .forEach(c -> addCandidate(c, top));
@@ -193,28 +179,12 @@ public class ObjectGraph {
         return classFilter;
     }
 
-    public Predicate<Field> getFieldFilter() {
+    public Predicate<SourceHolder> getFieldFilter() {
         return fieldFilter;
     }
 
-    public Predicate<PropertyDescriptor> getPropertyFilter() {
-        return propertyFilter;
-    }
-
-    public Predicate<Method> getMethodFilter() {
-        return methodFilter;
-    }
-
-    public Comparator<Field> getFieldComparator() {
+    public Comparator<SourceHolder> getFieldComparator() {
         return fieldComparator;
-    }
-
-    public Comparator<PropertyDescriptor> getPropertyComparator() {
-        return propertyComparator;
-    }
-
-    public Comparator<Method> getMethodComparator() {
-        return methodComparator;
     }
 
     public ExtractorRegistry getExtractorRegistry() {
@@ -229,27 +199,19 @@ public class ObjectGraph {
         this.classFilter = classFilter;
     }
 
-    public void setFieldFilter(Predicate<Field> fieldFilter) {
+    public void setFieldFilter(Predicate<SourceHolder> fieldFilter) {
         this.fieldFilter = fieldFilter;
     }
 
-    public void setPropertyFilter(Predicate<PropertyDescriptor> propertyFilter) {
-        this.propertyFilter = propertyFilter;
-    }
-
-    public void setMethodFilter(Predicate<Method> methodFilter) {
-        this.methodFilter = methodFilter;
-    }
-
-    public void setFieldComparator(Comparator<Field> fieldComparator) {
+    public void setFieldComparator(Comparator<SourceHolder> fieldComparator) {
         this.fieldComparator = fieldComparator;
     }
 
-    public void setPropertyComparator(Comparator<PropertyDescriptor> propertyComparator) {
-        this.propertyComparator = propertyComparator;
+    public void setExtractorRegistry(ExtractorRegistry extractorRegistry) {
+        this.extractorRegistry = extractorRegistry;
     }
 
-    public void setMethodComparator(Comparator<Method> methodComparator) {
-        this.methodComparator = methodComparator;
+    public void setObjectFactory(ObjectFactory objectFactory) {
+        this.objectFactory = objectFactory;
     }
 }

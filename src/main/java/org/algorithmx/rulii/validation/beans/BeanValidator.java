@@ -22,7 +22,6 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.graph.GraphNode;
-import org.algorithmx.rulii.validation.graph.ObjectGraph;
 import org.algorithmx.rulii.validation.graph.ObjectVisitor;
 
 public class BeanValidator implements ObjectVisitor {
@@ -46,7 +45,7 @@ public class BeanValidator implements ObjectVisitor {
         GraphNode candidate = new GraphNode(bean, source);
 
         try {
-            ObjectGraph graph = new ObjectGraph();
+            //ObjectGraph graph = new ObjectGraph();
             //graph.traverse(new PrintCommand(candidate, bean), this);
         } catch (BeanValidationException e) {
             throw e;
