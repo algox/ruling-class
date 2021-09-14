@@ -73,7 +73,7 @@ public class NashornScriptProcessorTest {
     @Test
     public void test3() {
         if (getScriptProcessor() == null) return;
-        
+
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
                 .bind("b", 15);
