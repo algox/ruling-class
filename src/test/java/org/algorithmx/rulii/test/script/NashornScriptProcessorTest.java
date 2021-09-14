@@ -42,7 +42,9 @@ public class NashornScriptProcessorTest {
 
     @Test
     public void test1() {
-        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        ScriptProcessor processor = getScriptProcessor();
+
+        if (processor == null) return;
 
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
@@ -57,6 +59,8 @@ public class NashornScriptProcessorTest {
 
     @Test
     public void test2() {
+        if (getScriptProcessor() == null) return;
+
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
                 .bind("b", 15);
@@ -68,6 +72,8 @@ public class NashornScriptProcessorTest {
 
     @Test
     public void test3() {
+        if (getScriptProcessor() == null) return;
+        
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
                 .bind("b", 15);
@@ -82,5 +88,9 @@ public class NashornScriptProcessorTest {
 
         rule.run(context);
         Assert.assertTrue(bindings.getValue("b").equals(20));
+    }
+
+    private ScriptProcessor getScriptProcessor() {
+        return ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
     }
 }
