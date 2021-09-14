@@ -40,7 +40,7 @@ public class NashornScriptProcessorTest {
         super();
     }
 
-    @Test
+    //@Test
     public void test1() {
         ScriptProcessor processor = getScriptProcessor();
 
@@ -57,7 +57,7 @@ public class NashornScriptProcessorTest {
         Assert.assertTrue(result == Boolean.TRUE);
     }
 
-    @Test
+    //@Test
     public void test2() {
         if (getScriptProcessor() == null) return;
 
@@ -70,7 +70,7 @@ public class NashornScriptProcessorTest {
         Assert.assertTrue(condition.isTrue(context));
     }
 
-    @Test
+    //@Test
     public void test3() {
         if (getScriptProcessor() == null) return;
 
