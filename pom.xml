@@ -31,8 +31,8 @@
     </licenses>
 
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
         <commons.logging.version>1.1.1</commons.logging.version>
         <junit.version>4.13.1</junit.version>
         <version.velocity>1.7</version.velocity>
@@ -60,7 +60,7 @@
         <version.maven-jxr-plugin>2.5</version.maven-jxr-plugin>
         <version.maven-gpg-plugin>1.6</version.maven-gpg-plugin>
         <version.maven-deploy-plugin>2.8.2</version.maven-deploy-plugin>
-        <javax.annotation-api.version>1.3.1</javax.annotation-api.version>
+        <javax.annotation-api.version>1.3.2</javax.annotation-api.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -71,6 +71,12 @@
             <artifactId>commons-logging</artifactId>
             <version>${commons.logging.version}</version>
             <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+            <version>${javax.annotation-api.version}</version>
         </dependency>
 
         <dependency>

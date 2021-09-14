@@ -18,19 +18,11 @@
 
 package org.algorithmx.rulii.test.validation.types;
 
-import jdk.nashorn.internal.runtime.regexp.joni.constants.Traverse;
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.validation.extract.TypedValueExtractorTemplate;
 import org.algorithmx.rulii.validation.extract.TypedValueProcessor;
 import org.algorithmx.rulii.validation.rules.min.DecimalMin;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
-import org.algorithmx.rulii.validation.types.AnnotatedParameterizedTypeDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinitionBuilder;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeKind;
-import org.algorithmx.rulii.validation.types.SimpleAnnotatedTypeDefinition;
-import org.junit.Assert;
-import org.junit.Test;
 
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Field;
