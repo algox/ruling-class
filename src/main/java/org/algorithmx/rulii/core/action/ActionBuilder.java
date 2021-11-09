@@ -18,8 +18,6 @@
 
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.annotation.Match;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -31,8 +29,6 @@ import org.algorithmx.rulii.core.model.ParameterDefinitionEditor;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.ScriptLanguageManager;
-import org.algorithmx.rulii.script.ScriptProcessor;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -70,27 +66,14 @@ public final class ActionBuilder extends ExecutableBuilder {
         return new DefaultAction(getTarget(), getDefinition());
     }
 
-    public static Action build(String script, String scriptLanguage) {
-        return with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) -> {
-            ScriptProcessor scriptProcessor = ScriptLanguageManager.getScriptProcessor(scriptLanguage);
-
-            if (scriptProcessor == null) {
-                throw new UnrulyException("Unable to execute script action [" + script + "]. " +
-                        "Could not find scripting language [" + scriptLanguage
-                        + "]. Trying registering in ScriptLanguageManager and try again.");
-            }
-
-            processScriptAction(script, scriptProcessor, context.getBindings());
-        }).build();
-    }
-
     public static Action build(String script) {
-        return with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context)
-                -> processScriptAction(script, context.getScriptProcessor(), context.getBindings())).build();
-    }
-
-    private static void processScriptAction(String script, ScriptProcessor scriptProcessor, Bindings bindings) {
-        scriptProcessor.evaluate(script, bindings);
+        return with((RuleContext context) -> {
+            context.getScriptProcessor().evaluate(script, context.getBindings());
+        })
+                .param(0)
+                    .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
     }
 
     private static ActionBuilder with(Object target, MethodDefinition definition) {

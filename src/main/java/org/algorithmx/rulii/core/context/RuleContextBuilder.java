@@ -88,11 +88,9 @@ public class RuleContextBuilder {
         this.ruleRegistry = configuration.getRuleRegistry();
         this.clock = configuration.getClock();
         this.locale = configuration.getLocale();
-        this.scriptProcessor = ScriptLanguageManager.getScriptProcessor(configuration.getScriptLanguage());
-
-        if (scriptProcessor == null) {
-            scriptProcessor = new NoOpScriptProcessor();
-        }
+        this.scriptProcessor = configuration.getScriptLanguage() != null
+                ? ScriptLanguageManager.getScriptProcessor(configuration.getScriptLanguage())
+                : new NoOpScriptProcessor();
     }
 
     /**
@@ -206,6 +204,12 @@ public class RuleContextBuilder {
     public RuleContextBuilder scriptProcessor(ScriptProcessor scriptProcessor) {
         Assert.notNull(scriptProcessor, "scriptProcessor cannot be null.");
         this.scriptProcessor = scriptProcessor;
+        return this;
+    }
+
+    public RuleContextBuilder scriptLanguage(String language) {
+        Assert.notNull(language, "language cannot be null.");
+        this.scriptProcessor = ScriptLanguageManager.getScriptProcessor(language);
         return this;
     }
 

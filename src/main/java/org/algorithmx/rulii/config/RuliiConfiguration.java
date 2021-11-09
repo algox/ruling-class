@@ -128,6 +128,7 @@ public class RuliiConfiguration {
     }
 
     void setScriptLanguage(String scriptLanguage) {
+        Assert.notNull(scriptLanguage, "scriptLanguage cannot be null.");
         this.scriptLanguage = scriptLanguage;
     }
 

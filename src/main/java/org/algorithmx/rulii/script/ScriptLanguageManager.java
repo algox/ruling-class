@@ -29,7 +29,8 @@ import java.util.TreeMap;
 
 public final class ScriptLanguageManager {
 
-    public static final String JAVASCRIPT = "ECMAScript";
+    public static final String DEFAULT      = "default";
+    public static final String JAVASCRIPT   = "ECMAScript";
 
     private static final Map<String, ScriptEngineFactory> registeredScriptFactories = new TreeMap<>();
 
@@ -54,7 +55,13 @@ public final class ScriptLanguageManager {
 
     public static ScriptProcessor getScriptProcessor(String language) throws UnrulyException {
         ScriptEngineFactory factory = registeredScriptFactories.get(language);
-        return factory != null ? ScriptProcessor.create(factory.getScriptEngine()) : null;
+
+        if (factory == null) {
+            throw new UnrulyException("Unable to find scripting support for language [" + language
+                    + "]. Make sure language is registered with ScriptLanguageManager.");
+        }
+
+        return ScriptProcessor.create(factory.getScriptEngine());
     }
 
     public static Collection<String> getAvailableScriptingLanguages() {

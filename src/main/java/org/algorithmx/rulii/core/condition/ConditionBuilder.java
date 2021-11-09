@@ -18,8 +18,6 @@
 
 package org.algorithmx.rulii.core.condition;
 
-import org.algorithmx.rulii.annotation.Match;
-import org.algorithmx.rulii.bind.ScopedBindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -42,8 +40,6 @@ import org.algorithmx.rulii.core.model.ParameterDefinitionEditor;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.ScriptLanguageManager;
-import org.algorithmx.rulii.script.ScriptProcessor;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -177,35 +173,21 @@ public class ConditionBuilder extends ExecutableBuilder {
         return with(() -> false).build();
     }
 
-    public static Condition build(String script, String scriptingLanguage) {
-        return with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) -> {
-            ScriptProcessor scriptProcessor = ScriptLanguageManager.getScriptProcessor(scriptingLanguage);
-
-            if (scriptProcessor == null) {
-                throw new UnrulyException("Unable to execute script condition [" + script + "]. " +
-                        "Could not find scripting language [" + scriptingLanguage
-                        + "]. Trying registering in ScriptLanguageManager and try again.");
-            }
-
-            return processScriptCondition(script, scriptProcessor, context.getBindings());
-        }).build();
-    }
-
     public static Condition build(String script) {
-        return with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context)
-                    -> processScriptCondition(script, context.getScriptProcessor(), context.getBindings()))
+        return with((RuleContext ruleContext) -> {
+            Object result = ruleContext.getScriptProcessor().evaluate(script, ruleContext.getBindings());
+
+            if (result == null) throw new UnrulyException("Script Condition excepts a boolean return type. " +
+                    "Actual [null]. Script [" + script + "]");
+            if (!(result instanceof Boolean)) throw new UnrulyException("Condition excepts a boolean return type. " +
+                    "Actual [" + result + "]. Script [" + script + "]");
+
+            return (Boolean) result;
+        })
+                .param(0)
+                    .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
                 .build();
-    }
-
-    private static Boolean processScriptCondition(String script, ScriptProcessor scriptProcessor, ScopedBindings bindings) {
-        Object result = scriptProcessor.evaluate(script, bindings);
-
-        if (result == null) throw new UnrulyException("Script Condition excepts a boolean return type. " +
-                "Actual [null]. Script [" + script + "]");
-        if (!(result instanceof Boolean)) throw new UnrulyException("Condition excepts a boolean return type. " +
-                "Actual [" + result + "]. Script [" + script + "]");
-
-        return (Boolean) result;
     }
 
     /**

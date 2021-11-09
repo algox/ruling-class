@@ -40,10 +40,9 @@ public class NashornScriptProcessorTest {
         super();
     }
 
-    //@Test
+    @Test
     public void test1() {
-        ScriptProcessor processor = getScriptProcessor();
-
+        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
         if (processor == null) return;
 
         Bindings bindings = Bindings.create()
@@ -57,40 +56,45 @@ public class NashornScriptProcessorTest {
         Assert.assertTrue(result == Boolean.TRUE);
     }
 
-    //@Test
+    @Test
     public void test2() {
-        if (getScriptProcessor() == null) return;
+        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        if (processor == null) return;
 
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
                 .bind("b", 15);
 
-        RuleContext context = RuleContextBuilder.build(bindings);
+        RuleContext context = RuleContextBuilder
+                .with(bindings)
+                .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
+                .build();
         Condition condition = ConditionBuilder.build("b >= 15");
         Assert.assertTrue(condition.isTrue(context));
     }
 
-    //@Test
+    @Test
     public void test3() {
-        if (getScriptProcessor() == null) return;
+        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        if (processor == null) return;
 
         Bindings bindings = Bindings.create()
                 .bind("a", "xxx")
                 .bind("b", 15);
 
-        RuleContext context = RuleContextBuilder.build(bindings);
+        RuleContext context = RuleContextBuilder
+                .with(bindings)
+                .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
+                .build();
+
         Rule rule = RuleBuilder
                         .name("TestRule")
-                        .given(ConditionBuilder.build("b >= 15", ScriptLanguageManager.JAVASCRIPT))
+                        .given(ConditionBuilder.build("b >= 15"))
                         .then(ActionBuilder.build("bindings.setValue('b', 20);"))
                         .otherwise(ActionBuilder.build("print('oh no')"))
                         .build();
 
         rule.run(context);
         Assert.assertTrue(bindings.getValue("b").equals(20));
-    }
-
-    private ScriptProcessor getScriptProcessor() {
-        return ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
     }
 }

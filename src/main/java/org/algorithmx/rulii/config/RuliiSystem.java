@@ -50,6 +50,10 @@ public final class RuliiSystem {
         this.configuration = RuliiConfigurationBuilder.create().build();
     }
 
+    public void reset() {
+        init();
+    }
+
     public RuliiConfiguration getConfiguration() {
         return configuration;
     }
@@ -142,7 +146,7 @@ public final class RuliiSystem {
         return getConfiguration().getScriptLanguage();
     }
 
-    public void setScriptProcessor(String scriptLanguage) {
+    public void setScriptLanguage(String scriptLanguage) {
         getConfiguration().setScriptLanguage(scriptLanguage);
     }
 

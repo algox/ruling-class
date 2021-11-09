@@ -18,8 +18,6 @@
 
 package org.algorithmx.rulii.core.function;
 
-import org.algorithmx.rulii.annotation.Match;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -30,8 +28,6 @@ import org.algorithmx.rulii.core.model.ParameterDefinitionEditor;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.ScriptLanguageManager;
-import org.algorithmx.rulii.script.ScriptProcessor;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -144,41 +140,30 @@ public class FunctionBuilder<T> extends ExecutableBuilder {
         return new DefaultFunction(getTarget(), getDefinition());
     }
 
-    public static <T> Function<T> build(String script, String scriptingLanguage) {
-        FunctionBuilder<T> builder = with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) -> {
-            ScriptProcessor scriptProcessor = ScriptLanguageManager.getScriptProcessor(scriptingLanguage);
+    public static <T> Function<T> build(String script) {
+        FunctionBuilder<T> builder = with((RuleContext context) -> {
 
-            if (scriptProcessor == null) {
-                throw new UnrulyException("Unable to execute script function [" + script + "]. " +
-                        "Could not find scripting language [" + scriptingLanguage
-                        + "]. Trying registering in ScriptLanguageManager and try again.");
+            Object value = context.getScriptProcessor().evaluate(script, context.getBindings());
+
+            T result;
+
+            try {
+                result = (T) value;
+            } catch (ClassCastException e) {
+                throw new UnrulyException("Function returned an invalid type. " +
+                        "Actual [" + value + "]. Script [" + script + "]");
             }
 
-            return processScriptFunction(script, scriptProcessor, context.getBindings());
+            return result;
         });
-        return builder.build();
+
+        return builder
+                .param(0)
+                    .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
     }
 
-    public static <T> Function<T> build(String script) {
-        FunctionBuilder<T> builder = with((@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context)
-                -> processScriptFunction(script, context.getScriptProcessor(), context.getBindings()));
-        return builder.build();
-    }
-
-    private static <T> T processScriptFunction(String script, ScriptProcessor scriptProcessor, Bindings bindings) {
-        Object value = scriptProcessor.evaluate(script, bindings);
-
-        T result;
-
-        try {
-            result = (T) value;
-        } catch (ClassCastException e) {
-            throw new UnrulyException("Function returned an invalid type. " +
-                    "Actual [" + value + "]. Script [" + script + "]");
-        }
-
-        return result;
-    }
     /**
      * Creates a new function builder with no arguments.
      *

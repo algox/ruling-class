@@ -46,7 +46,7 @@ public class RuliiConfigurationBuilder {
     private Clock clock = Clock.systemDefaultZone();
     private Locale locale = Locale.getDefault();
     private MessageResolver messageResolver = MessageResolver.create();
-    private String scriptLanguage = ScriptLanguageManager.JAVASCRIPT;
+    private String scriptLanguage = null;
 
     private RuliiConfigurationBuilder() {
         super();
