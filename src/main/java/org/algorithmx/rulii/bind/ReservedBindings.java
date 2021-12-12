@@ -26,6 +26,12 @@ public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext");
 
+    private static final List<String> names = new ArrayList<>();
+
+    static {
+        Arrays.stream(ReservedBindings.values()).forEach(r -> names.add(r.name));
+    }
+
     private String name;
 
     ReservedBindings(String name) {
@@ -37,9 +43,7 @@ public enum ReservedBindings {
     }
 
     public static List<String> reservedBindings() {
-        List<String> result = new ArrayList<>();
-        Arrays.stream(ReservedBindings.values()).forEach(r -> result.add(r.name));
-        return result;
+        return names;
     }
 
     @Override

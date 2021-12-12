@@ -18,11 +18,24 @@
 
 package org.algorithmx.rulii.validation.beans;
 
+import org.algorithmx.rulii.annotation.Validate;
+import org.algorithmx.rulii.annotation.ValidationMarker;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.load.FieldBindingLoader;
+import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.graph.GraphNode;
+import org.algorithmx.rulii.validation.graph.ObjectGraph;
 import org.algorithmx.rulii.validation.graph.ObjectVisitor;
+
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 public class BeanValidator implements ObjectVisitor {
 
@@ -40,25 +53,43 @@ public class BeanValidator implements ObjectVisitor {
         this.context = context;
         this.violations = new RuleViolations();
 
-        //Bindings rootBeanScope = createRootBeanScope(bean, violations);
-        //context.getBindings().addScope("rootBeanScope", rootBeanScope);
+        Bindings rootBeanScope = createRootBeanScope(bean, violations);
+        context.getBindings().addScope("rootBeanScope", rootBeanScope);
         GraphNode candidate = new GraphNode(bean, source);
 
         try {
-            //ObjectGraph graph = new ObjectGraph();
-            //graph.traverse(new PrintCommand(candidate, bean), this);
+            ObjectGraph graph = new ObjectGraph(ValidationMarker.class, Validate.class);
+            graph.traverse(new GraphNode(bean, source), this);
         } catch (BeanValidationException e) {
             throw e;
         } catch (Exception e) {
             throw new BeanValidationException(candidate, violations, "Error trying to validate [" + candidate + "]", e);
         } finally {
-            //context.getBindings().removeScope(rootBeanScope);
+            context.getBindings().removeScope(rootBeanScope);
         }
 
         return violations;
     }
 
-    /*protected Collection<GraphNode> process(GraphNode node) {
+    @Override
+    public boolean visitRoot(GraphNode rootNode) {
+        System.err.println("XXX Root [" + rootNode + "]");
+        process(rootNode);
+        return true;
+    }
+
+    @Override
+    public boolean visitCandidate(GraphNode node) {
+        System.err.println("XXX Candidate [" + node + "]");
+        return true;
+    }
+
+    @Override
+    public void traversalComplete() {
+        System.err.println("XXX Done");
+    }
+
+    protected Collection<GraphNode> process(GraphNode node) {
         List<GraphNode> result = Collections.emptyList();
         RuleViolations violations = new RuleViolations();
         Bindings beanScope = null;
@@ -70,11 +101,11 @@ public class BeanValidator implements ObjectVisitor {
             getContext().getBindings().addScope("candidateScope", createNodeScope("$value", node.getTarget()));
 
             //runRules(getContext(), node.getRules());
-            decorateAndTransferViolations(violations, this.violations, node);
+            //decorateAndTransferViolations(violations, this.violations, node);
 
-            if (isIntrospectionRequired(node)) {
+            /*if (isIntrospectionRequired(node)) {
                 result = introspectCandidate(node, context.getExtractorRegistry(), context.getObjectFactory());
-            }
+            }*/
 
         } catch (Exception e) {
             throw new BeanValidationException(node, violations, "Error trying to validate [" + node + "]", e);
@@ -83,20 +114,10 @@ public class BeanValidator implements ObjectVisitor {
         }
 
         return result;
-    }*/
+    }
 
     protected boolean isIntrospectionRequired(GraphNode candidate) {
         return candidate.getSourceHolder().isIntrospectionRequired();
-    }
-
-    /*protected void runRules(RuleContext context, RuleSet rules) {
-        Assert.notNull(context, "context cannot be null.");
-        if (rules == null) return;
-        try {
-            rules.run(context);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     protected Bindings createRootBeanScope(Object bean, RuleViolations violations) {
@@ -106,6 +127,16 @@ public class BeanValidator implements ObjectVisitor {
         result.bind("violations", violations);
 
         return result;
+    }
+
+    protected void runRules(RuleContext context, RuleSet rules) {
+        Assert.notNull(context, "context cannot be null.");
+        if (rules == null) return;
+        try {
+            rules.run(context);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     protected Bindings createBeanScope(Object bean) {
@@ -141,7 +172,7 @@ public class BeanValidator implements ObjectVisitor {
                         target.add(v);
                     });
         }
-    }*/
+    }
 
     protected RuleContext getContext() {
         return context;

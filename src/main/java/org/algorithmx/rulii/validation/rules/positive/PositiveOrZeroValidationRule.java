@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.util.NumberComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -33,8 +34,13 @@ public class PositiveOrZeroValidationRule extends BindingValidationRule {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
+    public PositiveOrZeroValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Number number = null;
@@ -63,6 +69,6 @@ public class PositiveOrZeroValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "PositiveOrZeroValidationRule{" + "bindingName=" + getBindingName() + "}";
+        return "PositiveOrZeroValidationRule";
     }
 }

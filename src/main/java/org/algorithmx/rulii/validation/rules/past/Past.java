@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface Past {
         }
 
         @Override
-        public Rule build(Past past, String bindingName) {
-            PastValidationRule rule = new PastValidationRule(bindingName, past.errorCode(), past.severity(),
+        public Rule build(Past past, BindingSupplier bindingSupplier) {
+            PastValidationRule rule = new PastValidationRule(bindingSupplier, past.errorCode(), past.severity(),
                     !NOT_APPLICABLE.equals(past.message()) ? past.message() : null);
             return buildRule(rule, past.order(), !NOT_APPLICABLE.equals(past.when()) ? past.when() : null);
         }

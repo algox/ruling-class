@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -48,8 +49,8 @@ public @interface Email {
         }
 
         @Override
-        public Rule build(Email email, String bindingName) {
-            EmailValidationRule rule = new EmailValidationRule(bindingName, email.errorCode(),
+        public Rule build(Email email, BindingSupplier bindingSupplier) {
+            EmailValidationRule rule = new EmailValidationRule(bindingSupplier, email.errorCode(),
                     email.severity(), !NOT_APPLICABLE.equals(email.message()) ? email.message() : null,
                     email.allowLocal(), email.allowTopLevelDomain());
             return buildRule(rule, email.order(), !NOT_APPLICABLE.equals(email.when()) ? email.when() : null);

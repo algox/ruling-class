@@ -21,6 +21,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.util.NumberComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -49,9 +50,13 @@ public class MinValidationRule extends BindingValidationRule {
         this(bindingName, ERROR_CODE, Severity.ERROR, null, min);
     }
 
-    public MinValidationRule(String bindingName, String errorCode, Severity severity,
-                             String errorMessage, long min) {
+    public MinValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage, long min) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.min = min;
+    }
+
+    public MinValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String defaultMessage, long min) {
+        super(bindingSupplier, errorCode, severity, DEFAULT_MESSAGE, defaultMessage);
         this.min = min;
     }
 
@@ -96,7 +101,6 @@ public class MinValidationRule extends BindingValidationRule {
     public String toString() {
         return "MinValidationRule{" +
                 "min=" + min +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

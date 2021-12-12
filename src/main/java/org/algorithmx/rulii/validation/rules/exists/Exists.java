@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface Exists {
         }
 
         @Override
-        public Rule build(Exists exists, String bindingName) {
-            ExistsValidationRule rule = new ExistsValidationRule(bindingName, exists.errorCode(),
+        public Rule build(Exists exists, BindingSupplier bindingSupplier) {
+            ExistsValidationRule rule = new ExistsValidationRule(bindingSupplier, exists.errorCode(),
                     exists.severity(), !NOT_APPLICABLE.equals(exists.message()) ? exists.message() : null);
             return buildRule(rule, exists.order(), !NOT_APPLICABLE.equals(exists.when()) ? exists.when() : null);
         }

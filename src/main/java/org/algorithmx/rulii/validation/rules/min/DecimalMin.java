@@ -4,6 +4,7 @@ import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.annotation.ValidationMarker;
 
@@ -50,8 +51,8 @@ public @interface DecimalMin {
         }
 
         @Override
-        public Rule build(DecimalMin min, String bindingName) {
-            DecimalMinValidationRule rule = new DecimalMinValidationRule(bindingName, min.errorCode(), min.severity(),
+        public Rule build(DecimalMin min, BindingSupplier bindingSupplier) {
+            DecimalMinValidationRule rule = new DecimalMinValidationRule(bindingSupplier, min.errorCode(), min.severity(),
                     !NOT_APPLICABLE.equals(min.message()) ? min.message() : null,
                     BigDecimal.valueOf(min.value()), min.inclusive());
             return buildRule(rule, min.order(), !NOT_APPLICABLE.equals(min.when()) ? min.when() : null);

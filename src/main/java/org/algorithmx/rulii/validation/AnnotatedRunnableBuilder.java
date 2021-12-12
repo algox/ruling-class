@@ -29,7 +29,7 @@ import java.lang.annotation.Annotation;
 
 public interface AnnotatedRunnableBuilder<T extends Annotation> {
 
-    Runnable build(T type, String bindingName);
+    Runnable build(T type, BindingSupplier bindingSupplier);
 
     default Rule buildRule(BindingValidationRule target, int order, String when) {
 

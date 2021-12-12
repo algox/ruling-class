@@ -28,7 +28,7 @@ public class BeanHolder implements SourceHolder<Class> {
     private final AnnotatedTypeDefinition definition;
     private final boolean introspectionRequired;
 
-    public BeanHolder(Object bean, Class<?> type) {
+    public <T> BeanHolder(T bean, Class<T> type) {
         this(bean, type, null, true);
     }
 

@@ -8,6 +8,7 @@ import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.lang.annotation.Documented;
@@ -49,7 +50,7 @@ public @interface Bind {
         }
 
         @Override
-        public Action build(Bind bind, String bindingName) {
+        public Action build(Bind bind, BindingSupplier bindingSupplier) {
             Object value = void.class.equals(bind.type()) ?
                     bind.value() :
                     convertValues(bind.value(), bind.type(), RuliiSystem.getInstance().getConverterRegistry());

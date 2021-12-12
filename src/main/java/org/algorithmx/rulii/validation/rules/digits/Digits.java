@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -58,8 +59,8 @@ public @interface Digits {
         }
 
         @Override
-        public Rule build(Digits digits, String bindingName) {
-            DigitsValidationRule rule = new DigitsValidationRule(bindingName, digits.errorCode(),
+        public Rule build(Digits digits, BindingSupplier bindingSupplier) {
+            DigitsValidationRule rule = new DigitsValidationRule(bindingSupplier, digits.errorCode(),
                     digits.severity(), !NOT_APPLICABLE.equals(digits.message()) ? digits.message() : null,
                     digits.integer(), digits.fraction());
             return buildRule(rule, digits.order(), !NOT_APPLICABLE.equals(digits.when()) ? digits.when() : null);

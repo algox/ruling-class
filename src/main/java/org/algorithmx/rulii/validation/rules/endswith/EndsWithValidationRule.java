@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -26,20 +27,30 @@ public class EndsWithValidationRule extends BindingValidationRule {
     public static final String ERROR_CODE       = "rulii.validation.rules.EndsWithValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must end with one of the given suffixes {1}. Given {0}.";
 
-    private String[] suffixes;
+    private final String[] suffixes;
 
     public EndsWithValidationRule(String bindingName, String...suffixes) {
         this(bindingName, ERROR_CODE, Severity.ERROR, null, suffixes);
     }
 
-    public EndsWithValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage, String...suffixes) {
+    public EndsWithValidationRule(String bindingName, String errorCode, Severity severity,
+                                  String errorMessage, String...suffixes) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         Assert.notNull(suffixes, "suffixes cannot be null.");
         this.suffixes = suffixes;
     }
 
+    public EndsWithValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, String...suffixes) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(suffixes, "suffixes cannot be null.");
+        Assert.isTrue(suffixes.length > 0, "there must be at least one suffixes.");
+        this.suffixes = suffixes;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         if (!(value instanceof CharSequence))
@@ -76,7 +87,6 @@ public class EndsWithValidationRule extends BindingValidationRule {
     @Override
     public String toString() {
         return "EndsWithValidationRule{"
-                + "bindingName=" + getBindingName()
                 + "suffixes=" + Arrays.toString(suffixes)
                 + "}";
     }

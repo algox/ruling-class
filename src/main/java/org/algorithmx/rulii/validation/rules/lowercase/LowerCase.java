@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -45,8 +46,8 @@ public @interface LowerCase {
         }
 
         @Override
-        public Rule build(LowerCase lowerCase, String bindingName) {
-            LowerCaseValidationRule rule = new LowerCaseValidationRule(bindingName, lowerCase.errorCode(),
+        public Rule build(LowerCase lowerCase, BindingSupplier bindingSupplier) {
+            LowerCaseValidationRule rule = new LowerCaseValidationRule(bindingSupplier, lowerCase.errorCode(),
                     lowerCase.severity(), !NOT_APPLICABLE.equals(lowerCase.message()) ? lowerCase.message() : null);
             return buildRule(rule, lowerCase.order(), !NOT_APPLICABLE.equals(lowerCase.when()) ? lowerCase.when() : null);
         }

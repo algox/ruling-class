@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface AssertFalse {
         }
 
         @Override
-        public Rule build(AssertFalse assertFalse, String bindingName) {
-            AssertFalseValidationRule rule = new AssertFalseValidationRule(bindingName, assertFalse.errorCode(),
+        public Rule build(AssertFalse assertFalse, BindingSupplier bindingSupplier) {
+            AssertFalseValidationRule rule = new AssertFalseValidationRule(bindingSupplier, assertFalse.errorCode(),
                     assertFalse.severity(), !NOT_APPLICABLE.equals(assertFalse.message()) ? assertFalse.message() : null);
             return buildRule(rule, assertFalse.order(), !NOT_APPLICABLE.equals(assertFalse.when()) ? assertFalse.when() : null);
         }

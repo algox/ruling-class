@@ -4,12 +4,13 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.StringUtils;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 /**
- * Validation Rule to make sure the the value only contains unicode letters (or spaces).
+ * Validation Rule to make sure the value only contains unicode letters (or spaces).
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -32,6 +33,12 @@ public class AlphaValidationRule extends BindingValidationRule {
     public AlphaValidationRule(String bindingName, String errorCode, Severity severity,
                                String errorMessage, boolean allowSpace) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.allowSpace = allowSpace;
+    }
+
+    public AlphaValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, boolean allowSpace) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         this.allowSpace = allowSpace;
     }
 
@@ -58,7 +65,6 @@ public class AlphaValidationRule extends BindingValidationRule {
     @Override
     public String toString() {
         return "AlphaValidationRule{"
-                + "bindingName=" + getBindingName()
                 + "allowSpace=" + isAllowSpace()
                 + "}";
     }

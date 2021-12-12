@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.validation.RegexValidator;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -46,6 +47,15 @@ public class PatternValidationRule extends BindingValidationRule {
         this.validator = new RegexValidator(pattern, caseSensitive);
     }
 
+    public PatternValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                 String errorMessage, boolean caseSensitive, String pattern) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(pattern, "pattern cannot be null.");
+        this.pattern = pattern;
+        this.caseSensitive = caseSensitive;
+        this.validator = new RegexValidator(pattern, caseSensitive);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -80,7 +90,6 @@ public class PatternValidationRule extends BindingValidationRule {
         return "PatternValidationRule{" +
                 "pattern=" + pattern +
                 ", caseSensitive=" + caseSensitive +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

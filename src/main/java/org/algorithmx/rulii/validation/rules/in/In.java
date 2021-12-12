@@ -8,6 +8,7 @@ import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
@@ -59,11 +60,11 @@ public @interface In {
         }
 
         @Override
-        public Rule build(In in, String bindingName) {
+        public Rule build(In in, BindingSupplier bindingSupplier) {
             Set<Object> values = void.class.equals(in.type()) ?
                     new HashSet<>(Arrays.asList(in.values()))
                     : convertValues(in.values(), in.type(), RuliiSystem.getInstance().getConverterRegistry());
-            InValidationRule rule = new InValidationRule(bindingName, in.errorCode(),
+            InValidationRule rule = new InValidationRule(bindingSupplier, in.errorCode(),
                     in.severity(), !NOT_APPLICABLE.equals(in.message()) ? in.message() : null, values);
             return buildRule(rule, in.order(), !NOT_APPLICABLE.equals(in.when()) ? in.when() : null);
         }

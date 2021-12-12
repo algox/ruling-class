@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -47,8 +48,8 @@ public @interface Numeric {
         }
 
         @Override
-        public Rule build(Numeric numeric, String bindingName) {
-            NumericValidationRule rule = new NumericValidationRule(bindingName, numeric.errorCode(),
+        public Rule build(Numeric numeric, BindingSupplier bindingSupplier) {
+            NumericValidationRule rule = new NumericValidationRule(bindingSupplier, numeric.errorCode(),
                     numeric.severity(), !NOT_APPLICABLE.equals(numeric.message()) ? numeric.message() : null,
                     numeric.allowSpace());
             return buildRule(rule, numeric.order(), !NOT_APPLICABLE.equals(numeric.when()) ? numeric.when() : null);

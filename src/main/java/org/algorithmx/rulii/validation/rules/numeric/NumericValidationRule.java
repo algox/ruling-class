@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.StringUtils;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -35,6 +36,12 @@ public class NumericValidationRule extends BindingValidationRule {
         this.allowSpace = allowSpace;
     }
 
+    public NumericValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                 String errorMessage, boolean allowSpace) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.allowSpace = allowSpace;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -58,7 +65,6 @@ public class NumericValidationRule extends BindingValidationRule {
     @Override
     public String toString() {
         return "NumericValidationRule{"
-                + "bindingName=" + getBindingName()
                 + "allowSpace=" + isAllowSpace()
                 + "}";
     }

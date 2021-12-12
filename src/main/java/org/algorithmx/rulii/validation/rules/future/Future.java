@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface Future {
         }
 
         @Override
-        public Rule build(Future future, String bindingName) {
-            FutureValidationRule rule = new FutureValidationRule(bindingName,
+        public Rule build(Future future, BindingSupplier bindingSupplier) {
+            FutureValidationRule rule = new FutureValidationRule(bindingSupplier,
                     future.errorCode(), future.severity(),
                     !NOT_APPLICABLE.equals(future.message()) ? future.message() : null);
             return buildRule(rule, future.order(), !NOT_APPLICABLE.equals(future.when()) ? future.when() : null);

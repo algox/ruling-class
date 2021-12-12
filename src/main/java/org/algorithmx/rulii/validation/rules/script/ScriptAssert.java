@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.rules.size.SizeValidationRule;
 
@@ -51,10 +52,9 @@ public @interface ScriptAssert {
         }
 
         @Override
-        public Rule build(ScriptAssert scriptRule, String bindingName) {
-            ScriptAssertRule rule = new ScriptAssertRule(bindingName, scriptRule.value(),
-                    scriptRule.errorCode(), scriptRule.severity(),
-                    !NOT_APPLICABLE.equals(scriptRule.message()) ? scriptRule.message() : null);
+        public Rule build(ScriptAssert scriptRule, BindingSupplier bindingSupplier) {
+            ScriptAssertRule rule = new ScriptAssertRule(bindingSupplier, scriptRule.errorCode(), scriptRule.severity(),
+                    !NOT_APPLICABLE.equals(scriptRule.message()) ? scriptRule.message() : null, scriptRule.value());
             return buildRule(rule, scriptRule.order(), !NOT_APPLICABLE.equals(scriptRule.when()) ? scriptRule.when() : null);
         }
     }

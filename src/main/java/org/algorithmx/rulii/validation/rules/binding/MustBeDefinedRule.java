@@ -18,47 +18,56 @@
 package org.algorithmx.rulii.validation.rules.binding;
 
 import org.algorithmx.rulii.annotation.Description;
+import org.algorithmx.rulii.annotation.Given;
+import org.algorithmx.rulii.annotation.Match;
+import org.algorithmx.rulii.annotation.Otherwise;
 import org.algorithmx.rulii.annotation.Rule;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.validation.BindingValidationRule;
+import org.algorithmx.rulii.validation.RuleViolationBuilder;
+import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.Severity;
+import org.algorithmx.rulii.validation.ValidationRule;
 
 /**
- * Validation Rule to make sure the the given BindingName is defined.
+ * Validation Rule to make sure the given BindingName is defined.
  *
  * @author Max Arulananthan
  * @since 1.0
  */
 @Rule
 @Description("Binding Name must exist.")
-public class MustBeDefinedRule extends BindingValidationRule {
-
-    public static Class<?>[] SUPPORTED_TYPES    = {Object.class};
+public class MustBeDefinedRule extends ValidationRule {
 
     private static final String ERROR_CODE      = "rulii.validation.rules.MustBeDefinedRule.errorCode";
     private static final String DEFAULT_MESSAGE = "{0} not defined.";
+
+    private final String bindingName;
 
     public MustBeDefinedRule(String bindingName) {
         this(bindingName, ERROR_CODE, Severity.ERROR, null);
     }
 
     public MustBeDefinedRule(String bindingName, String errorCode, Severity severity, String errorMessage) {
-        super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        super(errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.bindingName = bindingName;
     }
 
-    @Override
-    protected boolean isValid(RuleContext context, Object value) {
-        return context.getBindings().contains(getBindingName());
+    @Given
+    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
+        return context.getBindings().contains(bindingName);
     }
 
-    @Override
-    public Object getBindingValue(RuleContext context) {
-        return getBindingName();
+    @Otherwise
+    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context,
+                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations violations) {
+        RuleViolationBuilder builder = createRuleViolationBuilder()
+                .param("bindingName", bindingName);
+        violations.add(builder.build(context.getMessageResolver(), context.getMessageFormatter(), context.getLocale()));
     }
 
-    @Override
-    public Class<?>[] getSupportedTypes() {
-        return SUPPORTED_TYPES;
+    public String getBindingName() {
+        return bindingName;
     }
 
     @Override

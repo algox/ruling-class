@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface Positive {
         }
 
         @Override
-        public Rule build(Positive positive, String bindingName) {
-            PositiveValidationRule rule = new PositiveValidationRule(bindingName, positive.errorCode(),
+        public Rule build(Positive positive, BindingSupplier bindingSupplier) {
+            PositiveValidationRule rule = new PositiveValidationRule(bindingSupplier, positive.errorCode(),
                     positive.severity(), !NOT_APPLICABLE.equals(positive.message()) ? positive.message() : null);
             return buildRule(rule, positive.order(), !NOT_APPLICABLE.equals(positive.when()) ? positive.when() : null);
         }

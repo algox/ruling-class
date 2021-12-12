@@ -22,6 +22,7 @@ import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.NumberComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -59,8 +60,17 @@ public class DecimalMaxValidationRule extends BindingValidationRule {
         this.inclusive = inclusive;
     }
 
+    public DecimalMaxValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, BigDecimal max, boolean inclusive) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(max, "max cannot be null.");
+        this.max = max;
+        this.inclusive = inclusive;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Number number = null;
@@ -109,7 +119,6 @@ public class DecimalMaxValidationRule extends BindingValidationRule {
         return "DecimalMaxValidationRule{" +
                 "max=" + max +
                 ", inclusive=" + inclusive +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

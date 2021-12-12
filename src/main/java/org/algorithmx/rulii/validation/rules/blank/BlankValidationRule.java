@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.StringUtils;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -31,6 +32,10 @@ public class BlankValidationRule extends BindingValidationRule {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
+    public BlankValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -50,6 +55,6 @@ public class BlankValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "BlankValidationRule{" + ", bindingName=" + getBindingName() + "}";
+        return "BlankValidationRule";
     }
 }

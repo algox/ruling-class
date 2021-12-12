@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -47,8 +48,8 @@ public @interface EndsWith {
         }
 
         @Override
-        public Rule build(EndsWith endsWith, String bindingName) {
-            EndsWithValidationRule rule = new EndsWithValidationRule(bindingName, endsWith.errorCode(),
+        public Rule build(EndsWith endsWith, BindingSupplier bindingSupplier) {
+            EndsWithValidationRule rule = new EndsWithValidationRule(bindingSupplier, endsWith.errorCode(),
                     endsWith.severity(), !NOT_APPLICABLE.equals(endsWith.message()) ? endsWith.message() : null,
                     endsWith.suffixes());
             return buildRule(rule, endsWith.order(), !NOT_APPLICABLE.equals(endsWith.when()) ? endsWith.when() : null);

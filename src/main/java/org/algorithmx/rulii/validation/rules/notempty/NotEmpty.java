@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface NotEmpty {
         }
 
         @Override
-        public Rule build(NotEmpty notEmpty, String bindingName) {
-            NotEmptyValidationRule rule = new NotEmptyValidationRule(bindingName, notEmpty.errorCode(),
+        public Rule build(NotEmpty notEmpty, BindingSupplier bindingSupplier) {
+            NotEmptyValidationRule rule = new NotEmptyValidationRule(bindingSupplier, notEmpty.errorCode(),
                     notEmpty.severity(), !NOT_APPLICABLE.equals(notEmpty.message()) ? notEmpty.message() : null);
             return buildRule(rule, notEmpty.order(), !NOT_APPLICABLE.equals(notEmpty.when()) ? notEmpty.when() : null);
         }

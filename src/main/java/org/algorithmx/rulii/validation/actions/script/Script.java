@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.Inherited;
@@ -39,7 +40,7 @@ public @interface Script {
         }
 
         @Override
-        public Action build(Script script, String bindingName) {
+        public Action build(Script script, BindingSupplier bindingSupplier) {
             return buildAction(new ScriptAction(script.value()), script.order());
         }
     }

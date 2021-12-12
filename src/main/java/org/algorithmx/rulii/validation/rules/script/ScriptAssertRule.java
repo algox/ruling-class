@@ -2,6 +2,7 @@ package org.algorithmx.rulii.validation.rules.script;
 
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 
@@ -15,12 +16,19 @@ public class ScriptAssertRule extends BindingValidationRule {
     private final String scriptCondition;
 
     public ScriptAssertRule(String bindingName, String scriptCondition) {
-        this(bindingName, scriptCondition, ERROR_CODE, Severity.ERROR, null);
+        this(bindingName, ERROR_CODE, Severity.ERROR, null, scriptCondition);
     }
 
-    public ScriptAssertRule(String bindingName, String scriptCondition, String errorCode,
-                            Severity severity, String errorMessage) {
+    public ScriptAssertRule(String bindingName, String errorCode, Severity severity,
+                            String errorMessage, String scriptCondition) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(scriptCondition, "scriptCondition cannot be null.");
+        this.scriptCondition = scriptCondition;
+    }
+
+    public ScriptAssertRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                            String errorMessage, String scriptCondition) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         Assert.notNull(scriptCondition, "scriptCondition cannot be null.");
         this.scriptCondition = scriptCondition;
     }
@@ -44,7 +52,6 @@ public class ScriptAssertRule extends BindingValidationRule {
     public String toString() {
         return "ScriptRule{" +
                 "scriptCondition='" + scriptCondition + '\'' +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

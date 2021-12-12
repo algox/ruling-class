@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface AssertTrue {
         }
 
         @Override
-        public Rule build(AssertTrue assertTrue, String bindingName) {
-            AssertTrueValidationRule rule = new AssertTrueValidationRule(bindingName, assertTrue.errorCode(),
+        public Rule build(AssertTrue assertTrue, BindingSupplier bindingSupplier) {
+            AssertTrueValidationRule rule = new AssertTrueValidationRule(bindingSupplier, assertTrue.errorCode(),
                     assertTrue.severity(), !NOT_APPLICABLE.equals(assertTrue.message()) ? assertTrue.message() : null);
             return buildRule(rule, assertTrue.order(), !NOT_APPLICABLE.equals(assertTrue.when()) ? assertTrue.when() : null);
         }

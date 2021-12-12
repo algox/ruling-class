@@ -15,24 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.algorithmx.rulii.core.test.context;
 
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.InvalidBindingException;
-import org.algorithmx.rulii.bind.ReservedBindings;
+package org.algorithmx.rulii.validation;
+
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
-import org.junit.Test;
 
-public class RuleContextTest {
+public interface BindingSupplier {
 
-    public RuleContextTest() {
-        super();
+    String getName(RuleContext context);
+
+    default String getParentName(RuleContext context) {
+        return null;
     }
 
-    @Test(expected = InvalidBindingException.class)
-    public void test1() {
-        RuleContext context = RuleContextBuilder.build(Bindings.create());
-        context.getBindings().bind(ReservedBindings.RULE_CONTEXT.getName(), 25);
+    default Object getValue(RuleContext context) {
+        Binding binding = context.getBindings().getBinding(getName(context));
+        return binding != null ? binding.getValue() : null;
     }
 }

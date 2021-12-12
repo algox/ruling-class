@@ -3,6 +3,8 @@ package org.algorithmx.rulii.validation.rules.digits;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -36,6 +38,15 @@ public class DigitsValidationRule extends BindingValidationRule {
     public DigitsValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage,
                                 int maxIntegerLength, int maxFractionLength) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.isTrue(maxFractionLength > 0, "maxFractionLength must be > 0");
+        Assert.isTrue(maxIntegerLength > 0, "maxIntegerLength must be > 0");
+        this.maxIntegerLength = maxIntegerLength;
+        this.maxFractionLength = maxFractionLength;
+    }
+
+    public DigitsValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, int maxIntegerLength, int maxFractionLength) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         this.maxIntegerLength = maxIntegerLength;
         this.maxFractionLength = maxFractionLength;
     }
@@ -94,7 +105,6 @@ public class DigitsValidationRule extends BindingValidationRule {
         return "DigitsValidationRule{" +
                 "maxIntegerLength=" + maxIntegerLength +
                 ", maxFractionLength=" + maxFractionLength +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

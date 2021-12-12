@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.util.TimeComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -49,13 +50,17 @@ public class PastOrPresentValidationRule extends BindingValidationRule {
         this(bindingName, ERROR_CODE, Severity.ERROR, null);
     }
 
-    public PastOrPresentValidationRule(String bindingName, String errorCode,
-                                       Severity severity, String errorMessage) {
+    public PastOrPresentValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
+    public PastOrPresentValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Integer result = TimeComparator.compare(value, context.getClock());
@@ -80,6 +85,6 @@ public class PastOrPresentValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "PastOrPresentValidationRule{" + ", bindingName=" + getBindingName() + "}";
+        return "PastOrPresentValidationRule";
     }
 }

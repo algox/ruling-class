@@ -5,7 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
-import org.algorithmx.rulii.validation.rules.alpha.Alpha;
+import org.algorithmx.rulii.validation.BindingSupplier;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.Inherited;
@@ -47,7 +47,7 @@ public @interface Rules {
         }
 
         @Override
-        public Action build(Rules rules, String bindingName) {
+        public Action build(Rules rules, BindingSupplier bindingSupplier) {
             return buildAction(new RulesAction(rules.ruleSet()), rules.order());
         }
     }

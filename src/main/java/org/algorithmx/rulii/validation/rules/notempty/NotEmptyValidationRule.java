@@ -3,6 +3,7 @@ package org.algorithmx.rulii.validation.rules.notempty;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -33,6 +34,10 @@ public class NotEmptyValidationRule extends BindingValidationRule {
 
     public NotEmptyValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
+    public NotEmptyValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
     @Override
@@ -75,6 +80,6 @@ public class NotEmptyValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "NotEmptyValidationRule{" + ", bindingName=" + getBindingName() + "}";
+        return "NotEmptyValidationRule";
     }
 }

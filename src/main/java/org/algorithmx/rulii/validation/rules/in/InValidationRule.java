@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -31,9 +32,14 @@ public class InValidationRule extends BindingValidationRule {
         this(bindingName, ERROR_CODE, Severity.ERROR, null, values);
     }
 
-    public InValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage,
-                            Set<?> values) {
+    public InValidationRule(String bindingName, String errorCode, Severity severity, String errorMessage, Set<?> values) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(values, "values cannot be null.");
+        this.values = values;
+    }
+
+    public InValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage, Set<?> values) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         Assert.notNull(values, "values cannot be null.");
         this.values = values;
     }
@@ -60,7 +66,6 @@ public class InValidationRule extends BindingValidationRule {
     @Override
     public String toString() {
         return "EndsWithValidationRule{"
-                + "bindingName=" + getBindingName()
                 + "values=" + values.toString()
                 + "}";
     }

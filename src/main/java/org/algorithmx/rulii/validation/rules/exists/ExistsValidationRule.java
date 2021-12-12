@@ -3,6 +3,7 @@ package org.algorithmx.rulii.validation.rules.exists;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -32,6 +33,11 @@ public class ExistsValidationRule extends BindingValidationRule {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
+    public ExistsValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -51,8 +57,6 @@ public class ExistsValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "ExistsValidationRule{"
-                + "bindingName=" + getBindingName()
-                + "}";
+        return "ExistsValidationRule";
     }
 }

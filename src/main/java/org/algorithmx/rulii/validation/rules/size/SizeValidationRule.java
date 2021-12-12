@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -46,8 +47,19 @@ public class SizeValidationRule extends BindingValidationRule {
         this.max = max;
     }
 
+    public SizeValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                              String errorMessage, int min, int max) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.isTrue(min >= 0, "min >= 0");
+        Assert.isTrue(max >= 0, "max >= 0");
+        Assert.isTrue(max >= min, "max >= min");
+        this.min = min;
+        this.max = max;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Integer size = null;
@@ -106,7 +118,6 @@ public class SizeValidationRule extends BindingValidationRule {
         return "SizeValidationRule{" +
                 "min=" + min +
                 ", max=" + max +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -48,8 +49,8 @@ public @interface Ascii {
         }
 
         @Override
-        public Rule build(Ascii ascii, String bindingName) {
-            AsciiValidationRule rule = new AsciiValidationRule(bindingName, ascii.errorCode(), ascii.severity(),
+        public Rule build(Ascii ascii, BindingSupplier bindingSupplier) {
+            AsciiValidationRule rule = new AsciiValidationRule(bindingSupplier, ascii.errorCode(), ascii.severity(),
                     !NOT_APPLICABLE.equals(ascii.message()) ? ascii.message() : null);
             return buildRule(rule, ascii.order(), !NOT_APPLICABLE.equals(ascii.when()) ? ascii.when() : null);
         }

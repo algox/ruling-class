@@ -4,6 +4,7 @@ import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.annotation.ValidationMarker;
 
@@ -50,8 +51,8 @@ public @interface DecimalMax {
         }
 
         @Override
-        public Rule build(DecimalMax max, String bindingName) {
-            DecimalMaxValidationRule rule = new DecimalMaxValidationRule(bindingName, max.errorCode(), max.severity(),
+        public Rule build(DecimalMax max, BindingSupplier bindingSupplier) {
+            DecimalMaxValidationRule rule = new DecimalMaxValidationRule(bindingSupplier, max.errorCode(), max.severity(),
                     !NOT_APPLICABLE.equals(max.message()) ? max.message() : null,
                     BigDecimal.valueOf(max.value()), max.inclusive());
             return buildRule(rule, max.order(), !NOT_APPLICABLE.equals(max.when()) ? max.when() : null);

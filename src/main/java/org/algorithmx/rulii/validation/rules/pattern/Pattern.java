@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -55,8 +56,8 @@ public @interface Pattern {
         }
 
         @Override
-        public Rule build(Pattern pattern, String bindingName) {
-            PatternValidationRule rule = new PatternValidationRule(bindingName, pattern.errorCode(), pattern.severity(),
+        public Rule build(Pattern pattern, BindingSupplier bindingSupplier) {
+            PatternValidationRule rule = new PatternValidationRule(bindingSupplier, pattern.errorCode(), pattern.severity(),
                     !NOT_APPLICABLE.equals(pattern.message()) ? pattern.message() : null,
                     pattern.caseSensitive(), pattern.regex());
             return buildRule(rule, pattern.order(), !NOT_APPLICABLE.equals(pattern.when()) ? pattern.when() : null);

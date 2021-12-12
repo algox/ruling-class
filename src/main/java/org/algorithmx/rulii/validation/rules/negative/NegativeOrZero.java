@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface NegativeOrZero {
         }
 
         @Override
-        public Rule build(NegativeOrZero negativeOrZero, String bindingName) {
-            NegativeOrZeroValidationRule rule = new NegativeOrZeroValidationRule(bindingName,
+        public Rule build(NegativeOrZero negativeOrZero, BindingSupplier bindingSupplier) {
+            NegativeOrZeroValidationRule rule = new NegativeOrZeroValidationRule(bindingSupplier,
                     negativeOrZero.errorCode(), negativeOrZero.severity(),
                     !NOT_APPLICABLE.equals(negativeOrZero.message()) ? negativeOrZero.message() : null);
             return buildRule(rule, negativeOrZero.order(), !NOT_APPLICABLE.equals(negativeOrZero.when()) ? negativeOrZero.when() : null);

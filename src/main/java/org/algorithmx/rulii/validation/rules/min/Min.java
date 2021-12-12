@@ -4,6 +4,7 @@ import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.annotation.ValidationMarker;
 
@@ -48,8 +49,8 @@ public @interface Min {
         }
 
         @Override
-        public Rule build(Min min, String bindingName) {
-            MinValidationRule rule = new MinValidationRule(bindingName, min.errorCode(), min.severity(),
+        public Rule build(Min min, BindingSupplier bindingSupplier) {
+            MinValidationRule rule = new MinValidationRule(bindingSupplier, min.errorCode(), min.severity(),
                     !NOT_APPLICABLE.equals(min.message()) ? min.message() : null, min.value());
             return buildRule(rule, min.order(), !NOT_APPLICABLE.equals(min.when()) ? min.when() : null);
         }

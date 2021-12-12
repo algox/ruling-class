@@ -26,6 +26,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RunnableComparator;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.rules.RuleContextBasedBindingSupplier;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
@@ -68,7 +69,7 @@ public class BeanRuleFactory {
             }
 
             AnnotatedRunnableBuilder builder = objectFactory.create(validationRule.value(), false);
-            Runnable runnable = builder.build(marker.getOwner(), bindingName);
+            Runnable runnable = builder.build(marker.getOwner(), new RuleContextBasedBindingSupplier());
 
             if (runnable != null) {
                 runnables.add(runnable);

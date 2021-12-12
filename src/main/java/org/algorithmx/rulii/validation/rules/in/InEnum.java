@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -52,14 +53,14 @@ public @interface InEnum {
         }
 
         @Override
-        public Rule build(InEnum in, String bindingName) {
+        public Rule build(InEnum in, BindingSupplier bindingSupplier) {
             Set<String> values = new HashSet<>();
 
             for (Enum e : in.value().getEnumConstants()) {
                 values.add(e.name());
             }
 
-            InValidationRule rule = new InValidationRule(bindingName, in.errorCode(),
+            InValidationRule rule = new InValidationRule(bindingSupplier, in.errorCode(),
                     in.severity(), !NOT_APPLICABLE.equals(in.message()) ? in.message() : null, values);
             return buildRule(rule, in.order(), !NOT_APPLICABLE.equals(in.when()) ? in.when() : null);
         }

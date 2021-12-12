@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.util.TimeComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -37,7 +38,7 @@ import java.util.Calendar;
 @Description("Value must be in the future.")
 public class FutureValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Calendar.class, Date.class, Date.class, Instant.class,
+    public static Class<?>[] SUPPORTED_TYPES    = {Calendar.class, Date.class, java.util.Date.class, Instant.class,
             LocalDate.class, LocalDateTime.class, LocalTime.class, MonthDay.class, OffsetDateTime.class,
             OffsetTime.class, Year.class, YearMonth.class, ZonedDateTime.class, HijrahDate.class, JapaneseDate.class,
             MinguoDate.class, ThaiBuddhistDate.class};
@@ -53,8 +54,13 @@ public class FutureValidationRule extends BindingValidationRule {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
     }
 
+    public FutureValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Integer result = TimeComparator.compare(value, context.getClock());
@@ -79,6 +85,6 @@ public class FutureValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "FutureValidationRule{" + "bindingName=" + getBindingName() + "}";
+        return "FutureValidationRule";
     }
 }

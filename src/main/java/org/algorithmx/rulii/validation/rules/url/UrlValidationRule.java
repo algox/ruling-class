@@ -1,16 +1,12 @@
 package org.algorithmx.rulii.validation.rules.url;
 
 import org.algorithmx.rulii.annotation.Description;
-import org.algorithmx.rulii.annotation.Match;
-import org.algorithmx.rulii.annotation.Otherwise;
 import org.algorithmx.rulii.annotation.Rule;
-import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.validation.RegexValidator;
 import org.algorithmx.rulii.lib.apache.validation.UrlValidator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
-import org.algorithmx.rulii.validation.RuleViolationBuilder;
-import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
@@ -47,8 +43,17 @@ public class UrlValidationRule extends BindingValidationRule {
         this.validator = new UrlValidator(schemes, patterns != null ? new RegexValidator(patterns) : null, 0L);
     }
 
+    public UrlValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                             String errorMessage, String[] schemes, String...patterns) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.schemes = schemes;
+        this.patterns = patterns;
+        this.validator = new UrlValidator(schemes, patterns != null ? new RegexValidator(patterns) : null, 0L);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         if (!(value instanceof CharSequence))
@@ -76,7 +81,6 @@ public class UrlValidationRule extends BindingValidationRule {
         return "UrlValidationRule{" +
                 "schemes=" + Arrays.toString(schemes) +
                 ", patterns=" + Arrays.toString(patterns) +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

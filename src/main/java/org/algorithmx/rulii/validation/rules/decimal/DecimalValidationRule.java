@@ -3,6 +3,7 @@ package org.algorithmx.rulii.validation.rules.decimal;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -35,6 +36,12 @@ public class DecimalValidationRule extends BindingValidationRule {
         this.allowSpace = allowSpace;
     }
 
+    public DecimalValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, boolean allowSpace) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.allowSpace = allowSpace;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -64,8 +71,8 @@ public class DecimalValidationRule extends BindingValidationRule {
 
     @Override
     public String toString() {
-        return "DecimalValidationRule{"
-                + "bindingName=" + getBindingName()
-                + "}";
+        return "DecimalValidationRule{" +
+                "allowSpace=" + allowSpace +
+                '}';
     }
 }

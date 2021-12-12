@@ -21,6 +21,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.util.NumberComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -55,8 +56,14 @@ public class MaxValidationRule extends BindingValidationRule {
         this.max = max;
     }
 
+    public MaxValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity, String errorMessage, long max) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.max = max;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Number number = null;
@@ -96,7 +103,6 @@ public class MaxValidationRule extends BindingValidationRule {
     public String toString() {
         return "MaxValidationRule{" +
                 "max=" + max +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

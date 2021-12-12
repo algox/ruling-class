@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -52,8 +53,8 @@ public @interface Size {
         }
 
         @Override
-        public Rule build(Size size, String bindingName) {
-            SizeValidationRule rule = new SizeValidationRule(bindingName, size.errorCode(), size.severity(),
+        public Rule build(Size size, BindingSupplier bindingSupplier) {
+            SizeValidationRule rule = new SizeValidationRule(bindingSupplier, size.errorCode(), size.severity(),
                     !NOT_APPLICABLE.equals(size.message()) ? size.message() : null,
                     size.min(), size.max());
             return buildRule(rule, size.order(), !NOT_APPLICABLE.equals(size.when()) ? size.when() : null);

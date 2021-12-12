@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -44,8 +45,8 @@ public @interface Blank {
         }
 
         @Override
-        public Rule build(Blank blank, String bindingName) {
-            BlankValidationRule rule = new BlankValidationRule(bindingName, blank.errorCode(),
+        public Rule build(Blank blank, BindingSupplier bindingSupplier) {
+            BlankValidationRule rule = new BlankValidationRule(bindingSupplier, blank.errorCode(),
                     blank.severity(), !NOT_APPLICABLE.equals(blank.message()) ? blank.message() : null);
             return buildRule(rule, blank.order(), !NOT_APPLICABLE.equals(blank.when()) ? blank.when() : null);
         }

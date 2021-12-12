@@ -22,6 +22,7 @@ import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.NumberComparator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -59,8 +60,18 @@ public class DecimalMinValidationRule extends BindingValidationRule {
         this.inclusive = inclusive;
     }
 
+    public DecimalMinValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                         String errorMessage, BigDecimal min, boolean inclusive) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(min, "min cannot be null.");
+        Assert.notNull(min, "min cannot be null.");
+        this.min = min;
+        this.inclusive = inclusive;
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         Number number = null;
@@ -108,7 +119,6 @@ public class DecimalMinValidationRule extends BindingValidationRule {
     public String toString() {
         return "DecimalMinValidationRule{" +
                 "min=" + min +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

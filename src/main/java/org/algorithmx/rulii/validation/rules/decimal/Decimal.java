@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 
 import java.lang.annotation.Documented;
@@ -47,8 +48,8 @@ public @interface Decimal {
         }
 
         @Override
-        public Rule build(Decimal decimal, String bindingName) {
-            DecimalValidationRule rule = new DecimalValidationRule(bindingName, decimal.errorCode(),
+        public Rule build(Decimal decimal, BindingSupplier bindingSupplier) {
+            DecimalValidationRule rule = new DecimalValidationRule(bindingSupplier, decimal.errorCode(),
                     decimal.severity(), !NOT_APPLICABLE.equals(decimal.message()) ? decimal.message() : null,
                     decimal.allowSpace());
             return buildRule(rule, decimal.order(), !NOT_APPLICABLE.equals(decimal.when()) ? decimal.when() : null);

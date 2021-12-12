@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.validation.EmailValidator;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
@@ -39,6 +40,14 @@ public class EmailValidationRule extends BindingValidationRule {
         this.validator = EmailValidator.getInstance(allowLocal, allowTopLevelDomain);
     }
 
+    public EmailValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                               String errorMessage, boolean allowLocal, boolean allowTopLevelDomain) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        this.allowLocal = allowLocal;
+        this.allowTopLevelDomain = allowTopLevelDomain;
+        this.validator = EmailValidator.getInstance(allowLocal, allowTopLevelDomain);
+    }
+
     @Override
     protected boolean isValid(RuleContext context, Object value) {
         if (value == null) return true;
@@ -68,7 +77,6 @@ public class EmailValidationRule extends BindingValidationRule {
         return "EmailValidationRule{" +
                 "allowLocal=" + allowLocal +
                 ", allowTopLevelDomain=" + allowTopLevelDomain +
-                ", bindingName=" + getBindingName() +
                 '}';
     }
 }

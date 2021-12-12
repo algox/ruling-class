@@ -4,6 +4,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
@@ -32,15 +33,23 @@ public class StartsWithValidationRule extends BindingValidationRule {
         this(bindingName, ERROR_CODE, Severity.ERROR, null, prefixes);
     }
 
-    public StartsWithValidationRule(String bindingName, String errorCode,
-                                    Severity severity, String errorMessage, String...prefixes) {
+    public StartsWithValidationRule(String bindingName, String errorCode, Severity severity,
+                                    String errorMessage, String...prefixes) {
         super(bindingName, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
+        Assert.notNull(prefixes, "prefixes cannot be null.");
+        this.prefixes = prefixes;
+    }
+
+    public StartsWithValidationRule(BindingSupplier bindingSupplier, String errorCode, Severity severity,
+                                    String errorMessage, String... prefixes) {
+        super(bindingSupplier, errorCode, severity, errorMessage, DEFAULT_MESSAGE);
         Assert.notNull(prefixes, "prefixes cannot be null.");
         this.prefixes = prefixes;
     }
 
     @Override
     protected boolean isValid(RuleContext context, Object value) {
+
         if (value == null) return true;
 
         if (!(value instanceof CharSequence))
@@ -77,7 +86,6 @@ public class StartsWithValidationRule extends BindingValidationRule {
     @Override
     public String toString() {
         return "EndsWithValidationRule{"
-                + "bindingName=" + getBindingName()
                 + "prefixes=" + Arrays.toString(prefixes)
                 + "}";
     }
