@@ -26,7 +26,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RunnableComparator;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
-import org.algorithmx.rulii.validation.rules.RuleContextBasedBindingSupplier;
+import org.algorithmx.rulii.validation.RuleContextBasedBindingSupplier;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
