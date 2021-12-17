@@ -27,9 +27,9 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
+import org.algorithmx.rulii.validation.graph.AbstractObjectVisitor;
 import org.algorithmx.rulii.validation.graph.GraphNode;
 import org.algorithmx.rulii.validation.graph.ObjectGraph;
-import org.algorithmx.rulii.validation.graph.ObjectVisitor;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -37,7 +37,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-public class BeanValidator implements ObjectVisitor {
+public class BeanValidator extends AbstractObjectVisitor {
+
+    private static final BeanRuleFactory ruleFactory = new BeanRuleFactory();
 
     private RuleContext context;
     private RuleViolations violations;
@@ -73,14 +75,15 @@ public class BeanValidator implements ObjectVisitor {
 
     @Override
     public boolean visitRoot(GraphNode rootNode) {
-        System.err.println("XXX Root [" + rootNode + "]");
+        //System.err.println("XXX Root [" + rootNode + "]");
         process(rootNode);
         return true;
     }
 
     @Override
     public boolean visitCandidate(GraphNode node) {
-        System.err.println("XXX Candidate [" + node + "]");
+        //System.err.println("XXX Candidate [" + node + "]");
+        process(node);
         return true;
     }
 
@@ -100,12 +103,12 @@ public class BeanValidator implements ObjectVisitor {
             getContext().getBindings().addScope("beanScope", beanScope);
             getContext().getBindings().addScope("candidateScope", createNodeScope("$value", node.getTarget()));
 
-            //runRules(getContext(), node.getRules());
-            //decorateAndTransferViolations(violations, this.violations, node);
+            runRules(getContext(), ruleFactory.getRules(context.getObjectFactory(), node.getTypeDefinition()));
+            decorateAndTransferViolations(violations, this.violations, node);
 
-            /*if (isIntrospectionRequired(node)) {
+            if (isIntrospectionRequired(node)) {
                 result = introspectCandidate(node, context.getExtractorRegistry(), context.getObjectFactory());
-            }*/
+            }
 
         } catch (Exception e) {
             throw new BeanValidationException(node, violations, "Error trying to validate [" + node + "]", e);
@@ -132,6 +135,7 @@ public class BeanValidator implements ObjectVisitor {
     protected void runRules(RuleContext context, RuleSet rules) {
         Assert.notNull(context, "context cannot be null.");
         if (rules == null) return;
+
         try {
             rules.run(context);
         } catch (Exception e) {
@@ -140,7 +144,6 @@ public class BeanValidator implements ObjectVisitor {
     }
 
     protected Bindings createBeanScope(Object bean) {
-        // TODO : Optimize this so we don't keep creating the same bean bindings?
         Bindings result = Bindings.create();
 
         if (bean == null) return result;
@@ -159,6 +162,7 @@ public class BeanValidator implements ObjectVisitor {
 
     protected Bindings createNodeScope(String bindingName, Object bean) {
         Bindings result = Bindings.create();
+        result.bind("$bindingName", bindingName);
         result.bind(bindingName, bean);
         return result;
     }

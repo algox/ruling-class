@@ -44,20 +44,19 @@ public class BeanRuleFactory {
         super();
     }
 
-    public RuleSet createdRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition, String bindingName) {
+    public RuleSet getRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition) {
         return definition != null
-                ? RULE_CACHE.computeIfAbsent(definition, d -> createAnnotatedRules(objectFactory, d, bindingName))
+                ? RULE_CACHE.computeIfAbsent(definition, d -> createAnnotatedRules(objectFactory, d))
                 : null;
     }
 
-    private RuleSet createAnnotatedRules(ObjectFactory objectFactory,
-                                           AnnotatedTypeDefinition definition,
-                                           String bindingName) {
-        Assert.notNull(bindingName, "bindingName cannot be null.");
+    private RuleSet createAnnotatedRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition) {
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
+        Assert.notNull(definition, "definition cannot be null.");
 
         if (definition == null || !definition.hasDeclaredRules()) return null;
 
-        RuleSetBuilder result = RuleSetBuilder.with(bindingName + "ValidationRules");
+        RuleSetBuilder result = RuleSetBuilder.with("ValidationRules");
         List<Runnable> runnables = new ArrayList<>();
 
         for (MarkedAnnotation marker : definition.getDeclaredRuleAnnotations()) {
@@ -71,9 +70,7 @@ public class BeanRuleFactory {
             AnnotatedRunnableBuilder builder = objectFactory.create(validationRule.value(), false);
             Runnable runnable = builder.build(marker.getOwner(), new RuleContextBasedBindingSupplier());
 
-            if (runnable != null) {
-                runnables.add(runnable);
-            }
+            if (runnable != null) runnables.add(runnable);
         }
 
         // Sort them in case order was specified
