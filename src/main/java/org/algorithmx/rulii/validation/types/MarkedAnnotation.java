@@ -30,7 +30,6 @@ public class MarkedAnnotation {
     public MarkedAnnotation(Annotation marker, Annotation owner) {
         super();
         Assert.notNull(marker, "marker cannot be null.");
-        Assert.notNull(owner, "owner cannot be null.");
         this.marker = marker;
         this.owner = owner;
     }

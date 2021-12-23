@@ -25,6 +25,8 @@ import org.algorithmx.rulii.validation.beans.BeanHolder;
 import org.algorithmx.rulii.validation.beans.BeanValidator;
 import org.junit.Test;
 
+import java.util.Arrays;
+
 public class AlphaTest {
 
     public AlphaTest() {
@@ -38,8 +40,9 @@ public class AlphaTest {
 
         AlphaTestClass1 alphaTest1 = new AlphaTestClass1();
         alphaTest1.setField1("abcde");
+        alphaTest1.setValues(Arrays.asList("$", "b", "c"));
 
         RuleViolations violations = validator.validate(context, alphaTest1, new BeanHolder(alphaTest1, AlphaTestClass1.class));
-        System.err.println(violations);
+        //System.err.println(violations);
     }
 }

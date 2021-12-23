@@ -89,7 +89,7 @@ public class BeanValidator extends AbstractObjectVisitor {
 
     @Override
     public void traversalComplete() {
-        System.err.println("XXX Done");
+        //System.err.println("XXX Done");
     }
 
     protected Collection<GraphNode> process(GraphNode node) {

@@ -34,11 +34,7 @@ import java.beans.PropertyDescriptor;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Predicate;
 
 public abstract class AbstractObjectVisitor implements ObjectVisitor {
@@ -122,7 +118,7 @@ public abstract class AbstractObjectVisitor implements ObjectVisitor {
 
     protected AnnotatedBeanTypeDefinition buildBeanDefinition(Class<?> type) {
         AnnotatedBeanTypeDefinitionBuilder result = AnnotatedBeanTypeDefinitionBuilder
-                .with(type, getIntrospectionAnnotation(), getMarkerAnnotation());
+                .with(type, getMarkerAnnotation(), getIntrospectionAnnotation());
 
         /*result.loadFields(getFieldFilter(), getFieldComparator());
         result.loadProperties(getPropertyFilter(), getPropertyComparator());

@@ -18,23 +18,20 @@
 
 package org.algorithmx.rulii.test.extract;
 
-import org.algorithmx.rulii.validation.extract.DefaultExtractorRegistry;
-import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
-import org.algorithmx.rulii.validation.extract.TypedValueExtractor;
-import org.algorithmx.rulii.validation.extract.TypedValueProcessor;
+import org.algorithmx.rulii.annotation.Validate;
+import org.algorithmx.rulii.annotation.ValidationMarker;
+import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.extract.*;
+import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
+import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinitionBuilder;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.lang.reflect.AnnotatedType;
+import java.lang.reflect.Field;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class TypedValueExtractorTest {
@@ -143,6 +140,32 @@ public class TypedValueExtractorTest {
         Collector collector = new Collector();
         extractor.extract(value, collector);
         Assert.assertTrue(collector.getValues()[0].equals("value"));
+    }
+
+    @Test
+    public void test8() throws NoSuchFieldException {
+        Field field = TestClass.class.getDeclaredField("field1");
+        AnnotatedType annotatedType = field.getAnnotatedType();
+        AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder.with(annotatedType, ValidationMarker.class, Validate.class);
+        AnnotatedTypeDefinition definition = builder.build();
+
+        AnnotatedTypeValueExtractor valueExtractor = new AnnotatedTypeValueExtractor();
+        Map<List<?>, String> internalMap1 = new HashMap<>();
+        List<String> list1 = Arrays.asList("1", "2", "3", "4", "5");
+        internalMap1.put(list1, "list-1");
+        TestClass testClass = new TestClass();
+        testClass.field1.put("value-1", internalMap1);
+
+        /*testClass.field2.add(Arrays.asList("a"));
+        testClass.field2.add(Arrays.asList("b"));
+        testClass.field2.add(Arrays.asList("c"));
+        testClass.field2.add(Arrays.asList("d"));
+        testClass.field2.add(Arrays.asList("e"));*/
+
+        List<ExtractedTypeValue> extractedValues = valueExtractor.extract(definition, testClass.field1,
+                ExtractorRegistry.create(), ObjectFactory.create());
+
+        Assert.assertTrue(extractedValues.size() == 5);
     }
 
     private static class Collector implements TypedValueProcessor {

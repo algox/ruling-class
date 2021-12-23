@@ -19,25 +19,14 @@
 package org.algorithmx.rulii.validation.types;
 
 import org.algorithmx.rulii.annotation.Extract;
-import org.algorithmx.rulii.annotation.Validate;
-import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotation;
 import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotations;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.validation.rules.notnull.NotNull;
-import org.algorithmx.rulii.validation.rules.pattern.Pattern;
 
 import java.lang.annotation.Annotation;
-import java.lang.reflect.AnnotatedArrayType;
-import java.lang.reflect.AnnotatedParameterizedType;
-import java.lang.reflect.AnnotatedType;
-import java.lang.reflect.AnnotatedTypeVariable;
-import java.lang.reflect.AnnotatedWildcardType;
-import java.lang.reflect.Field;
+import java.lang.reflect.*;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class AnnotatedTypeDefinitionBuilder<T> {
 
@@ -46,8 +35,8 @@ public class AnnotatedTypeDefinitionBuilder<T> {
     private final Class<? extends Annotation> markerAnnotationType;
 
     private AnnotatedTypeDefinitionBuilder(AnnotatedType annotatedType,
-                                           Class<? extends Annotation> introspectionAnnotationType,
-                                           Class<? extends Annotation> markerAnnotationType) {
+                                           Class<? extends Annotation> markerAnnotationType,
+                                           Class<? extends Annotation> introspectionAnnotationType) {
         super();
         Assert.notNull(annotatedType, "annotatedType cannot be null.");
         Assert.notNull(markerAnnotationType, "markerAnnotationType cannot be null.");
@@ -57,8 +46,8 @@ public class AnnotatedTypeDefinitionBuilder<T> {
     }
 
     public static AnnotatedTypeDefinitionBuilder with(AnnotatedType annotatedType,
-                                                      Class<? extends Annotation> introspectionAnnotationType,
-                                                      Class<? extends Annotation> markerAnnotationType) {
+                                                      Class<? extends Annotation> markerAnnotationType,
+                                                      Class<? extends Annotation> introspectionAnnotationType) {
         return new AnnotatedTypeDefinitionBuilder(annotatedType, introspectionAnnotationType, markerAnnotationType);
     }
 
@@ -162,24 +151,9 @@ public class AnnotatedTypeDefinitionBuilder<T> {
 
         MergedAnnotations.from(annotatedType, MergedAnnotations.SearchStrategy.DIRECT)
                 .stream(markerAnnotationType)
-                .forEach(a -> {
-                    result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource().synthesize()));
-                });
+                .filter(a -> a != null)
+                .forEach(a -> result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource() != null ? a.getMetaSource().synthesize() : null)));
 
         return result.toArray(new MarkedAnnotation[result.size()]);
-    }
-
-    @Validate
-    @Pattern(regex = "*")
-    private Map<@NotNull String, @NotNull Map<@NotNull @Validate ? extends List, @Validate @NotNull T>> field1 = new HashMap<>();
-    //private Map<@NotNull String, @NotNull Map<@NotNull Integer, @NotNull BigDecimal>> field1 = new HashMap<>();
-    //private Map<@NotNull ?, @NotBlank ?> field1 = new HashMap<>();
-
-    public static void main(String[] args) throws Exception {
-        Field field = AnnotatedTypeDefinitionBuilder.class.getDeclaredField("field1");
-        AnnotatedType annotatedType = field.getAnnotatedType();
-        AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder.with(annotatedType, Validate.class, ValidationMarker.class);
-        AnnotatedTypeDefinition result = builder.build();
-        System.err.println(result.getSignature());
     }
 }

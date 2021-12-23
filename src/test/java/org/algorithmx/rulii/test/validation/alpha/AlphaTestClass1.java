@@ -28,7 +28,7 @@ public class AlphaTestClass1 {
     private String field1;
     private String firstName;
     private int age;
-    private List<@Alpha String> values;
+    private List<@Alpha(allowSpace = false) String> values;
 
     public AlphaTestClass1() {
         super();

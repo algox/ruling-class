@@ -61,8 +61,8 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     }
 
     public static AnnotatedBeanTypeDefinitionBuilder with(Class<?> type,
-                                                          Class<? extends Annotation> introspectionAnnotationType,
-                                                          Class<? extends Annotation> markerAnnotationType) {
+                                                          Class<? extends Annotation> markerAnnotationType,
+                                                          Class<? extends Annotation> introspectionAnnotationType) {
         return new AnnotatedBeanTypeDefinitionBuilder(type, introspectionAnnotationType, markerAnnotationType);
     }
 
@@ -111,7 +111,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         fields.stream().forEach(
                 field -> {
                     AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
-                            .with(field.getAnnotatedType(), introspectionAnnotationType, markerAnnotationType);
+                            .with(field.getAnnotatedType(), markerAnnotationType, introspectionAnnotationType);
                     field(field, builder.build());
                 });
 
@@ -124,7 +124,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
                 .forEach(d -> {
                     AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
                             .with(d.getReadMethod().getAnnotatedReturnType(),
-                            introspectionAnnotationType, markerAnnotationType);
+                            markerAnnotationType, introspectionAnnotationType);
                     property(d, builder.build());
                 });
 
@@ -134,7 +134,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     public AnnotatedBeanTypeDefinitionBuilder loadMethods() {
         ReflectionUtils.doWithMethods(type, method -> {
             AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
-                    .with(method.getAnnotatedReturnType(), introspectionAnnotationType, markerAnnotationType);
+                    .with(method.getAnnotatedReturnType(), markerAnnotationType, introspectionAnnotationType);
 
             method(method, builder.build());
 
@@ -142,7 +142,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
 
             for (int i = 0; i < annotatedTypes.length; i++) {
                 AnnotatedTypeDefinitionBuilder parameterDefinitionBuilder = AnnotatedTypeDefinitionBuilder
-                        .with(annotatedTypes[i], introspectionAnnotationType, markerAnnotationType);
+                        .with(annotatedTypes[i], markerAnnotationType, introspectionAnnotationType);
                 methodParameter(method, i, parameterDefinitionBuilder.build());
             }
         });
