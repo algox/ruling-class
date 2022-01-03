@@ -22,7 +22,7 @@ import org.algorithmx.rulii.annotation.Action;
 import org.algorithmx.rulii.annotation.Then;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.function.TriFunction;
-import org.algorithmx.rulii.util.LambdaUtils;
+import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import org.junit.Assert;
 import org.junit.Test;

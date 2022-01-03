@@ -65,4 +65,5 @@ public class AlphaTestClass1 {
     public void setValues(List<String> values) {
         this.values = values;
     }
+
 }

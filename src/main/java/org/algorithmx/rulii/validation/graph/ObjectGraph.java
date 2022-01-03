@@ -57,17 +57,22 @@ public class ObjectGraph {
 
         try {
             // Add the root object(s)
-            addCandidates(introspectCandidate(root, getExtractorRegistry(), getObjectFactory()), false);
+            addCandidate(root, true);
 
             boolean flag = true;
 
             while (!candidates.isEmpty() && flag) {
                 GraphNode candidate = candidates.remove();
-                flag = visitor.visitCandidate(candidate);
 
-                if (candidate.getTypeDefinition() != null && candidate.getTypeDefinition().isIntrospectionRequired()) {
-                    addCandidates(introspectCandidate(candidate, getExtractorRegistry(), getObjectFactory()), true);
-                    introspected(candidate);
+                if (candidate.isStartNode()) {
+                    flag = visitor.visitCandidateStart(candidate);
+
+                    if (flag && isIntrospectionRequired(candidate)) {
+                        addCandidates(introspectCandidate(candidate, getExtractorRegistry(), getObjectFactory()), true);
+                        introspected(candidate);
+                    }
+                } else if (candidate.isEndNode()) {
+                    flag = visitor.visitCandidateEnd(candidate);
                 }
 
             }
@@ -92,11 +97,14 @@ public class ObjectGraph {
         if (!isValid(candidate.getTarget().getClass())) return Collections.emptyList();
 
         AnnotatedBeanTypeDefinition typeDefinition = AnnotatedBeanTypeDefinitionFactory.create(candidate.getTarget().getClass(),
-                markerAnnotation, introspectionAnnotation);
+                getMarkerAnnotation(), getIntrospectionAnnotation());
         List<GraphNode> result = new ArrayList<>();
 
         result.addAll(findCandidates(typeDefinition.getFields(), candidate, extractorRegistry, objectFactory));
         result.addAll(findCandidates(typeDefinition.getProperties(), candidate, extractorRegistry, objectFactory));
+
+        // End Traversal Node
+        result.add(GraphNode.createEndNode(candidate));
 
         return result;
     }
@@ -108,11 +116,11 @@ public class ObjectGraph {
         List<GraphNode> result = new ArrayList<>();
 
         // Sort before proceeding
-        if (fieldComparator != null) Arrays.sort(fields, fieldComparator);
+        if (getFieldComparator() != null) Arrays.sort(fields, getFieldComparator());
 
         for (SourceHolder holder : fields) {
-            // Filter out unwanted fields
-            if (fieldFilter != null && !fieldFilter.test(holder)) continue;
+            //// Filter out unwanted fields
+            if (getFieldFilter() != null && !getFieldFilter().test(holder)) continue;
 
             List<GraphNode> candidates = extractCandidates(holder,
                     holder.getValue(candidate.getTarget()),
@@ -143,7 +151,7 @@ public class ObjectGraph {
             // Skip
             if (extractedValue.getDefinition() == null) continue;
             // Add only if the node has Rules
-            if (extractedValue.getDefinition().hasDeclaredRules()) {
+            if (extractedValue.getDefinition().hasDeclaredRules() || extractedValue.getDefinition().isIntrospectionRequired()) {
                 result.add(new GraphNode(extractedValue.getValue(), sourceHolder.copy(extractedValue.getDefinition())));
             }
         }
@@ -152,7 +160,7 @@ public class ObjectGraph {
     }
 
     public boolean isValid(Class<?> c) {
-        return classFilter == null || classFilter.test(c);
+        return getClassFilter() == null || getClassFilter().test(c);
     }
 
     protected void addCandidates(List<GraphNode> candidates, boolean top) {
@@ -175,6 +183,10 @@ public class ObjectGraph {
 
     private Deque<GraphNode> getCandidates() {
         return candidates;
+    }
+
+    protected boolean isIntrospectionRequired(GraphNode candidate) {
+        return candidate.getSourceHolder().isIntrospectionRequired();
     }
 
     protected void introspected(GraphNode candidate) {

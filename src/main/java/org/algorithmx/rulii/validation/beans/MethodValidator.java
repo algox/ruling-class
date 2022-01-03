@@ -56,7 +56,7 @@ public class MethodValidator {
         try {
             for (int i = 0; i < methodDefinition.getParameterCount(); i++) {
                 RuleViolations parameterViolations = validateParam(context, methodDefinition, i, args[i]);
-                this.violations.add(parameterViolations.getViolations());
+                this.violations.addAll(parameterViolations.getViolations());
             }
         } catch (Exception e) {
             throw new MethodValidationException(method, violations, "Error trying to validate method [" + method + "]", e);

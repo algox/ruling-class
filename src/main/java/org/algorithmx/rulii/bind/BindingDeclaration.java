@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.util.LambdaUtils;
+import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.io.Serializable;

@@ -23,7 +23,7 @@ import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.LambdaUtils;
+import org.algorithmx.rulii.util.reflect.LambdaUtils;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;

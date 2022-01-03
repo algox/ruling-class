@@ -90,5 +90,9 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
 
     Runnable[] getRuleSetItems();
 
+    default boolean isEmpty() {
+        return getRuleSetItems() == null || getRuleSetItems().length == 0;
+    }
+
 }
 

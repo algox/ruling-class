@@ -96,6 +96,10 @@ public interface ScopedBindings extends Bindings {
 
     Bindings getScope(String name);
 
+    default boolean containsScope(String name) {
+        return getScope(name) != null;
+    }
+
     String getScopeName(Bindings bindings);
 
     /**

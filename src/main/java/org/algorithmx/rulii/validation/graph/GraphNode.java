@@ -29,19 +29,32 @@ import java.util.stream.Collectors;
 
 public class GraphNode {
 
+    public enum NODE_TYPE {START, END}
+
     private static final AtomicInteger count = new AtomicInteger();
 
     private final int id;
     private final Object target;
     private final SourceHolder holder;
+    private NODE_TYPE nodeType;
     private GraphNode parent;
 
     public GraphNode(Object target, SourceHolder holder) {
+        this(target, holder, NODE_TYPE.START, count.incrementAndGet());
+    }
+
+    private GraphNode(Object target, SourceHolder holder, NODE_TYPE nodeType, int id) {
         super();
         Assert.notNull(holder, "holder cannot be null.");
-        this.id = count.addAndGet(1);
+        Assert.notNull(nodeType, "nodeType cannot be null.");
+        this.id = id;
         this.target = target;
         this.holder = holder;
+        this.nodeType = nodeType;
+    }
+
+    public static GraphNode createEndNode(GraphNode startNode) {
+        return new GraphNode(startNode.getTarget(), startNode.getSourceHolder(), NODE_TYPE.END, startNode.getId());
     }
 
     public Object getTarget() {
@@ -78,6 +91,14 @@ public class GraphNode {
 
     public boolean hasParent() {
         return parent != null;
+    }
+
+    public boolean isStartNode() {
+        return nodeType == NODE_TYPE.START;
+    }
+
+    public boolean isEndNode() {
+        return nodeType == NODE_TYPE.END;
     }
 
     void setParent(GraphNode parent) {

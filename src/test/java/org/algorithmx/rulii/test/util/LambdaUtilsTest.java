@@ -21,7 +21,7 @@ package org.algorithmx.rulii.test.util;
 import org.algorithmx.rulii.core.function.TriFunction;
 import org.algorithmx.rulii.core.function.UnaryFunction;
 import org.algorithmx.rulii.lib.spring.core.ParameterNameDiscoverer;
-import org.algorithmx.rulii.util.LambdaUtils;
+import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.junit.Assert;
 import org.junit.Test;
 

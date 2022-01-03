@@ -19,11 +19,7 @@ package org.algorithmx.rulii.validation;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 /**
  * Container for all Rule Violations.
@@ -39,6 +35,12 @@ public class RuleViolations implements Iterable<RuleViolation> {
         super();
     }
 
+    public RuleViolations clone() {
+        RuleViolations result = new RuleViolations();
+        result.addAll(this.errors);
+        return result;
+    }
+
     /**
      * Adds a new violation.
      *
@@ -49,9 +51,14 @@ public class RuleViolations implements Iterable<RuleViolation> {
         errors.add(error);
     }
 
-    public void add(RuleViolation...errors) {
+    public void addAll(RuleViolation...errors) {
         Assert.notNull(errors, "error cannot be null.");
         this.errors.addAll(Arrays.asList(errors));
+    }
+
+    public void addAll(Collection<RuleViolation> errors) {
+        Assert.notNull(errors, "error cannot be null.");
+        this.errors.addAll(errors);
     }
 
     /**

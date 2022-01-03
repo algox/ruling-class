@@ -23,6 +23,7 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.beans.BeanHolder;
 import org.algorithmx.rulii.validation.beans.BeanValidator;
+import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Arrays;
@@ -39,10 +40,10 @@ public class AlphaTest {
         BeanValidator validator = new BeanValidator();
 
         AlphaTestClass1 alphaTest1 = new AlphaTestClass1();
-        alphaTest1.setField1("abcde");
-        alphaTest1.setValues(Arrays.asList("$", "b", "c"));
+        alphaTest1.setField1("$");
+        alphaTest1.setValues(Arrays.asList("$$", "b", "c"));
 
         RuleViolations violations = validator.validate(context, alphaTest1, new BeanHolder(alphaTest1, AlphaTestClass1.class));
-        //System.err.println(violations);
+        Assert.assertTrue(violations.size() == 2);
     }
 }

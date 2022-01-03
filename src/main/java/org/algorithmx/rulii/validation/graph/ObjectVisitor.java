@@ -6,7 +6,9 @@ public interface ObjectVisitor {
         return true;
     }
 
-    default boolean visitCandidate(GraphNode node) { return true; }
+    default boolean visitCandidateStart(GraphNode node) { return true; }
+
+    default boolean visitCandidateEnd(GraphNode node) { return true; }
 
     default void traversalComplete() {}
 }

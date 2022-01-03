@@ -34,7 +34,7 @@ public class ObjectPrintingVisitor implements ObjectVisitor {
     }
 
     @Override
-    public boolean visitCandidate(GraphNode node) {
+    public boolean visitCandidateStart(GraphNode node) {
         System.err.println("XXX Candidate [" + node + "]");
         return true;
     }

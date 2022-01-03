@@ -25,14 +25,15 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-public class AnnotatedTypeDefinitionBuilder<T> {
+public final class AnnotatedTypeDefinitionBuilder<T> {
+
+    private static final Map<AnnotatedTypeKey, AnnotatedTypeDefinition> CACHE = new HashMap<>();
 
     private final AnnotatedType annotatedType;
-    private final Class<? extends Annotation> introspectionAnnotationType;
     private final Class<? extends Annotation> markerAnnotationType;
+    private final Class<? extends Annotation> introspectionAnnotationType;
 
     private AnnotatedTypeDefinitionBuilder(AnnotatedType annotatedType,
                                            Class<? extends Annotation> markerAnnotationType,
@@ -52,7 +53,8 @@ public class AnnotatedTypeDefinitionBuilder<T> {
     }
 
     public AnnotatedTypeDefinition build() {
-        return traverseInternal(annotatedType);
+        return CACHE.computeIfAbsent(new AnnotatedTypeKey(annotatedType, markerAnnotationType, introspectionAnnotationType),
+                k -> traverseInternal(annotatedType));
     }
 
     protected AnnotatedTypeDefinition traverseInternal(AnnotatedType annotatedType) {
@@ -155,5 +157,33 @@ public class AnnotatedTypeDefinitionBuilder<T> {
                 .forEach(a -> result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource() != null ? a.getMetaSource().synthesize() : null)));
 
         return result.toArray(new MarkedAnnotation[result.size()]);
+    }
+
+    private static class AnnotatedTypeKey {
+        private final AnnotatedType annotatedType;
+        private final Class<? extends Annotation> markerAnnotationType;
+        private final Class<? extends Annotation> introspectionAnnotationType;
+
+        public AnnotatedTypeKey(AnnotatedType annotatedType, Class<? extends Annotation> markerAnnotationType,
+                                Class<? extends Annotation> introspectionAnnotationType) {
+            super();
+            this.annotatedType = annotatedType;
+            this.markerAnnotationType = markerAnnotationType;
+            this.introspectionAnnotationType = introspectionAnnotationType;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            AnnotatedTypeKey that = (AnnotatedTypeKey) o;
+            return annotatedType.equals(that.annotatedType) && Objects.equals(markerAnnotationType, that.markerAnnotationType)
+                    && Objects.equals(introspectionAnnotationType, that.introspectionAnnotationType);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(annotatedType, markerAnnotationType, introspectionAnnotationType);
+        }
     }
 }

@@ -23,7 +23,7 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.function.TriFunction;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
-import org.algorithmx.rulii.util.LambdaUtils;
+import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
