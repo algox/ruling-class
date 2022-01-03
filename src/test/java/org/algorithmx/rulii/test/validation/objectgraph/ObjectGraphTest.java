@@ -42,26 +42,30 @@ public class ObjectGraphTest {
 
         });
 
-        /*Assert.assertTrue(nodes.get(0).getId() == 2
-                && nodes.get(0).getName().equals("attributes") && nodes.get(0).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(1).getId() == 3
-                && nodes.get(1).getName().equals("attributes") && nodes.get(1).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(2).getId() == 4
-                && nodes.get(2).getName().equals("attributes") && nodes.get(2).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(3).getId() == 5
-                && nodes.get(3).getName().equals("attributes") && nodes.get(3).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(4).getId() == 6
-                && nodes.get(4).getName().equals("cars") && nodes.get(4).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(5).getId() == 7
-                && nodes.get(5).getName().equals("cars") && nodes.get(5).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(6).getId() == 13
-                && nodes.get(6).getName().equals("id") && nodes.get(6).getParent().getId() == 7);
-        Assert.assertTrue(nodes.get(7).getId() == 14
-                && nodes.get(7).getName().equals("make") && nodes.get(7).getParent().getId() == 7);
-        Assert.assertTrue(nodes.get(8).getId() == 15
-                && nodes.get(8).getName().equals("model") && nodes.get(8).getParent().getId() == 7);
-        Assert.assertTrue(nodes.get(9).getId() == 16
-                && nodes.get(9).getName().equals("year") && nodes.get(9).getParent().getId() == 7);
+        Assert.assertTrue(nodes.get(0).getId() == 1
+                && nodes.get(0).getName().equals("Person") && nodes.get(0).getParent() == null);
+
+        Assert.assertTrue(nodes.get(1).getId() == 2
+                && nodes.get(1).getName().equals("address") && nodes.get(1).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(2).getId() == 14
+                && nodes.get(2).getName().equals("country") && nodes.get(2).getParent().getId() == 2);
+        Assert.assertTrue(nodes.get(3).getId() == 15
+                && nodes.get(3).getName().equals("id") && nodes.get(3).getParent().getId() == 2);
+        Assert.assertTrue(nodes.get(4).getId() == 16
+                && nodes.get(4).getName().equals("streetNumber") && nodes.get(4).getParent().getId() == 2);
+
+        Assert.assertTrue(nodes.get(5).getId() == 3
+                && nodes.get(5).getName().equals("attributes") && nodes.get(5).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(6).getId() == 4
+                && nodes.get(6).getName().equals("attributes") && nodes.get(6).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(7).getId() == 5
+                && nodes.get(7).getName().equals("attributes") && nodes.get(7).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(8).getId() == 6
+                && nodes.get(8).getName().equals("attributes") && nodes.get(8).getParent().getId() == 1);
+
+        Assert.assertTrue(nodes.get(9).getId() == 7
+                && nodes.get(9).getName().equals("cars") && nodes.get(9).getParent().getId() == 1);
+
         Assert.assertTrue(nodes.get(10).getId() == 8
                 && nodes.get(10).getName().equals("cars") && nodes.get(10).getParent().getId() == 1);
         Assert.assertTrue(nodes.get(11).getId() == 17
@@ -72,13 +76,25 @@ public class ObjectGraphTest {
                 && nodes.get(13).getName().equals("model") && nodes.get(13).getParent().getId() == 8);
         Assert.assertTrue(nodes.get(14).getId() == 20
                 && nodes.get(14).getName().equals("year") && nodes.get(14).getParent().getId() == 8);
+
         Assert.assertTrue(nodes.get(15).getId() == 9
-                && nodes.get(15).getName().equals("firstName") && nodes.get(15).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(16).getId() == 10
-                && nodes.get(16).getName().equals("id") && nodes.get(16).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(17).getId() == 11
-                && nodes.get(17).getName().equals("jobs") && nodes.get(17).getParent().getId() == 1);
-        Assert.assertTrue(nodes.get(18).getId() == 12
-                && nodes.get(18).getName().equals("lastName") && nodes.get(18).getParent().getId() == 1);*/
+                && nodes.get(15).getName().equals("cars") && nodes.get(15).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(16).getId() == 21
+                && nodes.get(16).getName().equals("id") && nodes.get(16).getParent().getId() == 9);
+        Assert.assertTrue(nodes.get(17).getId() == 22
+                && nodes.get(17).getName().equals("make") && nodes.get(17).getParent().getId() == 9);
+        Assert.assertTrue(nodes.get(18).getId() == 23
+                && nodes.get(18).getName().equals("model") && nodes.get(18).getParent().getId() == 9);
+        Assert.assertTrue(nodes.get(19).getId() == 24
+                && nodes.get(19).getName().equals("year") && nodes.get(19).getParent().getId() == 9);
+
+        Assert.assertTrue(nodes.get(20).getId() == 10
+                && nodes.get(20).getName().equals("firstName") && nodes.get(20).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(21).getId() == 11
+                && nodes.get(21).getName().equals("id") && nodes.get(21).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(22).getId() == 12
+                && nodes.get(22).getName().equals("jobs") && nodes.get(22).getParent().getId() == 1);
+        Assert.assertTrue(nodes.get(23).getId() == 13
+                && nodes.get(23).getName().equals("lastName") && nodes.get(23).getParent().getId() == 1);
     }
 }
