@@ -151,7 +151,7 @@ public class ConditionTest {
         Map<String, String> map = new HashMap<>();
         map.put("abcde", "xxx");
 
-        Assert.assertTrue(condition.getMethodDefinition().getDescription().equals("some description"));
+        Assert.assertTrue(condition.getDefinition().getDescription().equals("some description"));
     }
 
     @Test
@@ -193,9 +193,9 @@ public class ConditionTest {
                     }
                 })
                 .build();
-        Assert.assertTrue(condition.getMethodDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(condition.getMethodDefinition().getParameterDefinitions()[2].getName().equals("map"));
-        Assert.assertTrue(condition.getMethodDefinition().getParameterDefinitions()[2]
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions().length == 3);
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2].getName().equals("map"));
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2]
                 .getType().equals(new TypeReference<Map<String, Integer>>(){}.getType()));
         Assert.assertTrue(condition.isTrue("aa", 12, new HashMap<>()));
     }

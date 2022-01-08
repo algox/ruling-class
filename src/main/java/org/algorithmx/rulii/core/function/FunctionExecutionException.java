@@ -31,7 +31,7 @@ public class FunctionExecutionException extends UnrulyException {
 
     public FunctionExecutionException(String message, Throwable cause, Function function, ParameterMatch[] matches,
                                       Object[] values) {
-        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(function.getMethodDefinition(),
+        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(function.getDefinition(),
                 matches, values, ""), cause);
         Assert.notNull(function, "function cannot be null.");
         this.function = function;

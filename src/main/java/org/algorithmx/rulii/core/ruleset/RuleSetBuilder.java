@@ -23,6 +23,7 @@ import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.model.Definition;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
@@ -64,13 +65,6 @@ public class RuleSetBuilder {
         return new RuleSetBuilder(name, description);
     }
 
-    public static RuleSetBuilder with(String name, RuleSet parent) {
-        return new RuleSetBuilder(name);
-    }
-
-    public static RuleSetBuilder with(String name, String description, RuleSet parent) {
-        return new RuleSetBuilder(name, description);
-    }
 
     public RuleSetBuilder name(String name) {
         Assert.isTrue(RuleUtils.isValidName(name), "RuleSet name [" + name + "] not valid. It must conform to ["
@@ -274,18 +268,14 @@ public class RuleSetBuilder {
         List<Definition> definitions = new ArrayList<>(getRuleSetItems().size());
 
         getRuleSetItems().stream().forEach(r -> {
-            if (r instanceof Rule) {
-                definitions.add(((Rule) r).getRuleDefinition());
-            } else if (r instanceof RuleSet) {
-                definitions.add(((RuleSet) r).getRuleSetDefinition());
-            } else if (r instanceof Action) {
-                definitions.add(((Action) r).getMethodDefinition());
+            if (r instanceof DefinitionAware) {
+                definitions.add(((DefinitionAware) r).getDefinition());
             }
         });
 
         RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(),
-                getPreCondition() != null ? getPreCondition().getMethodDefinition() : null,
-                getStopCondition() != null ? getStopCondition().getMethodDefinition() : null,
+                getPreCondition() != null ? getPreCondition().getDefinition() : null,
+                getStopCondition() != null ? getStopCondition().getDefinition() : null,
                 definitions.toArray(new Definition[definitions.size()]));
 
         return result;

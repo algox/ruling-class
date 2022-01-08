@@ -46,7 +46,7 @@ public class LoadTest {
 
     @Test
     public void loadTest1() {
-        RuleDefinition ruleDef = RuleBuilder.with(TestRule1.class).build().getRuleDefinition();
+        RuleDefinition ruleDef = RuleBuilder.with(TestRule1.class).build().getDefinition();
 
         Assert.assertTrue("TestRule".equals(ruleDef.getName()));
         Assert.assertTrue("Test Description 1".equals(ruleDef.getDescription()));
@@ -54,7 +54,7 @@ public class LoadTest {
 
     @Test
     public void loadTest2() throws NoSuchMethodException {
-        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getRuleDefinition();
+        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getDefinition();
 
         Method m = TestRule1.class.getDeclaredMethod("when", int.class, Date.class, List.class);
 
@@ -65,7 +65,7 @@ public class LoadTest {
 
     @Test
     public void loadTest3() {
-        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getRuleDefinition();
+        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getDefinition();
 
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().length == 3);
 
@@ -96,7 +96,7 @@ public class LoadTest {
 
     @Test()
     public void loadTest6() {
-        MethodDefinition[] def = RuleBuilder.with(TestRule4.class).build().getRuleDefinition().getThenActionDefinitions();
+        MethodDefinition[] def = RuleBuilder.with(TestRule4.class).build().getDefinition().getThenActionDefinitions();
 
         Assert.assertTrue(def.length == 1);
         Assert.assertTrue(def[0].getDescription().equals("calculate"));
@@ -121,7 +121,7 @@ public class LoadTest {
                 .description("Some rule for testing")
                 .then(ActionBuilder.emptyAction())
                 .build();
-        RuleDefinition def = rule.getRuleDefinition();
+        RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().length == 2);
 
@@ -159,7 +159,7 @@ public class LoadTest {
                 .description("Some rule for testing")
                 .then(ActionBuilder.emptyAction())
                 .build();
-        RuleDefinition def = rule.getRuleDefinition();
+        RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() != null);
         Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getName().equals("x"));
@@ -171,7 +171,7 @@ public class LoadTest {
         Rule rule = RuleBuilder
                 .with(TestRule5.class)
                 .build();
-        RuleDefinition def = rule.getRuleDefinition();
+        RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() != null);
         Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getName().equals("x"));
@@ -183,7 +183,7 @@ public class LoadTest {
         Rule rule = RuleBuilder
                 .with(TestRule4.class)
                 .build();
-        RuleDefinition def = rule.getRuleDefinition();
+        RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() == null);
     }
@@ -195,7 +195,7 @@ public class LoadTest {
                 .given(ConditionBuilder.with((Integer i, String text) -> i > 100 && text != null).build())
                 .then(ActionBuilder.emptyAction())
                 .build();
-        RuleDefinition def = rule.getRuleDefinition();
+        RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() == null);
     }

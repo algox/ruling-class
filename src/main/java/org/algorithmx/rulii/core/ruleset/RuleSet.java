@@ -25,6 +25,7 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
  * RuleSet is a logical grouping of Rules.
@@ -32,7 +33,7 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Runnable> {
+public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Runnable>, DefinitionAware<RuleSetDefinition> {
 
     RuleSetResult run(RuleContext context) throws RuleSetExecutionException;
 
@@ -46,8 +47,6 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
         Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
         return run(RuleContextBuilder.build(bindings));
     }
-
-    RuleSetDefinition getRuleSetDefinition();
 
     /**
      * Ruleset name.
@@ -76,6 +75,9 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      * @return stopping condition.
      */
     Condition getStopCondition();
+
+    @Override
+    RuleSetDefinition getDefinition();
 
     /**
      * Size of this RuleSet (ie. number of Rules in this RuleSet)

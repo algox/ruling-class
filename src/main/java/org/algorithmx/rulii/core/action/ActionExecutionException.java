@@ -31,7 +31,7 @@ public class ActionExecutionException extends UnrulyException {
 
     public ActionExecutionException(String message, Throwable cause, Action action, ParameterMatch[] matches,
                                     Object[] values) {
-        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(action.getMethodDefinition(),
+        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(action.getDefinition(),
                 matches, values, ""), cause);
         Assert.notNull(action, "action cannot be null.");
         this.action = action;

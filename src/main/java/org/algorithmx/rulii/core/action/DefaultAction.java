@@ -69,13 +69,13 @@ public class DefaultAction implements Action {
         ExecutionEvent<ActionExecution> event = null;
 
         try {
-            matches = context.match(getMethodDefinition());
-            values = context.resolve(matches, getMethodDefinition());
+            matches = context.match(getDefinition());
+            values = context.resolve(matches, getDefinition());
             run(values);
-            event = new ExecutionEvent(EventType.ON_ACTION, new ActionExecution(this, getMethodDefinition(),
+            event = new ExecutionEvent(EventType.ON_ACTION, new ActionExecution(this, getDefinition(),
                     RuleUtils.immutable(matches), values));
         } catch (Exception e) {
-            event = new ExecutionEvent(EventType.ON_ACTION, new ActionExecution(this, e, getMethodDefinition(),
+            event = new ExecutionEvent(EventType.ON_ACTION, new ActionExecution(this, e, getDefinition(),
                     RuleUtils.immutable(matches), values));
             throw new ActionExecutionException("Unexpected error occurred trying to execute Action.",
                     e, this, matches, values);
@@ -93,13 +93,13 @@ public class DefaultAction implements Action {
             methodExecutor.execute(target, args);
         } catch (Exception e) {
             UnrulyException ex = new UnrulyException("Error trying to execute action ["
-                    + getMethodDefinition().getSignature() + "] Args [" + Arrays.toString(args) + "]", e);
+                    + getDefinition().getSignature() + "] Args [" + Arrays.toString(args) + "]", e);
             throw ex;
         }
     }
 
     @Override
-    public final MethodDefinition getMethodDefinition() {
+    public final MethodDefinition getDefinition() {
         return methodDefinition;
     }
 

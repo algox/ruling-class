@@ -26,6 +26,7 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
 /**
@@ -34,7 +35,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Action extends Runnable<Void>, Identifiable, Ordered {
+public interface Action extends Runnable<Void>, Identifiable, Ordered, DefinitionAware<MethodDefinition> {
 
     /**
      * Derives all the arguments and executes this Action.
@@ -64,13 +65,6 @@ public interface Action extends Runnable<Void>, Identifiable, Ordered {
     void run(Object...params) throws UnrulyException;
 
     /**
-     * Meta information about the Action.
-     *
-     * @return Action meta information.
-     */
-    MethodDefinition getMethodDefinition();
-
-    /**
      * The actual target instance the Action is associated to.
      *
      * @return target instance.
@@ -79,18 +73,26 @@ public interface Action extends Runnable<Void>, Identifiable, Ordered {
 
     @Override
     default String getName() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getName() : null;
     }
 
     @Override
     default String getDescription() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getDescription() : null;
     }
 
     @Override
     default int getOrder() {
-        return getMethodDefinition().getOrder();
+        return getDefinition().getOrder();
     }
+
+    /**
+     * Meta information about the Action.
+     *
+     * @return Action meta information.
+     */
+    @Override
+    MethodDefinition getDefinition();
 }

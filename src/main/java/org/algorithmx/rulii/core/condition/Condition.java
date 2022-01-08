@@ -20,6 +20,7 @@ package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
 import java.util.function.Predicate;
@@ -30,7 +31,7 @@ import java.util.function.Predicate;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Condition extends SimpleCondition, Identifiable, Predicate<Object[]> {
+public interface Condition extends SimpleCondition, Identifiable, Predicate<Object[]>, DefinitionAware<MethodDefinition> {
 
     /**
      * Executes the Function given all the arguments it needs.
@@ -57,7 +58,8 @@ public interface Condition extends SimpleCondition, Identifiable, Predicate<Obje
      *
      * @return Function meta information.
      */
-    MethodDefinition getMethodDefinition();
+    @Override
+    MethodDefinition getDefinition();
 
     /**
      * The actual target instance the Function is associated to.
@@ -68,13 +70,13 @@ public interface Condition extends SimpleCondition, Identifiable, Predicate<Obje
 
     @Override
     default String getName() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getName() : null;
     }
 
     @Override
     default String getDescription() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getDescription() : null;
     }
 }

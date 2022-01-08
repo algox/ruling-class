@@ -61,15 +61,15 @@ public class DefaultCondition implements Condition {
         ExecutionEvent<ConditionExecution> event = null;
 
         try {
-            matches = context.match(getMethodDefinition());
-            values = context.resolve(matches, getMethodDefinition());
+            matches = context.match(getDefinition());
+            values = context.resolve(matches, getDefinition());
             boolean result = isTrue(values);
             event = new ExecutionEvent(EventType.ON_CONDITION,
-                    new ConditionExecution(this, result, getMethodDefinition(), RuleUtils.immutable(matches), values));
+                    new ConditionExecution(this, result, getDefinition(), RuleUtils.immutable(matches), values));
             return result;
         } catch (Exception e) {
             event = new ExecutionEvent(EventType.ON_CONDITION,
-                    new ConditionExecution(this, e, getMethodDefinition(), RuleUtils.immutable(matches), values));
+                    new ConditionExecution(this, e, getDefinition(), RuleUtils.immutable(matches), values));
             throw new ConditionExecutionException("Unexpected error occurred trying to execute Condition.",
                     e, this, matches, values);
         } finally {
@@ -90,7 +90,7 @@ public class DefaultCondition implements Condition {
     }
 
     @Override
-    public final MethodDefinition getMethodDefinition() {
+    public final MethodDefinition getDefinition() {
         return methodDefinition;
     }
 

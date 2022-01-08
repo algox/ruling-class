@@ -100,7 +100,7 @@ public class ParameterDefinitionTest {
                     .type(new TypeReference<Binding<List<Integer>>>() {}.getType())
                     .build()
                 .build();
-        ParameterDefinition[] parameters = condition.getMethodDefinition().getParameterDefinitions();
+        ParameterDefinition[] parameters = condition.getDefinition().getParameterDefinitions();
         Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(Integer.class));
         Assert.assertTrue(parameters[1].isBindingType() && parameters[1].getUnderlyingType().equals(new TypeReference<List<Integer>>() {}.getType()));
     }

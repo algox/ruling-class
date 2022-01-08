@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.test.function;
+package org.algorithmx.rulii.test.core.function;
 
 import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.function.FunctionBuilder;
@@ -38,8 +38,8 @@ public class FunctionBuilderTest {
                 .name("function0")
                 .build();
 
-        Assert.assertTrue(function.getMethodDefinition().getName().equals("function0"));
-        Assert.assertTrue(function.getMethodDefinition().getParameterDefinitions().length == 0);
+        Assert.assertTrue(function.getDefinition().getName().equals("function0"));
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().length == 0);
     }
 
     @Test
@@ -48,9 +48,9 @@ public class FunctionBuilderTest {
                 .with((String x, BigDecimal value) -> value)
                 .build();
 
-        Assert.assertTrue(function.getMethodDefinition().getParameterDefinitions().length == 2);
-        Assert.assertTrue(function.getMethodDefinition().getParameterDefinitions()[1].getName().equals("value"));
-        Assert.assertTrue(function.getMethodDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().length == 2);
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getName().equals("value"));
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
 
         function.apply("123", new BigDecimal("10.00"));
     }

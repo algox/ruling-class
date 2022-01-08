@@ -67,15 +67,15 @@ public class DefaultFunction<T> implements Function<T> {
         ExecutionEvent<FunctionExecution> event = null;
 
         try {
-            matches = context.match(getMethodDefinition());
-            values = context.resolve(matches, getMethodDefinition());
+            matches = context.match(getDefinition());
+            values = context.resolve(matches, getDefinition());
             T result = apply(values);
             event = new ExecutionEvent(EventType.ON_FUNCTION,
-                    new FunctionExecution(this, result, getMethodDefinition(), RuleUtils.immutable(matches), values));
+                    new FunctionExecution(this, result, getDefinition(), RuleUtils.immutable(matches), values));
             return result;
         } catch (Exception e) {
             event = new ExecutionEvent(EventType.ON_FUNCTION,
-                    new FunctionExecution(this, e, getMethodDefinition(), RuleUtils.immutable(matches), values));
+                    new FunctionExecution(this, e, getDefinition(), RuleUtils.immutable(matches), values));
             throw new FunctionExecutionException("Unexpected error occurred trying to execute Function.",
                     e, this, matches, values);
         } finally {
@@ -90,7 +90,7 @@ public class DefaultFunction<T> implements Function<T> {
     }
 
     @Override
-    public final MethodDefinition getMethodDefinition() {
+    public final MethodDefinition getDefinition() {
         return methodDefinition;
     }
 
@@ -102,7 +102,7 @@ public class DefaultFunction<T> implements Function<T> {
     @Override
     public String toString() {
         return "DefaultFunction{" +
-                "methodDefinition=" + methodDefinition +
+                "methodDefinition=" + getDefinition() +
                 ", methodExecutor=" + methodExecutor +
                 ", target=" + target +
                 '}';

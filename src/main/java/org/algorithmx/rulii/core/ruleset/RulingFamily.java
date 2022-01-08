@@ -167,7 +167,7 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
-    public RuleSetDefinition getRuleSetDefinition() {
+    public RuleSetDefinition getDefinition() {
         return ruleSetDefinition;
     }
 
@@ -193,12 +193,12 @@ public class RulingFamily implements RuleSet {
 
     @Override
     public String getName() {
-        return getRuleSetDefinition().getName();
+        return getDefinition().getName();
     }
 
     @Override
     public String getDescription() {
-        return getRuleSetDefinition().getDescription();
+        return getDefinition().getDescription();
     }
 
     @Override

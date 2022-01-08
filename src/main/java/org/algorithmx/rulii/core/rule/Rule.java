@@ -28,6 +28,7 @@ import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
  * Rule class encapsulates all the properties/methods of a Rule within the framework. A Rule consists of two parts
@@ -44,7 +45,7 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered {
+public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, DefinitionAware<RuleDefinition> {
 
     /**
      * Executes the Rule Condition based on the RuleContext. If the result is true then any associated Actions are executed;
@@ -76,13 +77,6 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered {
     T getTarget();
 
     /**
-     * Meta information about the Rule.
-     *
-     * @return Rule meta information.
-     */
-    RuleDefinition getRuleDefinition();
-
-    /**
      * Rule Pre-Condition.
      *
      * @return Rule Condition.
@@ -103,6 +97,9 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered {
      */
     Action[] getActions();
 
+    @Override
+    RuleDefinition getDefinition();
+
     /**
      * Otherwise Action.
      *
@@ -112,6 +109,6 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered {
 
     @Override
     default int getOrder() {
-        return getRuleDefinition().getOrder();
+        return getDefinition().getOrder();
     }
 }

@@ -158,14 +158,14 @@ public class AbstractRuleBuilder<T> {
         List<MethodDefinition> thenActionDefinitions = new ArrayList(thenActions.size());
 
         for (Action thenAction : thenActions) {
-            thenActionDefinitions.add(thenAction.getMethodDefinition());
+            thenActionDefinitions.add(thenAction.getDefinition());
         }
 
         return new RuleDefinition(getRuleClass(), getName(), getDescription(), getOrder(),
-                getPreCondition() != null ? getPreCondition().getMethodDefinition() : null,
-                getCondition().getMethodDefinition(),
+                getPreCondition() != null ? getPreCondition().getDefinition() : null,
+                getCondition().getDefinition(),
                 thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),
-                getOtherwiseAction() != null ? getOtherwiseAction().getMethodDefinition() : null);
+                getOtherwiseAction() != null ? getOtherwiseAction().getDefinition() : null);
     }
 
     public void validate() {

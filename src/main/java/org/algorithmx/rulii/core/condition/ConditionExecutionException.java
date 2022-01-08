@@ -31,7 +31,7 @@ public class ConditionExecutionException extends UnrulyException {
 
     public ConditionExecutionException(String message, Throwable cause, Condition condition, ParameterMatch[] matches,
                                        Object[] values) {
-        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(condition.getMethodDefinition(),
+        super(message + System.lineSeparator() + RuleUtils.getMethodDescription(condition.getDefinition(),
                 matches, values, ""), cause);
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;

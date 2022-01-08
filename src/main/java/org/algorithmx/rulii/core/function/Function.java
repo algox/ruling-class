@@ -25,6 +25,7 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
 /**
@@ -33,7 +34,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Function<T> extends Runnable<T>, Identifiable {
+public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<MethodDefinition> {
 
     @Override
     default T run(RuleContext context) throws FunctionExecutionException {
@@ -86,7 +87,8 @@ public interface Function<T> extends Runnable<T>, Identifiable {
      *
      * @return Function meta information.
      */
-    MethodDefinition getMethodDefinition();
+    @Override
+    MethodDefinition getDefinition();
 
     /**
      * The actual target instance the Function is associated to.
@@ -97,13 +99,13 @@ public interface Function<T> extends Runnable<T>, Identifiable {
 
     @Override
     default String getName() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getName() : null;
     }
 
     @Override
     default String getDescription() {
-        MethodDefinition methodDefinition = getMethodDefinition();
+        MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getDescription() : null;
     }
 }

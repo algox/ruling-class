@@ -166,7 +166,7 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public RuleDefinition getRuleDefinition() {
+    public RuleDefinition getDefinition() {
         return ruleDefinition;
     }
 
