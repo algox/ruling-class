@@ -29,11 +29,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(In.InList.class)
 @ValidationMarker(In.InValidationRuleBuilder.class)
 public @interface In {
 
@@ -85,13 +84,5 @@ public @interface In {
 
             return result;
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(In.class)
-    @interface InList {
-        In[] value();
     }
 }

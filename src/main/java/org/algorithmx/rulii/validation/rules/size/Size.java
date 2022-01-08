@@ -22,11 +22,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(Size.SizeList.class)
 @ValidationMarker(Size.SizeValidationRuleBuilder.class)
 public @interface Size {
 
@@ -59,13 +58,5 @@ public @interface Size {
                     size.min(), size.max());
             return buildRule(rule, size.order(), !NOT_APPLICABLE.equals(size.when()) ? size.when() : null);
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(Size.class)
-    @interface SizeList {
-        Size[] value();
     }
 }

@@ -22,11 +22,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(Alpha.AlphaList.class)
 @ValidationMarker(Alpha.AlphaValidationRuleBuilder.class)
 public @interface Alpha {
 
@@ -56,13 +55,5 @@ public @interface Alpha {
                     !NOT_APPLICABLE.equals(alpha.message()) ? alpha.message() : null, alpha.allowSpace());
             return buildRule(rule, alpha.order(), !NOT_APPLICABLE.equals(alpha.when()) ? alpha.when() : null);
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(Alpha.class)
-    @interface AlphaList {
-        Alpha[] value();
     }
 }

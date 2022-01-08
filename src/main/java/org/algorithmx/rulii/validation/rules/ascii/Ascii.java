@@ -22,11 +22,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(Ascii.AsciiList.class)
 @ValidationMarker(Ascii.AsciiValidationRuleBuilder.class)
 public @interface Ascii {
 
@@ -54,13 +53,5 @@ public @interface Ascii {
                     !NOT_APPLICABLE.equals(ascii.message()) ? ascii.message() : null);
             return buildRule(rule, ascii.order(), !NOT_APPLICABLE.equals(ascii.when()) ? ascii.when() : null);
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(Ascii.class)
-    @interface AsciiList {
-        Ascii[] value();
     }
 }

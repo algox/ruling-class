@@ -22,11 +22,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(Digits.DigitsList.class)
 @ValidationMarker(Digits.DigitsValidationRuleBuilder.class)
 public @interface Digits {
 
@@ -65,13 +64,5 @@ public @interface Digits {
                     digits.integer(), digits.fraction());
             return buildRule(rule, digits.order(), !NOT_APPLICABLE.equals(digits.when()) ? digits.when() : null);
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(Digits.class)
-    @interface DigitsList {
-        Digits[] value();
     }
 }

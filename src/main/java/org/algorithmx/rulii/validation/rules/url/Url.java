@@ -22,11 +22,10 @@ import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE_USE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
-@Repeatable(Url.UrlList.class)
 @ValidationMarker(Url.UrlValidationRuleBuilder.class)
 public @interface Url {
 
@@ -58,13 +57,5 @@ public @interface Url {
                     !NOT_APPLICABLE.equals(url.message()) ? url.message() : null, url.schemes(), url.hostPatterns());
             return buildRule(rule, url.order(), !NOT_APPLICABLE.equals(url.when()) ? url.when() : null);
         }
-    }
-
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
-    @Retention(RUNTIME)
-    @Inherited @Documented
-    @ValidationMarkerContainer(Url.class)
-    @interface UrlList {
-        Url[] value();
     }
 }
