@@ -16,7 +16,7 @@ import java.lang.annotation.Target;
 import static java.lang.annotation.ElementType.*;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE, TYPE_USE})
+@Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE, TYPE_USE})
 @Retention(RUNTIME)
 @Inherited
 @Documented
@@ -40,7 +40,7 @@ public @interface Script {
         }
     }
 
-    @Target({FIELD, METHOD, CONSTRUCTOR, ANNOTATION_TYPE, PARAMETER, TYPE, TYPE_USE})
+    @Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE, TYPE_USE})
     @Retention(RUNTIME)
     @Inherited @Documented
     @ValidationMarkerContainer(Script.class)
