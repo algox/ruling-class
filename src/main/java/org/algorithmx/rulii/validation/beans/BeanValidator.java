@@ -39,7 +39,7 @@ import java.util.Map;
 public class BeanValidator extends AbstractObjectVisitor {
 
     private static final String BINDING_NAME            = "$bindingName";
-    private static final String VIOLATIONS_BINDING_NAME = "$violations";
+    private static final String VIOLATIONS_BINDING_NAME = "violations";
     private static final String VALUE_BINDING_NAME      = "$value";
 
     private final Map<Integer, Bindings> beanScopes = new HashMap<>();

@@ -8,8 +8,6 @@ import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-import java.util.Arrays;
-
 public abstract class BindingValidationRule extends ValidationRule {
 
     private final BindingSupplier bindingSupplier;
@@ -36,9 +34,8 @@ public abstract class BindingValidationRule extends ValidationRule {
 
         boolean result = value == null || isSupported(value.getClass());
         if (!result) {
-            System.err.println("XXX Rule [" + getClass().getSimpleName()
-                    + "] Value [" + value.getClass() + "] [" + Arrays.toString(getSupportedTypes()) + "]");
-        }// TODO : Log warning
+            // TODO : Log warning
+        }
         return result;
     }
 

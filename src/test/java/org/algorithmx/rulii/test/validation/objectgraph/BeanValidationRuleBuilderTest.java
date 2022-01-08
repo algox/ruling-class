@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.test.validation.objectgraph;
 
+import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
@@ -32,6 +33,7 @@ import org.algorithmx.rulii.validation.beans.BeanHolder;
 import org.algorithmx.rulii.validation.beans.BeanValidator;
 import org.algorithmx.rulii.validation.rules.blank.BlankValidationRule;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
+import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
@@ -42,7 +44,7 @@ public class BeanValidationRuleBuilderTest {
         super();
     }
 
-    //@Test
+    @Test
     public void test1() {
         Person person = TestData.createPerson1();
         RuleContext context = RuleContextBuilder.empty();
@@ -50,8 +52,8 @@ public class BeanValidationRuleBuilderTest {
 
         BeanValidator validator = new BeanValidator();
         RuleViolations violations = validator.validate(context, person, new BeanHolder(person, Person.class));
-        System.err.println(violations);
-        //Assert.assertTrue(violations.size() == 10);
+        //System.err.println(violations);
+        Assert.assertTrue(violations.size() == 10);
     }
 
     @Test
@@ -62,7 +64,8 @@ public class BeanValidationRuleBuilderTest {
         person.jobs = new Employment[1];
         person.jobs[0] = new Employment("1", "Uber", new BigDecimal("120000"), null);
         RuleViolations violations = validator.validate(context, person, new BeanHolder(person, Persona.class));
-        System.err.println(violations);
+        //System.err.println(violations);
+        Assert.assertTrue(violations.size() == 3);
     }
 
     private static class Persona {
@@ -73,7 +76,7 @@ public class BeanValidationRuleBuilderTest {
         private String firstName = "Michael";
         @Annotation5
         private String lastName = "Jordan";
-        //@Annotation1(integer = 4, fraction = 5) //@Validate //@Rules(ruleSet = "jobRules")
+        @Annotation1(integer = 4, fraction = 5) @Validate
         private Employment[] jobs;
 
     }
@@ -110,33 +113,4 @@ public class BeanValidationRuleBuilderTest {
 
         return result;
     }
-
-    /*@Test
-    public void test2() {
-        BeanValidationRules rules = BeanValidationRuleBuilder.with(Person.class)
-                .loadAnnotatedFields()
-                .loadAnnotatedMethods()
-                .build();
-        System.err.println(rules);
-    }
-
-    @Test
-    public void test3() throws NoSuchFieldException {
-        Field field = TestClass.class.getDeclaredField("field4");
-
-        MergedAnnotations.from(field, MergedAnnotations.SearchStrategy.DIRECT).stream(ValidationRule.class)
-                .forEach(a -> System.err.println(a.getMetaSource().synthesize()));
-    }
-
-    @Test
-    public void test4() throws NoSuchMethodException {
-        Method method = Person.class.getDeclaredMethod("add", Car.class);
-
-        Annotation[][] parameterAnnotations = method.getParameterAnnotations();
-
-        for (int i = 0; i < parameterAnnotations.length; i++) {
-            MergedAnnotations.from(method, parameterAnnotations[i], RepeatableContainers.standardRepeatables())
-                    .stream(ValidationRule.class).forEach(a -> System.err.println(a.getMetaSource().synthesize()));
-        }
-    }*/
 }
