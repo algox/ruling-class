@@ -43,8 +43,6 @@ public @interface InEnum {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class InEnumValidationRuleBuilder implements AnnotatedRunnableBuilder<InEnum> {
 
         public InEnumValidationRuleBuilder() {
@@ -61,7 +59,7 @@ public @interface InEnum {
 
             InValidationRule rule = new InValidationRule(bindingSupplier, in.errorCode(),
                     in.severity(), !NOT_APPLICABLE.equals(in.message()) ? in.message() : null, values);
-            return buildRule(rule, in.order(), !NOT_APPLICABLE.equals(in.when()) ? in.when() : null);
+            return buildRule(rule, in.order());
         }
     }
 }

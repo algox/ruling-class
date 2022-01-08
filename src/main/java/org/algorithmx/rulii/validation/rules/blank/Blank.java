@@ -36,8 +36,6 @@ public @interface Blank {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class BlankValidationRuleBuilder implements AnnotatedRunnableBuilder<Blank> {
 
         public BlankValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface Blank {
         public Rule build(Blank blank, BindingSupplier bindingSupplier) {
             BlankValidationRule rule = new BlankValidationRule(bindingSupplier, blank.errorCode(),
                     blank.severity(), !NOT_APPLICABLE.equals(blank.message()) ? blank.message() : null);
-            return buildRule(rule, blank.order(), !NOT_APPLICABLE.equals(blank.when()) ? blank.when() : null);
+            return buildRule(rule, blank.order());
         }
     }
 }

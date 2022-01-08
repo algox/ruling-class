@@ -39,8 +39,6 @@ public @interface UpperCase {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class UpperCaseValidationRuleBuilder implements AnnotatedRunnableBuilder<UpperCase> {
 
         public UpperCaseValidationRuleBuilder() {
@@ -51,7 +49,7 @@ public @interface UpperCase {
         public Rule build(UpperCase upperCase, BindingSupplier bindingSupplier) {
             UpperCaseValidationRule rule = new UpperCaseValidationRule(bindingSupplier, upperCase.errorCode(),
                     upperCase.severity(), !NOT_APPLICABLE.equals(upperCase.message()) ? upperCase.message() : null);
-            return buildRule(rule, upperCase.order(), !NOT_APPLICABLE.equals(upperCase.when()) ? upperCase.when() : null);
+            return buildRule(rule, upperCase.order());
         }
     }
 }

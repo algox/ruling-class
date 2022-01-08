@@ -37,8 +37,6 @@ public @interface NotNull {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NotNullValidationRuleBuilder implements AnnotatedRunnableBuilder<NotNull> {
 
         public NotNullValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface NotNull {
         public Rule build(NotNull notNull, BindingSupplier bindingSupplier) {
             NotNullValidationRule rule = new NotNullValidationRule(bindingSupplier, notNull.errorCode(),
                     notNull.severity(), !NOT_APPLICABLE.equals(notNull.message()) ? notNull.message() : null);
-            return buildRule(rule, notNull.order(), !NOT_APPLICABLE.equals(notNull.when()) ? notNull.when() : null);
+            return buildRule(rule, notNull.order());
         }
     }
 }

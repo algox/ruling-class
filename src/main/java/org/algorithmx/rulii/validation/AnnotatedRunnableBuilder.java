@@ -21,9 +21,9 @@ package org.algorithmx.rulii.validation;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.annotation.Annotation;
 
@@ -31,17 +31,12 @@ public interface AnnotatedRunnableBuilder<T extends Annotation> {
 
     Runnable build(T type, BindingSupplier bindingSupplier);
 
-    default Rule buildRule(BindingValidationRule target, int order, String when) {
-
-        if (when != null) {
-            return RuleBuilder
-                    .with(target)
-                    .order(order)
-                    .preCondition(ConditionBuilder.build(when))
-                    .build();
-        }
-
-        return RuleBuilder.with(target).order(order).build();
+    default Rule buildRule(BindingValidationRule target, int order) {
+        Assert.notNull(target, "target cannot be null.");
+        return RuleBuilder
+                .with(target)
+                .order(order)
+                .build();
     }
 
     default Action buildAction(Object action, int order) {

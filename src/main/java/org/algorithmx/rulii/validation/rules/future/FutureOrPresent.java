@@ -36,8 +36,6 @@ public @interface FutureOrPresent {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class FutureOrPresentValidationRuleBuilder implements AnnotatedRunnableBuilder<FutureOrPresent> {
 
         public FutureOrPresentValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface FutureOrPresent {
             FutureOrPresentValidationRule rule = new FutureOrPresentValidationRule(bindingSupplier,
                     futureOrPresent.errorCode(), futureOrPresent.severity(),
                     !NOT_APPLICABLE.equals(futureOrPresent.message()) ? futureOrPresent.message() : null);
-            return buildRule(rule, futureOrPresent.order(), !NOT_APPLICABLE.equals(futureOrPresent.when()) ? futureOrPresent.when() : null);
+            return buildRule(rule, futureOrPresent.order());
         }
     }
 }

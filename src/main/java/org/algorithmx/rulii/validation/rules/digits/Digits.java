@@ -49,8 +49,6 @@ public @interface Digits {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class DigitsValidationRuleBuilder implements AnnotatedRunnableBuilder<Digits> {
 
         public DigitsValidationRuleBuilder() {
@@ -62,7 +60,7 @@ public @interface Digits {
             DigitsValidationRule rule = new DigitsValidationRule(bindingSupplier, digits.errorCode(),
                     digits.severity(), !NOT_APPLICABLE.equals(digits.message()) ? digits.message() : null,
                     digits.integer(), digits.fraction());
-            return buildRule(rule, digits.order(), !NOT_APPLICABLE.equals(digits.when()) ? digits.when() : null);
+            return buildRule(rule, digits.order());
         }
     }
 }

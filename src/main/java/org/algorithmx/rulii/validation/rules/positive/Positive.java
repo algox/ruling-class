@@ -36,8 +36,6 @@ public @interface Positive {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class PositiveValidationRuleBuilder implements AnnotatedRunnableBuilder<Positive> {
 
         public PositiveValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface Positive {
         public Rule build(Positive positive, BindingSupplier bindingSupplier) {
             PositiveValidationRule rule = new PositiveValidationRule(bindingSupplier, positive.errorCode(),
                     positive.severity(), !NOT_APPLICABLE.equals(positive.message()) ? positive.message() : null);
-            return buildRule(rule, positive.order(), !NOT_APPLICABLE.equals(positive.when()) ? positive.when() : null);
+            return buildRule(rule, positive.order());
         }
     }
 }

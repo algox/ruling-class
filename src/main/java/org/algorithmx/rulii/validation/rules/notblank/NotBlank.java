@@ -36,8 +36,6 @@ public @interface NotBlank {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NotBlankValidationRuleBuilder implements AnnotatedRunnableBuilder<NotBlank> {
 
         public NotBlankValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface NotBlank {
         public Rule build(NotBlank notBlank, BindingSupplier bindingSupplier) {
             NotBlankValidationRule rule = new NotBlankValidationRule(bindingSupplier, notBlank.errorCode(),
                     notBlank.severity(), !NOT_APPLICABLE.equals(notBlank.message()) ? notBlank.message() : null);
-            return buildRule(rule, notBlank.order(), !NOT_APPLICABLE.equals(notBlank.when()) ? notBlank.when() : null);
+            return buildRule(rule, notBlank.order());
         }
     }
 }

@@ -39,8 +39,6 @@ public @interface EndsWith {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class EndsWithValidationRuleBuilder implements AnnotatedRunnableBuilder<EndsWith> {
 
         public EndsWithValidationRuleBuilder() {
@@ -52,7 +50,7 @@ public @interface EndsWith {
             EndsWithValidationRule rule = new EndsWithValidationRule(bindingSupplier, endsWith.errorCode(),
                     endsWith.severity(), !NOT_APPLICABLE.equals(endsWith.message()) ? endsWith.message() : null,
                     endsWith.suffixes());
-            return buildRule(rule, endsWith.order(), !NOT_APPLICABLE.equals(endsWith.when()) ? endsWith.when() : null);
+            return buildRule(rule, endsWith.order());
         }
     }
 }

@@ -42,8 +42,6 @@ public @interface DecimalMax {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class DecimalMaxValidationRuleBuilder implements AnnotatedRunnableBuilder<DecimalMax> {
 
         public DecimalMaxValidationRuleBuilder() {
@@ -55,7 +53,7 @@ public @interface DecimalMax {
             DecimalMaxValidationRule rule = new DecimalMaxValidationRule(bindingSupplier, max.errorCode(), max.severity(),
                     !NOT_APPLICABLE.equals(max.message()) ? max.message() : null,
                     BigDecimal.valueOf(max.value()), max.inclusive());
-            return buildRule(rule, max.order(), !NOT_APPLICABLE.equals(max.when()) ? max.when() : null);
+            return buildRule(rule, max.order());
         }
     }
 }

@@ -36,8 +36,6 @@ public @interface Null {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NullValidationRuleBuilder implements AnnotatedRunnableBuilder<Null> {
 
         public NullValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface Null {
             NullValidationRule rule = new NullValidationRule(bindingSupplier, nullAnnotation.errorCode(),
                     nullAnnotation.severity(),
                     !NOT_APPLICABLE.equals(nullAnnotation.message()) ? nullAnnotation.message() : null);
-            return buildRule(rule, nullAnnotation.order(), !NOT_APPLICABLE.equals(nullAnnotation.when()) ? nullAnnotation.when() : null);
+            return buildRule(rule, nullAnnotation.order());
         }
     }
 }

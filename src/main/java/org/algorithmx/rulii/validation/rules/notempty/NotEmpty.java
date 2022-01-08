@@ -36,8 +36,6 @@ public @interface NotEmpty {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NotEmptyValidationRuleBuilder implements AnnotatedRunnableBuilder<NotEmpty> {
 
         public NotEmptyValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface NotEmpty {
         public Rule build(NotEmpty notEmpty, BindingSupplier bindingSupplier) {
             NotEmptyValidationRule rule = new NotEmptyValidationRule(bindingSupplier, notEmpty.errorCode(),
                     notEmpty.severity(), !NOT_APPLICABLE.equals(notEmpty.message()) ? notEmpty.message() : null);
-            return buildRule(rule, notEmpty.order(), !NOT_APPLICABLE.equals(notEmpty.when()) ? notEmpty.when() : null);
+            return buildRule(rule, notEmpty.order());
         }
     }
 }

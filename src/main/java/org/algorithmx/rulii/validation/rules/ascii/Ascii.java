@@ -39,8 +39,6 @@ public @interface Ascii {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class AsciiValidationRuleBuilder implements AnnotatedRunnableBuilder<Ascii> {
 
         public AsciiValidationRuleBuilder() {
@@ -51,7 +49,7 @@ public @interface Ascii {
         public Rule build(Ascii ascii, BindingSupplier bindingSupplier) {
             AsciiValidationRule rule = new AsciiValidationRule(bindingSupplier, ascii.errorCode(), ascii.severity(),
                     !NOT_APPLICABLE.equals(ascii.message()) ? ascii.message() : null);
-            return buildRule(rule, ascii.order(), !NOT_APPLICABLE.equals(ascii.when()) ? ascii.when() : null);
+            return buildRule(rule, ascii.order());
         }
     }
 }

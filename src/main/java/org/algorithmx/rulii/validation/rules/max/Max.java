@@ -38,8 +38,6 @@ public @interface Max {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class MaxValidationRuleBuilder implements AnnotatedRunnableBuilder<Max> {
 
         public MaxValidationRuleBuilder() {
@@ -50,7 +48,7 @@ public @interface Max {
         public Rule build(Max max, BindingSupplier bindingSupplier) {
             MaxValidationRule rule = new MaxValidationRule(bindingSupplier, max.errorCode(), max.severity(),
                     !NOT_APPLICABLE.equals(max.message()) ? max.message() : null, max.value());
-            return buildRule(rule, max.order(), !NOT_APPLICABLE.equals(max.when()) ? max.when() : null);
+            return buildRule(rule, max.order());
         }
     }
 }

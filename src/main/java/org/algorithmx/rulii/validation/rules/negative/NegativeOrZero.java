@@ -36,8 +36,6 @@ public @interface NegativeOrZero {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NegativeOrZeroValidationRuleBuilder implements AnnotatedRunnableBuilder<NegativeOrZero> {
 
         public NegativeOrZeroValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface NegativeOrZero {
             NegativeOrZeroValidationRule rule = new NegativeOrZeroValidationRule(bindingSupplier,
                     negativeOrZero.errorCode(), negativeOrZero.severity(),
                     !NOT_APPLICABLE.equals(negativeOrZero.message()) ? negativeOrZero.message() : null);
-            return buildRule(rule, negativeOrZero.order(), !NOT_APPLICABLE.equals(negativeOrZero.when()) ? negativeOrZero.when() : null);
+            return buildRule(rule, negativeOrZero.order());
         }
     }
 }

@@ -47,8 +47,6 @@ public @interface Pattern {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class PatternValidationRuleBuilder implements AnnotatedRunnableBuilder<Pattern> {
 
         public PatternValidationRuleBuilder() {
@@ -60,7 +58,7 @@ public @interface Pattern {
             PatternValidationRule rule = new PatternValidationRule(bindingSupplier, pattern.errorCode(), pattern.severity(),
                     !NOT_APPLICABLE.equals(pattern.message()) ? pattern.message() : null,
                     pattern.caseSensitive(), pattern.regex());
-            return buildRule(rule, pattern.order(), !NOT_APPLICABLE.equals(pattern.when()) ? pattern.when() : null);
+            return buildRule(rule, pattern.order());
         }
     }
 

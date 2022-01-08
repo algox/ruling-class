@@ -36,8 +36,6 @@ public @interface Future {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class FutureValidationRuleBuilder implements AnnotatedRunnableBuilder<Future> {
 
         public FutureValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface Future {
             FutureValidationRule rule = new FutureValidationRule(bindingSupplier,
                     future.errorCode(), future.severity(),
                     !NOT_APPLICABLE.equals(future.message()) ? future.message() : null);
-            return buildRule(rule, future.order(), !NOT_APPLICABLE.equals(future.when()) ? future.when() : null);
+            return buildRule(rule, future.order());
         }
     }
 }

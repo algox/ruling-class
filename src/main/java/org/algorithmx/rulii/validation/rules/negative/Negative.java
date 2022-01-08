@@ -36,8 +36,6 @@ public @interface Negative {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NegativeValidationRuleBuilder implements AnnotatedRunnableBuilder<Negative> {
 
         public NegativeValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface Negative {
             NegativeValidationRule rule = new NegativeValidationRule(bindingSupplier,
                     negative.errorCode(), negative.severity(),
                     !NOT_APPLICABLE.equals(negative.message()) ? negative.message() : null);
-            return buildRule(rule, negative.order(), !NOT_APPLICABLE.equals(negative.when()) ? negative.when() : null);
+            return buildRule(rule, negative.order());
         }
     }
 }

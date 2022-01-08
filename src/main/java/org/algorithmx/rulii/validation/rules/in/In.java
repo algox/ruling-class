@@ -50,8 +50,6 @@ public @interface In {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class InValidationRuleBuilder implements AnnotatedRunnableBuilder<In> {
 
         public InValidationRuleBuilder() {
@@ -65,7 +63,7 @@ public @interface In {
                     : convertValues(in.values(), in.type(), RuliiSystem.getInstance().getConverterRegistry());
             InValidationRule rule = new InValidationRule(bindingSupplier, in.errorCode(),
                     in.severity(), !NOT_APPLICABLE.equals(in.message()) ? in.message() : null, values);
-            return buildRule(rule, in.order(), !NOT_APPLICABLE.equals(in.when()) ? in.when() : null);
+            return buildRule(rule, in.order());
         }
 
         protected Set<Object> convertValues(String[] values, Class<?> type, ConverterRegistry registry) {

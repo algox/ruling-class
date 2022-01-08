@@ -43,8 +43,6 @@ public @interface ScriptAssert {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class ScriptRuleRuleBuilder implements AnnotatedRunnableBuilder<ScriptAssert> {
 
         public ScriptRuleRuleBuilder() {
@@ -55,7 +53,7 @@ public @interface ScriptAssert {
         public Rule build(ScriptAssert scriptRule, BindingSupplier bindingSupplier) {
             ScriptAssertRule rule = new ScriptAssertRule(bindingSupplier, scriptRule.errorCode(), scriptRule.severity(),
                     !NOT_APPLICABLE.equals(scriptRule.message()) ? scriptRule.message() : null, scriptRule.value());
-            return buildRule(rule, scriptRule.order(), !NOT_APPLICABLE.equals(scriptRule.when()) ? scriptRule.when() : null);
+            return buildRule(rule, scriptRule.order());
         }
     }
 

@@ -39,8 +39,6 @@ public @interface Decimal {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class DecimalValidationRuleBuilder implements AnnotatedRunnableBuilder<Decimal> {
 
         public DecimalValidationRuleBuilder() {
@@ -52,7 +50,7 @@ public @interface Decimal {
             DecimalValidationRule rule = new DecimalValidationRule(bindingSupplier, decimal.errorCode(),
                     decimal.severity(), !NOT_APPLICABLE.equals(decimal.message()) ? decimal.message() : null,
                     decimal.allowSpace());
-            return buildRule(rule, decimal.order(), !NOT_APPLICABLE.equals(decimal.when()) ? decimal.when() : null);
+            return buildRule(rule, decimal.order());
         }
     }
 }

@@ -37,8 +37,6 @@ public @interface LowerCase {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class LowerCaseValidationRuleBuilder implements AnnotatedRunnableBuilder<LowerCase> {
 
         public LowerCaseValidationRuleBuilder() {
@@ -49,7 +47,7 @@ public @interface LowerCase {
         public Rule build(LowerCase lowerCase, BindingSupplier bindingSupplier) {
             LowerCaseValidationRule rule = new LowerCaseValidationRule(bindingSupplier, lowerCase.errorCode(),
                     lowerCase.severity(), !NOT_APPLICABLE.equals(lowerCase.message()) ? lowerCase.message() : null);
-            return buildRule(rule, lowerCase.order(), !NOT_APPLICABLE.equals(lowerCase.when()) ? lowerCase.when() : null);
+            return buildRule(rule, lowerCase.order());
         }
     }
 }

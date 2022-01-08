@@ -43,8 +43,6 @@ public @interface Url {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class UrlValidationRuleBuilder implements AnnotatedRunnableBuilder<Url> {
 
         public UrlValidationRuleBuilder() {
@@ -55,7 +53,7 @@ public @interface Url {
         public Rule build(Url url, BindingSupplier bindingSupplier) {
             UrlValidationRule rule = new UrlValidationRule(bindingSupplier, url.errorCode(), url.severity(),
                     !NOT_APPLICABLE.equals(url.message()) ? url.message() : null, url.schemes(), url.hostPatterns());
-            return buildRule(rule, url.order(), !NOT_APPLICABLE.equals(url.when()) ? url.when() : null);
+            return buildRule(rule, url.order());
         }
     }
 }

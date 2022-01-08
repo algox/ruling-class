@@ -36,8 +36,6 @@ public @interface PastOrPresent {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class PastOrPresentValidationRuleBuilder implements AnnotatedRunnableBuilder<PastOrPresent> {
 
         public PastOrPresentValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface PastOrPresent {
         public Rule build(PastOrPresent pastOrPresent, BindingSupplier bindingSupplier) {
             PastOrPresentValidationRule rule = new PastOrPresentValidationRule(bindingSupplier, pastOrPresent.errorCode(),
                     pastOrPresent.severity(), !NOT_APPLICABLE.equals(pastOrPresent.message()) ? pastOrPresent.message() : null);
-            return buildRule(rule, pastOrPresent.order(), !NOT_APPLICABLE.equals(pastOrPresent.when()) ? pastOrPresent.when() : null);
+            return buildRule(rule, pastOrPresent.order());
         }
     }
 }

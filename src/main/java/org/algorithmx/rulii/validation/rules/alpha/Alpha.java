@@ -41,8 +41,6 @@ public @interface Alpha {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class AlphaValidationRuleBuilder implements AnnotatedRunnableBuilder<Alpha> {
 
         public AlphaValidationRuleBuilder() {
@@ -53,7 +51,7 @@ public @interface Alpha {
         public Rule build(Alpha alpha, BindingSupplier bindingSupplier) {
             AlphaValidationRule rule = new AlphaValidationRule(bindingSupplier, alpha.errorCode(), alpha.severity(),
                     !NOT_APPLICABLE.equals(alpha.message()) ? alpha.message() : null, alpha.allowSpace());
-            return buildRule(rule, alpha.order(), !NOT_APPLICABLE.equals(alpha.when()) ? alpha.when() : null);
+            return buildRule(rule, alpha.order());
         }
     }
 }

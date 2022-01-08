@@ -36,8 +36,6 @@ public @interface Past {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class PastValidationRuleBuilder implements AnnotatedRunnableBuilder<Past> {
 
         public PastValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface Past {
         public Rule build(Past past, BindingSupplier bindingSupplier) {
             PastValidationRule rule = new PastValidationRule(bindingSupplier, past.errorCode(), past.severity(),
                     !NOT_APPLICABLE.equals(past.message()) ? past.message() : null);
-            return buildRule(rule, past.order(), !NOT_APPLICABLE.equals(past.when()) ? past.when() : null);
+            return buildRule(rule, past.order());
         }
     }
 }

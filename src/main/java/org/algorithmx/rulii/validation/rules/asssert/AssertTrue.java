@@ -36,8 +36,6 @@ public @interface AssertTrue {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class AssertTrueValidationRuleBuilder implements AnnotatedRunnableBuilder<AssertTrue> {
 
         public AssertTrueValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface AssertTrue {
         public Rule build(AssertTrue assertTrue, BindingSupplier bindingSupplier) {
             AssertTrueValidationRule rule = new AssertTrueValidationRule(bindingSupplier, assertTrue.errorCode(),
                     assertTrue.severity(), !NOT_APPLICABLE.equals(assertTrue.message()) ? assertTrue.message() : null);
-            return buildRule(rule, assertTrue.order(), !NOT_APPLICABLE.equals(assertTrue.when()) ? assertTrue.when() : null);
+            return buildRule(rule, assertTrue.order());
         }
     }
 }

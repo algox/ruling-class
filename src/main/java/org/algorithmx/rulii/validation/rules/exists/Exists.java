@@ -36,8 +36,6 @@ public @interface Exists {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class AssertTrueValidationRuleBuilder implements AnnotatedRunnableBuilder<Exists> {
 
         public AssertTrueValidationRuleBuilder() {
@@ -48,7 +46,7 @@ public @interface Exists {
         public Rule build(Exists exists, BindingSupplier bindingSupplier) {
             ExistsValidationRule rule = new ExistsValidationRule(bindingSupplier, exists.errorCode(),
                     exists.severity(), !NOT_APPLICABLE.equals(exists.message()) ? exists.message() : null);
-            return buildRule(rule, exists.order(), !NOT_APPLICABLE.equals(exists.when()) ? exists.when() : null);
+            return buildRule(rule, exists.order());
         }
     }
 }

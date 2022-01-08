@@ -40,8 +40,6 @@ public @interface Min {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class MinValidationRuleBuilder implements AnnotatedRunnableBuilder<Min> {
 
         public MinValidationRuleBuilder() {
@@ -52,7 +50,7 @@ public @interface Min {
         public Rule build(Min min, BindingSupplier bindingSupplier) {
             MinValidationRule rule = new MinValidationRule(bindingSupplier, min.errorCode(), min.severity(),
                     !NOT_APPLICABLE.equals(min.message()) ? min.message() : null, min.value());
-            return buildRule(rule, min.order(), !NOT_APPLICABLE.equals(min.when()) ? min.when() : null);
+            return buildRule(rule, min.order());
         }
     }
 }

@@ -40,8 +40,6 @@ public @interface Email {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class EmailValidationRuleBuilder implements AnnotatedRunnableBuilder<Email> {
 
         public EmailValidationRuleBuilder() {
@@ -53,7 +51,7 @@ public @interface Email {
             EmailValidationRule rule = new EmailValidationRule(bindingSupplier, email.errorCode(),
                     email.severity(), !NOT_APPLICABLE.equals(email.message()) ? email.message() : null,
                     email.allowLocal(), email.allowTopLevelDomain());
-            return buildRule(rule, email.order(), !NOT_APPLICABLE.equals(email.when()) ? email.when() : null);
+            return buildRule(rule, email.order());
         }
     }
 }

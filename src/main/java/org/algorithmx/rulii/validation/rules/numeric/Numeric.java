@@ -39,8 +39,6 @@ public @interface Numeric {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class NumericValidationRuleBuilder implements AnnotatedRunnableBuilder<Numeric> {
 
         public NumericValidationRuleBuilder() {
@@ -52,7 +50,7 @@ public @interface Numeric {
             NumericValidationRule rule = new NumericValidationRule(bindingSupplier, numeric.errorCode(),
                     numeric.severity(), !NOT_APPLICABLE.equals(numeric.message()) ? numeric.message() : null,
                     numeric.allowSpace());
-            return buildRule(rule, numeric.order(), !NOT_APPLICABLE.equals(numeric.when()) ? numeric.when() : null);
+            return buildRule(rule, numeric.order());
         }
     }
 }

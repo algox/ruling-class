@@ -43,8 +43,6 @@ public @interface Size {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class SizeValidationRuleBuilder implements AnnotatedRunnableBuilder<Size> {
 
         public SizeValidationRuleBuilder() {
@@ -56,7 +54,7 @@ public @interface Size {
             SizeValidationRule rule = new SizeValidationRule(bindingSupplier, size.errorCode(), size.severity(),
                     !NOT_APPLICABLE.equals(size.message()) ? size.message() : null,
                     size.min(), size.max());
-            return buildRule(rule, size.order(), !NOT_APPLICABLE.equals(size.when()) ? size.when() : null);
+            return buildRule(rule, size.order());
         }
     }
 }

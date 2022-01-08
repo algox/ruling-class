@@ -40,8 +40,6 @@ public @interface StartsWith {
 
     int order() default Ordered.LOWEST_PRECEDENCE;
 
-    String when() default NOT_APPLICABLE;
-
     class StartsWithValidationRuleBuilder implements AnnotatedRunnableBuilder<StartsWith> {
 
         public StartsWithValidationRuleBuilder() {
@@ -53,7 +51,7 @@ public @interface StartsWith {
             StartsWithValidationRule rule = new StartsWithValidationRule(bindingSupplier, startsWith.errorCode(),
                     startsWith.severity(), !NOT_APPLICABLE.equals(startsWith.message()) ? startsWith.message() : null,
                     startsWith.prefixes());
-            return buildRule(rule, startsWith.order(), !NOT_APPLICABLE.equals(startsWith.when()) ? startsWith.when() : null);
+            return buildRule(rule, startsWith.order());
         }
     }
 }
