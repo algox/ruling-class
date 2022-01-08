@@ -101,14 +101,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     }
 
     public AnnotatedBeanTypeDefinitionBuilder loadFields() {
-        Set<Field> fields = new LinkedHashSet<>();
-
         ReflectionUtils.doWithFields(type,
-                field -> {
-                        fields.add(field);
-                });
-
-        fields.stream().forEach(
                 field -> {
                     AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
                             .with(field.getAnnotatedType(), markerAnnotationType, introspectionAnnotationType);

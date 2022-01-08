@@ -32,15 +32,15 @@ public class ObjectGraph {
     private final Class<? extends Annotation> markerAnnotation;
     private final Class<? extends Annotation> introspectionAnnotation;
 
+    private final Deque<GraphNode> candidates = new ArrayDeque<>();
+    private final Map<Object, GraphNode> introspectedCandidates = new IdentityHashMap();
+
     private Predicate<Class<?>> classFilter = STANDARD_CLASS_FILTER;
     private Predicate<SourceHolder> fieldFilter;
     private Comparator<SourceHolder> fieldComparator;
 
     private ExtractorRegistry extractorRegistry = ExtractorRegistry.create();
     private ObjectFactory objectFactory = ObjectFactory.create();
-
-    private final Deque<GraphNode> candidates = new ArrayDeque<>();
-    private final Map<Object, GraphNode> introspectedCandidates = new IdentityHashMap();
 
     public ObjectGraph(Class<? extends Annotation> markerAnnotation, Class<? extends Annotation> introspectionAnnotation) {
         super();
