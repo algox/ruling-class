@@ -5,6 +5,7 @@ import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
@@ -63,7 +64,7 @@ public @interface Bind {
             Converter converter = registry.find(String.class, type);
 
             if (converter == null)
-                throw new ValidationRuleException("Could not convert [" + value + "] to ["
+                throw new UnrulyException("Could not convert [" + value + "] to ["
                         + type + "]. ConverterRegistry does not have a converter that can convert from String to ["
                         + type + "]. Register a converter and try again.");
 

@@ -22,6 +22,7 @@ import org.algorithmx.rulii.annotation.Action;
 import org.algorithmx.rulii.annotation.Match;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -39,10 +40,7 @@ public class RulesAction {
     public void bind(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
         Runnable runnable = context.getRuleRegistry().get(getRuleSetName());
 
-        if (runnable == null) {
-            System.err.println("XXX Could not find ruleSet named [" + getRuleSetName() + "]");
-            return;
-        }
+        if (runnable == null) throw new UnrulyException("RuleSet [" + ruleSetName + "] not found");
 
         runnable.run(context);
     }

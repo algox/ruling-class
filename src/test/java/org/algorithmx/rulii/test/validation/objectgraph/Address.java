@@ -26,7 +26,7 @@ import org.algorithmx.rulii.validation.rules.notnull.NotNull;
 
 public class Address implements Identifiable {
 
-    @NotNull @Rules(ruleSet = "addressRules")
+    @NotNull @Rules("addressRules")
     private String id;
     @Min(50)
     private String streetNumber;

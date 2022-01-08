@@ -32,7 +32,9 @@ import org.algorithmx.rulii.validation.graph.GraphNode;
 import org.algorithmx.rulii.validation.graph.ObjectGraph;
 
 import java.lang.ref.WeakReference;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class BeanValidator extends AbstractObjectVisitor {
 
@@ -88,9 +90,10 @@ public class BeanValidator extends AbstractObjectVisitor {
             Bindings beanScope = createBeanScope(node.getTarget());
             getContext().getBindings().addScope("beanScope-" + System.identityHashCode(node.getTarget()), beanScope);
             beanScopes.put(node.getId(), beanScope);
+            if (node.getTarget() != null) processClassRules(node, node.getTarget().getClass());
         }
 
-        process(node);
+        processRules(node);
         return true;
     }
 
@@ -101,15 +104,29 @@ public class BeanValidator extends AbstractObjectVisitor {
         return true;
     }
 
-    protected Collection<GraphNode> process(GraphNode node) {
+    protected void processClassRules(GraphNode node, Class<?> clazz) {
+        RuleSet classRules = ruleFactory.getRules(getContext().getObjectFactory(), clazz);
 
-        if (node.getTypeDefinition() == null || !node.getTypeDefinition().hasDeclaredRules()) return Collections.emptyList();
+        if (classRules == null || classRules.isEmpty()) return;
+
+        RuleViolations violations = new RuleViolations();
+
+        try {
+            runRules(getContext(), classRules);
+            decorateAndTransferViolations(violations, this.violations, node);
+        } catch (Exception e) {
+            throw new BeanValidationException(node, violations, "Error trying to validate class [" + node + "]", e);
+        }
+    }
+
+    protected void processRules(GraphNode node) {
+
+        if (node.getTypeDefinition() == null || !node.getTypeDefinition().hasDeclaredRules()) return;
 
         RuleSet candidateRules = ruleFactory.getRules(getContext().getObjectFactory(), node.getTypeDefinition());
 
-        if (candidateRules == null || candidateRules.isEmpty()) return Collections.emptyList();
+        if (candidateRules == null || candidateRules.isEmpty()) return;
 
-        List<GraphNode> result = Collections.emptyList();
         RuleViolations violations = new RuleViolations();
         Bindings candidateScope = null;
 
@@ -123,8 +140,6 @@ public class BeanValidator extends AbstractObjectVisitor {
         } finally {
             if (candidateScope != null) getContext().getBindings().removeScope(candidateScope);
         }
-
-        return result;
     }
 
     protected Bindings createRootBeanScope(Object bean, RuleViolations violations) {

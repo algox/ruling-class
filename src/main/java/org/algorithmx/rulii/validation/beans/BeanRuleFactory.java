@@ -22,6 +22,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
+import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotations;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RunnableComparator;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
@@ -30,24 +31,40 @@ import org.algorithmx.rulii.validation.RuleContextBasedBindingSupplier;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class BeanRuleFactory {
 
+    private static final Map<Class, RuleSet> CLASS_RULE_CACHE = new ConcurrentHashMap<>();
     private static final Map<AnnotatedTypeDefinition, RuleSet> RULE_CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
 
     public BeanRuleFactory() {
         super();
     }
 
+    public RuleSet getRules(ObjectFactory objectFactory, Class<?> clazz) {
+        return clazz != null
+                ? CLASS_RULE_CACHE.computeIfAbsent(clazz, d -> createClassRules(objectFactory, clazz))
+                : null;
+    }
+
     public RuleSet getRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition) {
         return definition != null
                 ? RULE_CACHE.computeIfAbsent(definition, d -> createAnnotatedRules(objectFactory, d))
                 : null;
+    }
+
+    private RuleSet createClassRules(ObjectFactory objectFactory, Class<?> c) {
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
+        Assert.notNull(c, "c cannot be null.");
+
+        MarkedAnnotation[] markers = extractMarkedAnnotations(c);
+        if (markers == null || markers.length == 0) return null;
+
+        RuleSetBuilder result = RuleSetBuilder.with("ClassValidationRules");
+        result.addAll(buildRules(objectFactory, markers));
+        return result.size() > 0 ? result.build() : null;
     }
 
     private RuleSet createAnnotatedRules(ObjectFactory objectFactory, AnnotatedTypeDefinition definition) {
@@ -57,9 +74,14 @@ public class BeanRuleFactory {
         if (definition == null || !definition.hasDeclaredRules()) return null;
 
         RuleSetBuilder result = RuleSetBuilder.with("ValidationRules");
-        List<Runnable> runnables = new ArrayList<>();
+        result.addAll(buildRules(objectFactory, definition.getDeclaredRuleAnnotations()));
+        return result.size() > 0 ? result.build() : null;
+    }
 
-        for (MarkedAnnotation marker : definition.getDeclaredRuleAnnotations()) {
+    private List<Runnable> buildRules(ObjectFactory objectFactory, MarkedAnnotation[] markers) {
+        List<Runnable> result = new ArrayList<>();
+
+        for (MarkedAnnotation marker : markers) {
             ValidationMarker validationRule = (ValidationMarker) marker.getMarker();
 
             if (validationRule == null) {
@@ -70,12 +92,22 @@ public class BeanRuleFactory {
             AnnotatedRunnableBuilder builder = objectFactory.create(validationRule.value(), false);
             Runnable runnable = builder.build(marker.getOwner(), new RuleContextBasedBindingSupplier());
 
-            if (runnable != null) runnables.add(runnable);
+            if (runnable != null) result.add(runnable);
         }
 
         // Sort them in case order was specified
-        Collections.sort(runnables, new RunnableComparator());
-        result.addAll(runnables);
-        return result.size() > 0 ? result.build() : null;
+        Collections.sort(result, new RunnableComparator());
+        return result;
+    }
+
+    protected MarkedAnnotation[] extractMarkedAnnotations(Class<?> annotatedType) {
+        List<MarkedAnnotation> result = new ArrayList<>();
+
+        MergedAnnotations.from(annotatedType.getAnnotations())
+                .stream(ValidationMarker.class)
+                .filter(a -> a != null)
+                .forEach(a -> result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource() != null ? a.getMetaSource().synthesize() : null)));
+
+        return result.toArray(new MarkedAnnotation[result.size()]);
     }
 }
