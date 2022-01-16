@@ -24,6 +24,7 @@ import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
+import org.algorithmx.rulii.core.ruleflow.RuleFlowBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.junit.Assert;
@@ -62,18 +63,18 @@ public class RuleSetTest {
                 .with("RuleSet1", "Test Rule Set")
                 .rule(RuleBuilder
                         .name("Rule1")
-                        .given(ConditionBuilder.build((String y) -> y.equals("")))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(0)))
+                            .given(ConditionBuilder.build((String y) -> y.equals("")))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(0)))
                         .build())
                 .rule(RuleBuilder
                         .name("Rule2")
-                        .given(ConditionBuilder.build((String a, BigDecimal x) -> x != null))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
+                            .given(ConditionBuilder.build((String a, BigDecimal x) -> x != null))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(RuleBuilder
                         .name("Rule3")
-                        .given(ConditionBuilder.build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
+                            .given(ConditionBuilder.build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(rule6)
                 .build();
@@ -98,28 +99,28 @@ public class RuleSetTest {
                 .bind("x", BigDecimal.class, new BigDecimal("100.00"));
 
         RuleSet rules = RuleSetBuilder.with("TestRuleSet", "Sample Test RuleSet using a Class")
-                .action(ActionBuilder.build(() -> System.err.println("XXX Better Pre Action")))
+                .run(ActionBuilder.build(() -> System.err.println("XXX Better Pre Action")))
                 .rule(RuleBuilder
                         .name("Rule1")
-                        .given(ConditionBuilder.build((String y) -> y.equals("")))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(0)))
+                            .given(ConditionBuilder.build((String y) -> y.equals("")))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(0)))
                         .build())
                 .rule(RuleBuilder
                         .name("Rule2")
-                        .given(ConditionBuilder.build((String a, BigDecimal x) -> x != null))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
+                            .given(ConditionBuilder.build((String a, BigDecimal x) -> x != null))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(RuleBuilder
                         .name("Rule3")
-                        .given(ConditionBuilder.build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
+                            .given(ConditionBuilder.build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(RuleBuilder
                         .name("Rule6")
-                        .given(ConditionBuilder.TRUE())
-                        .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
+                            .given(ConditionBuilder.TRUE())
+                            .then(ActionBuilder.build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
-                .action(ActionBuilder.build(() -> System.err.println("XXX Better Post Action")))
+                .run(ActionBuilder.build(() -> System.err.println("XXX Better Post Action")))
                 .build();
 
         Rule rule2 = rules.get("Rule2", Rule.class);

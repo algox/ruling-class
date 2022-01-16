@@ -58,17 +58,6 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
     @Override
     RuleResult run(RuleContext context) throws RuleExecutionException;
 
-    @Override
-    default RuleResult run(Bindings bindings) throws RuleExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
-    }
-
-    @Override
-    default RuleResult run(BindingDeclaration...params) throws RuleExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
-    }
-
     /**
      * The actual Rule implementation instance.
      *

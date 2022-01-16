@@ -63,7 +63,7 @@ public class BeanRuleFactory {
         if (markers == null || markers.length == 0) return null;
 
         RuleSetBuilder result = RuleSetBuilder.with("ClassValidationRules");
-        result.addAll(buildRules(objectFactory, markers));
+        result.run(buildRules(objectFactory, markers));
         return result.size() > 0 ? result.build() : null;
     }
 
@@ -74,7 +74,7 @@ public class BeanRuleFactory {
         if (definition == null || !definition.hasDeclaredRules()) return null;
 
         RuleSetBuilder result = RuleSetBuilder.with("ValidationRules");
-        result.addAll(buildRules(objectFactory, definition.getDeclaredRuleAnnotations()));
+        result.run(buildRules(objectFactory, definition.getDeclaredRuleAnnotations()));
         return result.size() > 0 ? result.build() : null;
     }
 

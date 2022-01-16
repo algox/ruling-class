@@ -18,13 +18,10 @@
 
 package org.algorithmx.rulii.core.ruleset;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
@@ -36,17 +33,6 @@ import org.algorithmx.rulii.core.model.DefinitionAware;
 public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Runnable>, DefinitionAware<RuleSetDefinition> {
 
     RuleSetResult run(RuleContext context) throws RuleSetExecutionException;
-
-    @Override
-    default RuleSetResult run(Bindings bindings) throws RuleSetExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
-    }
-
-    @Override
-    default RuleSetResult run(BindingDeclaration...params) throws RuleSetExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
-    }
 
     /**
      * Ruleset name.

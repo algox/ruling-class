@@ -41,17 +41,6 @@ public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<
         return apply(context);
     }
 
-    @Override
-    default T run(Bindings bindings) throws FunctionExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
-    }
-
-    @Override
-    default T run(BindingDeclaration...params) throws FunctionExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
-    }
-
     /**
      * Derives all the arguments and executes this Function.
      *

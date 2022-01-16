@@ -31,17 +31,6 @@ public interface SimpleCondition extends Runnable<Boolean> {
         return isTrue(context);
     }
 
-    @Override
-    default Boolean run(Bindings bindings) throws ConditionExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
-    }
-
-    @Override
-    default Boolean run(BindingDeclaration...params) throws ConditionExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
-    }
-
     /**
      * Derives all the arguments and executes this Condition.
      *

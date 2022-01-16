@@ -21,6 +21,9 @@ package org.algorithmx.rulii.core;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.rule.RuleExecutionException;
+import org.algorithmx.rulii.core.rule.RuleResult;
 
 public interface Runnable<T> {
 
@@ -33,7 +36,9 @@ public interface Runnable<T> {
      * @return execution status of the rule.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
-    T run(Bindings bindings) throws UnrulyException;
+    default T run(Bindings bindings) throws RuleExecutionException {
+        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
+    }
 
     /**
      * Derives all the arguments and executes this Rule.
@@ -42,5 +47,8 @@ public interface Runnable<T> {
      * @return execution status of the rule.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
-    T run(BindingDeclaration...params) throws UnrulyException;
+    default T run(BindingDeclaration...params) throws RuleExecutionException {
+        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
+        return run(RuleContextBuilder.build(bindings));
+    }
 }

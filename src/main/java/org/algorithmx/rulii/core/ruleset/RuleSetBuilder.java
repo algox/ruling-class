@@ -18,21 +18,22 @@
 
 package org.algorithmx.rulii.core.ruleset;
 
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.action.Action;
+import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
+import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class RuleSetBuilder {
 
@@ -65,7 +66,6 @@ public class RuleSetBuilder {
         return new RuleSetBuilder(name, description);
     }
 
-
     public RuleSetBuilder name(String name) {
         Assert.isTrue(RuleUtils.isValidName(name), "RuleSet name [" + name + "] not valid. It must conform to ["
                 + RuleUtils.NAME_REGEX + "]");
@@ -78,174 +78,154 @@ public class RuleSetBuilder {
         return this;
     }
 
-    public int size() {
-        return ruleSetItems.size();
+    public RuleSetBuilder run(Runnable runnable) {
+        Assert.notNull(runnable, "runnable cannot be null");
+        getRuleSetItems().add(runnable);
+        return this;
     }
 
-    protected void assignParent(RuleSet parent) {
-        // Not possible to have a cyclical dependency as we are yet to create this ruleset
-        preCondition(parent.getPreCondition());
-        stopCondition(parent.getStopCondition());
-        addAll(parent.getRuleSetItems());
+    public RuleSetBuilder run(int index, Runnable runnable) {
+        Assert.notNull(runnable, "runnable cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        getRuleSetItems().add(index, runnable);
+        return this;
+    }
+
+    public RuleSetBuilder run(Collection<Runnable> runnables) {
+        Assert.notNull(runnables, "runnables cannot be null");
+
+        getRuleSetItems().addAll(runnables.stream()
+                .filter(r -> r!=null)
+                .collect(Collectors.toList()));
+
+        return this;
+    }
+
+    public RuleSetBuilder run(int index, Collection<Runnable> runnables) {
+        Assert.notNull(runnables, "runnables cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+
+        getRuleSetItems().addAll(index, runnables.stream()
+                .filter(r -> r!=null)
+                .collect(Collectors.toList()));
+
+        return this;
+    }
+
+    public RuleSetBuilder run(Runnable...runnables) {
+        Assert.notNull(runnables, "runnables cannot be null");
+        run(Arrays.asList(runnables));
+        return this;
+    }
+
+    public RuleSetBuilder run(int index, Runnable...runnables) {
+        Assert.notNull(runnables, "runnables cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        run(index, Arrays.asList(runnables));
+        return this;
+    }
+
+    public RuleSetBuilder rule(Rule rule) {
+        Assert.notNull(rule, "rule cannot be null");
+        run(rule);
+        return this;
+    }
+
+    public RuleSetBuilder rule(int index, Rule rule) {
+        Assert.notNull(rule, "rule cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        run(index, rule);
+        return this;
+    }
+
+    public RuleSetBuilder rules(Rule...rules) {
+        Assert.notNull(rules, "rules cannot be null");
+        run(Arrays.asList(rules));
+        return this;
+    }
+
+    public RuleSetBuilder rules(int index, Rule...rules) {
+        Assert.notNull(rules, "rules cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        run(Arrays.asList(rules));
+        return this;
+    }
+
+    public RuleSetBuilder rules(Collection<Rule> rules) {
+        Assert.notNull(rules, "rules cannot be null");
+        run(new ArrayList<>(rules));
+        return this;
+    }
+
+    public RuleSetBuilder rules(int index, Collection<Rule> rules) {
+        Assert.notNull(rules, "rules cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        run(index, new ArrayList<>(rules));
+        return this;
+    }
+
+    public RuleSetBuilder rules(RuleSet rules) {
+        Assert.notNull(rules, "rules");
+        run(rules);
+        return this;
+    }
+
+    public RuleSetBuilder rules(int index, RuleSet rules) {
+        Assert.notNull(rules, "rules");
+        run(index, rules);
+        return this;
+    }
+
+    public RuleSetBuilder bind(Binding binding) {
+        Assert.notNull("binding", "binding cannot be null.");
+
+        Action bindingAction = ActionBuilder.with((RuleContext ctx) -> {
+            ctx.getBindings().bind(binding);
+        })
+                .param(0)
+                    .matchUsing(MatchByTypeMatchingStrategy.class)
+                .build()
+        .build();
+
+        run(bindingAction);
+
+        return this;
+    }
+
+    public RuleSetBuilder bind(BindingDeclaration...bindings) {
+        Assert.notNull("binding", "bindings cannot be null.");
+
+        Action bindingAction = ActionBuilder.with((RuleContext ctx) -> {
+                    ctx.getBindings().bind(bindings);
+                })
+                .param(0)
+                .matchUsing(MatchByTypeMatchingStrategy.class)
+                .build()
+                .build();
+
+        run(bindingAction);
+
+        return this;
+    }
+
+    public RuleSetBuilder iff(Condition condition) {
+        RuleSetBuilder result = RuleSetBuilder.with("anon-iff")
+                .preCondition(condition);
+        return result;
+    }
+
+    public int size() {
+        return ruleSetItems.size();
     }
 
     protected LinkedList<Runnable> getRuleSetItems() {
         return ruleSetItems;
     }
 
-    public RuleSetBuilder rule(int index, Rule rule) {
-        Assert.notNull(rule, "rule cannot be null");
-        add(index, rule);
-        return this;
-    }
-
-    public RuleSetBuilder rule(Rule rule) {
-        Assert.notNull(rule, "rule cannot be null");
-        add(rule);
-        return this;
-    }
-
-    public RuleSetBuilder action(Action action) {
-        Assert.notNull(action, "action cannot be null");
-        add(action);
-        return this;
-    }
-
-    public RuleSetBuilder action(int index, Action action) {
-        Assert.notNull(action, "action cannot be null");
-        add(index, action);
-        return this;
-    }
-
-    public RuleSetBuilder rules(int index, Rule...rules) {
-        Assert.notNullArray(rules, "rules");
-        return addAllInternal(index, Arrays.asList(rules));
-    }
-
-    public RuleSetBuilder rules(Rule...rules) {
-        Assert.notNullArray(rules, "rules");
-        return addAllInternal(Arrays.asList(rules));
-    }
-
-    public RuleSetBuilder rules(RuleSet rules) {
-        Assert.notNull(rules, "rules");
-        add(rules);
-        return this;
-    }
-
-    public RuleSetBuilder rules(int index, RuleSet rules) {
-        Assert.notNull(rules, "rules");
-        add(index, rules);
-        return this;
-    }
-
-    public RuleSetBuilder actions(Action...actions) {
-        Assert.notNullArray(actions, "actions");
-        return addAllInternal(Arrays.asList(actions));
-    }
-
-    public RuleSetBuilder actions(int index, Action...actions) {
-        Assert.notNullArray(actions, "actions");
-        return addAllInternal(index, Arrays.asList(actions));
-    }
-
-    public RuleSetBuilder add(Runnable runnable) {
-        Assert.notNull(runnable, "runnable cannot be null");
-        getRuleSetItems().add(runnable);
-        return this;
-    }
-
-    public RuleSetBuilder add(int index, Runnable runnable) {
-        Assert.notNull(runnable, "runnable cannot be null");
-        getRuleSetItems().add(index, runnable);
-        return this;
-    }
-
-    public RuleSetBuilder addAll(Runnable...runnables) {
-        Assert.notNull(runnables, "runnables cannot be null");
-        addAllInternal(Arrays.asList(runnables));
-        return this;
-    }
-
-    public RuleSetBuilder addAll(Collection<? extends Runnable> runnables) {
-        return addAllInternal(runnables);
-    }
-
-    public RuleSetBuilder add(int index, Collection<? extends Runnable> runnables) {
-        return addAllInternal(index, runnables);
-    }
-
-    public RuleSetBuilder rules(Collection<? extends Rule> rules) {
-        return addAllInternal(rules);
-    }
-
-    public RuleSetBuilder rules(int index, Collection<? extends Rule> rules) {
-        return addAllInternal(index, rules);
-    }
-
-    public RuleSetBuilder actions(Collection<? extends Action> actions) {
-        return addAllInternal(actions);
-    }
-
-    public RuleSetBuilder actions(int index, Collection<? extends Action> actions) {
-        return addAllInternal(index, actions);
-    }
-
-    public RuleSetBuilder any(Collection<Rule> rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        RuleSet orRules = RuleSetBuilder.with("orRules")
-                .addAll(rules)
-                .stopCondition(ConditionBuilder.with((RuleSetResult ruleSetResult) -> ruleSetResult.isAnyPass()).build())
-                .build();
-        rules(orRules);
-        return this;
-    }
-
-    public RuleSetBuilder any(Rule...rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        return any(Arrays.asList(rules));
-    }
-
-    public RuleSetBuilder all(Collection<Rule> rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        RuleSet andRules = RuleSetBuilder.with("andRules")
-                .addAll(rules)
-                .stopCondition(ConditionBuilder.with((RuleSetResult ruleSetResult) -> ruleSetResult.isAnyFail()).build())
-                .build();
-        rules(andRules);
-        return this;
-    }
-
-    public RuleSetBuilder all(Rule...rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        return all(Arrays.asList(rules));
-    }
-
-    private RuleSetBuilder addAllInternal(Collection<? extends Runnable> runnables) {
-        return addAllInternal(null, runnables);
-    }
-
-    private RuleSetBuilder addAllInternal(Integer index, Collection<? extends Runnable> runnables) {
-        Assert.notNull(runnables, "runnables cannot be null.");
-
-        // Make sure we dont add null values.
-        for (Runnable runnable : runnables) {
-           Assert.notNull(runnable, "RuleSet items cannot be null.");
-
-           if (index == null) {
-               getRuleSetItems().add(runnable);
-           } else {
-               getRuleSetItems().add(index, runnable);
-           }
-        }
-
-        return this;
-    }
-
     /**
      * PreCondition(Optional) Condition to be met before the execution of the RuleSet.
      *
-     * @param preCondition pre check before execution of the RuleSet.
+     * @param preCondition pre-check before execution of the RuleSet.
      * @return this for fluency.
      */
     public RuleSetBuilder preCondition(Condition preCondition) {
@@ -259,8 +239,18 @@ public class RuleSetBuilder {
      * @param condition stopping condition.
      * @return this for fluency.
      */
-    public RuleSetBuilder stopCondition(Condition condition) {
+    public RuleSetBuilder stopWhen(Condition condition) {
         this.stopCondition = condition;
+        return this;
+    }
+
+    public RuleSetBuilder remove(int index) {
+        this.ruleSetItems.remove(index);
+        return this;
+    }
+
+    public RuleSetBuilder remove(Runnable runnable) {
+        this.ruleSetItems.remove(runnable);
         return this;
     }
 
@@ -279,11 +269,6 @@ public class RuleSetBuilder {
                 definitions.toArray(new Definition[definitions.size()]));
 
         return result;
-    }
-
-    public RuleSetBuilder clear() {
-        this.ruleSetItems.clear();
-        return this;
     }
 
     public RuleSet build() {

@@ -45,17 +45,6 @@ public interface Action extends Runnable<Void>, Identifiable, Ordered, Definitio
      */
     Void run(RuleContext context) throws ActionExecutionException;
 
-    @Override
-    default Void run(Bindings bindings) throws ActionExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
-    }
-
-    @Override
-    default Void run(BindingDeclaration...params) throws ActionExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
-    }
-
     /**
      * Executes thr Action given all the arguments it needs.
      *
