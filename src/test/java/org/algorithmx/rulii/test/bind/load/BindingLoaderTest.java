@@ -44,7 +44,7 @@ public class BindingLoaderTest {
     @Test
     public void propertyLoaderTest() {
         Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bindUsing(new PropertyBindingLoader<>(), jordan);
         Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
         Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
@@ -55,7 +55,7 @@ public class BindingLoaderTest {
     @Test
     public void fieldLoaderTest() {
         Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bindUsing(new FieldBindingLoader<>(), jordan);
         Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
         Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
@@ -72,7 +72,7 @@ public class BindingLoaderTest {
         map.put("age", 23);
         map.put("salary", new BigDecimal("100000000"));
 
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bindUsing(new MapBindingLoader(), map);
 
         Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));

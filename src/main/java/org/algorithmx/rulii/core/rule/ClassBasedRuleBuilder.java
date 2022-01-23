@@ -94,7 +94,7 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     }
 
     protected void loadPreCondition(Class<T> ruleClass, Object target) {
-        Condition[] preConditions = ConditionBuilder.build(target, PreCondition.class, null,1);
+        Condition[] preConditions = Condition.builder().build(target, PreCondition.class, null,1);
         // Load Pre-Condition
         if (preConditions.length == 1) {
             preCondition(preConditions[0]);
@@ -102,12 +102,12 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     }
 
     protected void loadCondition(Class<T> ruleClass, Object target) {
-        Condition[] givenConditions = ConditionBuilder.build(target, Given.class, null, 1);
+        Condition[] givenConditions = Condition.builder().build(target, Given.class, null, 1);
         // Load Given-Condition
         if (givenConditions.length == 1) {
             given(givenConditions[0]);
         } else {
-            given(ConditionBuilder.TRUE());
+            given(Condition.TRUE());
         }
     }
 
@@ -118,7 +118,7 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadThenActions(Object target) {
-        Action[] thenActions = ActionBuilder.build(target, Then.class, null, null);
+        Action[] thenActions = Action.builder().build(target, Then.class, null, null);
         // Load Then-Actions
         for (Action thenAction : thenActions) {
             then(thenAction);
@@ -132,7 +132,8 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadOtherwiseAction(Object target) {
-        Action[] otherwiseActions = ActionBuilder.build(target, Otherwise.class, null, 1);
+        ActionBuilder x;
+        Action[] otherwiseActions = Action.builder().build(target, Otherwise.class, null, 1);
         // Load Otherwise-Action
         if (otherwiseActions.length == 1) {
             otherwise(otherwiseActions[0]);

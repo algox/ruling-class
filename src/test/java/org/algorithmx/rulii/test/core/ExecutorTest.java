@@ -21,6 +21,7 @@ package org.algorithmx.rulii.test.core;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
@@ -47,9 +48,9 @@ public class ExecutorTest {
     public void test1() {
         List<Integer> values = new ArrayList<>();
 
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("rule1")
-                .given(ConditionBuilder.build((String x, Integer y, List<String> a) -> y > 10))
+                .given(Condition.builder().build((String x, Integer y, List<String> a) -> y > 10))
                 .build();
 
         boolean result = rule.getCondition().isTrue("hello world", 20, values);
@@ -58,9 +59,9 @@ public class ExecutorTest {
 
     @Test
     public void test2() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("rule1")
-                .given(ConditionBuilder.build((String x, Integer y) -> y > 10))
+                .given(Condition.builder().build((String x, Integer y) -> y > 10))
                 .build();
         boolean result = rule.getCondition().isTrue("hello world", 20);
         Assert.assertTrue(result);
@@ -68,17 +69,17 @@ public class ExecutorTest {
 
     @Test
     public void test3() {
-        Bindings bindings = Bindings.create()
-                .bind("x", String.class)
-                .bind("y", int.class, 123)
-                .bind("z", String.class, "Hello");
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", String.class);
+        bindings.bind("y", int.class, 123);
+        bindings.bind("z", String.class, "Hello");
 
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("rule1")
-                .given(ConditionBuilder.build((String x, Integer y) -> y > 10))
+                .given(Condition.builder().build((String x, Integer y) -> y > 10))
                 .build();
 
-        RuleContext context = RuleContextBuilder
+        RuleContext context = RuleContext.builder()
                 .with(bindings)
                 .matchUsing(BindingMatchingStrategyType.MATCH_BY_NAME)
                 .build();
@@ -88,8 +89,7 @@ public class ExecutorTest {
 
     @Test
     public void test4() {
-
-        Rule<TestRule1> rule = RuleBuilder.with(TestRule1.class)
+        Rule<TestRule1> rule = Rule.builder().with(TestRule1.class)
                 .name("rule1")
                 .build();
 
@@ -99,14 +99,14 @@ public class ExecutorTest {
 
     @Test
     public void test5() {
-        Bindings bindings = Bindings.create()
-                .bind("x", Integer.class, 125);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", Integer.class, 125);
 
-        Rule<TestRule5> rule = RuleBuilder.with(TestRule5.class)
+        Rule<TestRule5> rule = Rule.builder().with(TestRule5.class)
                 .name("rule1")
                 .build();
 
-        rule.run(RuleContextBuilder
+        rule.run(RuleContext.builder()
                 .with(bindings)
                 .paramResolver(ParameterResolver.create())
                 .build());

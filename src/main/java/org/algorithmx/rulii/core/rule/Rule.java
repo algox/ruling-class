@@ -47,6 +47,9 @@ import org.algorithmx.rulii.core.model.DefinitionAware;
  */
 public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, DefinitionAware<RuleDefinition> {
 
+    static RuleBuilder builder() {
+        return RuleBuilder.getInstance();
+    }
     /**
      * Executes the Rule Condition based on the RuleContext. If the result is true then any associated Actions are executed;
      * if the result is false then the Otherwise condition will be executed (if one exists).

@@ -52,16 +52,16 @@ public class BindingsTest {
 
     @Test
     public void testCreateBindings() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         Assert.assertTrue(bindings instanceof DefaultBindings);
-        Bindings scopedBindings = ScopedBindings.create();
+        Bindings scopedBindings = Bindings.builder().scoped();
         Assert.assertTrue(scopedBindings instanceof DefaultScopedBindings);
     }
 
     @Test
     public void bindTest1() {
-        Bindings bindings = Bindings.create();
-        Binding binding = BindingBuilder.with("key1").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding = Binding.builder().with("key1").value("Hello World!").build();
         bindings.bind(binding);
         Binding match = bindings.getBinding("key1");
         Assert.assertTrue(match.equals(binding));
@@ -69,8 +69,8 @@ public class BindingsTest {
 
     @Test
     public void bindTest2() {
-        Bindings bindings = Bindings.create();
-        Binding binding = BindingBuilder.with(key1 -> "hello world!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding = Binding.builder().with(key1 -> "hello world!").build();
         bindings.bind(binding);
         Binding match = bindings.getBinding("key1");
         Assert.assertTrue(match.equals(binding));
@@ -78,7 +78,7 @@ public class BindingsTest {
 
     @Test
     public void bindTest3() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", 100);
         Binding match = bindings.getBinding("key1");
         Assert.assertTrue(match.getName().equals("key1"));
@@ -88,7 +88,7 @@ public class BindingsTest {
 
     @Test
     public void bindTest4() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", int.class);
         Binding match = bindings.getBinding("key1");
         Assert.assertTrue(match.getName().equals("key1"));
@@ -98,7 +98,7 @@ public class BindingsTest {
 
     @Test
     public void bindTest5() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", new TypeReference<List<Integer>>() {
         });
         Binding match = bindings.getBinding("x");
@@ -110,7 +110,7 @@ public class BindingsTest {
 
     @Test
     public void bindTest6() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", int.class, 250);
         Binding match = bindings.getBinding("x");
         Assert.assertTrue(match.getName().equals("x"));
@@ -121,7 +121,7 @@ public class BindingsTest {
     @Test
     public void bindTest7() {
         List<Integer> values = new ArrayList<>();
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", new TypeReference<List<Integer>>() {
         }, values);
         Binding match = bindings.getBinding("x");
@@ -133,38 +133,38 @@ public class BindingsTest {
 
     @Test
     public void bindTest8() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         Assert.assertTrue(bindings.size() == 0);
-        bindings.bind(BindingBuilder.with(key1 -> "hello world!").build());
+        bindings.bind(Binding.builder().with(key1 -> "hello world!").build());
         Assert.assertTrue(bindings.size() == 1);
-        bindings.bind(BindingBuilder.with(key2 -> 25).build());
+        bindings.bind(Binding.builder().with(key2 -> 25).build());
         Assert.assertTrue(bindings.size() == 2);
-        bindings.bind(BindingBuilder.with(key3 -> new BigDecimal("100.00")).build());
+        bindings.bind(Binding.builder().with(key3 -> new BigDecimal("100.00")).build());
         Assert.assertTrue(bindings.size() == 3);
     }
 
     @Test
     public void bindTest9() {
-        Bindings bindings = Bindings.create();
-        bindings.bind(BindingBuilder.with(key1 -> "hello world!").build());
-        bindings.bind(BindingBuilder.with(key2 -> 25).build());
-        bindings.bind(BindingBuilder.with(key3 -> new BigDecimal("100.00")).build());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().with(key1 -> "hello world!").build());
+        bindings.bind(Binding.builder().with(key2 -> 25).build());
+        bindings.bind(Binding.builder().with(key3 -> new BigDecimal("100.00")).build());
         Assert.assertTrue(bindings.size() == 3);
     }
 
     @Test(expected = BindingAlreadyExistsException.class)
     public void bindTest10() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", int.class, 250);
         bindings.bind("x", String.class, "Hello world");
     }
 
     @Test
     public void bindTest11() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
 
         Binding<String> match = bindings.getBinding("X");
@@ -175,12 +175,12 @@ public class BindingsTest {
 
     @Test
     public void bindTest12() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
 
@@ -195,12 +195,12 @@ public class BindingsTest {
 
     @Test
     public void bindTest13() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
 
@@ -222,18 +222,18 @@ public class BindingsTest {
 
     @Test
     public void bindTest14() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value("101").build();
+        Binding binding2 = Binding.builder().with("X").value("101").build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
-        Binding binding4 = BindingBuilder.with("z").type(new TypeReference<Map<String, String>>() {
+        Binding binding4 = Binding.builder().with("z").type(new TypeReference<Map<String, String>>() {
         }).build();
         bindings.bind(binding4);
-        Binding binding5 = BindingBuilder.with("a").type(new TypeReference<ArrayList<Integer>>() {
+        Binding binding5 = Binding.builder().with("a").type(new TypeReference<ArrayList<Integer>>() {
         }).value(new ArrayList<>()).build();
         bindings.bind(binding5);
 
@@ -262,7 +262,7 @@ public class BindingsTest {
         values.add(2);
         values.add(3);
 
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", String.class, "Hello World!");
         bindings.bind("y", List.class, values);
 
@@ -272,13 +272,13 @@ public class BindingsTest {
 
     @Test(expected = NoSuchBindingException.class)
     public void bindTest16() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.getValue("x");
     }
 
     @Test
     public void bindTest17() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", String.class, "Hello World!");
         Assert.assertTrue(bindings.getValue("x").equals("Hello World!"));
         bindings.setValue("x", "new value");
@@ -290,7 +290,7 @@ public class BindingsTest {
 
     @Test(expected = InvalidBindingException.class)
     public void bindTest18() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", String.class, "Hello World!");
         bindings.setValue("x", 123);
     }
@@ -302,14 +302,14 @@ public class BindingsTest {
         values.add(2);
         values.add(3);
 
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").value(values).build();
+        Binding binding3 = Binding.builder().with("y").value(values).build();
         bindings.bind(binding3);
-        Binding binding4 = BindingBuilder.with("z").build();
+        Binding binding4 = Binding.builder().with("z").build();
         bindings.bind(binding4);
 
         Map<String, ?> bindingsMap = bindings.asMap();
@@ -322,9 +322,9 @@ public class BindingsTest {
 
     @Test
     public void bindTest20() {
-        Bindings bindings = Bindings.create()
-                .bind("x", int.class, 250)
-                .bind("y", Integer.class, 100);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", int.class, 250);
+        bindings.bind("y", Integer.class, 100);
 
         Map<String, Binding<Integer>> matches = bindings.getBindings(Integer.class);
         Assert.assertTrue(matches.size() == 2);
@@ -332,11 +332,11 @@ public class BindingsTest {
 
     @Test
     public void bindTest21() {
-        Bindings bindings = Bindings.create()
-                .bind("a", String.class)
-                .bind("b", new TypeReference<Set<Integer>>() {})
-                .bind("c", new TypeReference<List<Integer>>() {})
-                .bind("d", new TypeReference<Map<?, Long>>() {});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", String.class);
+        bindings.bind("b", new TypeReference<Set<Integer>>() {});
+        bindings.bind("c", new TypeReference<List<Integer>>() {});
+        bindings.bind("d", new TypeReference<Map<?, Long>>() {});
 
         Map<String, Binding<List<?>>> matches = bindings.getBindings(new TypeReference<List<?>>() {});
         Assert.assertTrue(matches.size() == 1);

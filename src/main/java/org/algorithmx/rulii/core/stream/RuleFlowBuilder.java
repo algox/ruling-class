@@ -1,5 +1,6 @@
-package org.algorithmx.rulii.core.ruleflow;
+package org.algorithmx.rulii.core.stream;
 
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 
 public interface RuleFlowBuilder extends FlowBuilder {
@@ -12,7 +13,7 @@ public interface RuleFlowBuilder extends FlowBuilder {
         RuleFlowBuilder builder = null;
 
         builder.bind(a -> "123")
-                .iff(ConditionBuilder.build((String a) -> a.equals("abc")))
+                .iff(Condition.builder().build((String a) -> a.equals("abc")))
                     .bind(b -> 123)
                 .endIff();
     }

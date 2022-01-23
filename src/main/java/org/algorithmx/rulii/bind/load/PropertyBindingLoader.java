@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.bind.load;
 
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingBuilder;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -149,7 +150,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
 
                 String bindingName = nameGenerator != null ? nameGenerator.apply(propertyDescriptor) : propertyDescriptor.getName();
                 // Bind the property
-                bindings.bind(BindingBuilder.with(bindingName)
+                bindings.bind(Binding.builder().with(bindingName)
                         .type(propertyDescriptor.getReadMethod().getGenericReturnType())
                         .delegate(getter, setter)
                         .editable(setterMethod != null)

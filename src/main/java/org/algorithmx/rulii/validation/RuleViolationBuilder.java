@@ -18,24 +18,10 @@ public class RuleViolationBuilder {
     private String defaultMessage = null;
     private final List<ParameterInfo> params = new ArrayList<>();
 
-    private RuleViolationBuilder(String ruleName) {
+    RuleViolationBuilder(String ruleName) {
         super();
         Assert.notNull(ruleName, "ruleName cannot be null.");
         this.ruleName = ruleName;
-    }
-
-    public static RuleViolationBuilder with(String ruleName) {
-        return new RuleViolationBuilder(ruleName);
-    }
-
-    public static RuleViolationBuilder with(ValidationRule rule) {
-        Assert.notNull(rule, "rule cannot be null.");
-        RuleViolationBuilder result = new RuleViolationBuilder(rule.getName())
-                .errorCode(rule.getErrorCode())
-                .severity(rule.getSeverity())
-                .errorMessage(rule.getErrorMessage())
-                .defaultMessage(rule.getDefaultMessage());
-        return result;
     }
 
     public RuleViolationBuilder errorCode(String errorCode) {

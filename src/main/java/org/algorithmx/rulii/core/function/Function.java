@@ -36,6 +36,10 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  */
 public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<MethodDefinition> {
 
+    static FunctionBuilderBuilder builder() {
+        return FunctionBuilderBuilder.getInstance();
+    }
+
     @Override
     default T run(RuleContext context) throws FunctionExecutionException {
         return apply(context);
@@ -67,8 +71,8 @@ public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<
      * @throws FunctionExecutionException thrown if there are any errors during the Condition execution.
      */
     default T apply(BindingDeclaration...params) throws FunctionExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return apply(RuleContextBuilder.build(bindings));
+        Bindings bindings = Bindings.builder().standard(params);
+        return apply(RuleContext.builder().build(bindings));
     }
 
     /**

@@ -45,7 +45,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition0() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with(() -> true)
                 .build();
         Assert.assertTrue(condition.isTrue());
@@ -53,7 +53,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition2() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, String x) -> a > 55)
                 .build();
         Assert.assertTrue(condition.isTrue(56, "abc"));
@@ -61,7 +61,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition3() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x) -> a != null)
                 .build();
         Assert.assertTrue(condition.isTrue(10, new Date(), "abc"));
@@ -69,7 +69,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition4() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values) -> a > 35 && x.equals("x")
                         && values.get(0).equals("one"))
                 .param(3)
@@ -83,7 +83,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition5() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue) -> a > 35 && x.equals("x")
                         && values.get(0).equals("one"))
                 .param("values")
@@ -97,7 +97,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition6() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b) -> a > 35 && x.equals("x"))
                 .build();
         Assert.assertTrue(condition.isTrue(36, new Date(), "x", new ArrayList<>(), 0l, "b"));
@@ -105,7 +105,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition7() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b, BigDecimal big)
                         -> big.compareTo(BigDecimal.ZERO) > 0)
                 .build();
@@ -114,7 +114,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition8() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b,
                             BigDecimal big, List<Integer> numbers) ->
                 {
@@ -134,7 +134,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition9() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b,
                             BigDecimal big, List<Integer> numbers, Map<String, String> map)
                         -> map.containsKey("abcde")
@@ -156,7 +156,7 @@ public class ConditionTest {
 
     @Test
     public void testCondition10() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b,
                             BigDecimal big, List<Integer> numbers, Map<String, String> map, Integer z)
                         -> map.containsKey("abcde")
@@ -179,13 +179,13 @@ public class ConditionTest {
 
     @Test
     public void testConditionConsumer() {
-        Condition condition = ConditionBuilder.build((Integer a) -> a > 10);
+        Condition condition = Condition.builder().build((Integer a) -> a > 10);
         Assert.assertTrue(condition.isTrue(13));
     }
 
     @Test
     public void testInnerClass() {
-        Condition condition = ConditionBuilder
+        Condition condition = Condition.builder()
                 .with(new TriFunction<Boolean, String, Integer, Map<String, Integer>>() {
                     @Override
                     public Boolean apply(String a, Integer b, Map<String, Integer> map) {

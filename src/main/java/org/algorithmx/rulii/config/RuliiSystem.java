@@ -47,7 +47,7 @@ public final class RuliiSystem {
     }
 
     private void init() {
-        this.configuration = RuliiConfigurationBuilder.create().build();
+        this.configuration = RuliiConfiguration.builder().build();
     }
 
     public void reset() {

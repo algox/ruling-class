@@ -16,23 +16,22 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.ruleflow;
+package org.algorithmx.rulii.core.stream;
 
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-public class RuleFlowExecutionException extends UnrulyException {
+public class RuleStreamExecutionException extends UnrulyException {
 
-    private final RuleFlow flow;
+    private final RuleStream flow;
 
-    public RuleFlowExecutionException(String message, Throwable cause, RuleFlow flow) {
+    public RuleStreamExecutionException(String message, Throwable cause, RuleStream flow) {
         super(message, cause);
         Assert.notNull(flow, "flow cannot be null.");
         this.flow = flow;
     }
 
-    public RuleFlow getFlow() {
+    public RuleStream getFlow() {
         return flow;
     }
 }

@@ -53,6 +53,10 @@ public class RuleViolation {
         this.errorMessage = errorMessage;
     }
 
+    public static RuleViolationBuilderBuilder builder() {
+        return RuleViolationBuilderBuilder.getInstance();
+    }
+
     /**
      * Name of the rule.
      *

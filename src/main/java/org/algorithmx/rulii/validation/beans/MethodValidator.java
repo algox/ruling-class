@@ -109,7 +109,7 @@ public class MethodValidator {
     }
 
     protected Bindings createRootMethodScope(MethodDefinition definition, Object...args) {
-        Bindings result = Bindings.create();
+        Bindings result = Bindings.builder().standard();
 
         if (definition.getParameterCount() == 0) return result;
 

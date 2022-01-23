@@ -18,14 +18,11 @@
 
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
@@ -36,6 +33,10 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  * @since 1.0
  */
 public interface Action extends Runnable<Void>, Identifiable, Ordered, DefinitionAware<MethodDefinition> {
+
+    static ActionBuilderBuilder builder() {
+        return ActionBuilderBuilder.getInstance();
+    }
 
     /**
      * Derives all the arguments and executes this Action.

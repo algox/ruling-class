@@ -122,7 +122,7 @@ public abstract class ExecutableBuilder {
         return RuliiSystem.getInstance().getMethodResolver().getImplementationMethod(c, candidate);
     }
 
-    protected static class MethodInfo {
+    public static class MethodInfo {
         private Object target;
         private MethodDefinition definition;
 

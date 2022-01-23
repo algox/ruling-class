@@ -34,6 +34,10 @@ import java.lang.reflect.Type;
  */
 public interface Binding<T> extends Identifiable {
 
+	static BindingBuilderBuilder builder() {
+		return BindingBuilderBuilder.getInstance();
+	}
+
 	/**
 	 * Name of the Binding.
      *

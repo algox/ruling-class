@@ -48,13 +48,8 @@ public class RuliiConfigurationBuilder {
     private MessageResolver messageResolver = MessageResolver.create();
     private String scriptLanguage = null;
 
-    private RuliiConfigurationBuilder() {
+    RuliiConfigurationBuilder() {
         super();
-    }
-
-    public static RuliiConfigurationBuilder create() {
-        RuliiConfigurationBuilder result = new RuliiConfigurationBuilder();
-        return result;
     }
 
     public RuliiConfigurationBuilder matchingStrategy(BindingMatchingStrategy matchingStrategy) {

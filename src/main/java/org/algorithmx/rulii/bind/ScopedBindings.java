@@ -34,31 +34,6 @@ public interface ScopedBindings extends Bindings {
     String ROOT_SCOPE   = "root-scope";
     String GLOBAL_SCOPE = "global-scope";
 
-    static ScopedBindings create() {
-        return new DefaultScopedBindings(ROOT_SCOPE);
-    }
-
-    /**
-     * Creates the default implementation of these Bindings.
-     *
-     * @param name name of the scope.
-     * @param bindings initial set of bindings.
-     * @return new default implementation instance.
-     */
-    static ScopedBindings create(String name, Bindings bindings) {
-        return new DefaultScopedBindings(name, bindings);
-    }
-
-    /**
-     * Creates the default implementation of these Bindings.
-     *
-     * @param name name of the scope.
-     * @return new default implementation instance.
-     */
-    static ScopedBindings create(String name) {
-        return new DefaultScopedBindings(name);
-    }
-
     /**
      * Returns the current working scope.
      *
@@ -123,15 +98,12 @@ public interface ScopedBindings extends Bindings {
      * Binds the given Binding into the current scope. Follows the same rules as adding a new Binding with name, type, etc.
      *
      * @param binding existing Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      */
     @Override
-    default <S extends Bindings, T> S bind(Binding<T> binding) {
+    default <T> void bind(Binding<T> binding) {
         getCurrentScope().bind(binding);
-        return (S) this;
     }
 
     /**
@@ -219,7 +191,7 @@ public interface ScopedBindings extends Bindings {
      * @return immutable version of this.
      */
     @Override
-    default ScopedBindings asImmutableBindings() {
+    default ImmutableScopedBindings asImmutableBindings() {
         return new ImmutableScopedBindings(this);
     }
 }

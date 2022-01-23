@@ -95,7 +95,7 @@ public class ParameterDefinitionTest {
 
     @Test
     public void testBindableParameter5() {
-        Condition condition = ConditionBuilder.with((Integer a, Binding<List<String>> b, Integer x) -> a > 10)
+        Condition condition = Condition.builder().with((Integer a, Binding<List<String>> b, Integer x) -> a > 10)
                 .param(1)
                     .type(new TypeReference<Binding<List<Integer>>>() {}.getType())
                     .build()

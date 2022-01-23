@@ -46,11 +46,11 @@ public class BindTest {
     public void testBindWithNoType() {
         List<Integer> values = new ArrayList<>();
 
-        Bindings bindings = Bindings.create()
-                .bind("a", 25)
-                .bind("b", "Hello world")
-                .bind("c", values)
-                .bind("d", Integer.class, null);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", 25);
+        bindings.bind("b", "Hello world");
+        bindings.bind("c", values);
+        bindings.bind("d", Integer.class, null);
 
         Assert.assertTrue(bindings.size() == 4);
         Assert.assertTrue(bindings.contains("a", int.class));
@@ -60,15 +60,15 @@ public class BindTest {
 
     @Test
     public void testBindingBuilder() {
-        Binding binding = BindingBuilder.with("a").type(Integer.class).value(200).build();
+        Binding binding = Binding.builder().with("a").type(Integer.class).value(200).build();
         Assert.assertTrue(binding.getName().equals("a"));
         Assert.assertTrue(binding.getValue().equals(200));
     }
 
     @Test
     public void testBind1() {
-        Bindings bindings = Bindings.create()
-                .bind("key", String.class, "value");
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key", String.class, "value");
         Binding<String> var = bindings.getBinding("key");
         Assert.assertEquals("key", var.getName());
         Assert.assertEquals(String.class, var.getType());
@@ -77,8 +77,8 @@ public class BindTest {
 
     @Test
     public void testBind2() {
-        Bindings bindings = Bindings.create()
-                .bind("key", Double.class);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key", Double.class);
         Binding<Double> var = bindings.getBinding("key");
         var.setValue(33.33);
         double result = var.getValue();
@@ -91,7 +91,8 @@ public class BindTest {
         values.add(1);
         values.add(2);
         values.add(3);
-        Bindings bindings = Bindings.create().bind("key", new TypeReference<List<Integer>>(){});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key", new TypeReference<List<Integer>>(){});
         Binding<List<Integer>> var = bindings.getBinding("key", new TypeReference<List<Integer>>(){});
         var.setValue(values);
         Assert.assertEquals(values, var.getValue());
@@ -99,14 +100,14 @@ public class BindTest {
 
     @Test(expected = BindingAlreadyExistsException.class)
     public void testBind4() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key", String.class, "value");
         bindings.bind("key", new TypeReference<List<Integer>>(){});
     }
 
     @Test
     public void testBind5() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<Integer>>(){});
         bindings.bind("key3", TypeReference.with(BigDecimal.class));
@@ -115,7 +116,7 @@ public class BindTest {
 
     @Test
     public void testBind6() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<Integer>>(){});
         Assert.assertTrue(bindings.contains("key1"));
@@ -124,7 +125,7 @@ public class BindTest {
 
     @Test
     public void testBind7() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>(){});
         bindings.bind("key3", BigDecimal.class);
@@ -138,7 +139,7 @@ public class BindTest {
 
     @Test
     public void testBind8() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>(){});
         bindings.bind("key3", BigDecimal.class, new BigDecimal("10.00"));
@@ -152,7 +153,7 @@ public class BindTest {
 
     @Test
     public void testBind9() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>() {});
         bindings.bind("key3", TypeReference.with(BigDecimal.class), new BigDecimal("10.00"));
@@ -168,7 +169,8 @@ public class BindTest {
 
     @Test
     public void testBind10() {
-        Bindings bindings1 = Bindings.create().bind(key1 -> "hello", a -> 123, c -> 12.11);
+        Bindings bindings1 = Bindings.builder().standard();
+        bindings1.bind(key1 -> "hello", a -> 123, c -> 12.11);
         Assert.assertTrue(bindings1.contains("key1", String.class));
         Assert.assertTrue(bindings1.contains("a", int.class));
         Assert.assertTrue(bindings1.contains("c", double.class));

@@ -28,42 +28,52 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
  * @author Max Arulananthan.
  * @since 1.0
  */
-public abstract class RuleBuilder {
+public final class RuleBuilder {
 
-    public static <T> ClassBasedRuleBuilder<T> with(Class<T> ruleClass) {
+    private static final RuleBuilder instance = new RuleBuilder();
+
+    private RuleBuilder() {
+        super();
+    }
+
+    public static RuleBuilder getInstance() {
+        return instance;
+    }
+
+    public <T> ClassBasedRuleBuilder<T> with(Class<T> ruleClass) {
         Assert.notNull(ruleClass, "ruleClass cannot be null.");
         ObjectFactory objectFactory = RuliiSystem.getInstance().getObjectFactory();
         return with(ruleClass, objectFactory);
     }
 
-    public static <T> Rule<T> build(Class<T> ruleClass) {
+    public <T> Rule<T> build(Class<T> ruleClass) {
         return with(ruleClass).build();
     }
 
-    public static <T> ClassBasedRuleBuilder<T> with(T ruleTarget) {
+    public <T> ClassBasedRuleBuilder<T> with(T ruleTarget) {
         Assert.notNull(ruleTarget, "ruleTargetCannot be null");
         return ClassBasedRuleBuilder.with((Class<T>) ruleTarget.getClass(), ruleTarget);
     }
 
-    public static <T> Rule<T> build(T ruleTarget) {
+    public <T> Rule<T> build(T ruleTarget) {
         return with(ruleTarget).build();
     }
 
-    public static <T> ClassBasedRuleBuilder<T> with(Class<T> ruleClass, ObjectFactory objectFactory) {
+    public <T> ClassBasedRuleBuilder<T> with(Class<T> ruleClass, ObjectFactory objectFactory) {
         Assert.notNull(ruleClass, "ruleClass cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         return ClassBasedRuleBuilder.with(ruleClass, objectFactory.createRule(ruleClass));
     }
 
-    public static <T> Rule<T> build(Class<T> ruleClass, ObjectFactory objectFactory) {
+    public <T> Rule<T> build(Class<T> ruleClass, ObjectFactory objectFactory) {
         return with(ruleClass, objectFactory).build();
     }
 
-    public static LambdaBasedRuleBuilder<?> name(String ruleName) {
+    public LambdaBasedRuleBuilder<?> name(String ruleName) {
         return new LambdaBasedRuleBuilder(ruleName, null);
     }
 
-    public static LambdaBasedRuleBuilder<?> name(String ruleName, String description) {
+    public LambdaBasedRuleBuilder<?> name(String ruleName, String description) {
         return new LambdaBasedRuleBuilder(ruleName, description);
     }
 }

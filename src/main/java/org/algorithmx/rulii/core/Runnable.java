@@ -37,7 +37,7 @@ public interface Runnable<T> {
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     default T run(Bindings bindings) throws RuleExecutionException {
-        return run(RuleContextBuilder.build(bindings != null ? bindings : Bindings.create()));
+        return run(RuleContext.builder().build(bindings != null ? bindings : Bindings.builder().standard()));
     }
 
     /**
@@ -48,7 +48,7 @@ public interface Runnable<T> {
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     default T run(BindingDeclaration...params) throws RuleExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return run(RuleContextBuilder.build(bindings));
+        Bindings bindings = Bindings.builder().standard(params);
+        return run(RuleContext.builder().build(bindings));
     }
 }

@@ -33,6 +33,18 @@ import java.util.function.Predicate;
  */
 public interface Condition extends SimpleCondition, Identifiable, Predicate<Object[]>, DefinitionAware<MethodDefinition> {
 
+    static Condition TRUE() {
+        return builder().with(() -> true).build();
+    }
+
+    static Condition FALSE() {
+        return builder().with(() -> false).build();
+    }
+
+    static ConditionBuilderBuilder builder() {
+        return ConditionBuilderBuilder.getInstance();
+    }
+
     /**
      * Executes the Function given all the arguments it needs.
      *

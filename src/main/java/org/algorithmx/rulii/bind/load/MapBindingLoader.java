@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.bind.load;
 
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingBuilder;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -104,7 +105,7 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
                 map.put(entry.getKey(), value);
             };
 
-            bindings.bind(BindingBuilder
+            bindings.bind(Binding.builder()
                     .with(bindingName)
                     .delegate(getter, setter)
                     .build());

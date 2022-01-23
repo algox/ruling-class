@@ -35,9 +35,9 @@ public class UpdateRuleTest {
 
     @Test
     public void test1() {
-        Bindings binds = Bindings.create()
-                .bind("x", int.class, 11)
-                .bind("y", int.class, 10);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", int.class, 11);
+        bindings.bind("y", int.class, 10);
 
         // TODO : Fix (Binding<Integer> y
         /*Rule rule = ruleFactory.rule(cond1((Integer x) -> x > 10))

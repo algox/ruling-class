@@ -16,14 +16,12 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.ruleflow;
+package org.algorithmx.rulii.core.stream;
 
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
-
-import java.util.Arrays;
 
 public final class RuleFlowDefinition implements Definition {
 

@@ -36,7 +36,7 @@ public class AlphaTest {
 
     @Test
     public void test1() {
-        RuleContext context = RuleContextBuilder.empty();
+        RuleContext context = RuleContext.builder().build();
         BeanValidator validator = new BeanValidator();
 
         AlphaTestClass1 alphaTest1 = new AlphaTestClass1();

@@ -19,13 +19,17 @@
 package org.algorithmx.rulii.test.validation.objectgraph;
 
 import org.algorithmx.rulii.annotation.Validate;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
+import org.algorithmx.rulii.validation.RuleViolation;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.Severity;
@@ -47,7 +51,7 @@ public class BeanValidationRuleBuilderTest {
     @Test
     public void test1() {
         Person person = TestData.createPerson1();
-        RuleContext context = RuleContextBuilder.empty();
+        RuleContext context = RuleContext.builder().build();
         context.getRuleRegistry().register(createAddressRuleSet());
 
         BeanValidator validator = new BeanValidator();
@@ -58,7 +62,7 @@ public class BeanValidationRuleBuilderTest {
 
     @Test
     public void test2() {
-        RuleContext context = RuleContextBuilder.empty();
+        RuleContext context = RuleContext.builder().build();
         BeanValidator validator = new BeanValidator();
         Persona person = new Persona();
         person.jobs = new Employment[1];
@@ -83,22 +87,22 @@ public class BeanValidationRuleBuilderTest {
 
     private RuleSet createAddressRuleSet() {
         RuleSet result = RuleSetBuilder.with("addressRules")
-                .rule(RuleBuilder
+                .rule(Rule.builder()
                         .name("rule1")
-                        .given(ConditionBuilder.build((String streetNumber) -> streetNumber.length() > 1))
-                        .otherwise(ActionBuilder.build((String streetNumber, RuleViolations violations) -> {
-                            RuleViolationBuilder builder = RuleViolationBuilder
+                        .given(Condition.builder().build((String streetNumber) -> streetNumber.length() > 1))
+                        .otherwise(Action.builder().build((String streetNumber, RuleViolations violations) -> {
+                            RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("MinStreetNumberRule")
                                     .errorCode("error.101")
                                     .param("streetNumber", streetNumber);
                             violations.add(builder.build());
                         }))
                         .build())
-                .rule(RuleBuilder
+                .rule(Rule.builder()
                         .name("rule2")
-                        .given(ConditionBuilder.build((String city, String state) -> city != null && state != null))
-                        .otherwise(ActionBuilder.build((String city, String state, RuleViolations violations) -> {
-                            violations.add(RuleViolationBuilder
+                        .given(Condition.builder().build((String city, String state) -> city != null && state != null))
+                        .otherwise(Action.builder().build((String city, String state, RuleViolations violations) -> {
+                            violations.add(RuleViolation.builder()
                                     .with("CityStateCannotBeNullRule")
                                     .errorCode("error.102")
                                     .param("city", city)
@@ -106,7 +110,7 @@ public class BeanValidationRuleBuilderTest {
                                     .build());
                         }))
                         .build())
-                .rule(RuleBuilder.with(new BlankValidationRule("country", "error.102",
+                .rule(Rule.builder().with(new BlankValidationRule("country", "error.102",
                         Severity.ERROR, "Country must be blank"))
                         .build())
                 .build();

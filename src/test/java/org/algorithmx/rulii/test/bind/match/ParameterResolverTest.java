@@ -59,11 +59,11 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
 
-        Bindings bindings = Bindings.create()
-                .bind("a", String.class, "Hello World!")
-                .bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>())
-                .bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>())
-                .bind("d", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", String.class, "Hello World!");
+        bindings.bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        bindings.bind("d", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -88,11 +88,11 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"));
 
-        Bindings bindings = Bindings.create()
-                .bind("a", int.class, 10)
-                .bind("values", new TypeReference<Map<String, Integer>>() {}, new HashMap<>())
-                .bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>())
-                .bind("d", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", int.class, 10);
+        bindings.bind("values", new TypeReference<Map<String, Integer>>() {}, new HashMap<>());
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        bindings.bind("d", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -113,10 +113,10 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"));
 
-        Bindings bindings = Bindings.create()
-                .bind("x", int.class, 255)
-                .bind("b", new TypeReference<List<Integer>>() {}, new ArrayList<>())
-                .bind("c", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", int.class, 255);
+        bindings.bind("b", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        bindings.bind("c", new TypeReference<Map<?, Long>>() {}, new HashMap<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -135,10 +135,10 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
 
-        Bindings bindings = Bindings.create()
-                .bind("a", String.class, "Hello world!")
-                .bind("b", int.class, 1)
-                .bind("x", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", String.class, "Hello world!");
+        bindings.bind("b", int.class, 1);
+        bindings.bind("x", new TypeReference<List<Integer>>() {}, new ArrayList<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -161,11 +161,11 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
 
-        Bindings bindings = Bindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>())
-                .bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>())
-                .bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        bindings.bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -190,8 +190,8 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"));
 
-        ScopedBindings bindings = ScopedBindings.create()
-                .bind("key1", Integer.class, 23);
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.bind("key1", Integer.class, 23);
 
         bindings.addScope()
                 .bind("key2", new TypeReference<Map<String, Integer>>() {}, new HashMap<>());
@@ -215,9 +215,9 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"));
 
-        Bindings bindings = Bindings.create()
-                .bind("key1", String.class, "Ruling class")
-                .bind("key2", Integer.class, 24);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key1", String.class, "Ruling class");
+        bindings.bind("key2", Integer.class, 24);
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -236,8 +236,8 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
 
-        ScopedBindings bindings = ScopedBindings.create()
-                .bind(BindingBuilder.with("key1").value("test").build());
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.bind(Binding.builder().with("key1").value("test").build());
         bindings.addScope()
                 .bind("key3", new TypeReference<List<Integer>>() {}, new ArrayList<>());
 
@@ -259,11 +259,11 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
 
-        Bindings bindings = Bindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>())
-                .bind("c", new TypeReference<List<Integer>>() {}, new Vector())
-                .bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new Vector());
+        bindings.bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -288,12 +288,13 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
 
-        ScopedBindings bindings = ScopedBindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", Integer.class, 8);
-        bindings.addScope()
-                .bind("a", Integer.class, 50)
-                .bind("x", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", Integer.class, 8);
+
+        Bindings newScopeBindings = bindings.addScope();
+        newScopeBindings.bind("a", Integer.class, 50);
+        newScopeBindings.bind("x", new TypeReference<List<Integer>>() {}, new ArrayList<>());
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
@@ -318,13 +319,14 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
 
-        ScopedBindings bindings = ScopedBindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", Integer.class, 1)
-                .bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
-        bindings.addScope()
-                .bind("a", Integer.class, 33)
-                .bind("q", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", Integer.class, 1);
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+
+        Bindings newScopeBindings = bindings.addScope();
+        newScopeBindings.bind("a", Integer.class, 33);
+        newScopeBindings.bind("q", new TypeReference<Set<Integer>>() {}, new HashSet<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(), ObjectFactory.create());
@@ -348,13 +350,14 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
 
-        ScopedBindings bindings = ScopedBindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", Integer.class, 34)
-                .bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
-        bindings.addScope()
-                .bind("a", Integer.class, 3)
-                .bind("x", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", Integer.class, 34);
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+
+        Bindings newScopeBindings = bindings.addScope();
+        newScopeBindings.bind("a", Integer.class, 3);
+        newScopeBindings.bind("x", new TypeReference<Set<Integer>>() {}, new HashSet<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy(), ObjectFactory.create());
@@ -377,11 +380,11 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
 
-        Bindings bindings = ScopedBindings.create()
-                .bind("a", String.class, "Ruling class")
-                .bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>())
-                .bind("c", new TypeReference<List<Integer>>() {}, new Vector())
-                .bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
+        Bindings bindings = Bindings.builder().scoped();
+        bindings.bind("a", String.class, "Ruling class");
+        bindings.bind("b", new TypeReference<Set<Integer>>() {}, new HashSet<>());
+        bindings.bind("c", new TypeReference<List<Integer>>() {}, new Vector());
+        bindings.bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.create());
@@ -399,8 +402,8 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"));
 
-        Bindings bindings = Bindings.create()
-                .bind("c", new BigDecimal("100.00"));
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("c", new BigDecimal("100.00"));
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.create());
@@ -417,7 +420,7 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"));
 
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.create());
@@ -430,10 +433,10 @@ public class ParameterResolverTest {
         ParameterResolver resolver = ParameterResolver.create();
         MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod6"));
 
-        Bindings bindings = Bindings.create()
-                            .bind(a -> "Hello")
-                            .bind("b", "12345")
-                            .bind(x -> new ArrayList<>());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(a -> "Hello");
+        bindings.bind("b", "12345");
+        bindings.bind(x -> new ArrayList<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.create());

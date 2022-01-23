@@ -48,8 +48,8 @@ public interface SimpleCondition extends Runnable<Boolean> {
      * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
      */
     default boolean isTrue(BindingDeclaration...params) throws ConditionExecutionException {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return isTrue(RuleContextBuilder.build(bindings));
+        Bindings bindings = Bindings.builder().standard(params);
+        return isTrue(RuleContext.builder().build(bindings));
     }
 
     default SimpleCondition not() {

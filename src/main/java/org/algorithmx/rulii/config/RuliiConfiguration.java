@@ -47,7 +47,7 @@ public class RuliiConfiguration {
     private Clock clock;
     private Locale locale;
 
-    public RuliiConfiguration(BindingMatchingStrategy matchingStrategy, ParameterResolver parameterResolver,
+    RuliiConfiguration(BindingMatchingStrategy matchingStrategy, ParameterResolver parameterResolver,
                               MethodResolver methodResolver, MessageResolver messageResolver,
                               MessageFormatter messageFormatter, ConverterRegistry converterRegistry,
                               ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
@@ -77,6 +77,10 @@ public class RuliiConfiguration {
         this.clock = clock;
         this.locale = locale;
         this.scriptLanguage = scriptLanguage;
+    }
+
+    public static RuliiConfigurationBuilder builder() {
+        return new RuliiConfigurationBuilder();
     }
 
     public BindingMatchingStrategy getMatchingStrategy() {

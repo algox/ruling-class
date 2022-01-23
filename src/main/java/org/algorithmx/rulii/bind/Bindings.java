@@ -34,12 +34,8 @@ import java.util.Set;
  */
 public interface Bindings extends Iterable<Binding<?>> {
 
-    /**
-     * Creates the default implementation of these Bindings.
-     * @return new default implementation instance.
-     */
-    static Bindings create() {
-        return new DefaultBindings();
+    static BindingsBuilder builder() {
+        return BindingsBuilder.getInstance();
     }
 
     /**
@@ -47,15 +43,13 @@ public interface Bindings extends Iterable<Binding<?>> {
      *
      * @param name name of the Binding.
      * @param initialValue initial value of the Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <S extends Bindings, T> S bind(String name, T initialValue) {
-        return bind(BindingBuilder.with(name).value(initialValue).build());
+    default <T> void bind(String name, T initialValue) {
+        bind(Binding.builder().with(name).value(initialValue).build());
     }
 
     /**
@@ -63,16 +57,13 @@ public interface Bindings extends Iterable<Binding<?>> {
      *
      * @param name name of the Binding.
      * @param type type of the Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <S extends Bindings, T> S bind(String name, Class<T> type) {
-        bind(BindingBuilder.with(name).type(type).build());
-        return (S) this;
+    default <T> void bind(String name, Class<T> type) {
+        bind(Binding.builder().with(name).type(type).build());
     }
 
     /**
@@ -80,15 +71,13 @@ public interface Bindings extends Iterable<Binding<?>> {
      *
      * @param name name of the Binding.
      * @param type type reference of the Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <S extends Bindings, T> S bind(String name, TypeReference<T> type) {
-        return bind(BindingBuilder.with(name).type(type).build());
+    default <T> void bind(String name, TypeReference<T> type) {
+        bind(Binding.builder().with(name).type(type).build());
     }
 
     /**
@@ -97,15 +86,13 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param name name of the Binding.
      * @param type type of the Binding.
      * @param initialValue initial value of the Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <S extends Bindings, T> S bind(String name, Class<T> type, T initialValue) {
-        return bind(BindingBuilder.with(name).type(type).value(initialValue).build());
+    default <T> void bind(String name, Class<T> type, T initialValue) {
+        bind(Binding.builder().with(name).type(type).value(initialValue).build());
     }
 
     /**
@@ -114,15 +101,13 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param name name of the Binding.
      * @param type type reference of the Binding.
      * @param initialValue initial value of the Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <S extends Bindings, T> S bind(String name, TypeReference<T> type, T initialValue) {
-        return bind(BindingBuilder.with(name).type(type).value(initialValue).build());
+    default <T> void bind(String name, TypeReference<T> type, T initialValue) {
+        bind(Binding.builder().with(name).type(type).value(initialValue).build());
     }
 
     /**
@@ -131,53 +116,41 @@ public interface Bindings extends Iterable<Binding<?>> {
      * type that is declared will NOT have any generic type.
      *
      * @param declaration declaration details.
-     * @param <S> type of Bindings.
-     * @return this Bindings (fluent interface).
      */
-    default <S extends Bindings> S bind(BindingDeclaration declaration) {
-        bind(BindingBuilder.with(declaration).build());
-        return (S) this;
+    default void bind(BindingDeclaration declaration) {
+        bind(Binding.builder().with(declaration).build());
     }
 
     /**
      * Creates Bindings and adds them all.
      *
      * @param declarations binding declarations.
-     * @param <S> type of Bindings.
-     * @return this Bindings (fluent interface).
      */
-    default <S extends Bindings> S bind(BindingDeclaration...declarations)  {
+    default void bind(BindingDeclaration...declarations)  {
         Assert.notNull(declarations, "declarations cannot be null");
-        Bindings result = create();
-        Arrays.stream(declarations).forEach(result::bind);
-        return (S) result;
+        Arrays.stream(declarations).forEach(this::bind);
     }
 
     /**
      * Binds the given Binding into this set of Bindings. Follows the same rules as adding a new Binding with name, type, etc.
      *
      * @param binding existing Binding.
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Binding.
-     * @return this Bindings (fluent interface).
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      */
-    <S extends Bindings, T> S bind(Binding<T> binding) throws BindingAlreadyExistsException;
+    <T> void bind(Binding<T> binding) throws BindingAlreadyExistsException;
 
     /**
      * Binding Loader an load a collection of Bindings from the given value object.
      *
      * @param loader BindingLoader to use (see PropertyBindingLoader, FieldBindingLoader, MapBindingLoader)
      * @param value value object (Bean, Map, etc)
-     * @param <S> type of Bindings.
      * @param <T> generic type of the Value object.
-     * @return this Bindings (fluent interface).
      */
-    default <S extends Bindings, T> S bindUsing(BindingLoader<T> loader, T value) {
+    default <T> void bindUsing(BindingLoader<T> loader, T value) {
         Assert.notNull(loader, "loader cannot be null.");
         Assert.notNull(value, "value cannot be null.");
         loader.load(this, value);
-        return (S) this;
     }
 
     /**
@@ -349,7 +322,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      *
      * @return immutable version of this.
      */
-    default Bindings asImmutableBindings() {
+    default ImmutableBindings asImmutableBindings() {
         return new ImmutableBindings(this);
     }
 

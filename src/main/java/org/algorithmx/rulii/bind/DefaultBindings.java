@@ -51,7 +51,7 @@ public class DefaultBindings implements Bindings {
     }
 
     @Override
-    public <S extends Bindings, T> S bind(Binding<T> binding) {
+    public <T> void bind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
 
         if (reservedWords.contains(binding.getName())) {
@@ -59,10 +59,10 @@ public class DefaultBindings implements Bindings {
                     "Please rename and try again. Given Binding [" + binding + "]");
         }
 
-        return promiscuousBind(binding);
+        promiscuousBind(binding);
     }
 
-    public <S extends Bindings, T> S promiscuousBind(Binding<T> binding) {
+    public <T> void promiscuousBind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
 
         // Try and put the Binding
@@ -72,8 +72,6 @@ public class DefaultBindings implements Bindings {
         if (existingBinding != null) {
             throw new BindingAlreadyExistsException(existingBinding);
         }
-
-        return (S) this;
     }
 
     @Override

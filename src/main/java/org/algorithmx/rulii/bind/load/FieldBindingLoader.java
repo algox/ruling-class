@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.bind.load;
 
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingBuilder;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -140,7 +141,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
                 }
             };
 
-            bindings.bind(BindingBuilder.with(bindingName)
+            bindings.bind(Binding.builder().with(bindingName)
                     .type(field.getGenericType())
                     .delegate(getter, setter)
                     .build());

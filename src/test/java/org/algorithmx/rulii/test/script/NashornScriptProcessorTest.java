@@ -18,8 +18,10 @@
 
 package org.algorithmx.rulii.test.script;
 
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingBuilder;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
@@ -45,12 +47,12 @@ public class NashornScriptProcessorTest {
         ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
         if (processor == null) return;
 
-        Bindings bindings = Bindings.create()
-                .bind("a", "xxx")
-                .bind("b", 15)
-                .bind(BindingBuilder.with(key1 -> "hello world!").build())
-                .bind(BindingBuilder.with(key2 -> 25).build())
-                .bind(BindingBuilder.with(key3 -> new BigDecimal("100.00")).build());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", "xxx");
+        bindings.bind("b", 15);
+        bindings.bind(Binding.builder().with(key1 -> "hello world!").build());
+        bindings.bind(Binding.builder().with(key2 -> 25).build());
+        bindings.bind(Binding.builder().with(key3 -> new BigDecimal("100.00")).build());
 
         Object result = processor.evaluate("b > 10 && key2 > 20", bindings);
         Assert.assertTrue(result == Boolean.TRUE);
@@ -61,15 +63,15 @@ public class NashornScriptProcessorTest {
         ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
         if (processor == null) return;
 
-        Bindings bindings = Bindings.create()
-                .bind("a", "xxx")
-                .bind("b", 15);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", "xxx");
+        bindings.bind("b", 15);
 
-        RuleContext context = RuleContextBuilder
+        RuleContext context = RuleContext.builder()
                 .with(bindings)
                 .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
                 .build();
-        Condition condition = ConditionBuilder.build("b >= 15");
+        Condition condition = Condition.builder().build("b >= 15");
         Assert.assertTrue(condition.isTrue(context));
     }
 
@@ -78,20 +80,20 @@ public class NashornScriptProcessorTest {
         ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
         if (processor == null) return;
 
-        Bindings bindings = Bindings.create()
-                .bind("a", "xxx")
-                .bind("b", 15);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", "xxx");
+        bindings.bind("b", 15);
 
-        RuleContext context = RuleContextBuilder
+        RuleContext context = RuleContext.builder()
                 .with(bindings)
                 .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
                 .build();
 
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                         .name("TestRule")
-                        .given(ConditionBuilder.build("b >= 15"))
-                        .then(ActionBuilder.build("bindings.setValue('b', 20);"))
-                        .otherwise(ActionBuilder.build("print('oh no')"))
+                        .given(Condition.builder().build("b >= 15"))
+                        .then(Action.builder().build("bindings.setValue('b', 20);"))
+                        .otherwise(Action.builder().build("print('oh no')"))
                         .build();
 
         rule.run(context);

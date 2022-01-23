@@ -42,12 +42,12 @@ public class BindingMatchingStrategyTest {
 
     @Test
     public void testMatch1() {
-        Bindings bindings = Bindings.create()
-                .bind("key1", String.class)
-                .bind("key2", Integer.class)
-                .bind("key3", BigDecimal.class)
-                .bind("key4", new TypeReference<List<Long>>() {})
-                .bind("key5", new TypeReference<Map<?, ?>>() {});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key1", String.class);
+        bindings.bind("key2", Integer.class);
+        bindings.bind("key3", BigDecimal.class);
+        bindings.bind("key4", new TypeReference<List<Long>>() {});
+        bindings.bind("key5", new TypeReference<Map<?, ?>>() {});
 
         Binding<Integer> var2 = bindings.getBinding("key2");
         Binding<Map<?, ?>> var5 = bindings.getBinding("key5");
@@ -67,13 +67,13 @@ public class BindingMatchingStrategyTest {
 
     @Test
     public void testMatch2() {
-        Bindings bindings = Bindings.create()
-                .bind("key1", String.class)
-                .bind("key2", Integer.class)
-                .bind("key3", BigDecimal.class)
-                .bind("key4", new TypeReference<List<Long>>() {})
-                .bind("key5", new TypeReference<Map<?, ?>>() {})
-                .bind("key6", new TypeReference<Map<String, String>>() {});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key1", String.class);
+        bindings.bind("key2", Integer.class);
+        bindings.bind("key3", BigDecimal.class);
+        bindings.bind("key4", new TypeReference<List<Long>>() {});
+        bindings.bind("key5", new TypeReference<Map<?, ?>>() {});
+        bindings.bind("key6", new TypeReference<Map<String, String>>() {});
 
         Binding<String> var1 = bindings.getBinding("key1");
         Binding<Integer> var2 = bindings.getBinding("key2");
@@ -104,13 +104,13 @@ public class BindingMatchingStrategyTest {
 
     @Test
     public void testMatch3() {
-        Bindings bindings = Bindings.create()
-                .bind("key1", String.class)
-                .bind("key2", Integer.class)
-                .bind("key3", BigDecimal.class)
-                .bind("key4", new TypeReference<List<Long>>() {})
-                .bind("key5", new TypeReference<Map<?, ?>>() {})
-                .bind("key6", new TypeReference<Map<String, String>>() {});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key1", String.class);
+        bindings.bind("key2", Integer.class);
+        bindings.bind("key3", BigDecimal.class);
+        bindings.bind("key4", new TypeReference<List<Long>>() {});
+        bindings.bind("key5", new TypeReference<Map<?, ?>>() {});
+        bindings.bind("key6", new TypeReference<Map<String, String>>() {});
 
         Binding<String> var1 = bindings.getBinding("key1");
         Binding<Integer> var2 = bindings.getBinding("key2");
@@ -141,13 +141,13 @@ public class BindingMatchingStrategyTest {
 
     @Test
     public void testMatch5() {
-        Bindings bindings = Bindings.create()
-                .bind("key1", String.class)
-                .bind("key2", Integer.class)
-                .bind("key3", BigDecimal.class)
-                .bind("key4", new TypeReference<List<Long>>() {})
-                .bind("key5", new TypeReference<Map<?, ?>>() {})
-                .bind("key6", new TypeReference<Map<String, String>>() {});
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("key1", String.class);
+        bindings.bind("key2", Integer.class);
+        bindings.bind("key3", BigDecimal.class);
+        bindings.bind("key4", new TypeReference<List<Long>>() {});
+        bindings.bind("key5", new TypeReference<Map<?, ?>>() {});
+        bindings.bind("key6", new TypeReference<Map<String, String>>() {});
 
         Binding<String> var1 = bindings.getBinding("key1");
         Binding<Integer> var2 = bindings.getBinding("key2");

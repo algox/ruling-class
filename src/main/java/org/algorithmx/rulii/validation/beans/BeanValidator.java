@@ -143,7 +143,7 @@ public class BeanValidator extends AbstractObjectVisitor {
     }
 
     protected Bindings createRootBeanScope(Object bean, RuleViolations violations) {
-        Bindings result = Bindings.create();
+        Bindings result = Bindings.builder().standard();
 
         result.bind("root", bean);
         result.bind(VIOLATIONS_BINDING_NAME, violations);
@@ -158,7 +158,7 @@ public class BeanValidator extends AbstractObjectVisitor {
     }
 
     protected Bindings createBeanScope(Object bean) {
-        Bindings result = Bindings.create();
+        Bindings result = Bindings.builder().standard();
 
         if (bean == null) return result;
 
@@ -173,7 +173,7 @@ public class BeanValidator extends AbstractObjectVisitor {
     }
 
     protected Bindings createCandidateScope(String bindingName, Object bean, RuleViolations violations) {
-        Bindings result = Bindings.create();
+        Bindings result = Bindings.builder().standard();
         result.bind(BINDING_NAME, bindingName);
         result.bind(bindingName, bean);
         result.bind(VIOLATIONS_BINDING_NAME, violations);

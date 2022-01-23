@@ -1,21 +1,16 @@
-package org.algorithmx.rulii.core.ruleflow;
+package org.algorithmx.rulii.core.stream;
 
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
-import org.algorithmx.rulii.core.ruleset.RuleSetDefinition;
-import org.algorithmx.rulii.core.ruleset.RuleSetResult;
-import org.algorithmx.rulii.event.EventType;
-import org.algorithmx.rulii.event.ExecutionEvent;
-import org.algorithmx.rulii.event.RuleSetExecution;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
 import java.util.Iterator;
 
-public class SimpleRuleFlow implements RuleFlow, DefinitionAware<RuleFlowDefinition> {
+public class SimpleRuleFlow implements RuleStream, DefinitionAware<RuleFlowDefinition> {
 
     private final RuleFlowDefinition definition;
     private final Runnable[] ruleFlowItems;
@@ -35,7 +30,7 @@ public class SimpleRuleFlow implements RuleFlow, DefinitionAware<RuleFlowDefinit
     }
 
     @Override
-    public Void run(RuleContext context) throws RuleFlowExecutionException {
+    public Void run(RuleContext context) throws RuleStreamExecutionException {
         return null;
     }
 

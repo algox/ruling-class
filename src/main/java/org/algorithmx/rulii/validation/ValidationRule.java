@@ -56,7 +56,7 @@ public abstract class ValidationRule implements RuleDefinitionAware {
     }
 
     protected RuleViolationBuilder createRuleViolationBuilder() {
-        return RuleViolationBuilder.with(this);
+        return RuleViolation.builder().with(this);
     }
 
     @Override

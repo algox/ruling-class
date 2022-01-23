@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.ruleflow;
+package org.algorithmx.rulii.core.stream;
 
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
@@ -29,9 +29,9 @@ import org.algorithmx.rulii.core.context.RuleContext;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleFlow extends Runnable<Void>, Identifiable, Iterable<Runnable> {
+public interface RuleStream extends Runnable<Void>, Identifiable, Iterable<Runnable> {
 
-    Void run(RuleContext context) throws RuleFlowExecutionException;
+    Void run(RuleContext context) throws RuleStreamExecutionException;
 
     /**
      * Ruleset name.

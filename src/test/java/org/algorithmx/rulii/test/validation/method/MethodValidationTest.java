@@ -18,13 +18,17 @@
 
 package org.algorithmx.rulii.test.validation.method;
 
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
+import org.algorithmx.rulii.validation.RuleViolation;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.beans.MethodValidator;
@@ -42,7 +46,7 @@ public class MethodValidationTest {
     //@Test
     public void test1() throws NoSuchMethodException {
         Method method = TestService.class.getMethod("addCustomer", String.class, String.class, Integer.class);
-        RuleContext context = RuleContextBuilder.empty();
+        RuleContext context = RuleContext.builder().build();
         context.getRuleRegistry().register(createLastNameRuleSet());
 
         MethodValidator validator = new MethodValidator();
@@ -54,11 +58,11 @@ public class MethodValidationTest {
 
     private RuleSet createLastNameRuleSet() {
         RuleSet result = RuleSetBuilder.with("lastNameRules")
-                .rule(RuleBuilder
+                .rule(Rule.builder()
                         .name("rule1")
-                        .given(ConditionBuilder.build((String lastName) -> lastName.startsWith("Jor")))
-                        .otherwise(ActionBuilder.build((String lastName, RuleViolations violations) -> {
-                            RuleViolationBuilder builder = RuleViolationBuilder
+                        .given(Condition.builder().build((String lastName) -> lastName.startsWith("Jor")))
+                        .otherwise(Action.builder().build((String lastName, RuleViolations violations) -> {
+                            RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")
                                     .errorCode("error.101")
                                     .param("lastName", lastName);

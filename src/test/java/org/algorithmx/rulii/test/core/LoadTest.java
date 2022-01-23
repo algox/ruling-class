@@ -19,7 +19,9 @@
 package org.algorithmx.rulii.test.core;
 
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.rule.Rule;
@@ -46,7 +48,7 @@ public class LoadTest {
 
     @Test
     public void loadTest1() {
-        RuleDefinition ruleDef = RuleBuilder.with(TestRule1.class).build().getDefinition();
+        RuleDefinition ruleDef = Rule.builder().with(TestRule1.class).build().getDefinition();
 
         Assert.assertTrue("TestRule".equals(ruleDef.getName()));
         Assert.assertTrue("Test Description 1".equals(ruleDef.getDescription()));
@@ -54,7 +56,7 @@ public class LoadTest {
 
     @Test
     public void loadTest2() throws NoSuchMethodException {
-        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getDefinition();
+        RuleDefinition def = Rule.builder().with(TestRule1.class).build().getDefinition();
 
         Method m = TestRule1.class.getDeclaredMethod("when", int.class, Date.class, List.class);
 
@@ -65,7 +67,7 @@ public class LoadTest {
 
     @Test
     public void loadTest3() {
-        RuleDefinition def = RuleBuilder.with(TestRule1.class).build().getDefinition();
+        RuleDefinition def = Rule.builder().with(TestRule1.class).build().getDefinition();
 
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().length == 3);
 
@@ -86,17 +88,17 @@ public class LoadTest {
 
     @Test
     public void loadTest4() {
-        RuleBuilder.with(TestRule2.class).build();
+        Rule.builder().with(TestRule2.class).build();
     }
 
     @Test(expected = UnrulyException.class)
     public void loadTest5() {
-        RuleBuilder.with(TestRule3.class).build();
+        Rule.builder().with(TestRule3.class).build();
     }
 
     @Test()
     public void loadTest6() {
-        MethodDefinition[] def = RuleBuilder.with(TestRule4.class).build().getDefinition().getThenActionDefinitions();
+        MethodDefinition[] def = Rule.builder().with(TestRule4.class).build().getDefinition().getThenActionDefinitions();
 
         Assert.assertTrue(def.length == 1);
         Assert.assertTrue(def[0].getDescription().equals("calculate"));
@@ -115,11 +117,11 @@ public class LoadTest {
 
     @Test
     public void loadTest7() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("TestRule2")
-                .given(ConditionBuilder.with((Integer i, String text) -> i > 100 && text != null).build())
+                .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
                 .description("Some rule for testing")
-                .then(ActionBuilder.emptyAction())
+                .then(Action.builder().emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 
@@ -137,27 +139,27 @@ public class LoadTest {
 
     @Test
     public void loadTest8() {
-        Rule rule1 = RuleBuilder
+        Rule rule1 = Rule.builder()
                 .name("rule1")
-                .given(ConditionBuilder.with((Integer a, Date date, String x) -> a != null).build())
+                .given(Condition.builder().with((Integer a, Date date, String x) -> a != null).build())
                 .build();
 
-        Rule rule2 = RuleBuilder
+        Rule rule2 = Rule.builder()
                 .name("rule2")
-                .given(ConditionBuilder.with((Integer a, Date date, String x, String y) -> a != null).build())
-                .then(ActionBuilder.with((Integer y, String z) -> {}).build())
-                .then(ActionBuilder.with((Integer y, String z, Date date) -> {}).build())
+                .given(Condition.builder().with((Integer a, Date date, String x, String y) -> a != null).build())
+                .then(Action.builder().with((Integer y, String z) -> {}).build())
+                .then(Action.builder().with((Integer y, String z, Date date) -> {}).build())
                 .build();
     }
 
     @Test
     public void loadTest9() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("TestRule2")
-                .given(ConditionBuilder.with((Integer i, String text) -> i > 100 && text != null).build())
-                .preCondition(ConditionBuilder.with((Integer x) -> x > 10).build())
+                .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
+                .preCondition(Condition.builder().with((Integer x) -> x > 10).build())
                 .description("Some rule for testing")
-                .then(ActionBuilder.emptyAction())
+                .then(Action.builder().emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 
@@ -168,7 +170,7 @@ public class LoadTest {
 
     @Test
     public void loadTest10() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .with(TestRule5.class)
                 .build();
         RuleDefinition def = rule.getDefinition();
@@ -180,7 +182,7 @@ public class LoadTest {
 
     @Test
     public void loadTest11() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .with(TestRule4.class)
                 .build();
         RuleDefinition def = rule.getDefinition();
@@ -190,10 +192,10 @@ public class LoadTest {
 
     @Test
     public void loadTest12() {
-        Rule rule = RuleBuilder
+        Rule rule = Rule.builder()
                 .name("TestRule2", "Some rule for testing")
-                .given(ConditionBuilder.with((Integer i, String text) -> i > 100 && text != null).build())
-                .then(ActionBuilder.emptyAction())
+                .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
+                .then(Action.builder().emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 

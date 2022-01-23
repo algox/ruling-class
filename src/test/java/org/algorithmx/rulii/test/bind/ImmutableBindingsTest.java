@@ -47,72 +47,72 @@ public class ImmutableBindingsTest {
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest1() {
-        Bindings.create().asImmutableBindings().bind(BindingBuilder.with("x").build());
+        Bindings.builder().standard().asImmutableBindings().bind(Binding.builder().with("x").build());
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest2() {
-        Bindings.create().asImmutableBindings().bind(a -> 123);
+        Bindings.builder().standard().asImmutableBindings().bind(a -> 123);
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest3() {
-        Bindings.create().asImmutableBindings().bind(a -> 123, b -> "xyz");
+        Bindings.builder().standard().asImmutableBindings().bind(a -> 123, b -> "xyz");
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest4() {
-        Bindings.create().asImmutableBindings().bind("a", 123);
+        Bindings.builder().standard().asImmutableBindings().bind("a", 123);
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest5() {
-        Bindings.create().asImmutableBindings().bind("a", Integer.class);
+        Bindings.builder().standard().asImmutableBindings().bind("a", Integer.class);
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest6() {
-        Bindings.create().asImmutableBindings().bind("a", new TypeReference<List<Integer>>() {});
+        Bindings.builder().standard().asImmutableBindings().bind("a", new TypeReference<List<Integer>>() {});
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest7() {
-        Bindings.create().asImmutableBindings().bind("a", int.class, 200);
+        Bindings.builder().standard().asImmutableBindings().bind("a", int.class, 200);
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest8() {
-        Bindings.create().asImmutableBindings().bind("a", new TypeReference<List<Integer>>() {}, new ArrayList<>());
+        Bindings.builder().standard().asImmutableBindings().bind("a", new TypeReference<List<Integer>>() {}, new ArrayList<>());
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest10() {
-        Bindings.create().asImmutableBindings().bindUsing(new PropertyBindingLoader<>(), new Object());
+        Bindings.builder().standard().asImmutableBindings().bindUsing(new PropertyBindingLoader<>(), new Object());
     }
 
     @Test
     public void immutabilityTest11() {
-        Bindings bindings = Bindings.create();
-        Binding binding = BindingBuilder.with("key1").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding = Binding.builder().with("key1").value("Hello World!").build();
         bindings.bind(binding);
 
-        Binding match = bindings.asImmutableBindings().getBinding("key1");
+        Binding match = Bindings.builder().immutable(bindings).getBinding("key1");
         Assert.assertTrue(match.getValue().equals(binding.getValue()));
     }
 
     @Test
     public void immutabilityTest12() {
-        Bindings bindings = Bindings.create();
-        Binding binding = BindingBuilder.with(key1 -> "hello world!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding = Binding.builder().with(key1 -> "hello world!").build();
         bindings.bind(binding);
 
-        Binding match = bindings.asImmutableBindings().getBinding("key1");
+        Binding match = Bindings.builder().immutable(bindings).getBinding("key1");
         Assert.assertTrue(match.getName().equals(binding.getName()));
     }
 
     @Test
     public void immutabilityTest13() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", 100);
 
         Binding match = bindings.asImmutableBindings().getBinding("key1");
@@ -123,7 +123,7 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest14() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", int.class);
 
         Binding match = bindings.asImmutableBindings().getBinding("key1");
@@ -134,7 +134,7 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest15() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", new TypeReference<List<Integer>>() {
         });
 
@@ -147,7 +147,7 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest16() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", int.class, 250);
 
         Binding match = bindings.asImmutableBindings().getBinding("x");
@@ -159,7 +159,7 @@ public class ImmutableBindingsTest {
     @Test
     public void immutabilityTest17() {
         List<Integer> values = new ArrayList<>();
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", new TypeReference<List<Integer>>() {
         }, values);
 
@@ -172,19 +172,19 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest18() {
-        Bindings bindings = Bindings.create();
-        bindings.bind(BindingBuilder.with(key1 -> "hello world!").build());
-        bindings.bind(BindingBuilder.with(key2 -> 25).build());
-        bindings.bind(BindingBuilder.with(key3 -> new BigDecimal("100.00")).build());
-        Assert.assertTrue(bindings.asImmutableBindings().size() == 3);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().with(key1 -> "hello world!").build());
+        bindings.bind(Binding.builder().with(key2 -> 25).build());
+        bindings.bind(Binding.builder().with(key3 -> new BigDecimal("100.00")).build());
+        Assert.assertTrue(Bindings.builder().immutable(bindings).size() == 3);
     }
 
     @Test
     public void immutabilityTest19() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
 
         Binding<String> match = bindings.asImmutableBindings().getBinding("X");
@@ -195,12 +195,12 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest20() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
 
@@ -215,12 +215,12 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest21() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
 
@@ -242,18 +242,18 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest22() {
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value("101").build();
+        Binding binding2 = Binding.builder().with("X").value("101").build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").type(new TypeReference<Map<List<Integer>, String>>() {
+        Binding binding3 = Binding.builder().with("y").type(new TypeReference<Map<List<Integer>, String>>() {
         }).build();
         bindings.bind(binding3);
-        Binding binding4 = BindingBuilder.with("z").type(new TypeReference<Map<String, String>>() {
+        Binding binding4 = Binding.builder().with("z").type(new TypeReference<Map<String, String>>() {
         }).build();
         bindings.bind(binding4);
-        Binding binding5 = BindingBuilder.with("a").type(new TypeReference<ArrayList<Integer>>() {
+        Binding binding5 = Binding.builder().with("a").type(new TypeReference<ArrayList<Integer>>() {
         }).value(new ArrayList<>()).build();
         bindings.bind(binding5);
 
@@ -281,23 +281,23 @@ public class ImmutableBindingsTest {
         values.add(2);
         values.add(3);
 
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", String.class, "Hello World!");
         bindings.bind("y", List.class, values);
 
-        Assert.assertTrue(bindings.asImmutableBindings().getValue("x").equals("Hello World!"));
+        Assert.assertTrue(Bindings.builder().immutable(bindings).getValue("x").equals("Hello World!"));
         Assert.assertTrue(bindings.asImmutableBindings().getValue("y").equals(values));
     }
 
     @Test(expected = NoSuchBindingException.class)
     public void immutabilityTest24() {
-        Bindings bindings = Bindings.create().asImmutableBindings();
+        Bindings bindings = Bindings.builder().standard().asImmutableBindings();
         bindings.getValue("x");
     }
 
     @Test
     public void immutabilityTest25() {
-        Bindings bindings = Bindings.create();
+        Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", String.class, "Hello World!");
         Assert.assertTrue(bindings.asImmutableBindings().getValue("x").equals("Hello World!"));
         bindings.setValue("x", "new value");
@@ -314,14 +314,14 @@ public class ImmutableBindingsTest {
         values.add(2);
         values.add(3);
 
-        Bindings bindings = Bindings.create();
-        Binding binding1 = BindingBuilder.with("x").value("Hello World!").build();
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = Binding.builder().with("x").value("Hello World!").build();
         bindings.bind(binding1);
-        Binding binding2 = BindingBuilder.with("X").value(101).build();
+        Binding binding2 = Binding.builder().with("X").value(101).build();
         bindings.bind(binding2);
-        Binding binding3 = BindingBuilder.with("y").value(values).build();
+        Binding binding3 = Binding.builder().with("y").value(values).build();
         bindings.bind(binding3);
-        Binding binding4 = BindingBuilder.with("z").build();
+        Binding binding4 = Binding.builder().with("z").build();
         bindings.bind(binding4);
 
         Map<String, ?> bindingsMap = bindings.asImmutableBindings().asMap();
@@ -334,11 +334,11 @@ public class ImmutableBindingsTest {
 
     @Test
     public void immutabilityTest27() {
-        Bindings bindings = Bindings.create()
-                .bind("x", int.class, 250)
-                .bind("y", Integer.class, 100);
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("x", int.class, 250);
+        bindings.bind("y", Integer.class, 100);
 
-        Map<String, Binding<Integer>> matches = bindings.asImmutableBindings().getBindings(Integer.class);
+        Map<String, Binding<Integer>> matches = Bindings.builder().immutable(bindings).getBindings(Integer.class);
         Assert.assertTrue(matches.size() == 2);
     }
 }

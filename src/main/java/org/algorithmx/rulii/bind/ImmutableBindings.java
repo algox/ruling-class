@@ -133,47 +133,47 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public <S extends Bindings, T> S bind(Binding<T> binding) throws BindingAlreadyExistsException {
+    public final <T> void bind(Binding<T> binding) throws BindingAlreadyExistsException {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings> S bind(BindingDeclaration... declarations) {
+    public final void bind(BindingDeclaration... declarations) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings> S bind(BindingDeclaration declaration) {
+    public final void bind(BindingDeclaration declaration) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bind(String name, T initialValue) {
+    public final <T> void bind(String name, T initialValue) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bind(String name, Class<T> type) {
+    public final <T> void bind(String name, Class<T> type) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bind(String name, TypeReference<T> type) {
+    public final <T> void bind(String name, TypeReference<T> type) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bind(String name, Class<T> type, T initialValue) {
+    public final <T> void bind(String name, Class<T> type, T initialValue) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bind(String name, TypeReference<T> type, T initialValue) {
+    public final <T> void bind(String name, TypeReference<T> type, T initialValue) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public <S extends Bindings, T> S bindUsing(BindingLoader<T> loader, T value) {
+    public final <T> void bindUsing(BindingLoader<T> loader, T value) {
         throw new UnsupportedOperationException();
     }
 

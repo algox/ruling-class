@@ -33,14 +33,14 @@ public interface AnnotatedRunnableBuilder<T extends Annotation> {
 
     default Rule buildRule(BindingValidationRule target, int order) {
         Assert.notNull(target, "target cannot be null.");
-        return RuleBuilder
+        return Rule.builder()
                 .with(target)
                 .order(order)
                 .build();
     }
 
     default Action buildAction(Object action, int order) {
-        ActionBuilder builder = ActionBuilder.withAction(action);
+        ActionBuilder builder = Action.builder().withAction(action);
         builder.getDefinition().setOrder(order);
         return builder.build();
     }

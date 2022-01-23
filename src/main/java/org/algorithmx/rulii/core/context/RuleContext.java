@@ -97,6 +97,10 @@ public class RuleContext {
         this.clock = clock;
     }
 
+    public static RuleContextBuilderBuilder builder() {
+        return RuleContextBuilderBuilder.getInstance();
+    }
+
     public ParameterMatch[] match(MethodDefinition definition) {
         return getParameterResolver().match(definition, getBindings(), getMatchingStrategy(), getObjectFactory());
     }

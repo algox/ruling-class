@@ -18,12 +18,7 @@
 
 package org.algorithmx.rulii.core.context;
 
-import org.algorithmx.rulii.bind.BindingBuilder;
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.DefaultBindings;
-import org.algorithmx.rulii.bind.ReservedBindings;
-import org.algorithmx.rulii.bind.ScopedBindings;
+import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
@@ -70,7 +65,7 @@ public class RuleContextBuilder {
     private Locale locale;
     private List<ExecutionListener> listeners = new ArrayList<>();
 
-    private RuleContextBuilder(RuliiConfiguration configuration) {
+    RuleContextBuilder(RuliiConfiguration configuration) {
         super();
         init(configuration);
     }
@@ -91,36 +86,6 @@ public class RuleContextBuilder {
         this.scriptProcessor = configuration.getScriptLanguage() != null
                 ? ScriptLanguageManager.getScriptProcessor(configuration.getScriptLanguage())
                 : new NoOpScriptProcessor();
-    }
-
-    /**
-     * Sets the Bindings to use.
-     *
-     * @param bindings Bindings to use.
-     * @return this for fluency.
-     */
-    public static RuleContextBuilder with(Bindings bindings) {
-        Assert.notNull(bindings, "bindings cannot be null.");
-        RuleContextBuilder result = new RuleContextBuilder(RuliiSystem.getInstance().getConfiguration());
-        result.bindings(bindings);
-        return result;
-    }
-
-    public static RuleContextBuilder with(BindingDeclaration...params) {
-        Bindings bindings = params != null ? Bindings.create().bind(params) : Bindings.create();
-        return with(bindings);
-    }
-
-    public static RuleContext empty() {
-        return with(Bindings.create()).build();
-    }
-
-    public static RuleContext build(Bindings bindings) {
-        return with(bindings).build();
-    }
-
-    public static RuleContext build(BindingDeclaration...params) {
-        return with(params).build();
     }
 
     public RuleContextBuilder bindings(Bindings bindings) {
@@ -231,13 +196,13 @@ public class RuleContextBuilder {
      * @return new Rule Context.
      */
     public RuleContext build() {
-        ScopedBindings scopedBindings = ScopedBindings.create();
+        ScopedBindings scopedBindings = Bindings.builder().scoped();
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, extractorRegistry,
                 ruleRegistry, scriptProcessor, clock);
         // Make the Context avail in the bindings.
-        ((DefaultBindings) (scopedBindings.getRootScope())).promiscuousBind(BindingBuilder
+        ((DefaultBindings) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())
                 .type(RuleContext.class)
                 .value(result)

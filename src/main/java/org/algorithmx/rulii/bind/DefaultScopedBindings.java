@@ -41,7 +41,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     private final Stack<NamedScope> scopes = new Stack<>();
 
     DefaultScopedBindings(String name) {
-        this(name, Bindings.create());
+        this(name, Bindings.builder().standard());
     }
 
     DefaultScopedBindings(String name, Bindings bindings) {
@@ -284,7 +284,7 @@ public class DefaultScopedBindings implements ScopedBindings {
      * @return newly created Bindings.
      */
     protected Bindings createScope() {
-        return Bindings.create();
+        return Bindings.builder().standard();
     }
 
     private NamedScope[] getScopes() {

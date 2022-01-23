@@ -23,7 +23,6 @@ import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.Definition;
@@ -179,7 +178,7 @@ public class RuleSetBuilder {
     public RuleSetBuilder bind(Binding binding) {
         Assert.notNull("binding", "binding cannot be null.");
 
-        Action bindingAction = ActionBuilder.with((RuleContext ctx) -> {
+        Action bindingAction = Action.builder().with((RuleContext ctx) -> {
             ctx.getBindings().bind(binding);
         })
                 .param(0)
@@ -195,7 +194,7 @@ public class RuleSetBuilder {
     public RuleSetBuilder bind(BindingDeclaration...bindings) {
         Assert.notNull("binding", "bindings cannot be null.");
 
-        Action bindingAction = ActionBuilder.with((RuleContext ctx) -> {
+        Action bindingAction = Action.builder().with((RuleContext ctx) -> {
                     ctx.getBindings().bind(bindings);
                 })
                 .param(0)

@@ -33,7 +33,7 @@ public class FunctionBuilderTest {
 
     @Test
     public void testNoArg() {
-        Function<Boolean> function = FunctionBuilder
+        Function<Boolean> function = Function.builder()
                 .with(() -> true)
                 .name("function0")
                 .build();
@@ -44,7 +44,7 @@ public class FunctionBuilderTest {
 
     @Test
     public void test2Args() {
-        Function<BigDecimal> function = FunctionBuilder
+        Function<BigDecimal> function = Function.builder()
                 .with((String x, BigDecimal value) -> value)
                 .build();
 

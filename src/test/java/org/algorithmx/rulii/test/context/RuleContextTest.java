@@ -32,7 +32,7 @@ public class RuleContextTest {
 
     @Test(expected = InvalidBindingException.class)
     public void test1() {
-        RuleContext context = RuleContextBuilder.build(Bindings.create());
+        RuleContext context = RuleContext.builder().build(Bindings.builder().standard());
         context.getBindings().bind(ReservedBindings.RULE_CONTEXT.getName(), 25);
     }
 }
