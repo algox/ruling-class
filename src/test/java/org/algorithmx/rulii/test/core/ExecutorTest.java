@@ -53,7 +53,7 @@ public class ExecutorTest {
                 .given(Condition.builder().build((String x, Integer y, List<String> a) -> y > 10))
                 .build();
 
-        boolean result = rule.getCondition().isTrue("hello world", 20, values);
+        boolean result = ((Condition) rule.getCondition()).isTrue("hello world", 20, values);
         Assert.assertTrue(result);
     }
 
@@ -63,7 +63,7 @@ public class ExecutorTest {
                 .name("rule1")
                 .given(Condition.builder().build((String x, Integer y) -> y > 10))
                 .build();
-        boolean result = rule.getCondition().isTrue("hello world", 20);
+        boolean result = ((Condition) rule.getCondition()).isTrue("hello world", 20);
         Assert.assertTrue(result);
     }
 

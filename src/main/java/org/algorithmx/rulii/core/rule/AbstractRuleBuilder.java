@@ -20,7 +20,10 @@ package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
+import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.lib.spring.core.MethodParameter;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
@@ -36,8 +39,8 @@ public class AbstractRuleBuilder<T> {
     private String name;
     private String description;
     private int order = Ordered.LOWEST_PRECEDENCE;
-    private Condition preCondition = null;
-    private Condition condition;
+    private SimpleCondition preCondition = null;
+    private SimpleCondition condition;
     private Action otherwiseAction;
     private T target;
     private final List<Action> thenActions = new ArrayList<>();
@@ -82,12 +85,12 @@ public class AbstractRuleBuilder<T> {
         return this;
     }
 
-    public AbstractRuleBuilder<T> preCondition(Condition preCondition) {
+    public AbstractRuleBuilder<T> preCondition(SimpleCondition preCondition) {
         this.preCondition = preCondition;
         return this;
     }
 
-    public AbstractRuleBuilder<T> given(Condition condition) {
+    public AbstractRuleBuilder<T> given(SimpleCondition condition) {
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;
         return this;
@@ -129,11 +132,11 @@ public class AbstractRuleBuilder<T> {
         return order;
     }
 
-    protected Condition getPreCondition() {
+    protected SimpleCondition getPreCondition() {
         return preCondition;
     }
 
-    protected Condition getCondition() {
+    protected SimpleCondition getCondition() {
         return condition;
     }
 
@@ -162,8 +165,8 @@ public class AbstractRuleBuilder<T> {
         }
 
         return new RuleDefinition(getRuleClass(), getName(), getDescription(), getOrder(),
-                getPreCondition() != null ? getPreCondition().getDefinition() : null,
-                getCondition().getDefinition(),
+                getConditionDefinition(getPreCondition()),
+                getConditionDefinition(getCondition()),
                 thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),
                 getOtherwiseAction() != null ? getOtherwiseAction().getDefinition() : null);
     }
@@ -183,5 +186,11 @@ public class AbstractRuleBuilder<T> {
 
         return new RulingClass(ruleDefinition, getTarget(), getPreCondition(), getCondition(),
                 getThenActions(), getOtherwiseAction());
+    }
+
+    private MethodDefinition getConditionDefinition(SimpleCondition condition) {
+        if (condition == null) return null;
+        if (!(condition instanceof DefinitionAware)) return null;
+        return ((DefinitionAware<MethodDefinition>) condition).getDefinition();
     }
 }

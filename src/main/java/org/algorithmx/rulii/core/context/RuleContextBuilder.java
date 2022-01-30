@@ -50,7 +50,7 @@ import java.util.Locale;
  */
 public class RuleContextBuilder {
 
-    private Bindings bindings;
+    private Bindings bindings = Bindings.builder().standard();
     private BindingMatchingStrategy matchingStrategy;
     private ParameterResolver parameterResolver;
     private MessageResolver messageResolver;

@@ -127,7 +127,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param declarations binding declarations.
      */
     default void bind(BindingDeclaration...declarations)  {
-        Assert.notNull(declarations, "declarations cannot be null");
+        Assert.notNullArray(declarations, "declarations cannot be null");
         Arrays.stream(declarations).forEach(this::bind);
     }
 

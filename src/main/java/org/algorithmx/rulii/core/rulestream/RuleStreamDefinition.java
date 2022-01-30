@@ -16,32 +16,28 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.stream;
+package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
-public final class RuleFlowDefinition implements Definition {
+public final class RuleStreamDefinition implements Definition {
 
-    // Name of the RuleSet
+    // Name of the RuleStream
     private String name;
-    // Description of the RuleSet
+    // Description of the RuleStream
     private final String description;
     // PreCondition method details
     private final MethodDefinition preConditionDefinition;
-    // StopAction method details
-    private final MethodDefinition stopActionDefinition;
 
-    public RuleFlowDefinition(String name, String description,
-                              MethodDefinition preConditionDefinition,
-                              MethodDefinition stopActionDefinition) {
+    public RuleStreamDefinition(String name, String description,
+                                MethodDefinition preConditionDefinition) {
         super();
         setName(name);
         this.description = description;
         this.preConditionDefinition = preConditionDefinition;
-        this.stopActionDefinition = stopActionDefinition;
     }
 
     @Override
@@ -58,23 +54,18 @@ public final class RuleFlowDefinition implements Definition {
         return preConditionDefinition;
     }
 
-    public MethodDefinition getStopActionDefinition() {
-        return stopActionDefinition;
-    }
-
     void setName(String name) {
-        Assert.isTrue(RuleUtils.isValidName(name), "RuleFlow name must match ["
+        Assert.isTrue(RuleUtils.isValidName(name), "RuleStream name must match ["
                 + RuleUtils.NAME_REGEX + "] Given [" + name + "]");
         this.name = name;
     }
 
     @Override
     public String toString() {
-        return "RuleFlowDefinition{" +
+        return "RuleStreamDefinition{" +
                 "name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 ", preConditionDefinition=" + preConditionDefinition +
-                ", stopActionDefinition=" + stopActionDefinition +
                 '}';
     }
 }

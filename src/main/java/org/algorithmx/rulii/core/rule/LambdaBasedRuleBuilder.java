@@ -19,6 +19,9 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.condition.Condition;
+import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.model.MethodDefinition;
 
 public class LambdaBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
 
@@ -29,9 +32,12 @@ public class LambdaBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     }
 
     @Override
-    public LambdaBasedRuleBuilder<T> given(Condition condition) {
+    public LambdaBasedRuleBuilder<T> given(SimpleCondition condition) {
         super.given(condition);
-        ruleClass((Class<T>) condition.getDefinition().getMethod().getDeclaringClass());
+        if (condition instanceof DefinitionAware) {
+            Class<T> clazz = (Class<T>) ((DefinitionAware<MethodDefinition>) condition).getDefinition().getMethod().getDeclaringClass();
+            ruleClass(clazz);
+        }
         return this;
     }
 }

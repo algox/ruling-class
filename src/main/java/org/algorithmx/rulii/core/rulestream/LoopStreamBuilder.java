@@ -1,0 +1,52 @@
+package org.algorithmx.rulii.core.rulestream;
+
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
+import org.algorithmx.rulii.core.action.Action;
+import org.algorithmx.rulii.core.condition.Condition;
+import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+
+public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, LoopStreamBuilder<P>> {
+
+    private final Condition condition;
+
+    protected LoopStreamBuilder(P parent, Condition condition) {
+        super(parent);
+        Assert.notNull(condition, "condition cannot be null.");
+        this.condition = condition;
+    }
+
+    @Override
+    public LoopStreamBuilder<P> getBuilder() {
+        return this;
+    }
+
+    public Condition getCondition() {
+        return condition;
+    }
+
+    public RuleStreamBuilder endLoop() {
+        return getParent();
+    }
+
+    @Override
+    protected RuleStream build() {
+        RuleStream stream = super.build();
+
+        Action forEachAction = Action.builder()
+                .with((RuleContext ctx) -> {
+                    while (getCondition().run(ctx)) {
+                        Bindings scope = ctx.getBindings().addScope();
+                        stream.run(ctx);
+                        ctx.getBindings().removeScope(scope);
+                    }
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+
+        return build(getName(), getDescription(), null, null, forEachAction);
+    }
+}

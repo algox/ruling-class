@@ -16,12 +16,15 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.core.stream;
+package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.condition.SimpleCondition;
+
+import java.util.Arrays;
+import java.util.Iterator;
 
 /**
  * RuleFlow is a set of Rule related actions.
@@ -31,7 +34,11 @@ import org.algorithmx.rulii.core.context.RuleContext;
  */
 public interface RuleStream extends Runnable<Void>, Identifiable, Iterable<Runnable> {
 
-    Void run(RuleContext context) throws RuleStreamExecutionException;
+    static RuleStreamBuilderBuilder builder() {
+        return RuleStreamBuilderBuilder.getInstance();
+    }
+
+    Void run() throws RuleStreamExecutionException;
 
     /**
      * Ruleset name.
@@ -52,26 +59,27 @@ public interface RuleStream extends Runnable<Void>, Identifiable, Iterable<Runna
      *
      * @return pre-check before execution of the Rules.
      */
-    Condition getPreCondition();
+    SimpleCondition getPreCondition();
+
+    Runnable[] getItems();
 
     /**
-     * Returns the Condition that determines when execution should stop.
+     * Size of this RuleStream (i.e. number of runnables in this RuleStream)
      *
-     * @return stopping condition.
+     * @return number of Runn
+     * ables in this RuleStream.
      */
-    Condition getStopCondition();
-
-    /**
-     * Size of this RuleSet (ie. number of Rules in this RuleSet)
-     *
-     * @return number of Rules in this RuleSet.
-     */
-    int size();
-
-    Runnable[] getRuleFlowItems();
+    default int size() {
+        return getItems() == null ? 0 : getItems().length;
+    }
 
     default boolean isEmpty() {
-        return getRuleFlowItems() == null || getRuleFlowItems().length == 0;
+        return size() == 0;
+    }
+
+    @Override
+    default Iterator<Runnable> iterator() {
+        return Arrays.stream(getItems()).iterator();
     }
 
 }
