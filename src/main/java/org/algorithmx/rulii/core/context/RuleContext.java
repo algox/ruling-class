@@ -59,7 +59,6 @@ public class RuleContext {
     private final ConverterRegistry converterRegistry;
     private final ExtractorRegistry extractorRegistry;
     private final RuleRegistry ruleRegistry;
-    private final ScriptProcessor scriptProcessor;
     private final EventProcessor eventProcessor;
     private final Clock clock;
 
@@ -67,8 +66,7 @@ public class RuleContext {
                        ParameterResolver parameterResolver, MessageResolver messageResolver,
                        MessageFormatter messageFormatter, ObjectFactory objectFactory,
                        EventProcessor eventProcessor, ConverterRegistry converterRegistry,
-                       ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
-                       ScriptProcessor scriptProcessor, Clock clock) {
+                       ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry, Clock clock) {
         super();
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -80,7 +78,6 @@ public class RuleContext {
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
-        Assert.notNull(scriptProcessor, "scriptProcessor cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
         this.bindings = bindings;
         this.locale = locale;
@@ -93,7 +90,6 @@ public class RuleContext {
         this.converterRegistry = converterRegistry;
         this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
-        this.scriptProcessor = scriptProcessor;
         this.clock = clock;
     }
 
@@ -180,10 +176,6 @@ public class RuleContext {
 
     public Locale getLocale() {
         return locale;
-    }
-
-    public ScriptProcessor getScriptProcessor() {
-        return scriptProcessor;
     }
 
     public EventProcessor getEventProcessor() {

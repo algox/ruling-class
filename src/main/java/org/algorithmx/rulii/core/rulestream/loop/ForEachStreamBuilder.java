@@ -1,10 +1,14 @@
-package org.algorithmx.rulii.core.rulestream;
+package org.algorithmx.rulii.core.rulestream.loop;
 
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.function.Function;
+import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
+import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.RuleStreamExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
 
@@ -14,7 +18,7 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
     private Function iterableSupplier = null;
     private final String itemName;
 
-    protected ForEachStreamBuilder(P parent, String iterableName, String itemName) {
+    public ForEachStreamBuilder(P parent, String iterableName, String itemName) {
         super(parent);
         Assert.isTrue(StringUtils.hasText(iterableName), "Invalid collection name [" + iterableName + "]");
         Assert.isTrue(StringUtils.hasText(itemName), "Invalid item name [" + itemName + "]");
@@ -22,7 +26,7 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
         this.itemName = itemName;
     }
 
-    protected ForEachStreamBuilder(P parent, Function iterableSupplier, String itemName) {
+    public ForEachStreamBuilder(P parent, Function iterableSupplier, String itemName) {
         super(parent);
         Assert.notNull(iterableSupplier, "iterableSupplier cannot be null.");
         Assert.isTrue(StringUtils.hasText(itemName), "Invalid item name [" + itemName + "]");

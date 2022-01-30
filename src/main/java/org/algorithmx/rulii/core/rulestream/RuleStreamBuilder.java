@@ -9,6 +9,9 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.rulestream.iff.IffStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.loop.ForEachStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.loop.LoopStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.scope.ScopeStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
 

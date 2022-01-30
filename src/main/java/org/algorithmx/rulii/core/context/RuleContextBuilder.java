@@ -60,7 +60,6 @@ public class RuleContextBuilder {
     private ConverterRegistry converterRegistry;
     private ExtractorRegistry extractorRegistry;
     private RuleRegistry ruleRegistry;
-    private ScriptProcessor scriptProcessor;
     private Clock clock;
     private Locale locale;
     private List<ExecutionListener> listeners = new ArrayList<>();
@@ -68,6 +67,23 @@ public class RuleContextBuilder {
     RuleContextBuilder(RuliiConfiguration configuration) {
         super();
         init(configuration);
+    }
+
+    RuleContextBuilder(RuleContext context) {
+        super();
+        Assert.notNull(context, "context cannot be null.");
+        this.matchingStrategy = context.getMatchingStrategy();
+        this.parameterResolver = context.getParameterResolver();
+        this.messageResolver = context.getMessageResolver();
+        this.messageFormatter = context.getMessageFormatter();
+        this.objectFactory = context.getObjectFactory();
+        this.eventProcessor = context.getEventProcessor();
+        this.converterRegistry = context.getConverterRegistry();
+        this.extractorRegistry = context.getExtractorRegistry();
+        this.ruleRegistry = context.getRuleRegistry();
+        this.clock = context.getClock();
+        this.locale = context.getLocale();
+        this.bindings = context.getBindings();
     }
 
     protected void init(RuliiConfiguration configuration) {
@@ -83,9 +99,6 @@ public class RuleContextBuilder {
         this.ruleRegistry = configuration.getRuleRegistry();
         this.clock = configuration.getClock();
         this.locale = configuration.getLocale();
-        this.scriptProcessor = configuration.getScriptLanguage() != null
-                ? ScriptLanguageManager.getScriptProcessor(configuration.getScriptLanguage())
-                : new NoOpScriptProcessor();
     }
 
     public RuleContextBuilder bindings(Bindings bindings) {
@@ -166,18 +179,6 @@ public class RuleContextBuilder {
         return this;
     }
 
-    public RuleContextBuilder scriptProcessor(ScriptProcessor scriptProcessor) {
-        Assert.notNull(scriptProcessor, "scriptProcessor cannot be null.");
-        this.scriptProcessor = scriptProcessor;
-        return this;
-    }
-
-    public RuleContextBuilder scriptLanguage(String language) {
-        Assert.notNull(language, "language cannot be null.");
-        this.scriptProcessor = ScriptLanguageManager.getScriptProcessor(language);
-        return this;
-    }
-
     public RuleContextBuilder locale(Locale locale) {
         Assert.notNull(locale, "locale cannot be null.");
         this.locale = locale;
@@ -200,7 +201,7 @@ public class RuleContextBuilder {
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, extractorRegistry,
-                ruleRegistry, scriptProcessor, clock);
+                ruleRegistry, clock);
         // Make the Context avail in the bindings.
         ((DefaultBindings) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())

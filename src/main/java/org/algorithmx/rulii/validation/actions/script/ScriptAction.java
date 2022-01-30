@@ -24,23 +24,30 @@ import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
+import org.algorithmx.rulii.script.ScriptProcessor;
 
 public class ScriptAction {
 
     private final String script;
+    private final String language;
 
-    public ScriptAction(String script) {
+    public ScriptAction(String script, String language) {
         super();
         Assert.isTrue(StringUtils.hasText(script), "script cannot be empty.");
         this.script = script;
+        this.language = language;
     }
 
     @Action
     public void bind(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
-        context.getScriptProcessor().evaluate(getScript(), context.getBindings());
+        ScriptProcessor.builder().with(getLanguage()).evaluate(getScript(), context.getBindings());
     }
 
     public String getScript() {
         return script;
+    }
+
+    public String getLanguage() {
+        return language;
     }
 }

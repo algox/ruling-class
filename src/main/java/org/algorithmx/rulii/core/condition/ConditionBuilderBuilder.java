@@ -124,23 +124,6 @@ public final class ConditionBuilderBuilder {
         return result;
     }
 
-    public Condition build(String script) {
-        return with((RuleContext ruleContext) -> {
-            Object result = ruleContext.getScriptProcessor().evaluate(script, ruleContext.getBindings());
-
-            if (result == null) throw new UnrulyException("Script Condition excepts a boolean return type. " +
-                    "Actual [null]. Script [" + script + "]");
-            if (!(result instanceof Boolean)) throw new UnrulyException("Condition excepts a boolean return type. " +
-                    "Actual [" + result + "]. Script [" + script + "]");
-
-            return (Boolean) result;
-        })
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-                .build();
-    }
-
     /**
      * Creates a new action builder with no arguments.
      *

@@ -9,18 +9,9 @@ import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.rules.size.SizeValidationRule;
 
-import java.lang.annotation.Documented;
-import java.lang.annotation.Inherited;
-import java.lang.annotation.Repeatable;
-import java.lang.annotation.Retention;
-import java.lang.annotation.Target;
+import java.lang.annotation.*;
 
-import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
-import static java.lang.annotation.ElementType.CONSTRUCTOR;
-import static java.lang.annotation.ElementType.FIELD;
-import static java.lang.annotation.ElementType.METHOD;
-import static java.lang.annotation.ElementType.PARAMETER;
-import static java.lang.annotation.ElementType.TYPE_USE;
+import static java.lang.annotation.ElementType.*;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 @Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
@@ -34,6 +25,8 @@ public @interface ScriptAssert {
     String NOT_APPLICABLE = "N/A";
 
     String value();
+
+    String language();
 
     String errorCode() default SizeValidationRule.ERROR_CODE;
 
@@ -52,7 +45,7 @@ public @interface ScriptAssert {
         @Override
         public Rule build(ScriptAssert scriptRule, BindingSupplier bindingSupplier) {
             ScriptAssertRule rule = new ScriptAssertRule(bindingSupplier, scriptRule.errorCode(), scriptRule.severity(),
-                    !NOT_APPLICABLE.equals(scriptRule.message()) ? scriptRule.message() : null, scriptRule.value());
+                    !NOT_APPLICABLE.equals(scriptRule.message()) ? scriptRule.message() : null, scriptRule.value(), scriptRule.language());
             return buildRule(rule, scriptRule.order());
         }
     }

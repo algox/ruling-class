@@ -34,16 +34,6 @@ public final class ActionBuilderBuilder {
         return instance;
     }
 
-    public Action build(String script) {
-        return with((RuleContext context) -> {
-            context.getScriptProcessor().evaluate(script, context.getBindings());
-        })
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-                .build();
-    }
-
     private static ActionBuilder with(Object target, MethodDefinition definition) {
         return new ActionBuilder(target, definition);
     }

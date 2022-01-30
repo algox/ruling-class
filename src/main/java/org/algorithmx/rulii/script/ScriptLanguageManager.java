@@ -18,7 +18,6 @@
 
 package org.algorithmx.rulii.script;
 
-import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import javax.script.ScriptEngineFactory;
@@ -29,7 +28,6 @@ import java.util.TreeMap;
 
 public final class ScriptLanguageManager {
 
-    public static final String DEFAULT      = "default";
     public static final String JAVASCRIPT   = "ECMAScript";
 
     private static final Map<String, ScriptEngineFactory> registeredScriptFactories = new TreeMap<>();
@@ -53,15 +51,9 @@ public final class ScriptLanguageManager {
         registeredScriptFactories.put(factory.getLanguageName(), factory);
     }
 
-    public static ScriptProcessor getScriptProcessor(String language) throws UnrulyException {
-        ScriptEngineFactory factory = registeredScriptFactories.get(language);
-
-        if (factory == null) {
-            throw new UnrulyException("Unable to find scripting support for language [" + language
-                    + "]. Make sure language is registered with ScriptLanguageManager.");
-        }
-
-        return ScriptProcessor.create(factory.getScriptEngine());
+    public static ScriptEngineFactory get(String language) {
+        Assert.notNull(language, "language cannot be null.");
+        return registeredScriptFactories.get(language);
     }
 
     public static Collection<String> getAvailableScriptingLanguages() {

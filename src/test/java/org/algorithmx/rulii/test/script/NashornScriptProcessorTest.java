@@ -44,7 +44,8 @@ public class NashornScriptProcessorTest {
 
     @Test
     public void test1() {
-        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        ScriptProcessor processor = ScriptProcessor.builder().with(ScriptLanguageManager.JAVASCRIPT);
+
         if (processor == null) return;
 
         Bindings bindings = Bindings.builder().standard();
@@ -60,7 +61,8 @@ public class NashornScriptProcessorTest {
 
     @Test
     public void test2() {
-        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        ScriptProcessor processor = ScriptProcessor.builder().with(ScriptLanguageManager.JAVASCRIPT);
+
         if (processor == null) return;
 
         Bindings bindings = Bindings.builder().standard();
@@ -69,15 +71,15 @@ public class NashornScriptProcessorTest {
 
         RuleContext context = RuleContext.builder()
                 .with(bindings)
-                .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
                 .build();
-        Condition condition = Condition.builder().build("b >= 15");
+        Condition condition = processor.condition("b >= 15");
         Assert.assertTrue(condition.isTrue(context));
     }
 
     @Test
     public void test3() {
-        ScriptProcessor processor = ScriptLanguageManager.getScriptProcessor(ScriptLanguageManager.JAVASCRIPT);
+        ScriptProcessor processor = ScriptProcessor.builder().with(ScriptLanguageManager.JAVASCRIPT);
+
         if (processor == null) return;
 
         Bindings bindings = Bindings.builder().standard();
@@ -86,14 +88,13 @@ public class NashornScriptProcessorTest {
 
         RuleContext context = RuleContext.builder()
                 .with(bindings)
-                .scriptLanguage(ScriptLanguageManager.JAVASCRIPT)
                 .build();
 
         Rule rule = Rule.builder()
                         .name("TestRule")
-                        .given(Condition.builder().build("b >= 15"))
-                        .then(Action.builder().build("bindings.setValue('b', 20);"))
-                        .otherwise(Action.builder().build("print('oh no')"))
+                        .given(processor.condition("b >= 15"))
+                        .then(processor.action("bindings.setValue('b', 20);"))
+                        .otherwise(processor.action("print('oh no')"))
                         .build();
 
         rule.run(context);

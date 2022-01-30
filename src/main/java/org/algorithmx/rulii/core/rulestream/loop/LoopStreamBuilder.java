@@ -1,17 +1,20 @@
-package org.algorithmx.rulii.core.rulestream;
+package org.algorithmx.rulii.core.rulestream.loop;
 
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
+import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, LoopStreamBuilder<P>> {
 
     private final Condition condition;
 
-    protected LoopStreamBuilder(P parent, Condition condition) {
+    public LoopStreamBuilder(P parent, Condition condition) {
         super(parent);
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;

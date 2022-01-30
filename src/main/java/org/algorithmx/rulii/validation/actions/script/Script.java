@@ -26,6 +26,8 @@ public @interface Script {
 
     String value();
 
+    String language();
+
     int order() default Ordered.LOWEST_PRECEDENCE;
 
     class ScriptActionBuilder implements AnnotatedRunnableBuilder<Script> {
@@ -36,7 +38,7 @@ public @interface Script {
 
         @Override
         public Action build(Script script, BindingSupplier bindingSupplier) {
-            return buildAction(new ScriptAction(script.value()), script.order());
+            return buildAction(new ScriptAction(script.value(), script.language()), script.order());
         }
     }
 

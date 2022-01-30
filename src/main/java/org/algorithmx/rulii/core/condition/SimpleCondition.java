@@ -22,7 +22,8 @@ import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.model.MethodDefinition;
 
 public interface SimpleCondition extends Runnable<Boolean> {
 
@@ -66,5 +67,13 @@ public interface SimpleCondition extends Runnable<Boolean> {
 
     default CompositeCondition xor(SimpleCondition condition) {
         return new DefaultCompositeCondition(this, condition, (a, b) -> a ^ b);
+    }
+
+    default MethodDefinition getDefinition() {
+        if (this instanceof DefinitionAware) {
+            return ((DefinitionAware<MethodDefinition>) this).getDefinition();
+        }
+
+        return null;
     }
 }

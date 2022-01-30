@@ -19,11 +19,8 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.SimpleCondition;
-import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
-import org.algorithmx.rulii.lib.spring.core.MethodParameter;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
@@ -190,7 +187,6 @@ public class AbstractRuleBuilder<T> {
 
     private MethodDefinition getConditionDefinition(SimpleCondition condition) {
         if (condition == null) return null;
-        if (!(condition instanceof DefinitionAware)) return null;
-        return ((DefinitionAware<MethodDefinition>) condition).getDefinition();
+        return condition.getDefinition();
     }
 }

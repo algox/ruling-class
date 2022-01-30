@@ -136,13 +136,8 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
     }
 
     public RuleStream build() {
-        MethodDefinition preConditionDefinition = null;
-
-        if (preCondition != null && preCondition instanceof DefinitionAware) {
-            preConditionDefinition = ((DefinitionAware<MethodDefinition>) preCondition).getDefinition();
-        }
-
-        RuleStreamDefinition definition = new RuleStreamDefinition(name, description, preConditionDefinition);
+        RuleStreamDefinition definition = new RuleStreamDefinition(name, description,
+                preCondition != null ? preCondition.getDefinition() : null);
         RuleContext context = contextBuilder.build();
         return new DefaultRuleStream(definition, preCondition, getItems());
     }

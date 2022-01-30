@@ -22,6 +22,10 @@ public class RuleContextBuilderBuilder {
         return new RuleContextBuilder(configuration);
     }
 
+    public RuleContextBuilder with(RuleContext context) {
+        return new RuleContextBuilder(context);
+    }
+
     /**
      * Sets the Bindings to use.
      *

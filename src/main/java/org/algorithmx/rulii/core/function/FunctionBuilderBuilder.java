@@ -1,9 +1,7 @@
 package org.algorithmx.rulii.core.function;
 
-import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
@@ -111,30 +109,6 @@ public final class FunctionBuilderBuilder {
         if (name != null) result.name(name);
 
         return result;
-    }
-
-    public <T> Function<T> build(String script) {
-        FunctionBuilder<T> builder = with((RuleContext context) -> {
-
-            Object value = context.getScriptProcessor().evaluate(script, context.getBindings());
-
-            T result;
-
-            try {
-                result = (T) value;
-            } catch (ClassCastException e) {
-                throw new UnrulyException("Function returned an invalid type. " +
-                        "Actual [" + value + "]. Script [" + script + "]");
-            }
-
-            return result;
-        });
-
-        return builder
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-                .build();
     }
 
     /**

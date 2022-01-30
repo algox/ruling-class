@@ -52,18 +52,6 @@ public class DefaultScriptProcessor implements ScriptProcessor {
     }
 
     @Override
-    public boolean evaluateCondition(String script, Bindings bindings) throws EvaluationException {
-        Object result = evaluate(script, bindings);
-
-        if (!(result instanceof Boolean)) {
-            throw new EvaluationException(script, "Invalid Condition Script. ["
-                    + script + "] Condition must return a boolean. Result [" + result + "]");
-        }
-
-        return (Boolean) result;
-    }
-
-    @Override
     public Object evaluate(String script, ScriptContext context) throws EvaluationException {
         Assert.notNull(script, "script cannot be null.");
         Assert.notNull(context, "context cannot be null.");

@@ -34,9 +34,9 @@ public class LambdaBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     @Override
     public LambdaBasedRuleBuilder<T> given(SimpleCondition condition) {
         super.given(condition);
-        if (condition instanceof DefinitionAware) {
-            Class<T> clazz = (Class<T>) ((DefinitionAware<MethodDefinition>) condition).getDefinition().getMethod().getDeclaringClass();
-            ruleClass(clazz);
+        MethodDefinition definition = condition.getDefinition();
+        if (definition != null) {
+            ruleClass((Class<T>) definition.getMethod().getDeclaringClass());
         }
         return this;
     }
