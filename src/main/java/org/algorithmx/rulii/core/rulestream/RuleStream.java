@@ -19,12 +19,6 @@
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
-
-import java.util.Arrays;
-import java.util.Iterator;
 
 /**
  * RuleFlow is a set of Rule related actions.
@@ -32,55 +26,13 @@ import java.util.Iterator;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleStream extends Runnable<Void>, Identifiable, Iterable<Runnable> {
+public interface RuleStream<T> extends Identifiable, RunnableRuleStream<T> {
 
     static RuleStreamBuilderBuilder builder() {
         return RuleStreamBuilderBuilder.getInstance();
     }
 
-    Void run() throws RuleStreamExecutionException;
-
-    /**
-     * Ruleset name.
-     *
-     * @return name.
-     */
-    String getName();
-
-    /**
-     * RuleSet description.
-     *
-     * @return description.
-     */
-    String getDescription();
-
-    /**
-     * Returns the Condition (if one exists) to be met before the execution of the Rules.
-     *
-     * @return pre-check before execution of the Rules.
-     */
-    SimpleCondition getPreCondition();
-
-    Runnable[] getItems();
-
-    /**
-     * Size of this RuleStream (i.e. number of runnables in this RuleStream)
-     *
-     * @return number of Runn
-     * ables in this RuleStream.
-     */
-    default int size() {
-        return getItems() == null ? 0 : getItems().length;
-    }
-
-    default boolean isEmpty() {
-        return size() == 0;
-    }
-
-    @Override
-    default Iterator<Runnable> iterator() {
-        return Arrays.stream(getItems()).iterator();
-    }
+    T run() throws RuleStreamExecutionException;
 
 }
 

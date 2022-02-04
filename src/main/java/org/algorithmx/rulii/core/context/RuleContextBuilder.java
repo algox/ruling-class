@@ -38,9 +38,7 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 /**
  * Builder class to properly build a RuleContext with the bells and whistles.
@@ -48,9 +46,9 @@ import java.util.Locale;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class RuleContextBuilder {
+public class RuleContextBuilder implements RuleContextOptions {
 
-    private Bindings bindings = Bindings.builder().standard();
+    private Bindings bindings;
     private BindingMatchingStrategy matchingStrategy;
     private ParameterResolver parameterResolver;
     private MessageResolver messageResolver;
@@ -62,7 +60,11 @@ public class RuleContextBuilder {
     private RuleRegistry ruleRegistry;
     private Clock clock;
     private Locale locale;
-    private List<ExecutionListener> listeners = new ArrayList<>();
+    private List<ExecutionListener> listeners = new LinkedList<>();
+
+    RuleContextBuilder() {
+        super();
+    }
 
     RuleContextBuilder(RuliiConfiguration configuration) {
         super();
@@ -99,6 +101,27 @@ public class RuleContextBuilder {
         this.ruleRegistry = configuration.getRuleRegistry();
         this.clock = configuration.getClock();
         this.locale = configuration.getLocale();
+    }
+
+    public RuleContextBuilder merge(RuleContextOptions options) {
+        Assert.notNull(options, "options cannot be null.");
+        if (options.getMatchingStrategy() != null) this.matchingStrategy = options.getMatchingStrategy();
+        if (options.getParameterResolver() != null) this.parameterResolver = options.getParameterResolver();
+        if (options.getMessageResolver() != null) this.messageResolver = options.getMessageResolver();
+        if (options.getMessageFormatter() != null) this.messageFormatter = options.getMessageFormatter();
+        if (options.getObjectFactory() != null) this.objectFactory = options.getObjectFactory();
+        if (options.getEventProcessor() != null) this.eventProcessor = options.getEventProcessor();
+        if (options.getConverterRegistry() != null) this.converterRegistry = options.getConverterRegistry();
+        if (options.getExtractorRegistry() != null) this.extractorRegistry = options.getExtractorRegistry();
+        if (options.getRuleRegistry() != null) this.ruleRegistry = options.getRuleRegistry();
+        if (options.getClock() != null) this.clock = options.getClock();
+        if (options.getLocale() != null) this.locale = options.getLocale();
+        if (options.getExecutionListeners() != null && options.getExecutionListeners().length > 0) {
+            Arrays.stream(options.getExecutionListeners())
+                    .filter(listener -> listener != null)
+                    .forEach(listener -> traceUsing(listener));
+        }
+        return this;
     }
 
     public RuleContextBuilder bindings(Bindings bindings) {
@@ -191,6 +214,58 @@ public class RuleContextBuilder {
         return this;
     }
 
+    public Bindings getBindings() {
+        return bindings;
+    }
+
+    public BindingMatchingStrategy getMatchingStrategy() {
+        return matchingStrategy;
+    }
+
+    public ParameterResolver getParameterResolver() {
+        return parameterResolver;
+    }
+
+    public MessageResolver getMessageResolver() {
+        return messageResolver;
+    }
+
+    public MessageFormatter getMessageFormatter() {
+        return messageFormatter;
+    }
+
+    public ObjectFactory getObjectFactory() {
+        return objectFactory;
+    }
+
+    public EventProcessor getEventProcessor() {
+        return eventProcessor;
+    }
+
+    public ConverterRegistry getConverterRegistry() {
+        return converterRegistry;
+    }
+
+    public ExtractorRegistry getExtractorRegistry() {
+        return extractorRegistry;
+    }
+
+    public RuleRegistry getRuleRegistry() {
+        return ruleRegistry;
+    }
+
+    public Clock getClock() {
+        return clock;
+    }
+
+    public Locale getLocale() {
+        return locale;
+    }
+
+    public ExecutionListener[] getExecutionListeners() {
+        return listeners.toArray(new ExecutionListener[listeners.size()]);
+    }
+
     /**
      * Builds a Rule Context with desired parameters.
      *
@@ -208,7 +283,7 @@ public class RuleContextBuilder {
                 .type(RuleContext.class)
                 .value(result)
                 .build());
-        scopedBindings.addScope(ScopedBindings.GLOBAL_SCOPE, bindings);
+        scopedBindings.addScope(ScopedBindings.GLOBAL_SCOPE, bindings != null ? bindings : Bindings.builder().standard());
         listeners.stream().forEach(listener -> result.getEventProcessor().addEventListener(listener));
 
         return result;

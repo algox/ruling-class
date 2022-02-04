@@ -3,6 +3,7 @@ package org.algorithmx.rulii.core.rulestream.scope;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;

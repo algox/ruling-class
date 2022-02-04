@@ -24,14 +24,13 @@ import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.event.EventProcessor;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.ScriptProcessor;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
-import org.algorithmx.rulii.core.registry.RuleRegistry;
 
 import java.time.Clock;
 import java.util.Date;
@@ -47,7 +46,6 @@ import java.util.Locale;
 public class RuleContext {
 
     private final Date creationTime = new Date();
-    private RuleExecutionStatus executionStatus = RuleExecutionStatus.ACTIVE;
 
     private final ScopedBindings bindings;
     private final Locale locale;
@@ -188,14 +186,6 @@ public class RuleContext {
 
     public Date getCreationTime() {
         return creationTime;
-    }
-
-    public boolean isActive() {
-        return executionStatus.isActive();
-    }
-
-    public void stopExecution() {
-        this.executionStatus = RuleExecutionStatus.IN_ACTIVE;
     }
 
     @Override

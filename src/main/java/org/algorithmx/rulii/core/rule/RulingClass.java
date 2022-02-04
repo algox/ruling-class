@@ -20,8 +20,7 @@ package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.event.EventType;
 import org.algorithmx.rulii.event.ExecutionEvent;
@@ -40,8 +39,8 @@ import java.util.List;
 public class RulingClass<T> implements Rule<T> {
 
     private final RuleDefinition ruleDefinition;
-    private final SimpleCondition preCondition;
-    private final SimpleCondition condition;
+    private final BasicCondition preCondition;
+    private final BasicCondition condition;
     private final List<Action> actions;
     private final Action otherwiseAction;
     private final T target;
@@ -56,8 +55,8 @@ public class RulingClass<T> implements Rule<T> {
      * @param thenActions all the Then actions.
      * @param otherwiseAction the Otherwise action (optional);
      */
-    RulingClass(RuleDefinition ruleDefinition, T target, SimpleCondition preCondition, SimpleCondition condition,
-                       List<Action> thenActions, Action otherwiseAction) {
+    RulingClass(RuleDefinition ruleDefinition, T target, BasicCondition preCondition, BasicCondition condition,
+                List<Action> thenActions, Action otherwiseAction) {
         super();
         Assert.notNull(ruleDefinition, "ruleDefinition cannot be null");
         this.ruleDefinition = ruleDefinition;
@@ -73,9 +72,6 @@ public class RulingClass<T> implements Rule<T> {
     @Override
     public RuleResult run(RuleContext context) throws UnrulyException {
         Assert.notNull(context, "context cannot be null");
-
-        if (!context.isActive()) throw new UnrulyException("RuleContext is not Active. Perhaps it was stopped earlier ? "
-                + "Create a new RuleContext and try again.");
 
         // Rule Start Event
         context.getEventProcessor().fireListeners(createEvent(EventType.RULE_START, null));
@@ -96,8 +92,6 @@ public class RulingClass<T> implements Rule<T> {
                 // Execute associated Actions.
                 for (Action action : getActions()) {
                     processAction(context, action, EventType.RULE_ACTION_START, EventType.RULE_ACTION_END);
-                    // Looks like stopExecution was called on the RuleContext
-                    if (!context.isActive()) break;
                 }
             } else {
                 // Execute otherwise Action.
@@ -112,7 +106,7 @@ public class RulingClass<T> implements Rule<T> {
         return new RuleResult(getName(), result ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
     }
 
-    protected boolean processCondition(RuleContext context, SimpleCondition condition, EventType startEventType, EventType endEventType) {
+    protected boolean processCondition(RuleContext context, BasicCondition condition, EventType startEventType, EventType endEventType) {
 
         // Check Condition exists
         if (condition == null) return true;
@@ -157,12 +151,12 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public SimpleCondition getPreCondition() {
+    public BasicCondition getPreCondition() {
         return preCondition;
     }
 
     @Override
-    public SimpleCondition getCondition() {
+    public BasicCondition getCondition() {
         return condition;
     }
 

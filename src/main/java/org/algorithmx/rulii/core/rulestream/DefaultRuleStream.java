@@ -1,10 +1,12 @@
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.context.RuleContextBuilderBuilder;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -12,10 +14,10 @@ public class DefaultRuleStream implements RuleStream, DefinitionAware<RuleStream
 
     private final RuleStreamDefinition definition;
     private final Runnable[] ruleStreamItems;
-    private final SimpleCondition preCondition;
+    private final BasicCondition preCondition;
 
     public DefaultRuleStream(RuleStreamDefinition definition,
-                             SimpleCondition preCondition,
+                             BasicCondition preCondition,
                              Runnable...ruleStreamItems) {
         super();
         Assert.notNull(definition, "definition cannot be null");
@@ -64,12 +66,22 @@ public class DefaultRuleStream implements RuleStream, DefinitionAware<RuleStream
     }
 
     @Override
-    public SimpleCondition getPreCondition() {
+    public BasicCondition getPreCondition() {
         return preCondition;
     }
 
     @Override
     public Runnable[] getItems() {
         return ruleStreamItems;
+    }
+
+    protected RuleContext createRuleContext(RuleContext ctx) {
+        RuleContextBuilder builder = ctx == null
+                ? RuleContext.builder().with(RuliiSystem.getInstance().getConfiguration())
+                : RuleContext.builder().with(ctx);
+
+        //builder.merge(this.contextBuilder);
+
+        return builder.build();
     }
 }

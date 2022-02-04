@@ -18,17 +18,13 @@
 
 package org.algorithmx.rulii.core.rule;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
@@ -74,14 +70,14 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
      *
      * @return Rule Condition.
      */
-    SimpleCondition getPreCondition();
+    BasicCondition getPreCondition();
 
     /**
      * Rule Condition.
      *
      * @return Rule Condition.
      */
-    SimpleCondition getCondition();
+    BasicCondition getCondition();
 
     /**
      * Any associated Actions.

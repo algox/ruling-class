@@ -20,11 +20,11 @@ package org.algorithmx.rulii.core.condition;
 
 import java.util.function.BiPredicate;
 
-public interface CompositeCondition extends SimpleCondition {
+public interface CompositeCondition extends BasicCondition {
 
-    SimpleCondition getLeftOperand();
+    BasicCondition getLeftOperand();
 
-    SimpleCondition getRightOperand();
+    BasicCondition getRightOperand();
 
     BiPredicate<Boolean, Boolean> getPredicate();
 }

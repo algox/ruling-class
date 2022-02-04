@@ -25,7 +25,7 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
-public interface SimpleCondition extends Runnable<Boolean> {
+public interface BasicCondition extends Runnable<Boolean> {
 
     @Override
     default Boolean run(RuleContext context) throws ConditionExecutionException {
@@ -53,19 +53,19 @@ public interface SimpleCondition extends Runnable<Boolean> {
         return isTrue(RuleContext.builder().build(bindings));
     }
 
-    default SimpleCondition not() {
+    default BasicCondition not() {
         return new DefaultNotCondition(this);
     }
 
-    default CompositeCondition and(SimpleCondition condition) {
+    default CompositeCondition and(BasicCondition condition) {
         return new DefaultCompositeCondition(this, condition, (a, b) -> a && b);
     }
 
-    default CompositeCondition or(SimpleCondition condition) {
+    default CompositeCondition or(BasicCondition condition) {
         return new DefaultCompositeCondition(this, condition, (a, b) -> a || b);
     }
 
-    default CompositeCondition xor(SimpleCondition condition) {
+    default CompositeCondition xor(BasicCondition condition) {
         return new DefaultCompositeCondition(this, condition, (a, b) -> a ^ b);
     }
 

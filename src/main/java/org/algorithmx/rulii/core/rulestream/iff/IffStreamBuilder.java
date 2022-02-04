@@ -1,6 +1,7 @@
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.core.condition.Condition;
+import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;

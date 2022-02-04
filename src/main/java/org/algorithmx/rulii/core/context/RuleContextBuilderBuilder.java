@@ -18,6 +18,10 @@ public class RuleContextBuilderBuilder {
         return instance;
     }
 
+    public RuleContextBuilder empty() {
+        return new RuleContextBuilder();
+    }
+
     public RuleContextBuilder with(RuliiConfiguration configuration) {
         return new RuleContextBuilder(configuration);
     }

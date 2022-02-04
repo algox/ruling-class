@@ -31,7 +31,7 @@ import java.util.function.Predicate;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Condition extends SimpleCondition, Identifiable, Predicate<Object[]>, DefinitionAware<MethodDefinition> {
+public interface Condition extends BasicCondition, Identifiable, Predicate<Object[]>, DefinitionAware<MethodDefinition> {
 
     static Condition TRUE() {
         return builder().with(() -> true).build();

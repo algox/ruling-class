@@ -1,18 +1,13 @@
 package org.algorithmx.rulii.core.rulestream;
 
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.config.RuliiConfiguration;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.convert.ConverterRegistry;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
-import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
-import org.algorithmx.rulii.core.context.RuleContextBuilderBuilder;
-import org.algorithmx.rulii.core.model.DefinitionAware;
-import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.context.RuleContextOptions;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.event.EventProcessor;
 import org.algorithmx.rulii.event.ExecutionListener;
@@ -23,15 +18,28 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Locale;
 
-public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStreamBuilder> {
+public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStreamBuilder> implements RuleContextOptions {
 
     private final String name;
     private String description;
-    private SimpleCondition preCondition;
+    private BasicCondition preCondition;
 
-    private RuleContextBuilder contextBuilder;
+    private BindingMatchingStrategy matchingStrategy;
+    private ParameterResolver parameterResolver;
+    private MessageResolver messageResolver;
+    private MessageFormatter messageFormatter;
+    private ObjectFactory objectFactory;
+    private EventProcessor eventProcessor;
+    private ConverterRegistry converterRegistry;
+    private ExtractorRegistry extractorRegistry;
+    private RuleRegistry ruleRegistry;
+    private Clock clock;
+    private Locale locale;
+    private List<ExecutionListener> listeners = new LinkedList<>();
 
     RootRuleStreamBuilder(String name) {
         this(name, null);
@@ -47,7 +55,6 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
         Assert.notNull(configuration, "configuration cannot be null.");
         this.name = name;
         this.description = description;
-        this.contextBuilder = RuleContextBuilderBuilder.getInstance().with(configuration);
     }
 
     public RootRuleStreamBuilder getBuilder() {
@@ -59,7 +66,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
         return this;
     }
 
-    public RootRuleStreamBuilder pre(SimpleCondition condition) {
+    public RootRuleStreamBuilder pre(BasicCondition condition) {
         this.preCondition = condition;
         return this;
     }
@@ -71,74 +78,122 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
      * @return this for fluency.
      */
     public RootRuleStreamBuilder matchUsing(BindingMatchingStrategyType type) {
-        contextBuilder.matchUsing(type);
+        this.matchingStrategy = type.getStrategy();
         return this;
     }
 
     public RootRuleStreamBuilder paramResolver(ParameterResolver parameterResolver) {
-        contextBuilder.paramResolver(parameterResolver);
+        this.parameterResolver = parameterResolver;
         return this;
     }
 
     public RootRuleStreamBuilder messageResolver(MessageResolver messageResolver) {
-        contextBuilder.messageResolver(messageResolver);
+        this.messageResolver = messageResolver;
         return this;
     }
 
     public RootRuleStreamBuilder messageResolver(String...baseNames) {
-        contextBuilder.messageResolver(baseNames);
+        if (baseNames != null && baseNames.length > 0) this.messageResolver = MessageResolver.create(baseNames);
         return this;
     }
 
     public RootRuleStreamBuilder messageFormatter(MessageFormatter messageFormatter) {
-        contextBuilder.messageFormatter(messageFormatter);
+        this.messageFormatter = messageFormatter;
         return this;
     }
 
     public RootRuleStreamBuilder objectFactory(ObjectFactory objectFactory) {
-        contextBuilder.objectFactory(objectFactory);
+        this.objectFactory = objectFactory;
         return this;
     }
 
     public RootRuleStreamBuilder eventProcessor(EventProcessor eventProcessor) {
-        contextBuilder.eventProcessor(eventProcessor);
+        this.eventProcessor = eventProcessor;
         return this;
     }
 
     public RootRuleStreamBuilder traceUsing(ExecutionListener listener) {
-        contextBuilder.traceUsing(listener);
+        if (listener != null) this.listeners.add(listener);
         return this;
     }
 
     public RootRuleStreamBuilder converterRegistry(ConverterRegistry converterRegistry) {
-        contextBuilder.converterRegistry(converterRegistry);
+        this.converterRegistry = converterRegistry;
         return this;
     }
 
     public RootRuleStreamBuilder extractorRegistry(ExtractorRegistry extractorRegistry) {
-        contextBuilder.extractorRegistry(extractorRegistry);
+        this.extractorRegistry = extractorRegistry;
         return this;
     }
 
     public RootRuleStreamBuilder ruleRegistry(RuleRegistry ruleRegistry) {
-        contextBuilder.ruleRegistry(ruleRegistry);
+        this.ruleRegistry = ruleRegistry;
         return this;
     }
 
     public RootRuleStreamBuilder locale(Locale locale) {
-        contextBuilder.locale(locale);
+        this.locale = locale;
         return this;
     }
 
     public RootRuleStreamBuilder clock(Clock clock) {
-        contextBuilder.clock(clock);
+        this.clock = clock;
         return this;
     }
 
-    public RuleStream build() {
+    public <T> RuleStream<T> build() {
         RuleStreamDefinition definition = new RuleStreamDefinition(name, description,
                 preCondition != null ? preCondition.getDefinition() : null);
-        RuleContext context = contextBuilder.build();
         return new DefaultRuleStream(definition, preCondition, getItems());
     }
+
+    public BindingMatchingStrategy getMatchingStrategy() {
+        return matchingStrategy;
+    }
+
+    public ParameterResolver getParameterResolver() {
+        return parameterResolver;
+    }
+
+    public MessageResolver getMessageResolver() {
+        return messageResolver;
+    }
+
+    public MessageFormatter getMessageFormatter() {
+        return messageFormatter;
+    }
+
+    public ObjectFactory getObjectFactory() {
+        return objectFactory;
+    }
+
+    public EventProcessor getEventProcessor() {
+        return eventProcessor;
+    }
+
+    public ConverterRegistry getConverterRegistry() {
+        return converterRegistry;
+    }
+
+    public ExtractorRegistry getExtractorRegistry() {
+        return extractorRegistry;
+    }
+
+    public RuleRegistry getRuleRegistry() {
+        return ruleRegistry;
+    }
+
+    public Clock getClock() {
+        return clock;
+    }
+
+    public Locale getLocale() {
+        return locale;
+    }
+
+    public ExecutionListener[] getExecutionListeners() {
+        return listeners.toArray(new ExecutionListener[listeners.size()]);
+    }
+
 }

@@ -23,15 +23,15 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class DefaultNotCondition implements NotCondition {
 
-    private SimpleCondition condition;
+    private BasicCondition condition;
 
-    public DefaultNotCondition(SimpleCondition condition) {
+    public DefaultNotCondition(BasicCondition condition) {
         super();
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;
     }
 
-    public SimpleCondition getCondition() {
+    public BasicCondition getCondition() {
         return condition;
     }
 

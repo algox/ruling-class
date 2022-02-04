@@ -1,8 +1,7 @@
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.SimpleCondition;
+import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -34,11 +33,11 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return null;
     }
 
-    protected SimpleCondition getPreCondition() {
+    protected BasicCondition getPreCondition() {
         return null;
     }
 
-    protected RuleStream build(String name, String description, SimpleCondition preCondition, Runnable...items) {
+    protected RuleStream build(String name, String description, BasicCondition preCondition, Runnable...items) {
         MethodDefinition preConditionDefinition = null;
 
         if (preCondition != null && preCondition instanceof DefinitionAware) {
