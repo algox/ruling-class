@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Identifiable;
+import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
  * RuleFlow is a set of Rule related actions.
@@ -26,7 +27,7 @@ import org.algorithmx.rulii.core.Identifiable;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleStream<T> extends Identifiable, RunnableRuleStream<T> {
+public interface RuleStream<T> extends Identifiable, RunnableRuleStream<T>, DefinitionAware<RuleStreamDefinition> {
 
     static RuleStreamBuilderBuilder builder() {
         return RuleStreamBuilderBuilder.getInstance();

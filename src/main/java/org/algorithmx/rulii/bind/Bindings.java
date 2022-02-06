@@ -118,6 +118,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param declaration declaration details.
      */
     default void bind(BindingDeclaration declaration) {
+        Assert.notNull(declaration, "declaration cannot be null.");
         bind(Binding.builder().with(declaration).build());
     }
 
@@ -302,6 +303,28 @@ public interface Bindings extends Iterable<Binding<?>> {
         if (result == null) throw new NoSuchBindingException(name);
         result.setValue(value);
     }
+
+    /**
+     * Creates a new Binding using a BindingDeclaration. The type of the Binding will be the type of the value.
+     * In case the value is null then the type is Object.class. Note that generics are not available and hence the
+     * type that is declared will NOT have any generic type.
+     *
+     * @param declaration declaration details.
+     */
+    default void setValue(BindingDeclaration declaration) {
+        setValue(declaration.name(), declaration.value());
+    }
+
+    /**
+     * Creates Bindings and adds them all.
+     *
+     * @param declarations binding declarations.
+     */
+    default void setValues(BindingDeclaration...declarations)  {
+        Assert.notNullArray(declarations, "declarations cannot be null");
+        Arrays.stream(declarations).forEach(this::setValue);
+    }
+
 
     /**
      * Retrieves all the Binding Names (ie. keys).

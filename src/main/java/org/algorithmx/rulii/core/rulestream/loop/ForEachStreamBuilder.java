@@ -6,10 +6,7 @@ import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.function.Function;
-import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
-import org.algorithmx.rulii.core.rulestream.RuleStream;
-import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
-import org.algorithmx.rulii.core.rulestream.RuleStreamExecutionException;
+import org.algorithmx.rulii.core.rulestream.*;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
 
@@ -53,12 +50,12 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     public RuleStreamBuilder endForEach() {
-        return getParent();
+        return end();
     }
 
     @Override
-    protected RuleStream build() {
-        RuleStream stream = super.build();
+    protected RunnableRuleStream<Void> build() {
+        RunnableRuleStream stream = super.build();
 
         Action forEachAction = Action.builder()
                 .with((RuleContext ctx) -> {
@@ -83,6 +80,6 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
                     .build()
                 .build();
 
-        return build(getName(), getDescription(), null, null, forEachAction);
+        return build(null, null, forEachAction);
     }
 }

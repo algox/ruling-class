@@ -34,6 +34,10 @@ public class UnrulyException extends RuntimeException {
 
     private static final long serialVersionUID = 0L;
 
+    protected UnrulyException() {
+        super();
+    }
+
     /**
      * Ctor taking a message.
      *

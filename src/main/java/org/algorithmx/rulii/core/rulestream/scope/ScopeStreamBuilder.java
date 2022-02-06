@@ -7,6 +7,7 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
 
@@ -30,11 +31,11 @@ public class ScopeStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleSt
     }
 
     public P endScope() {
-        return getParent();
+        return end();
     }
 
     @Override
-    public RuleStream build() {
+    public RunnableRuleStream<Void> build() {
         Action scopeAction = Action.builder()
                 .with((RuleContext ctx) -> ctx.getBindings().addScope(getScopeName()))
                     .param(0)

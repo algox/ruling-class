@@ -9,6 +9,7 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, LoopStreamBuilder<P>> {
@@ -31,12 +32,12 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
     }
 
     public RuleStreamBuilder endLoop() {
-        return getParent();
+        return end();
     }
 
     @Override
-    protected RuleStream build() {
-        RuleStream stream = super.build();
+    protected RunnableRuleStream<Void> build() {
+        RunnableRuleStream stream = super.build();
 
         Action forEachAction = Action.builder()
                 .with((RuleContext ctx) -> {
@@ -51,6 +52,6 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
                     .build()
                 .build();
 
-        return build(getName(), getDescription(), null, null, forEachAction);
+        return build( null, null, forEachAction);
     }
 }

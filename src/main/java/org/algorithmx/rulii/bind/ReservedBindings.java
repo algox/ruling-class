@@ -24,7 +24,9 @@ import java.util.List;
 
 public enum ReservedBindings {
 
-    RULE_CONTEXT("ruleContext");
+    RULE_CONTEXT("ruleContext"),
+    RULE_STREAM_STATUS ("ruleStreamStatus"),
+    RULE_STREAM_RESULT ("ruleStreamResult");
 
     private static final List<String> names = new ArrayList<>();
 

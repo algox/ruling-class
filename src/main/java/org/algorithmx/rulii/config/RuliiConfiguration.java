@@ -21,7 +21,10 @@ package org.algorithmx.rulii.config;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.rulii.core.context.RuleContextOptions;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
+import org.algorithmx.rulii.event.EventProcessor;
+import org.algorithmx.rulii.event.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -32,7 +35,7 @@ import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 import java.time.Clock;
 import java.util.Locale;
 
-public class RuliiConfiguration {
+public class RuliiConfiguration implements RuleContextOptions {
 
     private BindingMatchingStrategy matchingStrategy;
     private ParameterResolver parameterResolver;
@@ -129,6 +132,16 @@ public class RuliiConfiguration {
 
     public String getScriptLanguage() {
         return scriptLanguage;
+    }
+
+    @Override
+    public EventProcessor getEventProcessor() {
+        return null;
+    }
+
+    @Override
+    public ExecutionListener[] getExecutionListeners() {
+        return null;
     }
 
     void setScriptLanguage(String scriptLanguage) {

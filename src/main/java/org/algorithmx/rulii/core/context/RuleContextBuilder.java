@@ -22,23 +22,21 @@ import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
-import org.algorithmx.rulii.config.RuliiConfiguration;
-import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.event.EventProcessor;
 import org.algorithmx.rulii.event.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.NoOpScriptProcessor;
-import org.algorithmx.rulii.script.ScriptLanguageManager;
-import org.algorithmx.rulii.script.ScriptProcessor;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
-import java.util.*;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
 
 /**
  * Builder class to properly build a RuleContext with the bells and whistles.
@@ -66,7 +64,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         super();
     }
 
-    RuleContextBuilder(RuliiConfiguration configuration) {
+    RuleContextBuilder(RuleContextOptions configuration) {
         super();
         init(configuration);
     }
@@ -88,7 +86,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.bindings = context.getBindings();
     }
 
-    protected void init(RuliiConfiguration configuration) {
+    protected void init(RuleContextOptions configuration) {
         Assert.notNull(configuration, "configuration cannot be null.");
         this.matchingStrategy = configuration.getMatchingStrategy();
         this.parameterResolver = configuration.getParameterResolver();
@@ -121,6 +119,10 @@ public class RuleContextBuilder implements RuleContextOptions {
                     .filter(listener -> listener != null)
                     .forEach(listener -> traceUsing(listener));
         }
+        return this;
+    }
+
+    public RuleContextOptions getOptions() {
         return this;
     }
 

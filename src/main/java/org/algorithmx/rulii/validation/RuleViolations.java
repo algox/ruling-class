@@ -120,7 +120,7 @@ public class RuleViolations implements Iterable<RuleViolation> {
      *
      * @return true if there are any FATAL errors; false otherwise.
      */
-    public boolean hasFataErrors() {
+    public boolean hasFatalErrors() {
         return getErrorCount(Severity.FATAL) > 0;
     }
 

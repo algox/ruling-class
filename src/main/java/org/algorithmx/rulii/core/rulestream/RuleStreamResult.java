@@ -11,6 +11,11 @@ public class RuleStreamResult<T> {
         super();
     }
 
+    public RuleStreamResult(T value) {
+        super();
+        setValue(value);
+    }
+
     public boolean isValueSet() {
         return valueSet;
     }

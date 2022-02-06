@@ -1,48 +1,87 @@
 package org.algorithmx.rulii.core.rulestream;
 
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.DefaultBindings;
+import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
-import org.algorithmx.rulii.core.context.RuleContextBuilderBuilder;
-import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.context.RuleContextOptions;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-public class DefaultRuleStream implements RuleStream, DefinitionAware<RuleStreamDefinition> {
+public class DefaultRuleStream<T> implements RuleStream<T> {
 
     private final RuleStreamDefinition definition;
+    private final RuleContextOptions options;
     private final Runnable[] ruleStreamItems;
     private final BasicCondition preCondition;
 
-    public DefaultRuleStream(RuleStreamDefinition definition,
+    public DefaultRuleStream(RuleStreamDefinition definition, RuleContextOptions options,
                              BasicCondition preCondition,
                              Runnable...ruleStreamItems) {
         super();
         Assert.notNull(definition, "definition cannot be null");
         this.definition = definition;
+        this.options = options;
         this.ruleStreamItems = ruleStreamItems != null ? ruleStreamItems : new Runnable[0];
         this.preCondition = preCondition;
         Assert.notNullArray(ruleStreamItems, "ruleStreamItems");
     }
 
     @Override
-    public Void run() throws RuleStreamExecutionException {
-        return null;
+    public T run() throws RuleStreamExecutionException {
+        return run((RuleContext) null);
     }
 
     @Override
-    public Void run(RuleContext context) throws RuleStreamExecutionException {
-        return null;
+    public T run(RuleContext context) throws RuleStreamExecutionException {
+        RuleContext ctx = createRuleContext(context);
+        Bindings ruleStreamScope = createRuleStreamScope(ctx);
+
+        RuleStreamResult<T> result = null;
+
+        try {
+            if (getPreCondition() != null && !getPreCondition().isTrue(ctx)) return null;
+
+            for (Runnable runnable : getItems()) {
+                runnable.run(ctx);
+                RuleStreamStatus status = getStatus(ctx);
+                if (!status.isActive()) break;
+            }
+
+            result = getResult(ctx);
+        } finally {
+            ctx.getBindings().removeScope(ruleStreamScope);
+        }
+
+        return result.getValue();
     }
 
     protected Bindings createRuleStreamScope(RuleContext context) {
-        return context.getBindings().addScope(getName() + "-scope");
+        DefaultBindings result = (DefaultBindings) context.getBindings().addScope(getName() + "-scope");
+
+        result.promiscuousBind(Binding.builder()
+                .with(ReservedBindings.RULE_STREAM_STATUS.getName())
+                .value(RuleStreamStatus.ACTIVE)
+                .build());
+        result.promiscuousBind(Binding.builder()
+                        .with(ReservedBindings.RULE_STREAM_RESULT.getName())
+                        .value(new RuleStreamResult<>())
+                        .build());
+        return result;
     }
 
-    protected void removeRuleStreamScope(RuleContext context, Bindings target) {
-        context.getBindings().removeScope(target);
+    protected RuleContext createRuleContext(RuleContext ctx) {
+        RuleContextBuilder builder = ctx == null
+                ? RuleContext.builder().with(RuliiSystem.getInstance().getConfiguration())
+                : RuleContext.builder().with(ctx);
+
+        builder.merge(this.options);
+
+        return builder.build();
     }
 
     /*protected ExecutionEvent<RuleSetExecution> createEvent(EventType eventType, Object executingElement) {
@@ -73,15 +112,5 @@ public class DefaultRuleStream implements RuleStream, DefinitionAware<RuleStream
     @Override
     public Runnable[] getItems() {
         return ruleStreamItems;
-    }
-
-    protected RuleContext createRuleContext(RuleContext ctx) {
-        RuleContextBuilder builder = ctx == null
-                ? RuleContext.builder().with(RuliiSystem.getInstance().getConfiguration())
-                : RuleContext.builder().with(ctx);
-
-        //builder.merge(this.contextBuilder);
-
-        return builder.build();
     }
 }

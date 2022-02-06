@@ -1,6 +1,5 @@
 package org.algorithmx.rulii.core.context;
 
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;

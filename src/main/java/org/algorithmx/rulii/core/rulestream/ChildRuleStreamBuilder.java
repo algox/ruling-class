@@ -1,6 +1,7 @@
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -25,30 +26,19 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return getParent();
     }
 
-    protected String getName() {
-        return "anonymous_" + getClass().getSimpleName();
-    }
-
-    protected String getDescription() {
-        return null;
-    }
-
     protected BasicCondition getPreCondition() {
         return null;
     }
 
-    protected RuleStream build(String name, String description, BasicCondition preCondition, Runnable...items) {
-        MethodDefinition preConditionDefinition = null;
-
-        if (preCondition != null && preCondition instanceof DefinitionAware) {
-            preConditionDefinition = ((DefinitionAware<MethodDefinition>) preCondition).getDefinition();
-        }
-
-        RuleStreamDefinition definition = new RuleStreamDefinition(name, description, preConditionDefinition);
-        return new DefaultRuleStream(definition, preCondition, items);
+    protected Action getPostAction() {
+        return null;
     }
 
-    protected RuleStream build() {
-        return build(getName(), getDescription(), getPreCondition(), getItems());
+    protected RunnableRuleStream<Void> build(BasicCondition preCondition, Action postAction, Runnable...items) {
+        return new DefaultRunnableRuleStream(preCondition, postAction, items);
+    }
+
+    protected RunnableRuleStream<Void> build() {
+        return build(getPreCondition(), getPostAction(), getItems());
     }
 }
