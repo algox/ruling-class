@@ -5,9 +5,7 @@ import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
-import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -31,7 +29,7 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
         return condition;
     }
 
-    public RuleStreamBuilder endLoop() {
+    public P endLoop() {
         return end();
     }
 
@@ -39,12 +37,16 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
     protected RunnableRuleStream<Void> build() {
         RunnableRuleStream stream = super.build();
 
-        Action forEachAction = Action.builder()
+        Action loopAction = Action.builder()
                 .with((RuleContext ctx) -> {
                     while (getCondition().run(ctx)) {
                         Bindings scope = ctx.getBindings().addScope();
-                        stream.run(ctx);
-                        ctx.getBindings().removeScope(scope);
+
+                        try {
+                            stream.run(ctx);
+                        } finally {
+                            ctx.getBindings().removeScope(scope);
+                        }
                     }
                 })
                     .param(0)
@@ -52,6 +54,6 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
                     .build()
                 .build();
 
-        return build( null, null, forEachAction);
+        return build( null, null, loopAction);
     }
 }

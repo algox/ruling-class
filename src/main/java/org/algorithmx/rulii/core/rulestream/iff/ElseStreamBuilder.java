@@ -27,11 +27,11 @@ public class ElseStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
 
     @Override
     protected BasicCondition getPreCondition() {
-        return condition.not();
+        return condition;
     }
 
     public P endIff() {
-        end();
+        ((IffStreamBuilder) getParent()).getParent().run(build());
         return (P) ((IffStreamBuilder) getParent()).endIff();
     }
 }

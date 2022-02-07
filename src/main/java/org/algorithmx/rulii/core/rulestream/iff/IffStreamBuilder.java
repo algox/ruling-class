@@ -1,7 +1,7 @@
 package org.algorithmx.rulii.core.rulestream.iff;
 
+import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -21,10 +21,6 @@ public class IffStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStre
         return this;
     }
 
-    public Condition getCondition() {
-        return condition;
-    }
-
     public ElseStreamBuilder<P> elsee() {
         return new ElseStreamBuilder(getBuilder(), condition.not());
     }
@@ -34,7 +30,11 @@ public class IffStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStre
     }
 
     @Override
-    protected Condition getPreCondition() {
+    protected BasicCondition getPreCondition() {
+        return condition;
+    }
+
+    public Condition getCondition() {
         return condition;
     }
 }

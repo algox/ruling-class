@@ -21,7 +21,7 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return parent;
     }
 
-    public P end() {
+    protected P end() {
         getParent().run(build());
         return getParent();
     }

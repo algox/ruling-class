@@ -3,6 +3,7 @@ package org.algorithmx.rulii.core.rulestream;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.rulii.bind.load.FieldBindingLoader;
 import org.algorithmx.rulii.bind.load.MapBindingLoader;
 import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
@@ -35,9 +36,9 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
         Action bindingAction = Action.builder()
                 .with((RuleContext ctx) -> ctx.getBindings().bind(binding))
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
                 .build();
 
         run(bindingAction);
@@ -68,9 +69,9 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
                         Binding.builder().with(name)
                                 .value(value)
                                 .build()))
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
                 .build();
 
         run(bindingAction);
@@ -98,31 +99,29 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
     }
 
     default T bindFields(Object bean, String ignoredFields) {
-        Assert.notNull("bean", "bean cannot be null.");
-
-        Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    FieldBindingLoader loader = new FieldBindingLoader();
-                    loader.setIgnoreFields(ignoredFields);
-                    ctx.getBindings().bindUsing(loader, bean);})
-                    .param(0)
-                        .matchUsing(MatchByTypeMatchingStrategy.class)
-                    .build()
-                .build();
-
-        run(bindingAction);
-
-        return getBuilder();
+        FieldBindingLoader loader = new FieldBindingLoader();
+        loader.setIgnoreFields(ignoredFields);
+        return bindUsing(bean, loader);
     }
 
     default T bindMap(Map<String, Object> map, String ignoredKeys) {
-        Assert.notNull("map", "map cannot be null.");
+        MapBindingLoader loader = new MapBindingLoader();
+        loader.setIgnoreKeys(ignoredKeys);
+        return bindUsing(map, loader);
+    }
+
+    default T bindProperties(Object bean, String ignoredProperties) {
+        PropertyBindingLoader loader = new PropertyBindingLoader();
+        loader.setIgnoreProperties(ignoredProperties);
+        return bindUsing(bean, loader);
+    }
+
+    default T bindUsing(Object bean, BindingLoader loader) {
+        Assert.notNull("bean", "bean cannot be null.");
 
         Action bindingAction = Action.builder()
                 .with((RuleContext ctx) -> {
-                    MapBindingLoader loader = new MapBindingLoader();
-                    loader.setIgnoreKeys(ignoredKeys);
-                    ctx.getBindings().bindUsing(loader, map);})
+                    ctx.getBindings().bindUsing(loader, bean);})
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
@@ -133,31 +132,8 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
-    default T bindProperties(Object bean, String ignoredProperties) {
-        Assert.notNull("bean", "bean cannot be null.");
-
-        Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    PropertyBindingLoader loader = new PropertyBindingLoader();
-                    loader.setIgnoreProperties(ignoredProperties);
-                    ctx.getBindings().bindUsing(loader, bean);})
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-                .build();
-
-        run(bindingAction);
-
-        return getBuilder();
-    }
-
-    default ForEachStreamBuilder<T> forEach(String iterableName, String itemName) {
-        return new ForEachStreamBuilder(getBuilder(), iterableName, itemName);
-    }
-
-    default ForEachStreamBuilder<T> forEach(Function iterableSupplier, String itemName) {
-        return new ForEachStreamBuilder(getBuilder(),
-                iterableSupplier, itemName);
+    default ForEachStreamBuilder<T> forEach(BindingDeclaration declaration) {
+        return new ForEachStreamBuilder(getBuilder(), declaration);
     }
 
     default IffStreamBuilder<T> iff(Condition condition) {

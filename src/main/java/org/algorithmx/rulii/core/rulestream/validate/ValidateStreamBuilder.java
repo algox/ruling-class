@@ -62,7 +62,7 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
 
     private Action createPostAction(BasicCondition errorCondition) {
         final BasicCondition condition =  errorCondition != null
-                ? errorCondition : Condition.builder().build((RuleViolations violations) -> violations.hasSevereErrors());
+                ? errorCondition : Condition.builder().build((RuleViolations violations) -> violations != null && violations.hasSevereErrors());
 
 
         return Action.builder().with((RuleContext context, RuleViolations violations) -> {
