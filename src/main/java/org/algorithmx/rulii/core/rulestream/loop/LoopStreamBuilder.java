@@ -44,6 +44,7 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
 
                         try {
                             stream.run(ctx);
+                            if (!stream.isActive(ctx)) break;
                         } finally {
                             ctx.getBindings().removeScope(scope);
                         }
@@ -54,6 +55,6 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
                     .build()
                 .build();
 
-        return build( null, null, loopAction);
+        return build( null, null, null, null, false, loopAction);
     }
 }

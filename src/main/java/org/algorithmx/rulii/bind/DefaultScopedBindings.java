@@ -51,7 +51,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     public Bindings addScope() {
-        return addScope("anonymous-" + UUID.randomUUID().toString() + "-scope");
+        return addScope("anonymous-" + UUID.randomUUID() + "-scope");
     }
 
     public Bindings addScope(String name) {

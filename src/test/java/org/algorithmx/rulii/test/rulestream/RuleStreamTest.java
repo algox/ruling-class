@@ -7,6 +7,7 @@ import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.validation.rules.alpha.AlphaValidationRule;
 import org.junit.Test;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 
 public class RuleStreamTest {
@@ -19,27 +20,38 @@ public class RuleStreamTest {
     public void test1() {
         RuleStream<Integer> ruleStream = RuleStream.builder()
                 .with("firstRuleStream")
-                .bind(a -> 100, b -> 500, c -> "abc")
-                .iff(Condition.builder().build((Integer a) -> a >= 200))
+                .bind(a -> 1601, b -> 500, c -> "abc")
+                .iff(Condition.builder().build((Integer a) -> a >= 200 && a < 350))
+                    .run(Action.builder().build((a) -> System.out.println("XXX Hello1! [" + a + "]")))
+                .elseIff(Condition.builder().build((Integer a) -> a > 400 && a < 500))
+                    .run(Action.builder().build((a) -> System.out.println("XXX Hello2! [" + a + "]")))
+                .elseIff(Condition.builder().build((Integer a) -> a > 600 && a < 700))
+                    .run(Action.builder().build((a) -> System.out.println("XXX Hello3! [" + a + "]")))
+                .elsee()
+                    .run(Action.builder().build((a) -> System.out.println("XXX Hello4! [" + a + "]")))
+                .endIff()
+                .iff(Condition.builder().build((Integer a) -> a >= 200 && a < 350))
                     .bind(x -> "aaa")
                     .bind(values -> Arrays.asList("a", "b", "c", "d", "e"))
-                    .run(Action.builder().build(() -> System.out.println("XXX Hello!")))
+                    .run(Action.builder().build(() -> System.out.println("XXX a > 200 && a < 350!")))
                     .iff(Condition.builder().build((Integer a) -> a > 300))
                         .value(a-> 100)
-                        .run(Action.builder().build(() -> System.out.println("XXX Validate")))
+                        .run(Action.builder().build((Object xx) -> System.out.println("XXX Validate")))
                         .validate()
                             .run(new AlphaValidationRule("c"))
                         .endValidate()
                         .forEach(values -> "value")
                             .run(Action.builder().build(value -> System.err.println("XXX Value [" + value + "]")))
                         .endForEach()
-                        .scope("scopeName")
+                        .scope()
                             .bind(c -> 400)
                         .endScope()
                     .elsee()
                         .run(Action.builder().build(() -> System.out.println("XXX Elsee")))
                         .bind(z -> 123)
                     .endIff()
+                .elseIff(Condition.builder().build((Integer a) -> a > 400))
+                    .run(Action.builder().build((a) -> System.out.println("XXX a > 400! [" + a + "]")))
                 .elsee()
                     .run(Action.builder().build(() -> System.out.println("XXX Main Elsee")))
                 .endIff()

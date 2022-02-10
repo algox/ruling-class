@@ -7,48 +7,33 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
-import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.ValidationException;
 
 public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, ValidateStreamBuilder<P>> {
 
-    private final Action postAction;
+    private final Action preAction;
+    private final Action postRunnableAction;
 
     public ValidateStreamBuilder(P parent, BasicCondition errorCondition) {
         super(parent);
-        this.postAction = createPostAction(errorCondition);
+        this.preAction = createPreAction();
+        this.postRunnableAction = createPostRunnableAction(errorCondition);
     }
 
     @Override
-    protected Action getPostAction() {
-        return postAction;
+    protected Action getPreAction() {
+        return preAction;
     }
 
     @Override
-    public RunnableRuleStream<Void> build() {
+    protected Action getPostRunnableAction() {
+        return postRunnableAction;
+    }
 
-        Action validationScopeAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    ctx.getBindings().addScope("validationScope");
-                    ctx.getBindings().bind("violations", new RuleViolations());
-                })
-                    .param(0)
-                        .matchUsing(MatchByTypeMatchingStrategy.class)
-                    .build()
-                .build();
-
-        Action endValidationScopeAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().removeScope("validationScope"))
-                    .param(0)
-                        .matchUsing(MatchByTypeMatchingStrategy.class)
-                    .build()
-                .build();
-
-        run(0, validationScopeAction);
-        run(endValidationScopeAction);
-
-        return super.build();
+    @Override
+    protected boolean requiresScope() {
+        return true;
     }
 
     public P endValidate() {
@@ -60,13 +45,23 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
         return this;
     }
 
-    private Action createPostAction(BasicCondition errorCondition) {
+    private Action createPreAction() {
+        return Action.builder()
+                .with((RuleContext ruleContext) -> {
+                    ruleContext.getBindings().bind("violations", new RuleViolations());
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+    }
+
+    private Action createPostRunnableAction(BasicCondition errorCondition) {
         final BasicCondition condition =  errorCondition != null
                 ? errorCondition : Condition.builder().build((RuleViolations violations) -> violations != null && violations.hasSevereErrors());
 
-
-        return Action.builder().with((RuleContext context, RuleViolations violations) -> {
-           if (condition.isTrue(context)) throw new ValidationException(violations);
+        return Action.builder().with((RuleContext ruleContext, RuleViolations violations) -> {
+           if (condition.isTrue(ruleContext)) throw new ValidationException(violations);
         })
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)

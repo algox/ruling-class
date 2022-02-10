@@ -5,6 +5,7 @@ import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.config.RuliiConfiguration;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
@@ -23,8 +24,12 @@ import java.util.Locale;
 public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStreamBuilder> {
 
     private final String name;
+
     private String description;
+    private Action preAction;
     private BasicCondition preCondition;
+    private Action postRunnableAction;
+    private Action postAction;
 
     private RuleContextBuilder builder = RuleContext.builder().empty();
 
@@ -53,8 +58,23 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
         return this;
     }
 
+    public RootRuleStreamBuilder pre(Action action) {
+        this.preAction = action;
+        return this;
+    }
+
     public RootRuleStreamBuilder pre(BasicCondition condition) {
         this.preCondition = condition;
+        return this;
+    }
+
+    public RootRuleStreamBuilder afterEach(Action action) {
+        this.postRunnableAction = action;
+        return this;
+    }
+
+    public RootRuleStreamBuilder post(Action action) {
+        this.postAction = action;
         return this;
     }
 
@@ -132,7 +152,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
     public <T> RuleStream<T> build() {
         RuleStreamDefinition definition = new RuleStreamDefinition(name, description,
                 preCondition != null ? preCondition.getDefinition() : null);
-        return new DefaultRuleStream(definition, builder.getOptions(), preCondition, getItems());
+        return new DefaultRuleStream(definition, builder.getOptions(), preAction, preCondition, postRunnableAction, postAction, getItems());
     }
 
 }

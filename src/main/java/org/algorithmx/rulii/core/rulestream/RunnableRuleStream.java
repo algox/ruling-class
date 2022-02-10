@@ -1,8 +1,10 @@
 package org.algorithmx.rulii.core.rulestream;
 
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -12,6 +14,37 @@ import java.util.Iterator;
 
 public interface RunnableRuleStream<T> extends Runnable<T>, Iterable<Runnable> {
 
+    @Override
+    default T run(RuleContext context) throws UnrulyException {
+        if (!isActive(context)) return null;
+
+        Bindings scope = null;
+
+        if (requiresScope()) scope = context.getBindings().addScope();
+
+        if (getPreAction() != null) getPreAction().run(context);
+        if (getPreCondition() != null && !getPreCondition().isTrue(context)) return null;
+
+        try {
+            for (Runnable runnable : getItems()) {
+                runnable.run(context);
+                if (!isActive(context)) break;
+
+                if (getPostRunnableAction() != null) {
+                    getPostRunnableAction().run(context);
+                    if (!isActive(context)) break;
+                }
+            }
+        } finally {
+            if (getPostAction() != null) getPostAction().run(context);
+            if (scope != null) context.getBindings().removeScope(scope);
+        }
+
+        return null;
+    }
+
+    Action getPreAction();
+
     /**
      * Returns the Condition (if one exists) to be met before the execution of the Rules.
      *
@@ -19,7 +52,16 @@ public interface RunnableRuleStream<T> extends Runnable<T>, Iterable<Runnable> {
      */
     BasicCondition getPreCondition();
 
+    Action getPostRunnableAction();
+
+    Action getPostAction();
+
     Runnable[] getItems();
+
+    default boolean isActive(RuleContext context) {
+        RuleStreamStatus status = getStatus(context);
+        return status.isActive();
+    }
 
     default RuleStreamStatus getStatus(RuleContext context) {
         Assert.notNull(context, "context cannot be null.");

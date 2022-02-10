@@ -14,7 +14,7 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rulestream.iff.IffStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.iff.IffElseIfElseBuilder;
 import org.algorithmx.rulii.core.rulestream.loop.ForEachStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.loop.LoopStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.scope.ScopeStreamBuilder;
@@ -104,16 +104,34 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return bindUsing(bean, loader);
     }
 
+    default T bindFields(Function beanFunction, String ignoredFields) {
+        FieldBindingLoader loader = new FieldBindingLoader();
+        loader.setIgnoreFields(ignoredFields);
+        return bindUsing(beanFunction, loader);
+    }
+
     default T bindMap(Map<String, Object> map, String ignoredKeys) {
         MapBindingLoader loader = new MapBindingLoader();
         loader.setIgnoreKeys(ignoredKeys);
         return bindUsing(map, loader);
     }
 
+    default T bindMap(Function mapFunction, String ignoredKeys) {
+        MapBindingLoader loader = new MapBindingLoader();
+        loader.setIgnoreKeys(ignoredKeys);
+        return bindUsing(mapFunction, loader);
+    }
+
     default T bindProperties(Object bean, String ignoredProperties) {
         PropertyBindingLoader loader = new PropertyBindingLoader();
         loader.setIgnoreProperties(ignoredProperties);
         return bindUsing(bean, loader);
+    }
+
+    default T bindProperties(Function beanFunction, String ignoredProperties) {
+        PropertyBindingLoader loader = new PropertyBindingLoader();
+        loader.setIgnoreProperties(ignoredProperties);
+        return bindUsing(beanFunction, loader);
     }
 
     default T bindUsing(Object bean, BindingLoader loader) {
@@ -132,12 +150,28 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
+    default T bindUsing(Function beanFunction, BindingLoader loader) {
+        Assert.notNull(beanFunction, "beanFunction cannot be null.");
+
+        Action bindingAction = Action.builder()
+                .with((RuleContext ctx) -> {
+                    ctx.getBindings().bindUsing(loader, beanFunction.run(ctx));})
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+
+        run(bindingAction);
+
+        return getBuilder();
+    }
+
     default ForEachStreamBuilder<T> forEach(BindingDeclaration declaration) {
         return new ForEachStreamBuilder(getBuilder(), declaration);
     }
 
-    default IffStreamBuilder<T> iff(Condition condition) {
-        return new IffStreamBuilder(getBuilder(), condition);
+    default IffElseIfElseBuilder<T> iff(Condition condition) {
+        return new IffElseIfElseBuilder(getBuilder(), condition);
     }
 
     default LoopStreamBuilder<T> loop(Condition condition) {
@@ -202,8 +236,8 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
-    default ScopeStreamBuilder<T> scope(String name) {
-        return new ScopeStreamBuilder<>(getBuilder(), name);
+    default ScopeStreamBuilder<T> scope() {
+        return new ScopeStreamBuilder<>(getBuilder());
     }
 
     default ValidateStreamBuilder<T> validate() {

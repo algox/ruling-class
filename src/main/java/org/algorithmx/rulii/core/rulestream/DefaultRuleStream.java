@@ -6,6 +6,7 @@ import org.algorithmx.rulii.bind.DefaultBindings;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
@@ -17,17 +18,24 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     private final RuleStreamDefinition definition;
     private final RuleContextOptions options;
     private final Runnable[] ruleStreamItems;
+
+    private final Action preAction;
     private final BasicCondition preCondition;
+    private final Action postRunnableAction;
+    private final Action postAction;
 
     public DefaultRuleStream(RuleStreamDefinition definition, RuleContextOptions options,
-                             BasicCondition preCondition,
+                             Action preAction, BasicCondition preCondition, Action postRunnableAction, Action postAction,
                              Runnable...ruleStreamItems) {
         super();
         Assert.notNull(definition, "definition cannot be null");
         this.definition = definition;
         this.options = options;
         this.ruleStreamItems = ruleStreamItems != null ? ruleStreamItems : new Runnable[0];
+        this.preAction = preAction;
         this.preCondition = preCondition;
+        this.postRunnableAction = postRunnableAction;
+        this.postAction = postAction;
         Assert.notNullArray(ruleStreamItems, "ruleStreamItems");
     }
 
@@ -41,17 +49,10 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
         RuleContext ctx = createRuleContext(context);
         Bindings ruleStreamScope = createRuleStreamScope(ctx);
 
-        RuleStreamResult<T> result = null;
+        RuleStreamResult<T> result;
 
         try {
-            if (getPreCondition() != null && !getPreCondition().isTrue(ctx)) return null;
-
-            for (Runnable runnable : getItems()) {
-                runnable.run(ctx);
-                RuleStreamStatus status = getStatus(ctx);
-                if (!status.isActive()) break;
-            }
-
+            RuleStream.super.run(ctx);
             result = getResult(ctx);
         } finally {
             ctx.getBindings().removeScope(ruleStreamScope);
@@ -107,6 +108,26 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     @Override
     public BasicCondition getPreCondition() {
         return preCondition;
+    }
+
+    @Override
+    public Action getPreAction() {
+        return preAction;
+    }
+
+    @Override
+    public Action getPostRunnableAction() {
+        return postRunnableAction;
+    }
+
+    @Override
+    public Action getPostAction() {
+        return postAction;
+    }
+
+    @Override
+    public boolean requiresScope() {
+        return false;
     }
 
     @Override

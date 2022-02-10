@@ -47,9 +47,11 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
 
                     for (Object item : (Iterable<? extends Object>) collection) {
                         Bindings scope = ctx.getBindings().addScope();
+
                         try {
                             scope.bind(declaration.value().toString(), item);
                             stream.run(ctx);
+                            if (!stream.isActive(ctx)) break;
                         } finally {
                             ctx.getBindings().removeScope(scope);
                         }
@@ -61,6 +63,6 @@ public class ForEachStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
                     .build()
                 .build();
 
-        return build(null, null, forEachAction);
+        return build(null, null, null, null, false, forEachAction);
     }
 }
