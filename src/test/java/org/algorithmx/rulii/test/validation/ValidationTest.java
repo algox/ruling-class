@@ -42,7 +42,8 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Date;
-
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 /**
  * Test cases for the various Validation Rules.
  *
@@ -246,7 +247,7 @@ public class ValidationTest {
 
         RuleSet rules = RuleSetBuilder
                 .with("RuleSet", "Test Rule Set")
-                    .preCondition(Condition.builder().build(() -> true))
+                    .preCondition(condition(() -> true))
                     .rule(Rule.builder().build(new MustBeDefinedRule("c")))
                     .rule(Rule.builder().build(new MustBeDefinedRule("a")))
                 .build();

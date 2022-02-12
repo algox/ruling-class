@@ -41,6 +41,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class BeanValidationRuleBuilderTest {
 
@@ -89,7 +90,7 @@ public class BeanValidationRuleBuilderTest {
         RuleSet result = RuleSetBuilder.with("addressRules")
                 .rule(Rule.builder()
                         .name("rule1")
-                        .given(Condition.builder().build((String streetNumber) -> streetNumber.length() > 1))
+                        .given(condition((String streetNumber) -> streetNumber.length() > 1))
                         .otherwise(Action.builder().build((String streetNumber, RuleViolations violations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("MinStreetNumberRule")
@@ -100,7 +101,7 @@ public class BeanValidationRuleBuilderTest {
                         .build())
                 .rule(Rule.builder()
                         .name("rule2")
-                        .given(Condition.builder().build((String city, String state) -> city != null && state != null))
+                        .given(condition((String city, String state) -> city != null && state != null))
                         .otherwise(Action.builder().build((String city, String state, RuleViolations violations) -> {
                             violations.add(RuleViolation.builder()
                                     .with("CityStateCannotBeNullRule")

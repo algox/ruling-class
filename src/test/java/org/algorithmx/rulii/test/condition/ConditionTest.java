@@ -31,7 +31,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 /**
  * Tests related to the ConditionBuilder.
  *
@@ -179,7 +179,7 @@ public class ConditionTest {
 
     @Test
     public void testConditionConsumer() {
-        Condition condition = Condition.builder().build((Integer a) -> a > 10);
+        Condition condition = condition((Integer a) -> a > 10);
         Assert.assertTrue(condition.isTrue(13));
     }
 

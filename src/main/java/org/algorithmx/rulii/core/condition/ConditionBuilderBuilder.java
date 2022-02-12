@@ -1,9 +1,7 @@
 package org.algorithmx.rulii.core.condition;
 
-import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.function.*;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
@@ -95,7 +93,7 @@ public final class ConditionBuilderBuilder {
         return result;
     }
 
-    private ConditionBuilder withCondition(Object target) {
+    public ConditionBuilder withCondition(Object target) {
         Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
 
         if (candidates == null || candidates.length == 0) {
@@ -135,16 +133,6 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a new condition with no arguments.
-     *
-     * @param function desired action.
-     * @return new condition with no arguments.
-     */
-    public Condition build(NoArgFunction<Boolean> function) {
-        return withCondition(function).build();
-    }
-
-    /**
      * Creates a new action builder with one argument.
      *
      * @param function desired action.
@@ -153,17 +141,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A> ConditionBuilder with(UnaryFunction<Boolean, A> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition with one argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @return new Condition representing the passed in function.
-     */
-    public <A> Condition build(UnaryFunction<Boolean, A> function) {
-        return withCondition(function).build();
     }
 
     /**
@@ -176,18 +153,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A, B> ConditionBuilder with(BiFunction<Boolean, A, B> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition with two argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @return new condition with two arguments.
-     */
-    public <A, B> Condition build(BiFunction<Boolean, A, B> function) {
-        return withCondition(function).build();
     }
 
     /**
@@ -204,19 +169,6 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a new condition with three argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @return new condition with three arguments.
-     */
-    public <A, B, C> Condition build(TriFunction<Boolean, A, B, C> function) {
-        return withCondition(function).build();
-    }
-
-    /**
      * Creates a new action builder with four argument.
      *
      * @param function desired action.
@@ -228,20 +180,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A, B, C, D> ConditionBuilder with(QuadFunction<Boolean, A, B, C, D> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition builder with four argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @return new condition with four arguments.
-     */
-    public <A, B, C, D> Condition build(QuadFunction<Boolean, A, B, C, D> function) {
-        return withCondition(function).build();
     }
 
     /**
@@ -260,21 +198,6 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a new condition builder with five argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @return new condition with five arguments.
-     */
-    public <A, B, C, D, E> Condition build(QuinFunction<Boolean, A, B, C, D, E> function) {
-        return withCondition(function).build();
-    }
-
-    /**
      * Creates a new action builder with six argument.
      *
      * @param function desired action.
@@ -288,22 +211,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A, B, C, D, E, F> ConditionBuilder with(SexFunction<Boolean, A, B, C, D, E, F> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition with six argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @return new condition with six arguments.
-     */
-    public <A, B, C, D, E, F> Condition build(SexFunction<Boolean, A, B, C, D, E, F> function) {
-        return withCondition(function).build();
     }
 
     /**
@@ -324,23 +231,6 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a new condition with seven argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @return new condition with seven arguments.
-     */
-    public <A, B, C, D, E, F, G> Condition build(SeptFunction<Boolean, A, B, C, D, E, F, G> function) {
-        return withCondition(function).build();
-    }
-
-    /**
      * Creates a new action builder with eight argument.
      *
      * @param function desired action.
@@ -356,24 +246,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A, B, C, D, E, F, G, H> ConditionBuilder with(OctFunction<Boolean, A, B, C, D, E, F, G, H> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition with eight argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @return new condition with eight arguments.
-     */
-    public <A, B, C, D, E, F, G, H> Condition build(OctFunction<Boolean, A, B, C, D, E, F, G, H> function) {
-        return withCondition(function).build();
     }
 
     /**
@@ -396,25 +268,6 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a condition with nine argument.
-     *
-     * @param function action action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @return new condition with nine arguments.
-     */
-    public <A, B, C, D, E, F, G, H, I> Condition build(NovFunction<Boolean, A, B, C, D, E, F, G, H, I> function) {
-        return withCondition(function).build();
-    }
-
-    /**
      * Creates a new action builder with ten argument.
      *
      * @param function desired action.
@@ -432,26 +285,6 @@ public final class ConditionBuilderBuilder {
      */
     public <A, B, C, D, E, F, G, H, I, J> ConditionBuilder with(DecFunction<Boolean, A, B, C, D, E, F, G, H, I, J> function) {
         return withCondition(function);
-    }
-
-    /**
-     * Creates a new condition with ten argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @param <J> generic type of the ninth parameter.
-     * @return new condition with ten arguments.
-     */
-    public <A, B, C, D, E, F, G, H, I, J> Condition build(DecFunction<Boolean, A, B, C, D, E, F, G, H, I, J> function) {
-        return withCondition(function).build();
     }
 
     private static String extractName(Method method) {

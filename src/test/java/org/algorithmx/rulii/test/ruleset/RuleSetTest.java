@@ -32,7 +32,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
-
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 /**
  * Tests for RuleSets.
  *
@@ -64,17 +64,17 @@ public class RuleSetTest {
                 .with("RuleSet1", "Test Rule Set")
                 .rule(Rule.builder()
                         .name("Rule1")
-                            .given(Condition.builder().build((String y) -> y.equals("")))
+                            .given(condition((String y) -> y.equals("")))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(0)))
                         .build())
                 .rule(Rule.builder()
                         .name("Rule2")
-                            .given(Condition.builder().build((String a, BigDecimal x) -> x != null))
+                            .given(condition((String a, BigDecimal x) -> x != null))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(Rule.builder()
                         .name("Rule3")
-                            .given(Condition.builder().build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
+                            .given(condition((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(rule6)
@@ -103,17 +103,17 @@ public class RuleSetTest {
                 .run(Action.builder().build(() -> System.err.println("XXX Better Pre Action")))
                 .rule(Rule.builder()
                         .name("Rule1")
-                            .given(Condition.builder().build((String y) -> y.equals("")))
+                            .given(condition((String y) -> y.equals("")))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(0)))
                         .build())
                 .rule(Rule.builder()
                         .name("Rule2")
-                            .given(Condition.builder().build((String a, BigDecimal x) -> x != null))
+                            .given(condition((String a, BigDecimal x) -> x != null))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(Rule.builder()
                         .name("Rule3")
-                            .given(Condition.builder().build((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
+                            .given(condition((String a, String b, Integer c) -> c == 20 && "hello".equals(b)))
                             .then(Action.builder().build((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .rule(Rule.builder()

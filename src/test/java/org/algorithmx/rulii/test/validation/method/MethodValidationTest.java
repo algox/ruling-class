@@ -36,7 +36,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.lang.reflect.Method;
-
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 public class MethodValidationTest {
 
     public MethodValidationTest() {
@@ -60,7 +60,7 @@ public class MethodValidationTest {
         RuleSet result = RuleSetBuilder.with("lastNameRules")
                 .rule(Rule.builder()
                         .name("rule1")
-                        .given(Condition.builder().build((String lastName) -> lastName.startsWith("Jor")))
+                        .given(condition((String lastName) -> lastName.startsWith("Jor")))
                         .otherwise(Action.builder().build((String lastName, RuleViolations violations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")

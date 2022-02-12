@@ -11,6 +11,7 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, TryCatchFinallyStreamBuilder<P>> {
 
@@ -67,7 +68,7 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
     }
 
     static final Condition tryConditionCheck() {
-        return Condition.builder().build((RuleContext ruleContext) -> {
+        return condition((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.TRYY_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {

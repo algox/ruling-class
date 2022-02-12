@@ -32,6 +32,7 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 /**
  * Tests for Condition/Action execution.
@@ -50,7 +51,7 @@ public class ExecutorTest {
 
         Rule rule = Rule.builder()
                 .name("rule1")
-                .given(Condition.builder().build((String x, Integer y, List<String> a) -> y > 10))
+                .given(condition((String x, Integer y, List<String> a) -> y > 10))
                 .build();
 
         boolean result = ((Condition) rule.getCondition()).isTrue("hello world", 20, values);
@@ -61,7 +62,7 @@ public class ExecutorTest {
     public void test2() {
         Rule rule = Rule.builder()
                 .name("rule1")
-                .given(Condition.builder().build((String x, Integer y) -> y > 10))
+                .given(condition((String x, Integer y) -> y > 10))
                 .build();
         boolean result = ((Condition) rule.getCondition()).isTrue("hello world", 20);
         Assert.assertTrue(result);
@@ -76,7 +77,7 @@ public class ExecutorTest {
 
         Rule rule = Rule.builder()
                 .name("rule1")
-                .given(Condition.builder().build((String x, Integer y) -> y > 10))
+                .given(condition((String x, Integer y) -> y > 10))
                 .build();
 
         RuleContext context = RuleContext.builder()

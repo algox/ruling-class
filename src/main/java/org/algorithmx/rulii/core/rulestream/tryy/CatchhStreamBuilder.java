@@ -6,6 +6,7 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, CatchhStreamBuilder<P>> {
 
@@ -63,7 +64,7 @@ public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleS
     }
 
     private Condition buildCatchCondition(Class<? extends Exception> exceptionClass) {
-        return Condition.builder().build((Exception ex) -> {
+        return condition((Exception ex) -> {
             if (ex == null) return false;
             return exceptionClass.isAssignableFrom(ex.getClass());
         });

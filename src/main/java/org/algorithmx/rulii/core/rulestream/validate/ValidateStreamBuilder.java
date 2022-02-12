@@ -9,6 +9,7 @@ import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.ValidationException;
+import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, ValidateStreamBuilder<P>> {
 
@@ -58,7 +59,7 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
 
     private Action createPostRunnableAction(BasicCondition errorCondition) {
         final BasicCondition condition =  errorCondition != null
-                ? errorCondition : Condition.builder().build((RuleViolations violations) -> violations != null && violations.hasSevereErrors());
+                ? errorCondition : condition((RuleViolations violations) -> violations != null && violations.hasSevereErrors());
 
         return Action.builder().with((RuleContext ruleContext, RuleViolations violations) -> {
            if (condition.isTrue(ruleContext)) throw new ValidationException(violations);
