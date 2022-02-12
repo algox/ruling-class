@@ -19,13 +19,8 @@
 package org.algorithmx.rulii.test.validation.method;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.validation.RuleViolation;
@@ -33,10 +28,11 @@ import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.beans.MethodValidator;
 import org.junit.Assert;
-import org.junit.Test;
 
 import java.lang.reflect.Method;
+import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
+
 public class MethodValidationTest {
 
     public MethodValidationTest() {
@@ -61,7 +57,7 @@ public class MethodValidationTest {
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String lastName) -> lastName.startsWith("Jor")))
-                        .otherwise(Action.builder().build((String lastName, RuleViolations violations) -> {
+                        .otherwise(action((String lastName, RuleViolations violations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")
                                     .errorCode("error.101")

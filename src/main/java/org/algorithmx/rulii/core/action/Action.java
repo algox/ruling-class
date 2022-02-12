@@ -34,6 +34,10 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  */
 public interface Action extends Runnable<Void>, Identifiable, Ordered, DefinitionAware<MethodDefinition> {
 
+    static Action EMPTY() {
+        return Actions.emptyAction();
+    }
+
     static ActionBuilderBuilder builder() {
         return ActionBuilderBuilder.getInstance();
     }

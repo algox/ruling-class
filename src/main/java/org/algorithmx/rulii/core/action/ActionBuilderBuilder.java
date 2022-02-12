@@ -1,9 +1,7 @@
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.function.ExecutableBuilder;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
@@ -126,15 +124,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * As the name suggestion, this create an Action that does nothing.
-     *
-     * @return do nothing action.
-     */
-    public Action emptyAction() {
-        return with(() -> {}).build();
-    }
-
-    /**
      * Creates a new action builder with no arguments.
      *
      * @param action desired action.
@@ -142,16 +131,6 @@ public final class ActionBuilderBuilder {
      */
     public ActionBuilder with(NoArgAction action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with no arguments.
-     *
-     * @param action desired action.
-     * @return new action with no arguments.
-     */
-    public Action build(NoArgAction action) {
-        return withAction(action).build();
     }
 
     /**
@@ -166,17 +145,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * Creates a new action with one argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @return new Action with one arguments.
-     */
-    public <A> Action build(UnaryAction<A> action) {
-        return withAction(action).build();
-    }
-
-    /**
      * Creates a new action builder with two argument.
      *
      * @param action desired action.
@@ -186,18 +154,6 @@ public final class ActionBuilderBuilder {
      */
     public <A, B> ActionBuilder with(BiAction<A, B> action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with two argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @return new Action with two arguments.
-     */
-    public <A, B> Action build(BiAction<A, B> action) {
-        return withAction(action).build();
     }
 
     /**
@@ -214,19 +170,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * Creates a new action with three argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @return new action with three arguments.
-     */
-    public <A, B, C> Action build(TriAction<A, B, C> action) {
-        return withAction(action).build();
-    }
-
-    /**
      * Creates a new action builder with four argument.
      *
      * @param action desired action.
@@ -238,20 +181,6 @@ public final class ActionBuilderBuilder {
      */
     public <A, B, C, D> ActionBuilder with(QuadAction<A, B, C, D> action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with four argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @return new action with four arguments.
-     */
-    public <A, B, C, D> Action build(QuadAction<A, B, C, D> action) {
-        return withAction(action).build();
     }
 
     /**
@@ -270,21 +199,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * Creates a new action with five argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @return new action with five arguments.
-     */
-    public <A, B, C, D, E> Action build(QuinAction<A, B, C, D, E> action) {
-        return withAction(action).build();
-    }
-
-    /**
      * Creates a new action builder with six argument.
      *
      * @param action desired action.
@@ -298,22 +212,6 @@ public final class ActionBuilderBuilder {
      */
     public <A, B, C, D, E, F> ActionBuilder with(SexAction<A, B, C, D, E, F> action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with six argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @return new action with six arguments.
-     */
-    public <A, B, C, D, E, F> Action build(SexAction<A, B, C, D, E, F> action) {
-        return withAction(action).build();
     }
 
     /**
@@ -334,23 +232,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * Creates a new action with seven argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @return new action with seven arguments.
-     */
-    public <A, B, C, D, E, F, G> Action build(SeptAction<A, B, C, D, E, F, G> action) {
-        return withAction(action).build();
-    }
-
-    /**
      * Creates a new action builder with eight argument.
      *
      * @param action desired action.
@@ -366,24 +247,6 @@ public final class ActionBuilderBuilder {
      */
     public <A, B, C, D, E, F, G, H> ActionBuilder with(OctAction<A, B, C, D, E, F, G, H> action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with eight argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @return new action with eight arguments.
-     */
-    public <A, B, C, D, E, F, G, H> Action build(OctAction<A, B, C, D, E, F, G, H> action) {
-        return withAction(action).build();
     }
 
     /**
@@ -406,25 +269,6 @@ public final class ActionBuilderBuilder {
     }
 
     /**
-     * Creates a new action with nine argument.
-     *
-     * @param action action action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @return new action with nine arguments.
-     */
-    public <A, B, C, D, E, F, G, H, I> Action build(NovAction<A, B, C, D, E, F, G, H, I> action) {
-        return withAction(action).build();
-    }
-
-    /**
      * Creates a new action builder with ten argument.
      *
      * @param action desired action.
@@ -442,26 +286,6 @@ public final class ActionBuilderBuilder {
      */
     public <A, B, C, D, E, F, G, H, I, J> ActionBuilder with(DecAction<A, B, C, D, E, F, G, H, I, J> action) {
         return withAction(action);
-    }
-
-    /**
-     * Creates a new action with ten argument.
-     *
-     * @param action desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @param <J> generic type of the ninth parameter.
-     * @return new action with ten arguments.
-     */
-    public <A, B, C, D, E, F, G, H, I, J> Action build(DecAction<A, B, C, D, E, F, G, H, I, J> action) {
-        return withAction(action).build();
     }
 
     private static String extractName(Method method) {

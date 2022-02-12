@@ -20,12 +20,10 @@ package org.algorithmx.rulii.test.core;
 
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
+import org.algorithmx.rulii.core.action.Actions;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
@@ -34,6 +32,8 @@ import org.junit.Test;
 import java.lang.reflect.Method;
 import java.util.Date;
 import java.util.List;
+
+import static org.algorithmx.rulii.core.action.Actions.action;
 
 /**
  * Tests for loading definitions.
@@ -121,7 +121,7 @@ public class LoadTest {
                 .name("TestRule2")
                 .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
                 .description("Some rule for testing")
-                .then(Action.builder().emptyAction())
+                .then(Action.EMPTY())
                 .build();
         RuleDefinition def = rule.getDefinition();
 
@@ -159,7 +159,7 @@ public class LoadTest {
                 .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
                 .preCondition(Condition.builder().with((Integer x) -> x > 10).build())
                 .description("Some rule for testing")
-                .then(Action.builder().emptyAction())
+                .then(Actions.emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 
@@ -195,7 +195,7 @@ public class LoadTest {
         Rule rule = Rule.builder()
                 .name("TestRule2", "Some rule for testing")
                 .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
-                .then(Action.builder().emptyAction())
+                .then(Actions.emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 

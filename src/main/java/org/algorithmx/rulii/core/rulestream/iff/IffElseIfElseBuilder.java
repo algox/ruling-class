@@ -11,6 +11,8 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
+
+import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, IffElseIfElseBuilder<P>> {
@@ -68,7 +70,7 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     private static final Action iffPreAction() {
-        return Action.builder().build((RuleContext ruleContext) -> {
+        return action((RuleContext ruleContext) -> {
 
             if (!(ruleContext.getBindings().getCurrentScope() instanceof PromiscuousBinder)) {
                 throw new UnrulyException("IllegalState CurrentScope not PromiscuousBinder");
@@ -92,7 +94,7 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     static final Action iffRunnablePostAction() {
-        return Action.builder().build((RuleContext ruleContext) -> {
+        return action((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.IFF_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {

@@ -19,14 +19,8 @@
 package org.algorithmx.rulii.test.validation.objectgraph;
 
 import org.algorithmx.rulii.annotation.Validate;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.validation.RuleViolation;
@@ -41,6 +35,8 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+
+import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class BeanValidationRuleBuilderTest {
@@ -91,7 +87,7 @@ public class BeanValidationRuleBuilderTest {
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String streetNumber) -> streetNumber.length() > 1))
-                        .otherwise(Action.builder().build((String streetNumber, RuleViolations violations) -> {
+                        .otherwise(action((String streetNumber, RuleViolations violations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("MinStreetNumberRule")
                                     .errorCode("error.101")
@@ -102,7 +98,7 @@ public class BeanValidationRuleBuilderTest {
                 .rule(Rule.builder()
                         .name("rule2")
                         .given(condition((String city, String state) -> city != null && state != null))
-                        .otherwise(Action.builder().build((String city, String state, RuleViolations violations) -> {
+                        .otherwise(action((String city, String state, RuleViolations violations) -> {
                             violations.add(RuleViolation.builder()
                                     .with("CityStateCannotBeNullRule")
                                     .errorCode("error.102")
