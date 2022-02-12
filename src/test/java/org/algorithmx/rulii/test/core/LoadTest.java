@@ -33,8 +33,6 @@ import java.lang.reflect.Method;
 import java.util.Date;
 import java.util.List;
 
-import static org.algorithmx.rulii.core.action.Actions.action;
-
 /**
  * Tests for loading definitions.
  *
@@ -121,7 +119,7 @@ public class LoadTest {
                 .name("TestRule2")
                 .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
                 .description("Some rule for testing")
-                .then(Action.EMPTY())
+                .then(Actions.emptyAction())
                 .build();
         RuleDefinition def = rule.getDefinition();
 

@@ -266,7 +266,7 @@ public class ActionBuilderTest {
         Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getName().equals("map"));
         Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2]
                 .getType().equals(new TypeReference<Map<String, Integer>>(){}.getType()));
-        action.run("aa", 12, new HashMap<>());
+        action.run(a -> "aa", b -> 12, map ->  new HashMap<>());
     }
 
     public String c = "c";

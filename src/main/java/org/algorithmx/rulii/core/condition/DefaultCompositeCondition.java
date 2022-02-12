@@ -50,11 +50,6 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
-    public BiPredicate<Boolean, Boolean> getPredicate() {
-        return predicate;
-    }
-
-    @Override
     public boolean isTrue(RuleContext context) throws ConditionExecutionException {
         boolean leftResult = leftOperand.isTrue(context);
         boolean rightResult = rightOperand.isTrue(context);

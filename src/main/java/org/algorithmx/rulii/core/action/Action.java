@@ -18,10 +18,10 @@
 
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.core.Ordered;
+import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.condition.ConditionExecutionException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -32,11 +32,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Action extends Runnable<Void>, Identifiable, Ordered, DefinitionAware<MethodDefinition> {
-
-    static Action EMPTY() {
-        return Actions.emptyAction();
-    }
+public interface Action extends Runnable<Void> {
 
     static ActionBuilderBuilder builder() {
         return ActionBuilderBuilder.getInstance();
@@ -51,12 +47,16 @@ public interface Action extends Runnable<Void>, Identifiable, Ordered, Definitio
     Void run(RuleContext context) throws ActionExecutionException;
 
     /**
-     * Executes thr Action given all the arguments it needs.
+     * Derives all the arguments and executes this Condition.
      *
-     * @param params Action parameters in order.
-     * @throws UnrulyException thrown if there are any runtime errors during the execution.
+     * @param params Condition Parameters.
+     * @return true if the Condition passed; false otherwise.
+     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
      */
-    void run(Object...params) throws UnrulyException;
+    default Void run(BindingDeclaration...params) throws ConditionExecutionException {
+        Bindings bindings = Bindings.builder().standard(params);
+        return run(RuleContext.builder().build(bindings));
+    }
 
     /**
      * The actual target instance the Action is associated to.
@@ -65,28 +65,15 @@ public interface Action extends Runnable<Void>, Identifiable, Ordered, Definitio
      */
     Object getTarget();
 
-    @Override
-    default String getName() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getName() : null;
+    default MethodDefinition getDefinition() {
+        return this instanceof DefinitionAware ? ((DefinitionAware<MethodDefinition>) this).getDefinition() : null;
     }
 
-    @Override
-    default String getDescription() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getDescription() : null;
+    default CompositeAction andThen(Action nextAction) {
+        return new DefaultCompositeAction(this, nextAction);
     }
 
-    @Override
-    default int getOrder() {
-        return getDefinition().getOrder();
+    default ActionErrorHandler onError(Action errorHandler) {
+        return new DefaultActionErrorHandler(this, errorHandler);
     }
-
-    /**
-     * Meta information about the Action.
-     *
-     * @return Action meta information.
-     */
-    @Override
-    MethodDefinition getDefinition();
 }

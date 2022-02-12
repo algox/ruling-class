@@ -19,9 +19,12 @@
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.rulii.core.Identifiable;
+import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.event.ActionExecution;
 import org.algorithmx.rulii.event.EventType;
 import org.algorithmx.rulii.event.ExecutionEvent;
@@ -37,7 +40,7 @@ import java.util.Arrays;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultAction implements Action {
+public class DefaultAction implements Action, Identifiable, DefinitionAware<MethodDefinition>, Ordered {
 
     private final MethodDefinition methodDefinition;
     private MethodExecutor methodExecutor;
@@ -83,8 +86,7 @@ public class DefaultAction implements Action {
         return null;
     }
 
-    @Override
-    public void run(Object... args) {
+    protected void run(Object... args) {
         try {
             // Execute the Action Method
             methodExecutor.execute(target, args);
@@ -108,5 +110,20 @@ public class DefaultAction implements Action {
     public void setMethodExecutor(MethodExecutor methodExecutor) {
         Assert.notNull(methodExecutor, "methodExecutor cannot be null.");
         this.methodExecutor = methodExecutor;
+    }
+
+    public String getName() {
+        MethodDefinition methodDefinition = getDefinition();
+        return methodDefinition != null ? methodDefinition.getName() : null;
+    }
+
+    public String getDescription() {
+        MethodDefinition methodDefinition = getDefinition();
+        return methodDefinition != null ? methodDefinition.getDescription() : null;
+    }
+
+    @Override
+    public int getOrder() {
+        return getDefinition().getOrder();
     }
 }

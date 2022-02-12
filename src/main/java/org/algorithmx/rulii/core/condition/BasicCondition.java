@@ -70,10 +70,6 @@ public interface BasicCondition extends Runnable<Boolean> {
     }
 
     default MethodDefinition getDefinition() {
-        if (this instanceof DefinitionAware) {
-            return ((DefinitionAware<MethodDefinition>) this).getDefinition();
-        }
-
-        return null;
+        return this instanceof DefinitionAware ? ((DefinitionAware<MethodDefinition>) this).getDefinition() : null;
     }
 }
