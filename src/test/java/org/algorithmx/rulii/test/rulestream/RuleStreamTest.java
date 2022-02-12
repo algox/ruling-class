@@ -10,6 +10,7 @@ import java.util.Arrays;
 
 import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.core.function.Functions.function;
 
 public class RuleStreamTest {
 
@@ -66,7 +67,7 @@ public class RuleStreamTest {
                 .finallyy()
                     .run(action((ex) -> System.out.println("XXX Finally [" + ex + "]")))
                 .endTryy()
-                .returnn(Function.builder().build(b -> b))
+                .returnn(function(b -> b))
                 .build();
 
         Integer x = ruleStream.run();

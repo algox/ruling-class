@@ -30,7 +30,7 @@ public final class Actions {
      *
      * @param action desired action.
      * @param <A> generic type of the first parameter.
-     * @return new Action with one arguments.
+     * @return new Action with one argument.
      */
     public static <A> Action action(UnaryAction<A> action) {
         return Action.builder().withAction(action).build();

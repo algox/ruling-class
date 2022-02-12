@@ -87,7 +87,7 @@ public final class FunctionBuilderBuilder {
         return result;
     }
 
-    private static <T> FunctionBuilder<T> withFunction(Object target) {
+    public static <T> FunctionBuilder<T> withFunction(Object target) {
         Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
 
         if (candidates == null || candidates.length == 0) {
@@ -123,18 +123,6 @@ public final class FunctionBuilderBuilder {
     }
 
     /**
-     * Creates a new function with no arguments.
-     *
-     * @param function desired action.
-     * @param <T> generic return type of the function.
-     * @return new FunctionBuilder with no arguments.
-     */
-    public <T> Function<T> build(NoArgFunction<T> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
-    }
-
-    /**
      * Creates a new function builder with one argument.
      *
      * @param function desired action.
@@ -144,19 +132,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A> FunctionBuilder<T> with(UnaryFunction<T, A> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function with one argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <T> generic return type of the function.
-     * @return new function with one arguments.
-     */
-    public <T, A> Function<T> build(UnaryFunction<T, A> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     /**
@@ -170,20 +145,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A, B> FunctionBuilder<T> with(BiFunction<T, A, B> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function with two argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <T> generic return type of the function.
-     * @return new function with two arguments.
-     */
-    public <T, A, B> Function<T> build(BiFunction<T, A, B> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     /**
@@ -201,21 +162,6 @@ public final class FunctionBuilderBuilder {
     }
 
     /**
-     * Creates a new function with three argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <T> generic return type of the function.
-     * @return new function with three arguments.
-     */
-    public <T, A, B, C> Function build(TriFunction<T, A, B, C> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
-    }
-
-    /**
      * Creates a new function builder with four argument.
      *
      * @param function desired action.
@@ -228,22 +174,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A, B, C, D> FunctionBuilder<T> with(QuadFunction<T, A, B, C, D> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function with four argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <T> generic return type of the function.
-     * @return new function with four arguments.
-     */
-    public <T, A, B, C, D> Function<T> build(QuadFunction<T, A, B, C, D> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     /**
@@ -263,23 +193,6 @@ public final class FunctionBuilderBuilder {
     }
 
     /**
-     * Creates a new function with five argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <T> generic return type of the function.
-     * @return new Function with five arguments.
-     */
-    public <T, A, B, C, D, E> Function<T> build(QuinFunction<T, A, B, C, D, E> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
-    }
-
-    /**
      * Creates a new function builder with six argument.
      *
      * @param function desired action.
@@ -294,24 +207,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A, B, C, D, E, F> FunctionBuilder<T> with(SexFunction<T, A, B, C, D, E, F> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function with six argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <T> generic return type of the function.
-     * @return new Function with six arguments.
-     */
-    public <T, A, B, C, D, E, F> Function<T> build(SexFunction<T, A, B, C, D, E, F> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     /**
@@ -333,25 +228,6 @@ public final class FunctionBuilderBuilder {
     }
 
     /**
-     * Creates a new function with seven argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <T> generic return type of the function.
-     * @return new Function with seven arguments.
-     */
-    public <T, A, B, C, D, E, F, G> Function<T> build(SeptFunction<T, A, B, C, D, E, F, G> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
-    }
-
-    /**
      * Creates a new function builder with eight argument.
      *
      * @param function desired action.
@@ -368,26 +244,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A, B, C, D, E, F, G, H> FunctionBuilder<T> with(OctFunction<T, A, B, C, D, E, F, G, H> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function with eight argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <T> generic return type of the function.
-     * @return new Function with eight arguments.
-     */
-    public <T, A, B, C, D, E, F, G, H> Function<T> build(OctFunction<T, A, B, C, D, E, F, G, H> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     /**
@@ -411,27 +267,6 @@ public final class FunctionBuilderBuilder {
     }
 
     /**
-     * Creates a new function with nine argument.
-     *
-     * @param function action action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @param <T> generic return type of the function.
-     * @return new Function with nine arguments.
-     */
-    public <T, A, B, C, D, E, F, G, H, I> Function<T> build(NovFunction<T, A, B, C, D, E, F, G, H, I> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
-    }
-
-    /**
      * Creates a new function builder with ten argument.
      *
      * @param function desired action.
@@ -450,28 +285,6 @@ public final class FunctionBuilderBuilder {
      */
     public <T, A, B, C, D, E, F, G, H, I, J> FunctionBuilder<T> with(DecFunction<T, A, B, C, D, E, F, G, H, I, J> function) {
         return withFunction(function);
-    }
-
-    /**
-     * Creates a new function builder with ten argument.
-     *
-     * @param function desired action.
-     * @param <A> generic type of the first parameter.
-     * @param <B> generic type of the second parameter.
-     * @param <C> generic type of the third parameter.
-     * @param <D> generic type of the fourth parameter.
-     * @param <E> generic type of the fifth parameter.
-     * @param <F> generic type of the sixth parameter.
-     * @param <G> generic type of the seventh parameter.
-     * @param <H> generic type of the eighth parameter.
-     * @param <I> generic type of the ninth parameter.
-     * @param <J> generic type of the ninth parameter.
-     * @param <T> generic return type of the function.
-     * @return new FunctionBuilder with ten arguments.
-     */
-    public <T, A, B, C, D, E, F, G, H, I, J> Function<T> build(DecFunction<T, A, B, C, D, E, F, G, H, I, J> function) {
-        FunctionBuilder<T> builder = withFunction(function);
-        return builder.build();
     }
 
     private static String extractName(Method method) {
