@@ -1,12 +1,14 @@
 package org.algorithmx.rulii.test.rulestream;
 
 import org.algorithmx.rulii.core.action.Action;
+import org.algorithmx.rulii.core.action.ActionExecutionException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.validation.rules.alpha.AlphaValidationRule;
 import org.junit.Test;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
 
@@ -55,15 +57,21 @@ public class RuleStreamTest {
                 .elsee()
                     .run(Action.builder().build(() -> System.out.println("XXX Main Elsee")))
                 .endIff()
+                .tryy()
+                    .run(Action.builder().build(() -> System.out.println("XXX Try block")))
+                    //.run(Action.builder().build(() -> {throw new RuntimeException("Exception");}))
+                .catchh(IOException.class)
+                    .run(Action.builder().build((ex) -> System.out.println("XXX Caught 1[" + ex + "]")))
+                .catchh(Exception.class)
+                    .run(Action.builder().build((ex) -> System.out.println("XXX Caught 2[" + ex + "]")))
+                .finallyy()
+                    .run(Action.builder().build((ex) -> System.out.println("XXX Finally [" + ex + "]")))
+                .endTryy()
                 .returnn(Function.builder().build(b -> b))
                 .build();
 
-        try {
-            Integer x = ruleStream.run();
-            System.err.println(x);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        Integer x = ruleStream.run();
+        System.err.println(x);
 
     }
 }

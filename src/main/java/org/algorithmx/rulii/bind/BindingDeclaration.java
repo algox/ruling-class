@@ -36,7 +36,7 @@ import java.util.function.Function;
  * @since 1.0
  */
 @FunctionalInterface
-public interface BindingDeclaration extends Function<String, Object>, Serializable {
+public interface BindingDeclaration<T> extends Function<String, T>, Serializable {
 
     long serialVersionUID = -0L;
 
@@ -69,7 +69,7 @@ public interface BindingDeclaration extends Function<String, Object>, Serializab
      *
      * @return type (class) of the Binding.
      */
-    default Object value() {
+    default T value() {
         return apply(name());
     }
 }

@@ -21,13 +21,7 @@ package org.algorithmx.rulii.bind;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -36,7 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultBindings implements Bindings {
+public class DefaultBindings implements Bindings, PromiscuousBinder {
 
     // Stores all the Bindings
     private final Map<String, Binding<?>> bindings = createBindings();
@@ -53,15 +47,11 @@ public class DefaultBindings implements Bindings {
     @Override
     public <T> void bind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
-
-        if (reservedWords.contains(binding.getName())) {
-            throw new InvalidBindingException("Binding name [" + binding.getName() + "] is a reserved name. " +
-                    "Please rename and try again. Given Binding [" + binding + "]");
-        }
-
+        checkForReservedWord(binding);
         promiscuousBind(binding);
     }
 
+    @Override
     public <T> void promiscuousBind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
 
@@ -145,6 +135,17 @@ public class DefaultBindings implements Bindings {
     @Override
     public Set<String> getNames() {
         return bindings.keySet();
+    }
+
+    public boolean isReserved(String name) {
+        return reservedWords.contains(name);
+    }
+
+    public void checkForReservedWord(Binding binding) {
+        if (isReserved(binding.getName())) {
+            throw new InvalidBindingException("Binding name [" + binding.getName() + "] is a reserved name. " +
+                    "Please rename and try again. Given Binding [" + binding + "]");
+        }
     }
 
     /**

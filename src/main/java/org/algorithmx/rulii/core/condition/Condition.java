@@ -31,7 +31,7 @@ import java.util.function.Predicate;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Condition extends BasicCondition, Identifiable, Predicate<Object[]>, DefinitionAware<MethodDefinition> {
+public interface Condition extends BasicCondition, Identifiable, DefinitionAware<MethodDefinition> {
 
     static Condition TRUE() {
         return builder().with(() -> true).build();
@@ -53,17 +53,6 @@ public interface Condition extends BasicCondition, Identifiable, Predicate<Objec
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     boolean isTrue(Object...params) throws UnrulyException;
-
-    /**
-     * Executes Condition given all the arguments it needs.
-     *
-     * @param args Rule Condition args in necessary order.
-     * @return true if the Rule Condition is true; false otherwise.
-     * @throws UnrulyException thrown if there are any runtime errors during the execution.
-     */
-    default boolean test(Object...args) throws UnrulyException {
-        return isTrue(args);
-    }
 
     /**
      * Meta information about the Function.

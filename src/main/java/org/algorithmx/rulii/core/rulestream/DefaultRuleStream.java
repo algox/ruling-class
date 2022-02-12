@@ -2,10 +2,11 @@ package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.DefaultBindings;
+import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.context.RuleContext;
@@ -62,13 +63,17 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     }
 
     protected Bindings createRuleStreamScope(RuleContext context) {
-        DefaultBindings result = (DefaultBindings) context.getBindings().addScope(getName() + "-scope");
+        Bindings result = context.getBindings().addScope(getName() + "-scope");
 
-        result.promiscuousBind(Binding.builder()
+        if (!(result instanceof PromiscuousBinder)) {
+            throw new UnrulyException("IllegalState CurrentScope not PromiscuousBinder");
+        }
+
+        ((PromiscuousBinder) result).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_STREAM_STATUS.getName())
                 .value(RuleStreamStatus.ACTIVE)
                 .build());
-        result.promiscuousBind(Binding.builder()
+        ((PromiscuousBinder) result).promiscuousBind(Binding.builder()
                         .with(ReservedBindings.RULE_STREAM_RESULT.getName())
                         .value(new RuleStreamResult<>())
                         .build());

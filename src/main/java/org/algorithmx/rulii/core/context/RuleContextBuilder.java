@@ -280,10 +280,10 @@ public class RuleContextBuilder implements RuleContextOptions {
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, extractorRegistry,
                 ruleRegistry, clock);
         // Make the Context avail in the bindings.
-        ((DefaultBindings) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
+        ((PromiscuousBinder) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())
-                .type(RuleContext.class)
-                .value(result)
+                    .type(RuleContext.class)
+                    .value(result)
                 .build());
         scopedBindings.addScope(ScopedBindings.GLOBAL_SCOPE, bindings != null ? bindings : Bindings.builder().standard());
         listeners.stream().forEach(listener -> result.getEventProcessor().addEventListener(listener));

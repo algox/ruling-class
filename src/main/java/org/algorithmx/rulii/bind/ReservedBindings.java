@@ -26,7 +26,9 @@ public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
     RULE_STREAM_STATUS ("ruleStreamStatus"),
-    RULE_STREAM_RESULT ("ruleStreamResult");
+    RULE_STREAM_RESULT ("ruleStreamResult"),
+    IFF_STREAM_STATUS ("iffStatus"),
+    TRYY_STREAM_STATUS ("tryyStatus");
 
     private static final List<String> names = new ArrayList<>();
 

@@ -18,6 +18,7 @@ import org.algorithmx.rulii.core.rulestream.iff.IffElseIfElseBuilder;
 import org.algorithmx.rulii.core.rulestream.loop.ForEachStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.loop.LoopStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.scope.ScopeStreamBuilder;
+import org.algorithmx.rulii.core.rulestream.tryy.TryCatchFinallyStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.validate.ValidateStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
@@ -238,6 +239,14 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
     default ScopeStreamBuilder<T> scope() {
         return new ScopeStreamBuilder<>(getBuilder());
+    }
+
+    default TryCatchFinallyStreamBuilder<T> tryy() {
+        return new TryCatchFinallyStreamBuilder(getBuilder());
+    }
+
+    default T throww(Exception e) throws Exception {
+        throw e;
     }
 
     default ValidateStreamBuilder<T> validate() {
