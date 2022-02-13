@@ -23,7 +23,7 @@ import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 
@@ -70,14 +70,14 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
      *
      * @return Rule Condition.
      */
-    BasicCondition getPreCondition();
+    Condition getPreCondition();
 
     /**
      * Rule Condition.
      *
      * @return Rule Condition.
      */
-    BasicCondition getCondition();
+    Condition getCondition();
 
     /**
      * Any associated Actions.

@@ -5,7 +5,6 @@ import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
@@ -33,7 +32,7 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
         return end();
     }
 
-    public ElseIffStreamBuilder<P> elseIff(BasicCondition condition) {
+    public ElseIffStreamBuilder<P> elseIff(Condition condition) {
         return new ElseIffStreamBuilder(getBuilder(), condition);
     }
 
@@ -47,7 +46,7 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     @Override
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return condition;
     }
 

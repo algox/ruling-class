@@ -6,7 +6,7 @@ import org.algorithmx.rulii.config.RuliiConfiguration;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
@@ -27,7 +27,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
 
     private String description;
     private Action preAction;
-    private BasicCondition preCondition;
+    private Condition preCondition;
     private Action postRunnableAction;
     private Action postAction;
 
@@ -63,7 +63,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
         return this;
     }
 
-    public RootRuleStreamBuilder pre(BasicCondition condition) {
+    public RootRuleStreamBuilder pre(Condition condition) {
         this.preCondition = condition;
         return this;
     }

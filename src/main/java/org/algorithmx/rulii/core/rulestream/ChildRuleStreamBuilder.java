@@ -2,7 +2,7 @@ package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.LinkedList;
@@ -32,7 +32,7 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return null;
     }
 
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return null;
     }
 
@@ -63,7 +63,7 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return children.toArray(new RunnableRuleStream[children.size()]);
     }
 
-    protected RunnableRuleStream<Void> build(Action preAction, BasicCondition preCondition, Action postRunnableAction,
+    protected RunnableRuleStream<Void> build(Action preAction, Condition preCondition, Action postRunnableAction,
                                              Action postAction, boolean requiresScope, Runnable...items) {
         return new DefaultRunnableRuleStream(preAction, preCondition, postRunnableAction, postAction, requiresScope, items);
     }

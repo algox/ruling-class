@@ -1,7 +1,7 @@
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 
@@ -17,7 +17,7 @@ public class ElseeStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleSt
     }
 
     @Override
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return IffElseIfElseBuilder.iffConditionCheck();
     }
 

@@ -80,7 +80,13 @@ public class DefaultFunction<T> implements Function<T> {
         }
     }
 
-    @Override
+    /**
+     * Executes the Function given all the arguments it needs.
+     *
+     * @param args parameters in order.
+     * @return result of the function.
+     * @throws UnrulyException thrown if there are any runtime errors during the execution.
+     */
     public T apply(Object... args) throws UnrulyException {
         // Execute the Action Method
         return methodExecutor.execute(target, args);

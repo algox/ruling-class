@@ -1,7 +1,6 @@
 package org.algorithmx.rulii.core.rulestream.tryy;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
@@ -11,7 +10,7 @@ import static org.algorithmx.rulii.core.condition.Conditions.condition;
 public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, CatchhStreamBuilder<P>> {
 
     private final Class<? extends Exception> exceptionClass;
-    private final BasicCondition condition;
+    private final Condition condition;
 
     public CatchhStreamBuilder(P parent, Class<? extends Exception> exceptionClass) {
         super(parent);
@@ -35,12 +34,12 @@ public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleS
         return (P) ((TryCatchFinallyStreamBuilder) getParent()).endTryy();
     }
 
-    public BasicCondition getCondition() {
+    public Condition getCondition() {
         return condition;
     }
 
     @Override
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return condition.and(TryCatchFinallyStreamBuilder.tryConditionCheck());
     }
 

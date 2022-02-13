@@ -1,16 +1,16 @@
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class ElseIffStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, ElseIffStreamBuilder<P>> {
 
-    private final BasicCondition condition;
+    private final Condition condition;
 
-    public ElseIffStreamBuilder(P parent, BasicCondition condition) {
+    public ElseIffStreamBuilder(P parent, Condition condition) {
         super(parent);
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;
@@ -21,12 +21,12 @@ public class ElseIffStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
         return this;
     }
 
-    public BasicCondition getCondition() {
+    public Condition getCondition() {
         return condition;
     }
 
     @Override
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return condition.and(IffElseIfElseBuilder.iffConditionCheck());
     }
 
@@ -35,7 +35,7 @@ public class ElseIffStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
         return IffElseIfElseBuilder.iffRunnablePostAction();
     }
 
-    public ElseIffStreamBuilder<P> elseIff(BasicCondition condition) {
+    public ElseIffStreamBuilder<P> elseIff(Condition condition) {
         ((IffElseIfElseBuilder) getParent()).addChild(build());
         return new ElseIffStreamBuilder(getParent(), condition);
     }

@@ -52,6 +52,6 @@ public class FunctionBuilderTest {
         Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getName().equals("value"));
         Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
 
-        function.apply("123", new BigDecimal("10.00"));
+        function.apply(x -> "123", value -> new BigDecimal("10.00"));
     }
 }

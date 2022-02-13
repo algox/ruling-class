@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -36,8 +36,8 @@ public class AbstractRuleBuilder<T> {
     private String name;
     private String description;
     private int order = Ordered.LOWEST_PRECEDENCE;
-    private BasicCondition preCondition = null;
-    private BasicCondition condition;
+    private Condition preCondition = null;
+    private Condition condition;
     private Action otherwiseAction;
     private T target;
     private final List<Action> thenActions = new ArrayList<>();
@@ -82,12 +82,12 @@ public class AbstractRuleBuilder<T> {
         return this;
     }
 
-    public AbstractRuleBuilder<T> preCondition(BasicCondition preCondition) {
+    public AbstractRuleBuilder<T> preCondition(Condition preCondition) {
         this.preCondition = preCondition;
         return this;
     }
 
-    public AbstractRuleBuilder<T> given(BasicCondition condition) {
+    public AbstractRuleBuilder<T> given(Condition condition) {
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;
         return this;
@@ -129,11 +129,11 @@ public class AbstractRuleBuilder<T> {
         return order;
     }
 
-    protected BasicCondition getPreCondition() {
+    protected Condition getPreCondition() {
         return preCondition;
     }
 
-    protected BasicCondition getCondition() {
+    protected Condition getCondition() {
         return condition;
     }
 
@@ -185,7 +185,7 @@ public class AbstractRuleBuilder<T> {
                 getThenActions(), getOtherwiseAction());
     }
 
-    private MethodDefinition getConditionDefinition(BasicCondition condition) {
+    private MethodDefinition getConditionDefinition(Condition condition) {
         if (condition == null) return null;
         return condition.getDefinition();
     }

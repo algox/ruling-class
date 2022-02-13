@@ -19,9 +19,11 @@
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.event.ConditionExecution;
 import org.algorithmx.rulii.event.EventType;
 import org.algorithmx.rulii.event.ExecutionEvent;
@@ -35,7 +37,7 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultCondition implements Condition {
+public class DefaultCondition implements Condition, Identifiable, DefinitionAware<MethodDefinition> {
 
     private final MethodDefinition methodDefinition;
     private final MethodExecutor methodExecutor;
@@ -74,7 +76,6 @@ public class DefaultCondition implements Condition {
         }
     }
 
-    @Override
     public boolean isTrue(Object... args) throws UnrulyException {
         // Execute the Action Method
         Object result = methodExecutor.execute(target, args);
@@ -94,6 +95,18 @@ public class DefaultCondition implements Condition {
     @Override
     public final Object getTarget() {
         return target;
+    }
+
+    @Override
+    public String getName() {
+        MethodDefinition methodDefinition = getDefinition();
+        return methodDefinition != null ? methodDefinition.getName() : null;
+    }
+
+    @Override
+    public String getDescription() {
+        MethodDefinition methodDefinition = getDefinition();
+        return methodDefinition != null ? methodDefinition.getDescription() : null;
     }
 
     @Override

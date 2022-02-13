@@ -25,11 +25,11 @@ import java.util.function.BiPredicate;
 
 public class DefaultCompositeCondition implements CompositeCondition {
 
-    private final BasicCondition leftOperand;
-    private final BasicCondition rightOperand;
+    private final Condition leftOperand;
+    private final Condition rightOperand;
     private final BiPredicate<Boolean, Boolean> predicate;
 
-    public DefaultCompositeCondition(BasicCondition leftOperand, BasicCondition rightOperand, BiPredicate<Boolean, Boolean> predicate) {
+    public DefaultCompositeCondition(Condition leftOperand, Condition rightOperand, BiPredicate<Boolean, Boolean> predicate) {
         super();
         Assert.notNull(leftOperand, "leftOperand cannot be null.");
         Assert.notNull(rightOperand, "rightOperand cannot be null.");
@@ -40,12 +40,12 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
-    public BasicCondition getLeftOperand() {
+    public Condition getLeftOperand() {
         return leftOperand;
     }
 
     @Override
-    public BasicCondition getRightOperand() {
+    public Condition getRightOperand() {
         return rightOperand;
     }
 
@@ -54,5 +54,10 @@ public class DefaultCompositeCondition implements CompositeCondition {
         boolean leftResult = leftOperand.isTrue(context);
         boolean rightResult = rightOperand.isTrue(context);
         return predicate.test(leftResult, rightResult);
+    }
+
+    @Override
+    public Object getTarget() {
+        return this;
     }
 }

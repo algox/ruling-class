@@ -86,7 +86,7 @@ public class RuleSetTest {
         Assert.assertNotNull(rule2);
         Assert.assertNotNull(rule3);
         Assert.assertTrue(bindings.getValue("c", Integer.class) == 2);
-        Assert.assertTrue(((Condition) rule3.getCondition()).isTrue("", "hello", 20));
+        Assert.assertTrue(((Condition) rule3.getCondition()).isTrue(a -> "", b -> "hello", c -> 20));
     }
 
     @Test
@@ -130,6 +130,6 @@ public class RuleSetTest {
         Assert.assertNotNull(rule2);
         Assert.assertNotNull(rule3);
         Assert.assertTrue(bindings.getValue("c", Integer.class) == 2);
-        Assert.assertTrue(((Condition) rule3.getCondition()).isTrue("", "hello", 20));
+        Assert.assertTrue(((Condition) rule3.getCondition()).isTrue(a -> "", b -> "hello", c -> 20));
     }
 }

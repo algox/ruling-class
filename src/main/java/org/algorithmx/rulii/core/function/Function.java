@@ -55,15 +55,6 @@ public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<
     T apply(RuleContext context) throws FunctionExecutionException;
 
     /**
-     * Executes the Function given all the arguments it needs.
-     *
-     * @param params parameters in order.
-     * @return result of the function.
-     * @throws UnrulyException thrown if there are any runtime errors during the execution.
-     */
-    T apply(Object...params) throws UnrulyException;
-
-    /**
      * Derives all the arguments and executes this Function.
      *
      * @param params Function Parameters.

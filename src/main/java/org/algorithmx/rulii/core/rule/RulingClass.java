@@ -20,7 +20,7 @@ package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.event.EventType;
 import org.algorithmx.rulii.event.ExecutionEvent;
@@ -39,8 +39,8 @@ import java.util.List;
 public class RulingClass<T> implements Rule<T> {
 
     private final RuleDefinition ruleDefinition;
-    private final BasicCondition preCondition;
-    private final BasicCondition condition;
+    private final Condition preCondition;
+    private final Condition condition;
     private final List<Action> actions;
     private final Action otherwiseAction;
     private final T target;
@@ -55,7 +55,7 @@ public class RulingClass<T> implements Rule<T> {
      * @param thenActions all the Then actions.
      * @param otherwiseAction the Otherwise action (optional);
      */
-    RulingClass(RuleDefinition ruleDefinition, T target, BasicCondition preCondition, BasicCondition condition,
+    RulingClass(RuleDefinition ruleDefinition, T target, Condition preCondition, Condition condition,
                 List<Action> thenActions, Action otherwiseAction) {
         super();
         Assert.notNull(ruleDefinition, "ruleDefinition cannot be null");
@@ -106,7 +106,7 @@ public class RulingClass<T> implements Rule<T> {
         return new RuleResult(getName(), result ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
     }
 
-    protected boolean processCondition(RuleContext context, BasicCondition condition, EventType startEventType, EventType endEventType) {
+    protected boolean processCondition(RuleContext context, Condition condition, EventType startEventType, EventType endEventType) {
 
         // Check Condition exists
         if (condition == null) return true;
@@ -151,12 +151,12 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public BasicCondition getPreCondition() {
+    public Condition getPreCondition() {
         return preCondition;
     }
 
     @Override
-    public BasicCondition getCondition() {
+    public Condition getCondition() {
         return condition;
     }
 

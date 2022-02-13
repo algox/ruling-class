@@ -8,7 +8,7 @@ import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.context.RuleContextOptions;
@@ -21,12 +21,12 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     private final Runnable[] ruleStreamItems;
 
     private final Action preAction;
-    private final BasicCondition preCondition;
+    private final Condition preCondition;
     private final Action postRunnableAction;
     private final Action postAction;
 
     public DefaultRuleStream(RuleStreamDefinition definition, RuleContextOptions options,
-                             Action preAction, BasicCondition preCondition, Action postRunnableAction, Action postAction,
+                             Action preAction, Condition preCondition, Action postRunnableAction, Action postAction,
                              Runnable...ruleStreamItems) {
         super();
         Assert.notNull(definition, "definition cannot be null");
@@ -111,7 +111,7 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     }
 
     @Override
-    public BasicCondition getPreCondition() {
+    public Condition getPreCondition() {
         return preCondition;
     }
 

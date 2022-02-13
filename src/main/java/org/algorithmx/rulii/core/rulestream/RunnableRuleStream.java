@@ -5,7 +5,7 @@ import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -50,7 +50,7 @@ public interface RunnableRuleStream<T> extends Runnable<T>, Iterable<Runnable> {
      *
      * @return pre-check before execution of the Rules.
      */
-    BasicCondition getPreCondition();
+    Condition getPreCondition();
 
     Action getPostRunnableAction();
 

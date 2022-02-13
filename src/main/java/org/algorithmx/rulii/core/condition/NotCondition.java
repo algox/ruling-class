@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.core.condition;
 
-public interface NotCondition extends BasicCondition {
+public interface NotCondition extends Condition {
 
-    BasicCondition getCondition();
+    Condition getCondition();
 }

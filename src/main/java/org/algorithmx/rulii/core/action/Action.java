@@ -18,10 +18,7 @@
 
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.condition.ConditionExecutionException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -36,26 +33,6 @@ public interface Action extends Runnable<Void> {
 
     static ActionBuilderBuilder builder() {
         return ActionBuilderBuilder.getInstance();
-    }
-
-    /**
-     * Derives all the arguments and executes this Action.
-     *
-     * @param context Rule Context.
-     * @throws ActionExecutionException thrown if there are any errors during the Action execution.
-     */
-    Void run(RuleContext context) throws ActionExecutionException;
-
-    /**
-     * Derives all the arguments and executes this Condition.
-     *
-     * @param params Condition Parameters.
-     * @return true if the Condition passed; false otherwise.
-     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
-     */
-    default Void run(BindingDeclaration...params) throws ConditionExecutionException {
-        Bindings bindings = Bindings.builder().standard(params);
-        return run(RuleContext.builder().build(bindings));
     }
 
     /**

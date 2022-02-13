@@ -2,13 +2,13 @@ package org.algorithmx.rulii.core.rulestream.validate;
 
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.BasicCondition;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.ValidationException;
+
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, ValidateStreamBuilder<P>> {
@@ -16,7 +16,7 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
     private final Action preAction;
     private final Action postRunnableAction;
 
-    public ValidateStreamBuilder(P parent, BasicCondition errorCondition) {
+    public ValidateStreamBuilder(P parent, Condition errorCondition) {
         super(parent);
         this.preAction = createPreAction();
         this.postRunnableAction = createPostRunnableAction(errorCondition);
@@ -57,8 +57,8 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
                 .build();
     }
 
-    private Action createPostRunnableAction(BasicCondition errorCondition) {
-        final BasicCondition condition =  errorCondition != null
+    private Action createPostRunnableAction(Condition errorCondition) {
+        final Condition condition =  errorCondition != null
                 ? errorCondition : condition((RuleViolations violations) -> violations != null && violations.hasSevereErrors());
 
         return Action.builder().with((RuleContext ruleContext, RuleViolations violations) -> {

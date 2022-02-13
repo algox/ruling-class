@@ -25,7 +25,7 @@ public class DefaultCompositeAction implements CompositeAction {
 
     @Override
     public Object getTarget() {
-        return null;
+        return this;
     }
 
     @Override

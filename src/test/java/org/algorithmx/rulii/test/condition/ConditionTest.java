@@ -56,7 +56,7 @@ public class ConditionTest {
         Condition condition = Condition.builder()
                 .with((Integer a, String x) -> a > 55)
                 .build();
-        Assert.assertTrue(condition.isTrue(56, "abc"));
+        Assert.assertTrue(condition.isTrue(a -> 56, x -> "abc"));
     }
 
     @Test
@@ -64,7 +64,7 @@ public class ConditionTest {
         Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x) -> a != null)
                 .build();
-        Assert.assertTrue(condition.isTrue(10, new Date(), "abc"));
+        Assert.assertTrue(condition.isTrue(a -> 10, date -> new Date(), x -> "abc"));
     }
 
     @Test
@@ -76,9 +76,9 @@ public class ConditionTest {
                     .type(new TypeReference<List<String>>(){}.getType())
                     .build()
                 .build();
-        List<String> values = new ArrayList<>();
-        values.add("one");
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", values));
+        List<String> strings = new ArrayList<>();
+        strings.add("one");
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> strings));
     }
 
     @Test
@@ -90,9 +90,9 @@ public class ConditionTest {
                     .type(new TypeReference<List<String>>(){}.getType())
                     .build()
                 .build();
-        List<String> values = new ArrayList<>();
-        values.add("one");
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", values, 0l));
+        List<String> strings = new ArrayList<>();
+        strings.add("one");
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> strings, longValue -> 0l));
     }
 
     @Test
@@ -100,7 +100,7 @@ public class ConditionTest {
         Condition condition = Condition.builder()
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b) -> a > 35 && x.equals("x"))
                 .build();
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", new ArrayList<>(), 0l, "b"));
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> new ArrayList(), longValue -> 0l, b -> "b"));
     }
 
     @Test
@@ -109,7 +109,7 @@ public class ConditionTest {
                 .with((Integer a, Date date, String x, List<String> values, Long longValue, String b, BigDecimal big)
                         -> big.compareTo(BigDecimal.ZERO) > 0)
                 .build();
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", new ArrayList<>(), 0l, "b", new BigDecimal("100")));
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> new ArrayList(), longValue -> 0l, b -> "b", big -> new BigDecimal("100")));
     }
 
     @Test
@@ -121,15 +121,15 @@ public class ConditionTest {
                     return numbers != null && numbers.stream().count() > 5;
                 })
                 .build();
-        List<Integer> numbers = new ArrayList<>();
-        numbers.add(1);
-        numbers.add(2);
-        numbers.add(3);
-        numbers.add(4);
-        numbers.add(5);
-        numbers.add(6);
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", new ArrayList<>(), 0l, "b",
-                new BigDecimal("100"), numbers));
+        List<Integer> numberValues = new ArrayList<>();
+        numberValues.add(1);
+        numberValues.add(2);
+        numberValues.add(3);
+        numberValues.add(4);
+        numberValues.add(5);
+        numberValues.add(6);
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> new ArrayList(),
+                longValue -> 0l, b -> "b", big -> new BigDecimal("100"), numbers -> numberValues));
     }
 
     @Test
@@ -163,24 +163,24 @@ public class ConditionTest {
                 )
                 .description("some description")
                 .build();
-        List<Integer> numbers = new ArrayList<>();
-        numbers.add(1);
-        numbers.add(2);
-        numbers.add(3);
-        numbers.add(4);
-        numbers.add(5);
-        numbers.add(6);
-        Map<String, String> map = new HashMap<>();
-        map.put("abcde", "xxx");
+        List<Integer> numberValues = new ArrayList<>();
+        numberValues.add(1);
+        numberValues.add(2);
+        numberValues.add(3);
+        numberValues.add(4);
+        numberValues.add(5);
+        numberValues.add(6);
+        Map<String, String> mapValues = new HashMap<>();
+        mapValues.put("abcde", "xxx");
 
-        Assert.assertTrue(condition.isTrue(36, new Date(), "x", new ArrayList<>(), 0l, "b",
-                new BigDecimal("100"), numbers, map, 10));
+        Assert.assertTrue(condition.isTrue(a -> 36, datge -> new Date(), x -> "x", values -> new ArrayList(),
+                longValue -> 0l, b -> "b", big -> new BigDecimal("100"), numbers -> numberValues, map -> mapValues, z -> 10));
     }
 
     @Test
     public void testConditionConsumer() {
         Condition condition = condition((Integer a) -> a > 10);
-        Assert.assertTrue(condition.isTrue(13));
+        Assert.assertTrue(condition.isTrue(a -> 13));
     }
 
     @Test
@@ -197,6 +197,6 @@ public class ConditionTest {
         Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2].getName().equals("map"));
         Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2]
                 .getType().equals(new TypeReference<Map<String, Integer>>(){}.getType()));
-        Assert.assertTrue(condition.isTrue("aa", 12, new HashMap<>()));
+        Assert.assertTrue(condition.isTrue(a -> "aa", b -> 12, map -> new HashMap()));
     }
 }

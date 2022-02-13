@@ -18,12 +18,12 @@
 
 package org.algorithmx.rulii.core.condition;
 
-import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
-
-import java.util.function.Predicate;
 
 /**
  * Given Condition definition.
@@ -31,7 +31,7 @@ import java.util.function.Predicate;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Condition extends BasicCondition, Identifiable, DefinitionAware<MethodDefinition> {
+public interface Condition extends Runnable<Boolean> {
 
     static Condition TRUE() {
         return builder().with(() -> true).build();
@@ -45,22 +45,56 @@ public interface Condition extends BasicCondition, Identifiable, DefinitionAware
         return ConditionBuilderBuilder.getInstance();
     }
 
+    @Override
+    default Boolean run(RuleContext context) throws ConditionExecutionException {
+        return isTrue(context);
+    }
+
     /**
-     * Executes the Function given all the arguments it needs.
+     * Derives all the arguments and executes this Condition.
      *
-     * @param params parameters in order.
+     * @param context Rule Context.
      * @return result of the function.
-     * @throws UnrulyException thrown if there are any runtime errors during the execution.
+     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
      */
-    boolean isTrue(Object...params) throws UnrulyException;
+    boolean isTrue(RuleContext context) throws ConditionExecutionException;
+
+    /**
+     * Derives all the arguments and executes this Condition.
+     *
+     * @param params Condition Parameters.
+     * @return true if the Condition passed; false otherwise.
+     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
+     */
+    default boolean isTrue(BindingDeclaration...params) throws ConditionExecutionException {
+        Bindings bindings = Bindings.builder().standard(params);
+        return isTrue(RuleContext.builder().build(bindings));
+    }
+
+    default Condition not() {
+        return new DefaultNotCondition(this);
+    }
+
+    default CompositeCondition and(Condition condition) {
+        return new DefaultCompositeCondition(this, condition, (a, b) -> a && b);
+    }
+
+    default CompositeCondition or(Condition condition) {
+        return new DefaultCompositeCondition(this, condition, (a, b) -> a || b);
+    }
+
+    default CompositeCondition xor(Condition condition) {
+        return new DefaultCompositeCondition(this, condition, (a, b) -> a ^ b);
+    }
 
     /**
      * Meta information about the Function.
      *
      * @return Function meta information.
      */
-    @Override
-    MethodDefinition getDefinition();
+    default MethodDefinition getDefinition() {
+        return this instanceof DefinitionAware ? ((DefinitionAware<MethodDefinition>) this).getDefinition() : null;
+    }
 
     /**
      * The actual target instance the Function is associated to.
@@ -68,16 +102,4 @@ public interface Condition extends BasicCondition, Identifiable, DefinitionAware
      * @return target instance.
      */
     Object getTarget();
-
-    @Override
-    default String getName() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getName() : null;
-    }
-
-    @Override
-    default String getDescription() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getDescription() : null;
-    }
 }

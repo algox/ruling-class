@@ -18,10 +18,10 @@
 
 package org.algorithmx.rulii.core.condition;
 
-public interface CompositeCondition extends BasicCondition {
+public interface CompositeCondition extends Condition {
 
-    BasicCondition getLeftOperand();
+    Condition getLeftOperand();
 
-    BasicCondition getRightOperand();
+    Condition getRightOperand();
 
 }

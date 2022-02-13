@@ -23,20 +23,25 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class DefaultNotCondition implements NotCondition {
 
-    private BasicCondition condition;
+    private Condition condition;
 
-    public DefaultNotCondition(BasicCondition condition) {
+    public DefaultNotCondition(Condition condition) {
         super();
         Assert.notNull(condition, "condition cannot be null.");
         this.condition = condition;
     }
 
-    public BasicCondition getCondition() {
+    public Condition getCondition() {
         return condition;
     }
 
     @Override
     public boolean isTrue(RuleContext context) throws ConditionExecutionException {
         return !condition.isTrue(context);
+    }
+
+    @Override
+    public Object getTarget() {
+        return this;
     }
 }
