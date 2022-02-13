@@ -1,9 +1,6 @@
 package org.algorithmx.rulii.core.rulestream;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.PromiscuousBinder;
-import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -12,6 +9,7 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.context.RuleContextOptions;
+import org.algorithmx.rulii.core.rule.RuleExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class DefaultRuleStream<T> implements RuleStream<T> {
@@ -48,6 +46,25 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     @Override
     public T run(RuleContext context) throws RuleStreamExecutionException {
         RuleContext ctx = createRuleContext(context);
+        return doRun(ctx);
+    }
+
+    @Override
+    public T run(Bindings bindings) throws RuleExecutionException {
+        Assert.notNull(bindings, "bindings cannot be null.");
+        RuleContext ctx = createRuleContext(null);
+        ctx.getBindings().addScope("customScope", bindings);
+        return run(ctx);
+    }
+
+    @Override
+    public T run(BindingDeclaration... params) throws RuleExecutionException {
+        RuleContext ctx = createRuleContext(null);
+        ctx.getBindings().bind(params);
+        return doRun(ctx);
+    }
+
+    protected T doRun(RuleContext ctx) throws RuleStreamExecutionException {
         Bindings ruleStreamScope = createRuleStreamScope(ctx);
 
         RuleStreamResult<T> result;

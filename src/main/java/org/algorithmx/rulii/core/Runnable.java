@@ -21,9 +21,8 @@ package org.algorithmx.rulii.core;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rule.RuleExecutionException;
-import org.algorithmx.rulii.core.rule.RuleResult;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public interface Runnable<T> {
 
@@ -37,7 +36,8 @@ public interface Runnable<T> {
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     default T run(Bindings bindings) throws RuleExecutionException {
-        return run(RuleContext.builder().build(bindings != null ? bindings : Bindings.builder().standard()));
+        Assert.notNull(bindings, "bindings cannot be null.");
+        return run(RuleContext.builder().build(bindings));
     }
 
     /**

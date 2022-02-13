@@ -1,6 +1,5 @@
 package org.algorithmx.rulii.test.rulestream;
 
-import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.validation.rules.alpha.AlphaValidationRule;
 import org.junit.Test;
@@ -22,7 +21,7 @@ public class RuleStreamTest {
     public void test1() {
         RuleStream<Integer> ruleStream = RuleStream.builder()
                 .with("firstRuleStream")
-                .bind(a -> 1601, b -> 500, c -> "abc")
+                //.bind(a -> 1601, b -> 500, c -> "abc")
                 .iff(condition((Integer a) -> a >= 200 && a < 350))
                     .run(action((a) -> System.out.println("XXX Hello1! [" + a + "]")))
                 .elseIff(condition((Integer a) -> a > 400 && a < 500))
@@ -70,7 +69,7 @@ public class RuleStreamTest {
                 .returnn(function(b -> b))
                 .build();
 
-        Integer x = ruleStream.run();
+        Integer x = ruleStream.run(a -> 1601, b -> 500, c -> "abc");
         System.err.println(x);
 
     }
