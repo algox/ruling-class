@@ -53,7 +53,7 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     public T run(Bindings bindings) throws RuleExecutionException {
         Assert.notNull(bindings, "bindings cannot be null.");
         RuleContext ctx = createRuleContext(null);
-        ctx.getBindings().addScope("customScope", bindings);
+        ctx.getBindings().addScope("ruleStream", bindings);
         return run(ctx);
     }
 

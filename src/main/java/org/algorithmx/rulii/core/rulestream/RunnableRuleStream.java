@@ -1,5 +1,6 @@
 package org.algorithmx.rulii.core.rulestream;
 
+import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.core.Runnable;
@@ -7,6 +8,7 @@ import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.rule.RuleExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
@@ -41,6 +43,14 @@ public interface RunnableRuleStream<T> extends Runnable<T>, Iterable<Runnable> {
         }
 
         return null;
+    }
+
+    default T run(Bindings bindings) throws RuleExecutionException {
+        throw new UnsupportedOperationException();
+    }
+
+    default T run(BindingDeclaration...params) throws RuleExecutionException {
+        throw new UnsupportedOperationException();
     }
 
     Action getPreAction();
