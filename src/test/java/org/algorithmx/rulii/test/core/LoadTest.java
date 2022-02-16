@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.core;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -155,7 +154,7 @@ public class LoadTest {
         Rule rule = Rule.builder()
                 .name("TestRule2")
                 .given(Condition.builder().with((Integer i, String text) -> i > 100 && text != null).build())
-                .preCondition(Condition.builder().with((Integer x) -> x > 10).build())
+                .pre(Condition.builder().with((Integer x) -> x > 10).build())
                 .description("Some rule for testing")
                 .then(Actions.emptyAction())
                 .build();

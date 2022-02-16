@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import java.util.ArrayList;
@@ -25,6 +24,9 @@ import java.util.List;
 public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
+    RULE_SET("ruleSet"),
+    RULE_SET_RESULT("ruleSetResult"),
+    RULE_STREAM("ruleStream"),
     RULE_STREAM_STATUS ("ruleStreamStatus"),
     RULE_STREAM_RESULT ("ruleStreamResult"),
     IFF_STREAM_STATUS ("iffStatus"),

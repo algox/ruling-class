@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.condition.Condition;
@@ -24,7 +23,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
 public class LambdaBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
 
     public LambdaBasedRuleBuilder(String name, String description) {
-        super();
+        super(true);
         name(name);
         description(description);
     }

@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
@@ -50,5 +49,9 @@ public interface Runnable<T> {
     default T run(BindingDeclaration...params) throws RuleExecutionException {
         Bindings bindings = Bindings.builder().standard(params);
         return run(RuleContext.builder().build(bindings));
+    }
+
+    default String getSignature() {
+        return null;
     }
 }

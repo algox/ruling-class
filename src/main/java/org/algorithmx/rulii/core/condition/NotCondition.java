@@ -15,10 +15,37 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
-public interface NotCondition extends Condition {
+import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
-    Condition getCondition();
+public class NotCondition implements Condition {
+
+    private Condition condition;
+
+    public NotCondition(Condition condition) {
+        super();
+        Assert.notNull(condition, "condition cannot be null.");
+        this.condition = condition;
+    }
+
+    public Condition getCondition() {
+        return condition;
+    }
+
+    @Override
+    public boolean isTrue(RuleContext context) throws ConditionExecutionException {
+        return !condition.isTrue(context);
+    }
+
+    @Override
+    public Object getTarget() {
+        return this;
+    }
+
+    @Override
+    public String getSignature() {
+        return "!(" + condition.getSignature() + ")";
+    }
 }

@@ -15,12 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
@@ -29,6 +27,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+
 import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
@@ -79,8 +78,8 @@ public class RuleSetTest {
                 .rule(rule6)
                 .build();
 
-        Rule rule2 = rules.get("Rule2", Rule.class);
-        Rule rule3 = rules.get("Rule3", Rule.class);
+        Rule rule2 = rules.get("Rule2");
+        Rule rule3 = rules.get("Rule3");
         rules.run(bindings);
 
         Assert.assertNotNull(rule2);
@@ -99,7 +98,6 @@ public class RuleSetTest {
         bindings.bind("x", BigDecimal.class, new BigDecimal("100.00"));
 
         RuleSet rules = RuleSetBuilder.with("TestRuleSet", "Sample Test RuleSet using a Class")
-                .run(action(() -> System.err.println("XXX Better Pre Action")))
                 .rule(Rule.builder()
                         .name("Rule1")
                             .given(condition((String y) -> y.equals("")))
@@ -120,11 +118,10 @@ public class RuleSetTest {
                             .given(Condition.TRUE())
                             .then(action((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
-                .run(action(() -> System.err.println("XXX Better Post Action")))
                 .build();
 
-        Rule rule2 = rules.get("Rule2", Rule.class);
-        Rule rule3 = rules.get("Rule3", Rule.class);
+        Rule rule2 = rules.get("Rule2");
+        Rule rule3 = rules.get("Rule3");
         rules.run(bindings);
 
         Assert.assertNotNull(rule2);

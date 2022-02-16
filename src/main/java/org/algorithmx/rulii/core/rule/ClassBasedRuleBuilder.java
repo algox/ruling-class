@@ -15,20 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
-import org.algorithmx.rulii.annotation.Description;
-import org.algorithmx.rulii.annotation.Given;
-import org.algorithmx.rulii.annotation.Order;
-import org.algorithmx.rulii.annotation.Otherwise;
-import org.algorithmx.rulii.annotation.PreCondition;
-import org.algorithmx.rulii.annotation.Then;
+import org.algorithmx.rulii.annotation.*;
 import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
@@ -40,7 +33,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
 
     private ClassBasedRuleBuilder(Class<T> ruleClass, T target) {
-        super();
+        super(false);
         load(ruleClass, target);
     }
 
@@ -97,7 +90,7 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
         Condition[] preConditions = Condition.builder().build(target, PreCondition.class, null,1);
         // Load Pre-Condition
         if (preConditions.length == 1) {
-            preCondition(preConditions[0]);
+            pre(preConditions[0]);
         }
     }
 

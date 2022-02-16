@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -188,6 +187,14 @@ public class RulingClass<T> implements Rule<T> {
     @Override
     public Action getOtherwiseAction() {
         return otherwiseAction;
+    }
+
+    @Override
+    public String getSignature() {
+        StringBuilder result = new StringBuilder("rule(name = " + getName());
+        if (!getDefinition().isInline()) result.append(", class = " + getDefinition().getRuleClass().getSimpleName());
+        result.append(")");
+        return result.toString();
     }
 
     @Override

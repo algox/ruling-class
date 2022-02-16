@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -107,6 +106,11 @@ public class DefaultCondition implements Condition, Identifiable, DefinitionAwar
     public String getDescription() {
         MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getDescription() : null;
+    }
+
+    @Override
+    public String getSignature() {
+        return "condition(" + getDefinition().getMethodParameterSignature() + ")";
     }
 
     @Override

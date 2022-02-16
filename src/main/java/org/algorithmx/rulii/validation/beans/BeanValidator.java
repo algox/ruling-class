@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.annotation.Validate;
@@ -25,6 +24,7 @@ import org.algorithmx.rulii.bind.load.FieldBindingLoader;
 import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.graph.AbstractObjectVisitor;
@@ -105,7 +105,7 @@ public class BeanValidator extends AbstractObjectVisitor {
     }
 
     protected void processClassRules(GraphNode node, Class<?> clazz) {
-        RuleSet classRules = ruleFactory.getRules(getContext().getObjectFactory(), clazz);
+        RuleStream classRules = ruleFactory.getRules(getContext().getObjectFactory(), clazz);
 
         if (classRules == null || classRules.isEmpty()) return;
 
@@ -123,7 +123,7 @@ public class BeanValidator extends AbstractObjectVisitor {
 
         if (node.getTypeDefinition() == null || !node.getTypeDefinition().hasDeclaredRules()) return;
 
-        RuleSet candidateRules = ruleFactory.getRules(getContext().getObjectFactory(), node.getTypeDefinition());
+        RuleStream candidateRules = ruleFactory.getRules(getContext().getObjectFactory(), node.getTypeDefinition());
 
         if (candidateRules == null || candidateRules.isEmpty()) return;
 
@@ -151,7 +151,7 @@ public class BeanValidator extends AbstractObjectVisitor {
         return result;
     }
 
-    protected void runRules(RuleContext context, RuleSet rules) {
+    protected void runRules(RuleContext context, RuleStream rules) {
         Assert.notNull(context, "context cannot be null.");
         if (rules == null) return;
         rules.run(context);

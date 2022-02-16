@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -112,11 +111,13 @@ public class DefaultAction implements Action, Identifiable, DefinitionAware<Meth
         this.methodExecutor = methodExecutor;
     }
 
+    @Override
     public String getName() {
         MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getName() : null;
     }
 
+    @Override
     public String getDescription() {
         MethodDefinition methodDefinition = getDefinition();
         return methodDefinition != null ? methodDefinition.getDescription() : null;
@@ -125,5 +126,10 @@ public class DefaultAction implements Action, Identifiable, DefinitionAware<Meth
     @Override
     public int getOrder() {
         return getDefinition().getOrder();
+    }
+
+    @Override
+    public String getSignature() {
+        return "action(" + methodDefinition.getMethodParameterSignature() + ")";
     }
 }

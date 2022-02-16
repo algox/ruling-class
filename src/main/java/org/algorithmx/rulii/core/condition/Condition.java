@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
@@ -72,19 +71,19 @@ public interface Condition extends Runnable<Boolean> {
     }
 
     default Condition not() {
-        return new DefaultNotCondition(this);
+        return new NotCondition(this);
     }
 
     default CompositeCondition and(Condition condition) {
-        return new DefaultCompositeCondition(this, condition, (a, b) -> a && b);
+        return new DefaultCompositeCondition(this, condition, "&&", (a, b) -> a && b);
     }
 
     default CompositeCondition or(Condition condition) {
-        return new DefaultCompositeCondition(this, condition, (a, b) -> a || b);
+        return new DefaultCompositeCondition(this, condition, "||", (a, b) -> a || b);
     }
 
     default CompositeCondition xor(Condition condition) {
-        return new DefaultCompositeCondition(this, condition, (a, b) -> a ^ b);
+        return new DefaultCompositeCondition(this, condition, "^", (a, b) -> a ^ b);
     }
 
     /**

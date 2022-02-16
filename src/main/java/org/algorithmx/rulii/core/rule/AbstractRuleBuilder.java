@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.action.Action;
@@ -30,8 +29,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class AbstractRuleBuilder<T> {
+public abstract class AbstractRuleBuilder<T> {
 
+    private final boolean inline;
     private Class<T> ruleClass;
     private String name;
     private String description;
@@ -43,8 +43,9 @@ public class AbstractRuleBuilder<T> {
     private final List<Action> thenActions = new ArrayList<>();
     private RuleDefinition ruleDefinition = null;
 
-    protected AbstractRuleBuilder() {
+    protected AbstractRuleBuilder(boolean inline) {
         super();
+        this.inline = inline;
     }
 
     protected AbstractRuleBuilder<T> ruleClass(Class<T> ruleClass) {
@@ -82,7 +83,7 @@ public class AbstractRuleBuilder<T> {
         return this;
     }
 
-    public AbstractRuleBuilder<T> preCondition(Condition preCondition) {
+    public AbstractRuleBuilder<T> pre(Condition preCondition) {
         this.preCondition = preCondition;
         return this;
     }
@@ -161,7 +162,7 @@ public class AbstractRuleBuilder<T> {
             thenActionDefinitions.add(thenAction.getDefinition());
         }
 
-        return new RuleDefinition(getRuleClass(), getName(), getDescription(), getOrder(),
+        return new RuleDefinition(getRuleClass(), inline, getName(), getDescription(), getOrder(),
                 getConditionDefinition(getPreCondition()),
                 getConditionDefinition(getCondition()),
                 thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),

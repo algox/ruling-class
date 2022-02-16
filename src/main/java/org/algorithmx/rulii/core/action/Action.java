@@ -15,11 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 
@@ -46,11 +44,11 @@ public interface Action extends Runnable<Void> {
         return this instanceof DefinitionAware ? ((DefinitionAware<MethodDefinition>) this).getDefinition() : null;
     }
 
-    default CompositeAction andThen(Action nextAction) {
-        return new DefaultCompositeAction(this, nextAction);
+    default AndThenAction andThen(Action nextAction) {
+        return new AndThenAction(this, nextAction);
     }
 
     default ActionErrorHandler onError(Action errorHandler) {
-        return new DefaultActionErrorHandler(this, errorHandler);
+        return new ActionErrorHandler(this, errorHandler);
     }
 }

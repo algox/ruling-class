@@ -15,13 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.event.EventType;
 import org.algorithmx.rulii.event.ExecutionEvent;
 import org.algorithmx.rulii.event.FunctionExecution;
@@ -100,6 +99,11 @@ public class DefaultFunction<T> implements Function<T> {
     @Override
     public final Object getTarget() {
         return target;
+    }
+
+    @Override
+    public String getSignature() {
+        return methodDefinition.getReturnType().getTypeName() + " function(" + methodDefinition.getMethodParameterSignature() + ")";
     }
 
     @Override

@@ -15,15 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.test.validation;
 
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
@@ -42,7 +39,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Date;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
+
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 /**
  * Test cases for the various Validation Rules.
@@ -247,7 +244,7 @@ public class ValidationTest {
 
         RuleSet rules = RuleSetBuilder
                 .with("RuleSet", "Test Rule Set")
-                    .preCondition(condition(() -> true))
+                    .pre(condition(() -> true))
                     .rule(Rule.builder().build(new MustBeDefinedRule("c")))
                     .rule(Rule.builder().build(new MustBeDefinedRule("a")))
                 .build();

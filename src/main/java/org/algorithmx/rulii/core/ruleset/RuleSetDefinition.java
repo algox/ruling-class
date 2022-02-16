@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
@@ -35,12 +35,12 @@ public final class RuleSetDefinition implements Definition {
     private final MethodDefinition preConditionDefinition;
     // StopAction method details
     private final MethodDefinition stopActionDefinition;
-    private final Definition[] definitions;
+    private final RuleDefinition[] definitions;
 
     public RuleSetDefinition(String name, String description,
                              MethodDefinition preConditionDefinition,
                              MethodDefinition stopActionDefinition,
-                             Definition...definitions) {
+                             RuleDefinition...definitions) {
         super();
         setName(name);
         this.description = description;
@@ -67,7 +67,7 @@ public final class RuleSetDefinition implements Definition {
         return stopActionDefinition;
     }
 
-    public Definition[] getDefinitions() {
+    public RuleDefinition[] getDefinitions() {
         return definitions;
     }
 

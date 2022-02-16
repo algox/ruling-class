@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.Identifiable;
@@ -51,13 +50,17 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
      * Executes the Rule Condition based on the RuleContext. If the result is true then any associated Actions are executed;
      * if the result is false then the Otherwise condition will be executed (if one exists).
      *
-     * @param context used to derive the parameters required for this Rule.
+     * @param ruleContext used to derive the parameters required for this Rule.
      * @return execution status of the rule.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     @Override
-    RuleResult run(RuleContext context) throws RuleExecutionException;
+    RuleResult run(RuleContext ruleContext) throws RuleExecutionException;
 
+    default boolean isTrue(RuleContext ruleContext) {
+        if (getPreCondition() != null && !getPreCondition().run(ruleContext)) return false;
+        return getCondition() != null && getCondition().run(ruleContext);
+    }
     /**
      * The actual Rule implementation instance.
      *

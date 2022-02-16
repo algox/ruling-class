@@ -15,53 +15,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.ruleset;
 
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.rule.RuleExecutionStatus;
 import org.algorithmx.rulii.core.rule.RuleResult;
-import org.algorithmx.rulii.core.rule.RuleResultExtractor;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Predicate;
 
-public class RuleSetResult implements Iterable<RuleResult>, RuleResultExtractor {
+public class RuleSetResult implements Iterable<RuleResult> {
 
     private final List<RuleResult> results = new LinkedList<>();
-    private final Bindings bindings;
     private boolean preConditionCheck = false;
 
-    public RuleSetResult(Bindings bindings) {
+    public RuleSetResult() {
         super();
-        Assert.notNull(bindings, "bindings cannot be null.");
-        this.bindings = bindings;
     }
 
     public void add(RuleResult result) {
         Assert.notNull(result, "result cannot be null.");
         results.add(result);
-    }
-
-    public void addAll(RuleSetResult ruleSetResult) {
-        Assert.notNull(ruleSetResult, "ruleSetResult cannot be null.");
-        this.results.addAll(Arrays.asList(ruleSetResult.extract()));
-    }
-
-    public void addAll(RuleResult...ruleResults) {
-        Assert.notNull(ruleResults, "ruleResults cannot be null.");
-        this.results.addAll(Arrays.asList(ruleResults));
-    }
-
-    public Bindings getBindings() {
-        return bindings;
     }
 
     public RuleResult getLastResult() {
@@ -72,12 +46,6 @@ public class RuleSetResult implements Iterable<RuleResult>, RuleResultExtractor 
     public RuleResult[] getRuleResult(String ruleName) {
         Assert.notNull(ruleName, "ruleName cannot be null.");
         return getRuleResults(r -> ruleName.equals(r.getRuleName()));
-    }
-
-    public RuleResult[] getRuleResult(String ruleName, String parentName) {
-        Assert.notNull(ruleName, "ruleName cannot be null.");
-        Assert.notNull(parentName, "parentName cannot be null.");
-        return getRuleResults(r -> ruleName.equals(r.getRuleName()) && parentName.equals(r.getParentName()));
     }
 
     public RuleResult[] getPassed() {
@@ -174,11 +142,6 @@ public class RuleSetResult implements Iterable<RuleResult>, RuleResultExtractor 
     @Override
     public Iterator<RuleResult> iterator() {
         return results.iterator();
-    }
-
-    @Override
-    public RuleResult[] extract() {
-        return results.toArray(new RuleResult[results.size()]);
     }
 
     public int size() {

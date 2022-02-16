@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.model.Definition;
@@ -41,6 +40,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
     private String name;
     // Description of the Rule
     private String description;
+    private final boolean inline;
     // Order of the Rule
     private final Integer order;
 
@@ -59,6 +59,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
      * Creates a RuleDefinition taking in all the required parameters.
      *
      * @param ruleClass Rule implementation class.
+     * @param inline determines whether the rule was written inline (ie: lambda)
      * @param name Rule name.
      * @param description Rule description.
      * @param order rule order.
@@ -67,7 +68,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
      * @param thenActionDefinitions Then Action(s) meta information.
      * @param otherwiseActionDefinition Otherwise Action meta information.
      */
-    public RuleDefinition(Class<?> ruleClass, String name, String description, int order,
+    public RuleDefinition(Class<?> ruleClass, boolean inline, String name, String description, int order,
                           MethodDefinition preConditionDefinition,
                           MethodDefinition conditionDefinition,
                           MethodDefinition[] thenActionDefinitions,
@@ -76,6 +77,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
         Assert.notNull(ruleClass, "Rule class cannot be null.");
         setName(name);
         this.ruleClass = ruleClass;
+        this.inline = inline;
         this.description = description;
         this.order = order;
         this.preConditionDefinition = preConditionDefinition;
@@ -91,6 +93,10 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
      */
     public Class<?> getRuleClass() {
         return ruleClass;
+    }
+
+    public boolean isInline() {
+        return inline;
     }
 
     /**

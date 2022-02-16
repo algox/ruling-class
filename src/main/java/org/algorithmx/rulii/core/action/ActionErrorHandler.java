@@ -1,8 +1,70 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2021, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.algorithmx.rulii.core.action;
 
-public interface ActionErrorHandler extends Action {
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
-    Action getAction();
+public class ActionErrorHandler implements Action {
 
-    Action getErrorHandler();
+    private final Action action;
+    private final Action errorHandler;
+
+    public ActionErrorHandler(Action action, Action errorHandler) {
+        super();
+        Assert.notNull(action, "action cannot be null.");
+        Assert.notNull(errorHandler, "errorHandler cannot be null.");
+        this.action = action;
+        this.errorHandler = errorHandler;
+    }
+
+    public Void run(RuleContext context) throws ActionExecutionException {
+        try {
+            action.run(context);
+        } catch (Exception ex) {
+            Bindings bindings = context.getBindings().addScope();
+            bindings.bind("ex", ex);
+
+            try {
+                errorHandler.run(context);
+            } finally {
+                context.getBindings().removeScope(bindings);
+            }
+        }
+
+        return null;
+    }
+
+    public Object getTarget() {
+        return null;
+    }
+
+    public Action getAction() {
+        return action;
+    }
+
+    public Action getErrorHandler() {
+        return errorHandler;
+    }
+
+    @Override
+    public String getSignature() {
+        return action.getSignature() + ".onError(" + errorHandler.getSignature() + ")";
+    }
 }

@@ -15,30 +15,29 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.action.Action;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.model.Definition;
-import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.rule.Rule;
+import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 public class RuleSetBuilder {
 
     private String name;
     private String description;
-    private final LinkedList<Runnable> ruleSetItems = new LinkedList<>();
+    private final LinkedList<Rule> ruleSetItems = new LinkedList<>();
 
     private Condition preCondition;
     private Condition stopCondition;
@@ -65,6 +64,22 @@ public class RuleSetBuilder {
         return new RuleSetBuilder(name, description);
     }
 
+    public static RuleSetBuilder all(String name) {
+        return new RuleSetBuilder(name).pre(all());
+    }
+
+    public static RuleSetBuilder any(String name) {
+        return new RuleSetBuilder(name).pre(any());
+    }
+
+    public static RuleSetBuilder none(String name) {
+        return new RuleSetBuilder(name).pre(none());
+    }
+
+    public static RuleSetBuilder onlyOne(String name) {
+        return new RuleSetBuilder(name).pre(onlyOne());
+    }
+
     public RuleSetBuilder name(String name) {
         Assert.isTrue(RuleUtils.isValidName(name), "RuleSet name [" + name + "] not valid. It must conform to ["
                 + RuleUtils.NAME_REGEX + "]");
@@ -77,159 +92,37 @@ public class RuleSetBuilder {
         return this;
     }
 
-    public RuleSetBuilder run(Runnable runnable) {
-        Assert.notNull(runnable, "runnable cannot be null");
-        getRuleSetItems().add(runnable);
-        return this;
-    }
-
-    public RuleSetBuilder run(int index, Runnable runnable) {
-        Assert.notNull(runnable, "runnable cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        getRuleSetItems().add(index, runnable);
-        return this;
-    }
-
-    public RuleSetBuilder run(Collection<Runnable> runnables) {
-        Assert.notNull(runnables, "runnables cannot be null");
-
-        getRuleSetItems().addAll(runnables.stream()
-                .filter(r -> r!=null)
-                .collect(Collectors.toList()));
-
-        return this;
-    }
-
-    public RuleSetBuilder run(int index, Collection<Runnable> runnables) {
-        Assert.notNull(runnables, "runnables cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-
-        getRuleSetItems().addAll(index, runnables.stream()
-                .filter(r -> r!=null)
-                .collect(Collectors.toList()));
-
-        return this;
-    }
-
-    public RuleSetBuilder run(Runnable...runnables) {
-        Assert.notNull(runnables, "runnables cannot be null");
-        run(Arrays.asList(runnables));
-        return this;
-    }
-
-    public RuleSetBuilder run(int index, Runnable...runnables) {
-        Assert.notNull(runnables, "runnables cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        run(index, Arrays.asList(runnables));
-        return this;
-    }
-
-    public RuleSetBuilder rule(Rule rule) {
-        Assert.notNull(rule, "rule cannot be null");
-        run(rule);
-        return this;
-    }
-
-    public RuleSetBuilder rule(int index, Rule rule) {
-        Assert.notNull(rule, "rule cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        run(index, rule);
-        return this;
-    }
-
-    public RuleSetBuilder rules(Rule...rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        run(Arrays.asList(rules));
-        return this;
-    }
-
-    public RuleSetBuilder rules(int index, Rule...rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        run(Arrays.asList(rules));
-        return this;
-    }
-
-    public RuleSetBuilder rules(Collection<Rule> rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        run(new ArrayList<>(rules));
-        return this;
-    }
-
-    public RuleSetBuilder rules(int index, Collection<Rule> rules) {
-        Assert.notNull(rules, "rules cannot be null");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        run(index, new ArrayList<>(rules));
-        return this;
-    }
-
-    public RuleSetBuilder rules(RuleSet rules) {
-        Assert.notNull(rules, "rules");
-        run(rules);
-        return this;
-    }
-
-    public RuleSetBuilder rules(int index, RuleSet rules) {
-        Assert.notNull(rules, "rules");
-        run(index, rules);
-        return this;
-    }
-
-    public RuleSetBuilder bind(Binding binding) {
-        Assert.notNull("binding", "binding cannot be null.");
-
-        Action bindingAction = Action.builder().with((RuleContext ctx) -> {
-            ctx.getBindings().bind(binding);
-        })
-                .param(0)
-                    .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-        .build();
-
-        run(bindingAction);
-
-        return this;
-    }
-
-    public RuleSetBuilder bind(BindingDeclaration...bindings) {
-        Assert.notNull("binding", "bindings cannot be null.");
-
-        Action bindingAction = Action.builder().with((RuleContext ctx) -> {
-                    ctx.getBindings().bind(bindings);
-                })
-                .param(0)
-                .matchUsing(MatchByTypeMatchingStrategy.class)
-                .build()
-                .build();
-
-        run(bindingAction);
-
-        return this;
-    }
-
-    public RuleSetBuilder iff(Condition condition) {
-        RuleSetBuilder result = RuleSetBuilder.with("anon-iff")
-                .preCondition(condition);
-        return result;
-    }
-
-    public int size() {
-        return ruleSetItems.size();
-    }
-
-    protected LinkedList<Runnable> getRuleSetItems() {
-        return ruleSetItems;
-    }
-
     /**
      * PreCondition(Optional) Condition to be met before the execution of the RuleSet.
      *
      * @param preCondition pre-check before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder preCondition(Condition preCondition) {
-        this.preCondition = preCondition;
+    public RuleSetBuilder pre(Condition preCondition) {
+        Assert.notNull(preCondition, "preCondition cannot be null.");
+        this.preCondition = this.preCondition == null ? preCondition : preCondition.and(this.preCondition);
         return this;
+    }
+
+    public RuleSetBuilder rule(Rule rule) {
+        Assert.notNull(rule, "rule cannot be null");
+        getRules().add(rule);
+        return this;
+    }
+
+    public RuleSetBuilder rule(int index, Rule rule) {
+        Assert.notNull(rule, "rule cannot be null");
+        Assert.isTrue(index >= 0, "index must be >= 0");
+        getRules().add(index, rule);
+        return this;
+    }
+
+    public int size() {
+        return ruleSetItems.size();
+    }
+
+    protected LinkedList<Rule> getRules() {
+        return ruleSetItems;
     }
 
     /**
@@ -238,7 +131,7 @@ public class RuleSetBuilder {
      * @param condition stopping condition.
      * @return this for fluency.
      */
-    public RuleSetBuilder stopWhen(Condition condition) {
+    public RuleSetBuilder stop(Condition condition) {
         this.stopCondition = condition;
         return this;
     }
@@ -254,18 +147,16 @@ public class RuleSetBuilder {
     }
 
     public RuleSetDefinition buildRuleSetDefinition() {
-        List<Definition> definitions = new ArrayList<>(getRuleSetItems().size());
+        List<RuleDefinition> definitions = new ArrayList<>(getRules().size());
 
-        getRuleSetItems().stream().forEach(r -> {
-            if (r instanceof DefinitionAware) {
-                definitions.add(((DefinitionAware) r).getDefinition());
-            }
+        getRules().stream().forEach(r -> {
+            definitions.add(r.getDefinition());
         });
 
         RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(),
                 getPreCondition() != null ? getPreCondition().getDefinition() : null,
                 getStopCondition() != null ? getStopCondition().getDefinition() : null,
-                definitions.toArray(new Definition[definitions.size()]));
+                definitions.toArray(new RuleDefinition[definitions.size()]));
 
         return result;
     }
@@ -273,7 +164,7 @@ public class RuleSetBuilder {
     public RuleSet build() {
         return new RulingFamily(buildRuleSetDefinition(),
                 getPreCondition(), getStopCondition(),
-                getRuleSetItems().toArray(new Runnable[getRuleSetItems().size()]));
+                getRules().toArray(new Rule[getRules().size()]));
     }
 
     public String getName() {
@@ -301,5 +192,95 @@ public class RuleSetBuilder {
                 ", preCondition=" + preCondition +
                 ", stopCondition=" + stopCondition +
                 '}';
+    }
+
+    private static Condition all() {
+        return Condition.builder().with((RuleContext ruleContext) -> {
+                RuleSet rules = getRuleSet(ruleContext);
+                boolean result = true;
+
+                for (Rule rule : rules) {
+                    if (!rule.isTrue(ruleContext)) {
+                        result = false;
+                        break;
+                    }
+                }
+
+                return result;
+            })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+    }
+
+    private static Condition any() {
+        return Condition.builder().with((RuleContext ruleContext) -> {
+                    RuleSet rules = getRuleSet(ruleContext);
+                    boolean result = false;
+
+                    for (Rule rule : rules) {
+                        if (rule.isTrue(ruleContext)) {
+                            result = true;
+                            break;
+                        }
+                    }
+
+                    return result;
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+    }
+
+    private static Condition none() {
+        return Condition.builder().with((RuleContext ruleContext) -> {
+                    RuleSet rules = getRuleSet(ruleContext);
+                    int count = 0;
+
+                    for (Rule rule : rules) {
+                        if (rule.isTrue(ruleContext)) {
+                            count++;
+                            break;
+                        }
+                    }
+
+                    return count == 0;
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+    }
+
+    private static Condition onlyOne() {
+        return Condition.builder().with((RuleContext ruleContext) -> {
+                    RuleSet rules = getRuleSet(ruleContext);
+                    int count = 0;
+
+                    for (Rule rule : rules) {
+                        if (rule.isTrue(ruleContext)) {
+                            count++;
+                            break;
+                        }
+                    }
+
+                    return count == 1;
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .build();
+    }
+
+    private static RuleSet getRuleSet(RuleContext ruleContext) {
+        Binding<RuleSet> ruleSetBinding = ruleContext.getBindings().getBinding(ReservedBindings.RULE_SET.getName());
+
+        if (ruleSetBinding == null || ruleSetBinding.getValue() == null || !(ruleSetBinding.getValue() instanceof RuleSet)) {
+            throw new UnrulyException("Illegal RuleSet State [" + ReservedBindings.RULE_SET.getName() + "] not defined.");
+        }
+
+        return ruleSetBinding.getValue();
     }
 }

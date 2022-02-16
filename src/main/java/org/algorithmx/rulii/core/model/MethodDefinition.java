@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
@@ -28,15 +27,7 @@ import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -281,6 +272,14 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
                 .map(p -> p.getTypeName() + " " + p.getName())
                 .collect(Collectors.joining(", ")));
         result.append(")");
+        return result.toString();
+    }
+
+    public String getMethodParameterSignature() {
+        StringBuilder result = new StringBuilder();
+        result.append(Arrays.stream(parameterDefinitions)
+                .map(p -> p.getTypeName() + " " + p.getName())
+                .collect(Collectors.joining(", ")));
         return result.toString();
     }
 

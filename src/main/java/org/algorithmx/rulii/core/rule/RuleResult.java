@@ -15,17 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-public class RuleResult implements RuleResultExtractor {
+public class RuleResult {
 
     private final String ruleName;
     private final RuleExecutionStatus status;
-
-    private String parentName;
 
     public RuleResult(String ruleName, RuleExecutionStatus status) {
         super();
@@ -43,27 +40,11 @@ public class RuleResult implements RuleResultExtractor {
         return status;
     }
 
-    public String getParentName() {
-        return parentName;
-    }
-
-    public void setParentName(String parentName) {
-        this.parentName = parentName;
-    }
-
-    @Override
-    public RuleResult[] extract() {
-        RuleResult[] result = new RuleResult[1];
-        result[0] = this;
-        return result;
-    }
-
     @Override
     public String toString() {
         return "RuleResult{" +
                 "ruleName='" + ruleName + '\'' +
                 ", status=" + status +
-                ", parentName='" + parentName + '\'' +
                 '}';
     }
 }

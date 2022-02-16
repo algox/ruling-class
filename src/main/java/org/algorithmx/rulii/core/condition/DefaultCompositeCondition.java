@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.core.context.RuleContext;
@@ -27,15 +26,18 @@ public class DefaultCompositeCondition implements CompositeCondition {
 
     private final Condition leftOperand;
     private final Condition rightOperand;
+    private final String symbol;
     private final BiPredicate<Boolean, Boolean> predicate;
 
-    public DefaultCompositeCondition(Condition leftOperand, Condition rightOperand, BiPredicate<Boolean, Boolean> predicate) {
+    public DefaultCompositeCondition(Condition leftOperand, Condition rightOperand, String symbol, BiPredicate<Boolean, Boolean> predicate) {
         super();
         Assert.notNull(leftOperand, "leftOperand cannot be null.");
         Assert.notNull(rightOperand, "rightOperand cannot be null.");
+        Assert.notNull(symbol, "symbol cannot be null.");
         Assert.notNull(predicate, "predicate cannot be null.");
         this.leftOperand = leftOperand;
         this.rightOperand = rightOperand;
+        this.symbol = symbol;
         this.predicate = predicate;
     }
 
@@ -50,6 +52,11 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
+    public String getSymbol() {
+        return symbol;
+    }
+
+    @Override
     public boolean isTrue(RuleContext context) throws ConditionExecutionException {
         boolean leftResult = leftOperand.isTrue(context);
         boolean rightResult = rightOperand.isTrue(context);
@@ -59,5 +66,10 @@ public class DefaultCompositeCondition implements CompositeCondition {
     @Override
     public Object getTarget() {
         return this;
+    }
+
+    @Override
+    public String getSignature() {
+        return "(" + leftOperand.getSignature() + " " + symbol + " " + rightOperand.getSignature() + ")";
     }
 }

@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.core.Identifiable;
@@ -23,6 +22,7 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
+import org.algorithmx.rulii.core.rule.Rule;
 
 /**
  * RuleSet is a logical grouping of Rules.
@@ -30,7 +30,7 @@ import org.algorithmx.rulii.core.model.DefinitionAware;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Runnable>, DefinitionAware<RuleSetDefinition> {
+public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, DefinitionAware<RuleSetDefinition> {
 
     RuleSetResult run(RuleContext context) throws RuleSetExecutionException;
 
@@ -72,14 +72,12 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      */
     int size();
 
-    <T extends Runnable> T get(int index, Class<T> type);
+    Rule get(String name);
 
-    <T extends Runnable> T get(String name, Class<T> type);
-
-    Runnable[] getRuleSetItems();
+    Rule[] getRules();
 
     default boolean isEmpty() {
-        return getRuleSetItems() == null || getRuleSetItems().length == 0;
+        return getRules() == null || getRules().length == 0;
     }
 
 }
