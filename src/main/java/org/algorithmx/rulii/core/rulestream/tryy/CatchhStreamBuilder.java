@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.tryy;
 
 import org.algorithmx.rulii.core.action.Action;
@@ -22,7 +23,6 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, CatchhStreamBuilder<P>> {
 
@@ -76,7 +76,12 @@ public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleS
     }
 
     @Override
-    protected String getSignature() {
+    protected String getName() {
+        return "catch";
+    }
+
+    @Override
+    protected String getDescription() {
         return "catch(" + exceptionClass.getSimpleName() + ")";
     }
 
@@ -85,9 +90,11 @@ public class CatchhStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleS
     }
 
     private Condition buildCatchCondition(Class<? extends Exception> exceptionClass) {
-        return condition((Exception ex) -> {
+        return Condition.builder().with((Exception ex) -> {
             if (ex == null) return false;
             return exceptionClass.isAssignableFrom(ex.getClass());
-        });
+        })
+                .displayName("catch-condition")
+                .build();
     }
 }

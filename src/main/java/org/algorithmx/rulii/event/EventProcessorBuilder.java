@@ -15,27 +15,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.event;
 
-package org.algorithmx.rulii.trace;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
-import org.algorithmx.rulii.event.EventType;
+public final class EventProcessorBuilder {
 
-import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+    private EventProcessor processor = new DefaultEventProcessor();
 
-/**
- * Annotation to mark the handler for an event type.
- *
- * @author Max Arulananthan
- * @since 1.0
- */
-@Target({ElementType.METHOD})
-@Retention(RetentionPolicy.RUNTIME)
-@Documented
-@interface EventMarker {
+    public EventProcessorBuilder() {
+        super();
+    }
 
-    EventType eventType();
+    public EventProcessorBuilder listener(ExecutionListener listener) {
+        Assert.notNull(listener, "listener cannot be null.");
+        processor.addEventListener(listener);
+        return this;
+    }
+
+    public EventProcessor build() {
+        return processor;
+    }
 }

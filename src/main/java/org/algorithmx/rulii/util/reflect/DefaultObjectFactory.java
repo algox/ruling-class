@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
@@ -71,11 +70,6 @@ public class DefaultObjectFactory implements ObjectFactory {
 
     @Override
     public <T> T createRule(Class<T> type) throws UnrulyException {
-        return create(type, isUseCache());
-    }
-
-    @Override
-    public <T> T createRuleSet(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 

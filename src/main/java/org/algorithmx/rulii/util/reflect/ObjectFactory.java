@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
@@ -31,12 +30,12 @@ import org.algorithmx.rulii.core.UnrulyException;
 public interface ObjectFactory {
 
     /**
-     * Returns the default implementation of the ObjectFactory.
+     * Returns the ObjectFactoryBuilder.
      *
-     * @return instance of the ObjectFactory.
+     * @return instance of the ObjectFactoryBuilder.
      */
-    static ObjectFactory create() {
-        return new DefaultObjectFactory();
+    static ObjectFactoryBuilder builder() {
+        return new ObjectFactoryBuilder();
     }
 
     <T extends BindingMatchingStrategy> T createBindingMatchingStrategy(Class<T> type) throws UnrulyException;
@@ -48,8 +47,6 @@ public interface ObjectFactory {
     <T> T createFunction(Class<T> type) throws UnrulyException;
 
     <T> T createRule(Class<T> type) throws UnrulyException;
-
-    <T> T createRuleSet(Class<T> type) throws UnrulyException;
 
     /**
      * Creates a new instance of the desired Type.

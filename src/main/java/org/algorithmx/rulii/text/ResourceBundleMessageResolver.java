@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.text;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -43,7 +42,9 @@ public class ResourceBundleMessageResolver implements MessageResolver {
         try {
             ResourceBundle bundle = ResourceBundle.getBundle(baseName, locale != null ? locale : Locale.getDefault());
             result = bundle.getString(code);
-        } catch (MissingResourceException e) {}
+        } catch (MissingResourceException e) {
+            if (defaultMessage == null) throw e;
+        }
 
         return result;
     }

@@ -15,10 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.event;
+
+import org.algorithmx.rulii.core.Runnable;
 
 public interface ExecutionListener {
 
-    <T> void onEvent(ExecutionEvent<T> event);
+    <T extends Runnable> void onEvent(ExecutionEvent<T> event);
 }

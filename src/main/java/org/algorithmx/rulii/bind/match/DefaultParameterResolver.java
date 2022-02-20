@@ -42,10 +42,11 @@ import java.util.Map;
  */
 public class DefaultParameterResolver implements ParameterResolver {
 
-    private boolean autoConvert = true;
+    private final boolean autoConvert;
 
-    public DefaultParameterResolver() {
+    public DefaultParameterResolver(boolean autoConvert) {
         super();
+        this.autoConvert = autoConvert;
     }
 
     @Override
@@ -179,11 +180,8 @@ public class DefaultParameterResolver implements ParameterResolver {
         return result;
     }
 
+    @Override
     public boolean isAutoConvert() {
         return autoConvert;
-    }
-
-    public void setAutoConvert(boolean autoConvert) {
-        this.autoConvert = autoConvert;
     }
 }

@@ -15,9 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -34,7 +36,7 @@ public class ActionErrorHandler implements Action {
         this.errorHandler = errorHandler;
     }
 
-    public Void run(RuleContext context) throws ActionExecutionException {
+    public Void run(RuleContext context) throws UnrulyException {
         try {
             action.run(context);
         } catch (Exception ex) {
@@ -64,7 +66,12 @@ public class ActionErrorHandler implements Action {
     }
 
     @Override
-    public String getSignature() {
-        return action.getSignature() + ".onError(" + errorHandler.getSignature() + ")";
+    public String getName() {
+        return "onError";
+    }
+
+    @Override
+    public String getDescription() {
+        return action.getDescription() + ".onError(" + errorHandler.getDescription() + ")";
     }
 }

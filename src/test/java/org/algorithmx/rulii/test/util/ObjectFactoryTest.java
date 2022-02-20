@@ -42,7 +42,7 @@ public class ObjectFactoryTest {
 
     @Test
     public void strategyCreationTest() {
-        ObjectFactory factory = ObjectFactory.create();
+        ObjectFactory factory = ObjectFactory.builder().build();
         Assert.assertTrue(factory.createBindingMatchingStrategy(MatchByNameMatchingStrategy.class) instanceof MatchByNameMatchingStrategy);
         Assert.assertTrue(factory.createBindingMatchingStrategy(MatchByNameAndTypeMatchingStrategy.class) instanceof MatchByNameAndTypeMatchingStrategy);
         Assert.assertTrue(factory.createBindingMatchingStrategy(MatchByTypeMatchingStrategy.class) instanceof MatchByTypeMatchingStrategy);

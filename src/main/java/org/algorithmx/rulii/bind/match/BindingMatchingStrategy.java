@@ -33,12 +33,12 @@ import java.util.Map;
 public interface BindingMatchingStrategy {
 
     /**
-     * Returns the default Strategy.
+     * Returns the BindingMatchingStrategy builder.
      *
-     * @return default strategy.
+     * @return BindingMatchingStrategy builder.
      */
-    static BindingMatchingStrategy create() {
-        return BindingMatchingStrategyType.getDefault().getStrategy();
+    static BindingMatchingStrategyBuilder builder() {
+        return new BindingMatchingStrategyBuilder();
     }
 
     /**

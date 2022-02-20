@@ -15,23 +15,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.text;
 
-package org.algorithmx.rulii.core.ruleset;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+public class MessageResolverBuilder {
 
-public class RuleSetExecutionException extends UnrulyException {
+    private final List<String> baseNames = new ArrayList<>();
 
-    private final RuleSet rules;
-
-    public RuleSetExecutionException(String message, Throwable cause, RuleSet rules) {
-        super(message, cause);
-        Assert.notNull(rules, "rules cannot be null.");
-        this.rules = rules;
+    public MessageResolverBuilder(String...baseNames) {
+        super();
+        if (baseNames != null) this.baseNames.addAll(Arrays.asList(baseNames));
     }
 
-    public RuleSet getRule() {
-        return rules;
+    public MessageResolverBuilder baseName(String name) {
+        this.baseNames.add(name);
+        return this;
+    }
+
+    public MessageResolver build() {
+        return baseNames.size() == 1 ? new ResourceBundleMessageResolver(baseNames.get(0)) : new CompositeResourceBundleMessageResolver(baseNames);
     }
 }

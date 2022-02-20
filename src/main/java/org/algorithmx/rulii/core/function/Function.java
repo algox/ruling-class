@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
@@ -41,7 +40,7 @@ public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<
     }
 
     @Override
-    default T run(RuleContext context) throws FunctionExecutionException {
+    default T run(RuleContext context) throws UnrulyException {
         return apply(context);
     }
 
@@ -50,18 +49,18 @@ public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<
      *
      * @param context Rule Context.
      * @return result of the function.
-     * @throws FunctionExecutionException thrown if there are any errors during the Function execution.
+     * @throws UnrulyException thrown if there are any errors during the Function execution.
      */
-    T apply(RuleContext context) throws FunctionExecutionException;
+    T apply(RuleContext context) throws UnrulyException;
 
     /**
      * Derives all the arguments and executes this Function.
      *
      * @param params Function Parameters.
      * @return result of the function.
-     * @throws FunctionExecutionException thrown if there are any errors during the Condition execution.
+     * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    default T apply(BindingDeclaration...params) throws FunctionExecutionException {
+    default T apply(BindingDeclaration...params) throws UnrulyException {
         Bindings bindings = Bindings.builder().standard(params);
         return apply(RuleContext.builder().build(bindings));
     }

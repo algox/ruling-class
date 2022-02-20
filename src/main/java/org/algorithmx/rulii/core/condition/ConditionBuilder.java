@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -35,6 +34,8 @@ public class ConditionBuilder extends ExecutableBuilder {
     public static ConditionBuilderBuilder builder() {
         return ConditionBuilderBuilder.getInstance();
     }
+
+    private String displayName;
 
     ConditionBuilder(Object target, MethodDefinition definition) {
         super(target, definition);
@@ -62,6 +63,11 @@ public class ConditionBuilder extends ExecutableBuilder {
         return this;
     }
 
+    public ConditionBuilder displayName(String displayName) {
+        this.displayName = displayName;
+        return this;
+    }
+
     public ParameterDefinitionEditor<ConditionBuilder> param(int index) {
         return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
     }
@@ -76,6 +82,10 @@ public class ConditionBuilder extends ExecutableBuilder {
         return new ParameterDefinitionEditor(definition, this);
     }
 
+    public String getDisplayName() {
+        return displayName;
+    }
+
     /**
      * Builds the Action based on the set properties.
      *
@@ -83,6 +93,6 @@ public class ConditionBuilder extends ExecutableBuilder {
      */
     public Condition build() {
         getDefinition().validate();
-        return new DefaultCondition(getTarget(), getDefinition());
+        return new DefaultCondition(getTarget(), getDisplayName(), getDefinition());
     }
 }

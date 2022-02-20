@@ -15,13 +15,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.validation.extract;
 
 public interface ExtractorRegistry {
 
-    static ExtractorRegistry create() {
-        return new DefaultExtractorRegistry(true);
+    static ExtractorRegistryBuilder builder() {
+        return builder(true);
+    }
+
+    static ExtractorRegistryBuilder builder(boolean registerDefaults) {
+        return registerDefaults ? ExtractorRegistryBuilder.standard() : ExtractorRegistryBuilder.empty();
     }
 
     <T> void register(TypedValueExtractor<T> extractor);

@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -24,8 +23,6 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinitionEditor;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-
-import java.lang.annotation.Annotation;
 
 /**
  * Builder class for Actions.
@@ -40,6 +37,8 @@ public final class ActionBuilder extends ExecutableBuilder {
         return ActionBuilderBuilder.getInstance();
     }
 
+    private String displayName;
+
     ActionBuilder(Object target, MethodDefinition definition) {
         super(target, definition);
     }
@@ -53,6 +52,11 @@ public final class ActionBuilder extends ExecutableBuilder {
     public ActionBuilder name(String name) {
         Assert.notNull(name, "name cannot be null.");
         getDefinition().setName(name);
+        return this;
+    }
+
+    public ActionBuilder displayName(String displayName) {
+        this.displayName = displayName;
         return this;
     }
 
@@ -81,6 +85,10 @@ public final class ActionBuilder extends ExecutableBuilder {
         return new ParameterDefinitionEditor(definition, this);
     }
 
+    public String getDisplayName() {
+        return displayName;
+    }
+
     /**
      * Builds the Action based on the set properties.
      *
@@ -88,6 +96,6 @@ public final class ActionBuilder extends ExecutableBuilder {
      */
     public Action build() {
         getDefinition().validate();
-        return new DefaultAction(getTarget(), getDefinition());
+        return new DefaultAction(getTarget(), getDisplayName(), getDefinition());
     }
 }

@@ -15,17 +15,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.event;
 
+import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class DefaultEventProcessor implements EventProcessor {
 
-    private final List<ExecutionListener> listeners = new ArrayList<>();
+    private final List<ExecutionListener> listeners = new LinkedList<>();
     private boolean eventsEnabled = true;
 
     public DefaultEventProcessor() {
@@ -48,14 +48,12 @@ public class DefaultEventProcessor implements EventProcessor {
         this.listeners.remove(listener);
     }
 
-    public synchronized <T> void fireListeners(ExecutionEvent<T> event) {
+    public synchronized <T extends Runnable> void fireListeners(ExecutionEvent<T> event) {
         Assert.notNull(event, "event cannot be null.");
         // Events turned off
         if (!isEventsEnabled()) return;
         // Fire all the listeners
-        for (ExecutionListener listener : listeners) {
-            listener.onEvent(event);
-        }
+        listeners.forEach(l -> l.onEvent(event));
     }
 
 }

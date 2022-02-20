@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -42,9 +43,6 @@ public class RuleResult {
 
     @Override
     public String toString() {
-        return "RuleResult{" +
-                "ruleName='" + ruleName + '\'' +
-                ", status=" + status +
-                '}';
+        return status.name();
     }
 }

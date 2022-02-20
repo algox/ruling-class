@@ -15,15 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.bind.load.BindingLoader;
-import org.algorithmx.rulii.bind.load.FieldBindingLoader;
-import org.algorithmx.rulii.bind.load.MapBindingLoader;
-import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.action.Action;
@@ -37,13 +36,16 @@ import org.algorithmx.rulii.core.rulestream.loop.LoopStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.scope.ScopeStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.tryy.TryCatchFinallyStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.validate.ValidateStreamBuilder;
+import org.algorithmx.rulii.event.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
+import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.validation.ValidationRule;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Map;
+import java.util.List;
 
 public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
@@ -53,10 +55,12 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         Assert.notNull("binding", "binding cannot be null.");
 
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().bind(binding))
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().bind(binding))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(" + binding.getName() + " = " + RuleUtils.getSummaryTextValue(binding.getTextValue()) + ")")
                 .build();
 
         run(bindingAction);
@@ -67,12 +71,20 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
     default T bind(BindingDeclaration...bindings) {
         Assert.notNullArray(bindings, "bindings cannot be null/empty.");
 
+        List<String> values = new ArrayList<>();
+        Arrays.stream(bindings)
+                .filter(b -> b != null)
+                .forEach(b -> values.add(RuleUtils.getSummaryTextValue(b.getDescription())));
+
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().bind(bindings))
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().bind(bindings))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(" + String.join(", ", values) + ")")
                 .build();
+
 
         run(bindingAction);
 
@@ -83,13 +95,15 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         Assert.isTrue(StringUtils.hasText(name), "name cannot be empty.");
 
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().bind(
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().bind(
                         Binding.builder().with(name)
                                 .value(value)
                                 .build()))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(" + name + " = " + RuleUtils.getSummaryTextValue(value) + ")")
                 .build();
 
         run(bindingAction);
@@ -102,13 +116,15 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         Assert.notNull("valueFunction", "valueFunction cannot be null.");
 
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().bind(
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().bind(
                         Binding.builder().with(name)
-                                .value(valueFunction.run(ctx))
+                                .value(valueFunction.run(ruleContext))
                                 .build()))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(" + name + " = " + valueFunction.getDescription() + ")")
                 .build();
 
         run(bindingAction);
@@ -116,51 +132,18 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
-    default T bindFields(Object bean, String ignoredFields) {
-        FieldBindingLoader loader = new FieldBindingLoader();
-        loader.setIgnoreFields(ignoredFields);
-        return bindUsing(bean, loader);
-    }
-
-    default T bindFields(Function beanFunction, String ignoredFields) {
-        FieldBindingLoader loader = new FieldBindingLoader();
-        loader.setIgnoreFields(ignoredFields);
-        return bindUsing(beanFunction, loader);
-    }
-
-    default T bindMap(Map<String, Object> map, String ignoredKeys) {
-        MapBindingLoader loader = new MapBindingLoader();
-        loader.setIgnoreKeys(ignoredKeys);
-        return bindUsing(map, loader);
-    }
-
-    default T bindMap(Function mapFunction, String ignoredKeys) {
-        MapBindingLoader loader = new MapBindingLoader();
-        loader.setIgnoreKeys(ignoredKeys);
-        return bindUsing(mapFunction, loader);
-    }
-
-    default T bindProperties(Object bean, String ignoredProperties) {
-        PropertyBindingLoader loader = new PropertyBindingLoader();
-        loader.setIgnoreProperties(ignoredProperties);
-        return bindUsing(bean, loader);
-    }
-
-    default T bindProperties(Function beanFunction, String ignoredProperties) {
-        PropertyBindingLoader loader = new PropertyBindingLoader();
-        loader.setIgnoreProperties(ignoredProperties);
-        return bindUsing(beanFunction, loader);
-    }
-
-    default T bindUsing(Object bean, BindingLoader loader) {
+    default T bind(Object bean, BindingLoader loader) {
         Assert.notNull("bean", "bean cannot be null.");
+        Assert.notNull("loader", "loader cannot be null.");
 
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    ctx.getBindings().bindUsing(loader, bean);})
+                .with((RuleContext ruleContext) -> {
+                    ruleContext.getBindings().bindUsing(loader, bean);})
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(bean = " + RuleUtils.getSummaryTextValue(bean) + ", using = " + loader.getClass().getSimpleName() + ")")
                 .build();
 
         run(bindingAction);
@@ -168,15 +151,18 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
-    default T bindUsing(Function beanFunction, BindingLoader loader) {
+    default T bind(Function beanFunction, BindingLoader loader) {
         Assert.notNull(beanFunction, "beanFunction cannot be null.");
+        Assert.notNull("loader", "loader cannot be null.");
 
         Action bindingAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    ctx.getBindings().bindUsing(loader, beanFunction.run(ctx));})
+                .with((RuleContext ruleContext) -> {
+                    ruleContext.getBindings().bindUsing(loader, beanFunction.run(ruleContext));})
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("bind")
+                .description("bind(function = " + beanFunction.getDescription() + ", using = " + loader.getClass().getSimpleName() + ")")
                 .build();
 
         run(bindingAction);
@@ -188,6 +174,29 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return new ForEachStreamBuilder(getBuilder(), declaration);
     }
 
+    default T global(BindingDeclaration...bindings) {
+        Assert.notNullArray(bindings, "bindings cannot be null/empty.");
+
+        List<String> values = new ArrayList<>();
+        Arrays.stream(bindings)
+                .filter(b -> b != null)
+                .forEach(b -> values.add(RuleUtils.getSummaryTextValue(b.getDescription())));
+
+        Action bindingAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().getGlobalScope().bind(bindings))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("global")
+                .description("global(" + String.join(", ", values) + ")")
+                .build();
+
+
+        run(bindingAction);
+
+        return getBuilder();
+    }
+
     default IffElseIfElseBuilder<T> iff(Condition condition) {
         return new IffElseIfElseBuilder(getBuilder(), condition);
     }
@@ -196,14 +205,49 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return new LoopStreamBuilder(getBuilder(), condition);
     }
 
+    default T matchUsing(BindingMatchingStrategyType type) {
+        Assert.notNull("type", "type cannot be null.");
+
+        Action matchAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.setMatchingStrategy(type.getStrategy()))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("matchUsing")
+                .description("matchUsing(type = " + type.name() + ")")
+                .build();
+
+        run(matchAction);
+
+        return getBuilder();
+    }
+
+    default T mute() {
+        Action matchAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.getEventProcessor().setEventsEnabled(false))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("mute")
+                .description("mute()")
+                .build();
+
+        run(matchAction);
+
+        return getBuilder();
+    }
+
     default T result(Function resultFunction) {
         Assert.notNull("resultFunction", "resultFunction cannot be null.");
 
         Action resultAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().setValue(ReservedBindings.RULE_STREAM_RESULT.getName(), new RuleStreamResult<>(resultFunction.run(ctx))))
+                .with((RuleContext ruleContext) -> ruleContext.getBindings()
+                        .setValue(ReservedBindings.RULE_STREAM_RESULT.getName(), new RuleStreamResult<>(resultFunction.run(ruleContext))))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("result")
+                .description("result (" + (resultFunction != null ? resultFunction.getDescription() : "void") + ")")
                 .build();
 
         run(resultAction);
@@ -220,10 +264,16 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         if (resultFunction != null) result(resultFunction);
 
         Action returnAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().setValue(ReservedBindings.RULE_STREAM_STATUS.getName(), RuleStreamStatus.IN_ACTIVE))
+                .with((RuleContext ruleContext) -> {
+                    ruleContext.getBindings().setValue(ReservedBindings.RULE_STREAM_STATUS.getName(), RuleStreamStatus.IN_ACTIVE);
+                    // We have a return call; Circuit break;
+                    throw new RuleStreamReturnException();
+                })
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("returnn")
+                .description("returnn (" + (resultFunction != null ? resultFunction.getDescription() : "void") + ")")
                 .build();
 
         run(returnAction);
@@ -232,6 +282,27 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
     }
 
     T run(Runnable runnable);
+
+    default T runAndBind(Function function, String bindingName) {
+        Assert.notNull(function, "function cannot be null.");
+        Assert.notNull(bindingName, "bindingName cannot be null.");
+
+        Action runAndBindAction = Action.builder()
+                .with((RuleContext ruleContext) -> {
+                    Object result = function.run(ruleContext);
+                    ruleContext.getBindings().bind(bindingName, result);
+                })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("runAndBind")
+                .description("runAndBind (" + function.getDescription() + ", bindingName = " + bindingName + ")")
+                .build();
+
+        run(runAndBindAction);
+
+        return getBuilder();
+    }
 
     default T run(ValidationRule validationRule) {
         Assert.notNull(validationRule, "validationRule cannot be null.");
@@ -258,8 +329,58 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return new ScopeStreamBuilder<>(getBuilder());
     }
 
+    default T trace(ExecutionListener listener) {
+        Assert.notNull(listener, "listener cannot be null.");
+
+        Action traceAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.getEventProcessor().addEventListener(listener))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("trace")
+                .description("trace (listener = " + RuleUtils.getSummaryTextValue(listener) + ")")
+                .build();
+
+        run(traceAction);
+
+
+        return getBuilder();
+    }
+
     default TryCatchFinallyStreamBuilder<T> tryy() {
         return new TryCatchFinallyStreamBuilder(getBuilder());
+    }
+
+    default T unmute() {
+        Action matchAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.getEventProcessor().setEventsEnabled(true))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("unmute")
+                .description("unmute()")
+                .build();
+
+        run(matchAction);
+
+        return getBuilder();
+    }
+
+    default T untrace(ExecutionListener listener) {
+        Assert.notNull(listener, "listener cannot be null.");
+
+        Action traceAction = Action.builder()
+                .with((RuleContext ruleContext) -> ruleContext.getEventProcessor().removeEventListener(listener))
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                .displayName("untrace")
+                .description("untrace(listener = " + RuleUtils.getSummaryTextValue(listener) + ")")
+                .build();
+
+        run(traceAction);
+
+        return getBuilder();
     }
 
     default ValidateStreamBuilder<T> validate() {
@@ -272,10 +393,12 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
     default T value(String name, Object value) {
         Action valueAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().setValue(name, value))
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().setValue(name, value))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("value")
+                .description("value (name = " + name + ", value = " + RuleUtils.getSummaryTextValue(value) + ")")
                 .build();
 
         run(valueAction);
@@ -285,11 +408,19 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
     default T value(BindingDeclaration...bindings) {
         Assert.notNullArray(bindings, "bindings cannot be null");
+
+        List<String> values = new ArrayList<>();
+        Arrays.stream(bindings)
+                .filter(b -> b != null)
+                .forEach(b -> values.add(RuleUtils.getSummaryTextValue(b.getDescription())));
+
         Action valueAction = Action.builder()
-                .with((RuleContext ctx) -> ctx.getBindings().setValues(bindings))
+                .with((RuleContext ruleContext) -> ruleContext.getBindings().setValues(bindings))
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("value")
+                .description("bind(" + String.join(", ", values) + ")")
                 .build();
 
         run(valueAction);

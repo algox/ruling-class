@@ -15,30 +15,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.event;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.rulii.core.Runnable;
 
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
-public class ExecutionEvent<T> implements Comparable<ExecutionEvent> {
+public class ExecutionEvent<T extends Runnable> implements Comparable<ExecutionEvent> {
 
     private final EventType eventType;
     private final T data;
+    private final Object result;
     private final Date time;
+    private final Map<String, Object> parameters;
 
-    public ExecutionEvent(EventType eventType, T data) {
-        this(eventType, data, new Date());
-    }
-
-    public ExecutionEvent(EventType eventType, T data, Date time) {
-        super();
-        Assert.notNull(eventType, "eventType cannot be null.");
-        Assert.notNull(time, "time cannot be null.");
+    public ExecutionEvent(EventType eventType, T data, Object result, Date time, ParameterMatch[] matches, Object[] values) {
         this.eventType = eventType;
         this.data = data;
+        this.result = result;
         this.time = time;
+        this.parameters = convert(matches, values);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class ExecutionEvent<T> implements Comparable<ExecutionEvent> {
     }
 
     public boolean isError() {
-        return data instanceof Exception;
+        return result instanceof Exception;
     }
 
     public EventType getEventType() {
@@ -62,12 +62,34 @@ public class ExecutionEvent<T> implements Comparable<ExecutionEvent> {
         return time;
     }
 
+    public Object getResult() {
+        return result;
+    }
+
+    public Map<String, Object> getParameters() {
+        return parameters;
+    }
+
+    private static Map<String, Object> convert(ParameterMatch[] matches, Object[] values) {
+        if (matches == null) return new HashMap<>();
+
+        Map<String, Object> result = new HashMap<>();
+
+        for (int i = 0; i < matches.length; i++) {
+            result.put(matches[i].getDefinition().getName(), i < values.length ? values[i] : null);
+        }
+
+        return Collections.unmodifiableMap(result);
+    }
+
     @Override
     public String toString() {
-        return "RuleEvent{" +
+        return "ExecutionEvent{" +
                 "eventType=" + eventType +
                 ", data=" + data +
+                ", result=" + result +
                 ", time=" + time +
+                ", parameters=" + parameters +
                 '}';
     }
 }

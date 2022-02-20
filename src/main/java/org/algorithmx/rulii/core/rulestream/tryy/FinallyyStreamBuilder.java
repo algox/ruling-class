@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.tryy;
 
 import org.algorithmx.rulii.core.action.Action;
@@ -43,8 +44,13 @@ public class FinallyyStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
     }
 
     @Override
-    protected String getSignature() {
-        return "finally()";
+    protected String getName() {
+        return "finallyy";
+    }
+
+    @Override
+    protected String getDescription() {
+        return "finallyy()";
     }
 
     public P endTryy() {

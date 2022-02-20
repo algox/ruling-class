@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.convert;
 
 import java.lang.reflect.Type;
@@ -28,8 +27,12 @@ import java.lang.reflect.Type;
  */
 public interface ConverterRegistry {
 
-    static ConverterRegistry create() {
-        return new DefaultConverterRegistry(true);
+    static ConverterRegistryBuilder builder() {
+        return builder(true);
+    }
+
+    static ConverterRegistryBuilder builder(boolean registerDefaults) {
+        return registerDefaults ? ConverterRegistryBuilder.standard() : ConverterRegistryBuilder.empty();
     }
 
     /**

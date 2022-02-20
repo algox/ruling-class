@@ -15,15 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.util.reflect;
 
 import java.lang.reflect.Method;
 
 public interface MethodResolver {
 
-    static MethodResolver create() {
-        return new DefaultMethodResolver();
+    static MethodResolverBuilder builder() {
+        return MethodResolverBuilder.getInstance();
     }
 
     Method getImplementationMethod(Class<?> c, Method candidate);

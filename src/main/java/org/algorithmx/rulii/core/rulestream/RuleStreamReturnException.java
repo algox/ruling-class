@@ -15,23 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.core.rulestream;
 
-package org.algorithmx.rulii.trace;
+import org.algorithmx.rulii.core.UnrulyException;
 
-import org.algorithmx.rulii.event.ExecutionEvent;
+public class RuleStreamReturnException extends UnrulyException {
 
-public class ConsoleLogger extends ExecutionCollector {
-
-    public ConsoleLogger() {
-        super(true);
-    }
-
-    public ConsoleLogger(boolean detailed) {
-        super(detailed);
-    }
-
-    @Override
-    public void collect(ExecutionEvent event, String executionText) {
-        System.out.println(executionText);
+    public RuleStreamReturnException() {
+        super();
     }
 }

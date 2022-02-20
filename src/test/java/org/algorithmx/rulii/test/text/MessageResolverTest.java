@@ -23,6 +23,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.Locale;
+import java.util.MissingResourceException;
 
 public class MessageResolverTest {
 
@@ -32,21 +33,21 @@ public class MessageResolverTest {
 
     @Test
     public void testMessageFormattedText1() {
-        MessageResolver resolver = MessageResolver.create("message-resolver");
+        MessageResolver resolver = MessageResolver.builder("message-resolver").build();
         String template = resolver.resolve(null, "test.001");
         Assert.assertTrue("test".equals(template));
     }
 
-    @Test
+    @Test(expected = MissingResourceException.class)
     public void testMessageFormattedText2() {
-        MessageResolver resolver = MessageResolver.create("message-resolver");
+        MessageResolver resolver = MessageResolver.builder("message-resolver").build();
         String notFound = resolver.resolve(null, "unknown");
         Assert.assertNull(notFound);
     }
 
     @Test
     public void testMessageFormattedText3() {
-        MessageResolver resolver = MessageResolver.create("message-resolver");
+        MessageResolver resolver = MessageResolver.builder("message-resolver").build();
         String template = resolver.resolve(Locale.US, "test.001");
         Assert.assertTrue("test".equals(template));
     }

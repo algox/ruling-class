@@ -15,15 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rule;
 
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.event.EventType;
-import org.algorithmx.rulii.event.ExecutionEvent;
-import org.algorithmx.rulii.event.RuleExecution;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Collections;
@@ -43,6 +42,7 @@ public class RulingClass<T> implements Rule<T> {
     private final List<Action> actions;
     private final Action otherwiseAction;
     private final T target;
+    private final String description;
 
     /**
      * Rule defined with all the given properties.
@@ -66,6 +66,7 @@ public class RulingClass<T> implements Rule<T> {
         this.actions = thenActions != null ? Collections.unmodifiableList(thenActions) : Collections.emptyList();
         // Otherwise action (Optional)
         this.otherwiseAction = otherwiseAction;
+        this.description = createDescription(ruleDefinition);
     }
 
     @Override
@@ -73,80 +74,39 @@ public class RulingClass<T> implements Rule<T> {
         Assert.notNull(context, "context cannot be null");
 
         // Rule Start Event
-        context.getEventProcessor().fireListeners(createEvent(EventType.RULE_START, null));
-
-        Boolean result = false;
+        context.getEventProcessor().firePreEvent(this);
+        Bindings ruleScope = context.getBindings().addScope(getName() + "-scope");
 
         try {
+            boolean preConditionCheck = true;
+
             // Check the Pre-Condition
-            boolean preConditionCheck = processCondition(context, getPreCondition(), EventType.RULE_PRE_CONDITION_START,
-                    EventType.RULE_PRE_CONDITION_END);
+            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(context);
             // We did not pass the Pre-Condition
             if (!preConditionCheck) return new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
 
-            result = processCondition(context, getCondition(), EventType.RULE_CONDITION_START, EventType.RULE_CONDITION_END);
+            // Check the given condition
+            boolean conditionCheck = getCondition() != null ? getCondition().run(context) : true;
 
             // The Condition passed
-            if (result) {
+            if (conditionCheck) {
                 // Execute associated Actions.
                 for (Action action : getActions()) {
-                    processAction(context, action, EventType.RULE_ACTION_START, EventType.RULE_ACTION_END);
+                    action.run(context);
                 }
             } else {
                 // Execute otherwise Action.
-                processAction(context, getOtherwiseAction(), EventType.RULE_OTHERWISE_ACTION_START,
-                        EventType.RULE_OTHERWISE_ACTION_END);
+                if (getOtherwiseAction() != null) getOtherwiseAction().run(context);
             }
-        } finally {
+
+            RuleResult result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
             // Rule End Event
-            context.getEventProcessor().fireListeners(createEvent(EventType.RULE_END, result));
-        }
-
-        return new RuleResult(getName(), result ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
-    }
-
-    protected boolean processCondition(RuleContext context, Condition condition, EventType startEventType, EventType endEventType) {
-
-        // Check Condition exists
-        if (condition == null) return true;
-
-        // Fire the event
-        context.getEventProcessor().fireListeners(createEvent(startEventType, condition));
-
-        try {
-            // Check the condition
-            return condition.isTrue(context);
-        } catch (Exception e) {
-            throw new RuleExecutionException("Unexpected error occurred while trying to execution Condition ["
-                    + startEventType.getDescription() + "] on Rule [" + getName() + "].", e, this.getTarget(), startEventType);
+            context.getEventProcessor().firePostEvent(this, result);
+            return result;
         } finally {
-            // Fire the end event
-            context.getEventProcessor().fireListeners(createEvent(endEventType, condition));
+            context.getBindings().removeScope(ruleScope);
         }
-    }
 
-    protected void processAction(RuleContext context, Action action, EventType startEventType, EventType endEventType) {
-
-        // Check if Action exists
-        if (action == null) return;
-
-        // Fire the start event
-        context.getEventProcessor().fireListeners(createEvent(startEventType, action));
-
-        try {
-            action.run(context);
-        } catch (Exception e) {
-            throw new RuleExecutionException("Unexpected error occurred while trying to execution Action ["
-                    + startEventType.getDescription() + "] on Rule [" + getName() + "].", e, this.getTarget(), startEventType);
-        } finally {
-            // Fire the end event
-            context.getEventProcessor().fireListeners(createEvent(endEventType, action));
-        }
-    }
-
-    protected ExecutionEvent<RuleExecution> createEvent(EventType eventType, Object executingElement) {
-        RuleExecution ruleExecution = new RuleExecution( this, executingElement);
-        return new ExecutionEvent<>(eventType, ruleExecution);
     }
 
     @Override
@@ -171,7 +131,7 @@ public class RulingClass<T> implements Rule<T> {
 
     @Override
     public String getDescription() {
-        return ruleDefinition.getDescription();
+        return description;
     }
 
     @Override
@@ -190,18 +150,16 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public String getSignature() {
-        StringBuilder result = new StringBuilder("rule(name = " + getName());
-        if (!getDefinition().isInline()) result.append(", class = " + getDefinition().getRuleClass().getSimpleName());
-        result.append(")");
-        return result.toString();
+    public String toString() {
+        return getDescription();
     }
 
-    @Override
-    public String toString() {
-        String result = getTarget() != null ? getTarget().toString() : null;
-        return result != null ? result : "Rule{" +
-                "ruleDefinition=" + ruleDefinition +
-                '}';
+    protected static String createDescription(RuleDefinition ruleDefinition) {
+        if (ruleDefinition.getDescription() != null) return ruleDefinition.getDescription();
+
+        StringBuilder result = new StringBuilder("rule(name = " + ruleDefinition.getName());
+        if (!ruleDefinition.isInline()) result.append(", class = " + ruleDefinition.getRuleClass().getSimpleName());
+        result.append(")");
+        return result.toString();
     }
 }

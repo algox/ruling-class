@@ -15,15 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.text;
 
 import java.util.Locale;
 
 public interface MessageResolver {
 
-    static MessageResolver create(String...baseNames) {
-        return new CompositeResourceBundleMessageResolver(baseNames);
+    static MessageResolverBuilder builder(String...baseNames) {
+        return new MessageResolverBuilder(baseNames);
     }
 
     default String resolve(Locale locale, String code) {

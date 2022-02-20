@@ -33,14 +33,14 @@ public class MessageFormatterTest {
 
     @Test
     public void testMessageFormatter1() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         String formatted = formatter.format(Locale.getDefault(), "this is a test");
         Assert.assertTrue(formatted.equals("this is a test"));
     }
 
     @Test
     public void testMessageFormatter2() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         ParameterInfo[] args = new ParameterInfo[3];
         args[0] = new ParameterInfo(0, "a", "oh");
         args[1] = new ParameterInfo(1, "b", "hello");
@@ -51,7 +51,7 @@ public class MessageFormatterTest {
 
     @Test
     public void testMessageFormatter3() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         ParameterInfo[] args = new ParameterInfo[2];
         args[0] = new ParameterInfo(0, "a", "oh");
         args[1] = new ParameterInfo(1, "b", 123);
@@ -61,7 +61,7 @@ public class MessageFormatterTest {
 
     @Test
     public void testMessageFormatter4() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         ParameterInfo[] args = new ParameterInfo[2];
         args[0] = new ParameterInfo(0, "a", "oh");
         args[1] = new ParameterInfo(1, "b", 123);
@@ -71,7 +71,7 @@ public class MessageFormatterTest {
 
     @Test
     public void testMessageFormatter5() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         ParameterInfo[] args = new ParameterInfo[2];
         args[0] = new ParameterInfo(0, "a", "oh");
         args[1] = new ParameterInfo(1, "b", 123);
@@ -81,7 +81,7 @@ public class MessageFormatterTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void testMessageFormatter6() {
-        MessageFormatter formatter = MessageFormatter.create();
+        MessageFormatter formatter = MessageFormatter.builder().build();
         ParameterInfo[] args = new ParameterInfo[2];
         args[0] = new ParameterInfo(0, "a", "oh");
         args[1] = new ParameterInfo(1, "b", 123);

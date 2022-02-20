@@ -42,6 +42,7 @@ public final class RuleUtils {
     public static final String TAB              = "\t";
     public static final String NAME_REGEX       = "[a-zA-Z$_][a-zA-Z0-9$_]*";
     private static final Pattern NAME_PATTERN   = Pattern.compile(NAME_REGEX);
+    private static final int MAX_SUMMARY_SIZE   = 80;
 
     private RuleUtils() {
         super();
@@ -152,7 +153,7 @@ public final class RuleUtils {
                     + " = ");
 
             if (values != null && i < values.length && values[i] != null) {
-                result.append(getTextValue(values[i], 80) + ")");
+                result.append(getSummaryTextValue(values[i], 80) + ")");
             } else {
                 result.append("null)");
             }
@@ -187,11 +188,15 @@ public final class RuleUtils {
         return result.toString();
     }
 
-    public static String getTextValue(Object value, int max) {
+    public static String getSummaryTextValue(Object value) {
+        return getSummaryTextValue(value, MAX_SUMMARY_SIZE);
+    }
+
+    public static String getSummaryTextValue(Object value, int max) {
         if (value == null) return "null";
         String result = value.toString();
         if (result == null) return "null";
-        return result.length() > max ? (result.substring(0, max) + "...+") : result;
+        return result.length() > max ? (result.substring(0, max) + "...") : result;
     }
 
     public static ParameterMatch[] immutable(ParameterMatch[] matches) {

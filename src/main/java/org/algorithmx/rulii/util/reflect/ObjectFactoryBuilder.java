@@ -15,35 +15,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.util.reflect;
 
-package org.algorithmx.rulii.trace;
+public final class ObjectFactoryBuilder {
 
-import org.algorithmx.rulii.event.ExecutionEvent;
+    private boolean useCache = true;
 
-public class StringExecutionCollector extends ExecutionCollector {
+    public ObjectFactoryBuilder() {
+        this(true);
+    }
 
-    private final StringBuilder builder = new StringBuilder();
-
-    public StringExecutionCollector() {
+    public ObjectFactoryBuilder(boolean useCache) {
         super();
+        this.useCache = useCache;
     }
 
-    public StringExecutionCollector(boolean detailed) {
-        super(detailed);
+    public ObjectFactoryBuilder useCache(boolean useCache) {
+        this.useCache = useCache;
+        return this;
     }
 
-    @Override
-    public void collect(ExecutionEvent event, String executionText) {
-        builder.append(executionText);
-        builder.append(System.lineSeparator());
-    }
-
-    public String getOutput() {
-        return builder.toString();
-    }
-
-    @Override
-    public String toString() {
-        return builder.toString();
+    public ObjectFactory build() {
+        return new DefaultObjectFactory(useCache);
     }
 }

@@ -15,12 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.registry;
 
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.ArrayList;
@@ -66,6 +66,17 @@ public class DefaultRuleRegistry implements RuleRegistry {
         return result.toArray(new RuleSet[result.size()]);
     }
 
+    @Override
+    public RuleStream[] getRuleStreams() {
+        List<RuleStream> result = new ArrayList<>();
+
+        registry.values()
+                .stream()
+                .filter(r -> r instanceof RuleStream)
+                .forEach(r -> result.add((RuleStream) r));
+
+        return result.toArray(new RuleStream[result.size()]);
+    }
 
     @Override
     public Runnable get(String name) {
@@ -79,7 +90,7 @@ public class DefaultRuleRegistry implements RuleRegistry {
     }
 
     @Override
-    public void register(Rule rule) {
+    public void register(Runnable rule) {
         Assert.notNull(rule, "rule cannot be null.");
 
         if (isNameInUse(rule.getName())) {
@@ -87,17 +98,6 @@ public class DefaultRuleRegistry implements RuleRegistry {
         }
 
         registry.putIfAbsent(rule.getName(), rule);
-    }
-
-    @Override
-    public void register(RuleSet rules) {
-        Assert.notNull(rules, "rules cannot be null.");
-
-        if (isNameInUse(rules.getName())) {
-            throw new AlreadyRegisteredException(rules.getName(), rules);
-        }
-
-        registry.putIfAbsent(rules.getName(), rules);
     }
 }
 

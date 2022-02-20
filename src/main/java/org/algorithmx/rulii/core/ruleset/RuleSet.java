@@ -15,10 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
@@ -32,7 +34,7 @@ import org.algorithmx.rulii.core.rule.Rule;
  */
 public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, DefinitionAware<RuleSetDefinition> {
 
-    RuleSetResult run(RuleContext context) throws RuleSetExecutionException;
+    RuleSetResult run(RuleContext context) throws UnrulyException;
 
     /**
      * Ruleset name.

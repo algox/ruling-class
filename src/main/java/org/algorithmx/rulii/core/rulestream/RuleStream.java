@@ -15,10 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rulestream;
 
-import org.algorithmx.rulii.core.Identifiable;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 
 /**
@@ -27,13 +26,13 @@ import org.algorithmx.rulii.core.model.DefinitionAware;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleStream<T> extends Identifiable, RunnableRuleStream<T>, DefinitionAware<RuleStreamDefinition> {
+public interface RuleStream<T> extends RunnableRuleStream<T>, DefinitionAware<RuleStreamDefinition> {
 
     static RuleStreamBuilderBuilder builder() {
         return RuleStreamBuilderBuilder.getInstance();
     }
 
-    T run() throws RuleStreamExecutionException;
+    T run() throws UnrulyException;
 
 }
 

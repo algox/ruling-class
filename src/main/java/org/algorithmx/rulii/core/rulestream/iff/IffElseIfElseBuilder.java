@@ -15,11 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
@@ -27,9 +29,6 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
-
-import static org.algorithmx.rulii.core.action.Actions.action;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, IffElseIfElseBuilder<P>> {
 
@@ -78,20 +77,25 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     @Override
-    protected String getSignature() {
-        return "iff(condition = " + condition.getSignature() + ")";
+    protected String getName() {
+        return "iff";
+    }
+
+    @Override
+    protected String getDescription() {
+        return "iff(" + condition.getDescription() + ")";
     }
 
     @Override
     protected RunnableRuleStream<Void> build() {
-        addChild(0, build(getSignature(), null, getPreCondition(), getPostRunnableAction(), null, false, getItems()));
-        RunnableRuleStream<Void> result = build(getSignature(), getPreAction(), null, null, null,
+        addChild(0, build(getName(), getDescription(), null, getPreCondition(), getPostRunnableAction(), null, false, getItems()));
+        RunnableRuleStream<Void> result = build(getName(), getDescription(), getPreAction(), null, null, null,
                 true, getChildren());
         return result;
     }
 
     private static final Action iffPreAction() {
-        return action((RuleContext ruleContext) -> {
+        return Action.builder().with((RuleContext ruleContext) -> {
 
             if (!(ruleContext.getBindings().getCurrentScope() instanceof PromiscuousBinder)) {
                 throw new UnrulyException("IllegalState CurrentScope not PromiscuousBinder");
@@ -99,11 +103,16 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
 
             ((PromiscuousBinder) (ruleContext.getBindings().getCurrentScope()))
                     .promiscuousBind(Binding.builder().with(ReservedBindings.IFF_STREAM_STATUS.getName()).value(true).build());
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("iff-pre-action")
+                .build();
     }
 
     static final Condition iffConditionCheck() {
-        return condition((RuleContext ruleContext) -> {
+        return Condition.builder().with((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.IFF_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {
@@ -111,11 +120,16 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
             }
 
             return iffBinding.getValue();
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("iff-condition-check")
+                .build();
     }
 
     static final Action iffRunnablePostAction() {
-        return action((RuleContext ruleContext) -> {
+        return Action.builder().with((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.IFF_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {
@@ -123,6 +137,11 @@ public class IffElseIfElseBuilder<P extends RuleStreamBuilder> extends ChildRule
             }
 
             iffBinding.setValue(false);
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("iff-post-action")
+                .build();
     }
 }

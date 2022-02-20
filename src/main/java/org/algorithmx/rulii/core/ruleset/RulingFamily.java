@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -26,9 +27,6 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleResult;
-import org.algorithmx.rulii.event.EventType;
-import org.algorithmx.rulii.event.ExecutionEvent;
-import org.algorithmx.rulii.event.RuleSetExecution;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
@@ -47,6 +45,7 @@ public class RulingFamily implements RuleSet {
     private final Condition preCondition;
     private final Rule[] rules;
     private final Condition stopCondition;
+    private final String description;
 
     public RulingFamily(RuleSetDefinition ruleSetDefinition,
                         Condition preCondition,
@@ -58,28 +57,31 @@ public class RulingFamily implements RuleSet {
         this.rules = rules != null ? rules : new Rule[0];
         this.preCondition = preCondition;
         this.stopCondition = stopCondition;
+        this.description = ruleSetDefinition.getDescription() != null ? ruleSetDefinition.getDescription() :
+                "ruleSet(name = " + getName() + ", size = " + size() + ")";
     }
 
     @Override
     public RuleSetResult run(RuleContext context) throws UnrulyException {
         Assert.notNull(context, "context cannot be null");
 
+        // RuleSet Start Event
+        context.getEventProcessor().firePreEvent(this);
+
         RuleSetResult result = new RuleSetResult();
         // Create a new Scope for the RuleSet to use
         Bindings ruleSetScope = createRuleSetScope(context, result);
 
-        // RuleSet Start Event
-        context.getEventProcessor().fireListeners(createEvent(EventType.RULE_SET_START, null));
-
-        // Run the PreCondition if there is one.
-        boolean preConditionCheck = processCondition(context, getPreCondition(), EventType.RULE_SET_PRE_CONDITION_START,
-                EventType.RULE_SET_PRE_CONDITION_END);
-        result.setPreConditionCheck(preConditionCheck);
-
-        // RuleSet did not pass the precondition; Do not execute the rules.
-        if (!preConditionCheck) return result;
-
         try {
+            // Run the PreCondition if there is one.
+            boolean preConditionCheck = true;
+
+            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(context);
+            result.setPreConditionCheck(preConditionCheck);
+
+            // RuleSet did not pass the precondition; Do not execute the rules.
+            if (!preConditionCheck) return result;
+
             // Execute the rules/actions in order; STOP if the stopCondition is met.
             for (Rule rule : getRules()) {
                 // Run the rule/action
@@ -87,40 +89,19 @@ public class RulingFamily implements RuleSet {
                 result.add(executionResult);
 
                 // Check to see if we need to stop the execution?
-                if (getStopCondition() != null && processCondition(context, getStopCondition(),
-                        EventType.RULE_SET_STOP_CONDITION_START, EventType.RULE_SET_STOP_CONDITION_END)) {
-                    break;
+                if (getStopCondition() != null) {
+                    boolean isStop = getStopCondition().run(context);
+                    if (isStop) break;
                 }
             }
+
+            // RuleSet Start Event
+            context.getEventProcessor().firePostEvent(this, result);
         } finally {
             removeRuleSetScope(context, ruleSetScope);
-            // RuleSet End Event
-            context.getEventProcessor().fireListeners(createEvent(EventType.RULE_SET_END, null));
         }
 
         return result;
-    }
-
-    protected boolean processCondition(RuleContext context, Condition condition, EventType startEventType, EventType endEventType) {
-
-        // Check Condition exists
-        if (condition == null) return true;
-
-        // Fire the event
-        context.getEventProcessor().fireListeners(createEvent(startEventType, condition));
-
-        try {
-            // Check the condition
-            return condition.isTrue(context);
-        } finally {
-            // Fire the end event
-            context.getEventProcessor().fireListeners(createEvent(endEventType, condition));
-        }
-    }
-
-    protected ExecutionEvent<RuleSetExecution> createEvent(EventType eventType, Object executingElement) {
-        RuleSetExecution ruleExecution = new RuleSetExecution( this, executingElement);
-        return new ExecutionEvent<>(eventType, ruleExecution);
     }
 
     protected Bindings createRuleSetScope(RuleContext ruleContext, RuleSetResult ruleResultSet) {
@@ -170,7 +151,7 @@ public class RulingFamily implements RuleSet {
 
     @Override
     public String getDescription() {
-        return getDefinition().getDescription();
+        return description;
     }
 
     @Override
@@ -198,21 +179,16 @@ public class RulingFamily implements RuleSet {
         return rules;
     }
 
-    @Override
-    public String getSignature() {
-        return "ruleSet(name = " + getName() + ")";
-    }
-
     public String prettyPrint() {
         StringBuilder result = new StringBuilder();
 
         result.append("RuleSet : " + getName());
         result.append(System.lineSeparator());
         result.append(RuleUtils.TAB);
-        if (getPreCondition() != null) result.append("pre : " + getPreCondition().getSignature());
+        if (getPreCondition() != null) result.append("pre : " + getPreCondition().getDescription());
         result.append(System.lineSeparator());
         result.append(RuleUtils.TAB);
-        if (getStopCondition() != null) result.append("stop : " + getStopCondition().getSignature());
+        if (getStopCondition() != null) result.append("stop : " + getStopCondition().getDescription());
         result.append(System.lineSeparator());
         result.append(RuleUtils.TAB);
         result.append("Rules");
@@ -220,7 +196,7 @@ public class RulingFamily implements RuleSet {
         for (Rule rule : getRules()) {
             result.append(RuleUtils.TAB);
             result.append(RuleUtils.TAB);
-            result.append(rule.getSignature());
+            result.append(rule.getDescription());
             result.append(System.lineSeparator());
         }
         return result.toString();

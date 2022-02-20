@@ -15,8 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.condition;
 
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -35,7 +37,7 @@ public class NotCondition implements Condition {
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws ConditionExecutionException {
+    public boolean isTrue(RuleContext context) throws UnrulyException {
         return !condition.isTrue(context);
     }
 
@@ -45,7 +47,12 @@ public class NotCondition implements Condition {
     }
 
     @Override
-    public String getSignature() {
-        return "!(" + condition.getSignature() + ")";
+    public String getName() {
+        return "!";
+    }
+
+    @Override
+    public String getDescription() {
+        return "!(" + condition.getDescription() + ")";
     }
 }

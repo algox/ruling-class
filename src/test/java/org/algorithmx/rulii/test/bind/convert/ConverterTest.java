@@ -49,7 +49,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToBigDecimalTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, BigDecimal> converter = registry.find(String.class, BigDecimal.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, BigDecimal.class));
@@ -59,7 +59,7 @@ public class ConverterTest {
 
     @Test
     public void stringBuilderToBigDecimalTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<StringBuilder, BigDecimal> converter = registry.find(StringBuilder.class, BigDecimal.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(StringBuilder.class, BigDecimal.class));
@@ -68,7 +68,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToBigIntegerTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, BigInteger> converter = registry.find(String.class, BigInteger.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, BigInteger.class));
@@ -78,7 +78,7 @@ public class ConverterTest {
 
     @Test
     public void stringToBooleanTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Boolean> converter = registry.find(String.class, Boolean.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Boolean.class));
@@ -90,7 +90,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToByteTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Byte> converter = registry.find(String.class, Byte.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Byte.class));
@@ -101,7 +101,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToDoubleTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Double> converter = registry.find(String.class, Double.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Double.class));
@@ -111,7 +111,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToFloatTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Float> converter = registry.find(String.class, Float.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Float.class));
@@ -121,7 +121,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToIntegerTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Integer> converter = registry.find(String.class, Integer.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Integer.class));
@@ -132,7 +132,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToLongTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Long> converter = registry.find(String.class, Long.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Long.class));
@@ -143,7 +143,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToShortTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Short> converter = registry.find(String.class, Short.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Short.class));
@@ -153,7 +153,7 @@ public class ConverterTest {
 
     @Test
     public void stringToUrlTest() throws MalformedURLException {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, URL> converter = registry.find(String.class, URL.class);
         URL url = new URL("http://www.rulii.org");
         Assert.assertTrue(converter != null);
@@ -163,7 +163,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToEnumTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, DAYS> converter = registry.find(String.class, DAYS.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, DAYS.class));
@@ -173,7 +173,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToLocalDateTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, LocalDate> converter = registry.find(String.class, LocalDate.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, LocalDate.class));
@@ -183,7 +183,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToLocalDateTimeTest() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, LocalDateTime> converter = registry.find(String.class, LocalDateTime.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, LocalDateTime.class));
@@ -194,7 +194,7 @@ public class ConverterTest {
 
     @Test(expected = ConversionException.class)
     public void stringToDateTest() throws ParseException {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter<String, Date> converter = registry.find(String.class, Date.class);
         Assert.assertTrue(converter != null);
         Assert.assertTrue(converter.canConvert(String.class, Date.class));
@@ -210,7 +210,7 @@ public class ConverterTest {
 
     @Test
     public void converterNotFound() {
-        ConverterRegistry registry = ConverterRegistry.create();
+        ConverterRegistry registry = ConverterRegistry.builder().build();
         Converter converter = registry.find(String.class, Thread.class);
         Assert.assertNull(converter);
     }

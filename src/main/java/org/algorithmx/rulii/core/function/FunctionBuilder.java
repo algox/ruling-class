@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -32,6 +31,8 @@ import org.algorithmx.rulii.core.model.ParameterDefinitionEditor;
  */
 public class FunctionBuilder<T> extends ExecutableBuilder {
 
+    private String displayName;
+
     FunctionBuilder(Object function, MethodDefinition definition) {
         super(function, definition);
     }
@@ -47,8 +48,13 @@ public class FunctionBuilder<T> extends ExecutableBuilder {
         return this;
     }
 
+    public FunctionBuilder<T> displayName(String displayName) {
+        this.displayName = displayName;
+        return this;
+    }
+
     /**
-     * Provide a description for the Action.
+     * Provide a description for the Function.
      *
      * @param description description of the Action.
      * @return ActionBuilder for fluency.
@@ -72,6 +78,10 @@ public class FunctionBuilder<T> extends ExecutableBuilder {
         return new ParameterDefinitionEditor(definition, this);
     }
 
+    public String getDisplayName() {
+        return displayName;
+    }
+
     /**
      * Builds the Action based on the set properties.
      *
@@ -79,6 +89,6 @@ public class FunctionBuilder<T> extends ExecutableBuilder {
      */
     public Function<T> build() {
         getDefinition().validate();
-        return new DefaultFunction(getTarget(), getDefinition());
+        return new DefaultFunction(getTarget(), getDisplayName(), getDefinition());
     }
 }

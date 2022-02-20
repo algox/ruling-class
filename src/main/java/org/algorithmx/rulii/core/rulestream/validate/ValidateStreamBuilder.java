@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.validate;
 
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
@@ -57,8 +58,13 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
     }
 
     @Override
-    protected String getSignature() {
-        return "validate(errorCondition = " + (errorCondition != null ? errorCondition.getSignature() : "null");
+    protected String getName() {
+        return "validate";
+    }
+
+    @Override
+    protected String getDescription() {
+        return "validate(" + (errorCondition != null ? errorCondition.getDescription() : "") + ")";
     }
 
     public P endValidate() {
@@ -78,6 +84,7 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                    .displayName("validate-pre-action")
                 .build();
     }
 
@@ -91,6 +98,7 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                    .displayName("validate-post-action")
                 .build();
     }
 }

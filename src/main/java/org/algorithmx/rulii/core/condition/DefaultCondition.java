@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -23,11 +24,7 @@ import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
-import org.algorithmx.rulii.event.ConditionExecution;
-import org.algorithmx.rulii.event.EventType;
-import org.algorithmx.rulii.event.ExecutionEvent;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -41,42 +38,35 @@ public class DefaultCondition implements Condition, Identifiable, DefinitionAwar
     private final MethodDefinition methodDefinition;
     private final MethodExecutor methodExecutor;
     private final Object target;
+    private final String displayName;
+    private final String description;
 
-    public DefaultCondition(Object target, MethodDefinition methodDefinition) {
+    public DefaultCondition(Object target, String displayName, MethodDefinition methodDefinition) {
         super();
         Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
         this.methodDefinition = methodDefinition;
         this.target = target;
+        this.displayName = displayName != null ? displayName : "condition";
+        this.description = methodDefinition.getDescription() != null
+                ? methodDefinition.getDescription()
+                : getName() + "(" + (methodDefinition.getMethodParameterSignature()) + ")";
         this.methodExecutor = MethodExecutor.create(methodDefinition.getMethod());
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws ConditionExecutionException {
+    public boolean isTrue(RuleContext context) throws UnrulyException {
         Assert.notNull(context, "context cannot be null.");
 
-        ParameterMatch[] matches = null;
-        Object[] values = null;
-        ExecutionEvent<ConditionExecution> event = null;
-
-        try {
-            matches = context.match(getDefinition());
-            values = context.resolve(matches, getDefinition());
-            boolean result = isTrue(values);
-            event = new ExecutionEvent(EventType.ON_CONDITION,
-                    new ConditionExecution(this, result, getDefinition(), RuleUtils.immutable(matches), values));
-            return result;
-        } catch (Exception e) {
-            event = new ExecutionEvent(EventType.ON_CONDITION,
-                    new ConditionExecution(this, e, getDefinition(), RuleUtils.immutable(matches), values));
-            throw new ConditionExecutionException("Unexpected error occurred trying to execute Condition.",
-                    e, this, matches, values);
-        } finally {
-            if (event != null) context.getEventProcessor().fireListeners(event);
-        }
+        ParameterMatch[] matches = context.match(getDefinition());
+        Object[] values = context.resolve(matches, getDefinition());
+        context.getEventProcessor().firePreEvent(this,  matches, values);
+        boolean result = isTrue(values);
+        context.getEventProcessor().firePostEvent(this, result, matches, values);
+        return result;
     }
 
     public boolean isTrue(Object... args) throws UnrulyException {
-        // Execute the Action Method
+        // Execute the Condition Method
         Object result = methodExecutor.execute(target, args);
 
         if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
@@ -98,19 +88,16 @@ public class DefaultCondition implements Condition, Identifiable, DefinitionAwar
 
     @Override
     public String getName() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getName() : null;
+        return displayName;
     }
 
     @Override
     public String getDescription() {
-        MethodDefinition methodDefinition = getDefinition();
-        return methodDefinition != null ? methodDefinition.getDescription() : null;
+        return description;
     }
 
-    @Override
-    public String getSignature() {
-        return "condition(" + getDefinition().getMethodParameterSignature() + ")";
+    public String getDisplayName() {
+        return displayName;
     }
 
     @Override

@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.core.action.Action;
@@ -53,8 +54,13 @@ public class ElseIffStreamBuilder<P extends RuleStreamBuilder> extends ChildRule
     }
 
     @Override
-    protected String getSignature() {
-        return "elseIff(condition = " + condition.getSignature() + ")";
+    protected String getName() {
+        return "elseIff";
+    }
+
+    @Override
+    protected String getDescription() {
+        return "elseIff(" + condition.getDescription() + ")";
     }
 
     public ElseIffStreamBuilder<P> elseIff(Condition condition) {

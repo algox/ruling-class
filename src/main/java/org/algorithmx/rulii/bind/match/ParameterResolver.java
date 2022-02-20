@@ -18,9 +18,9 @@
 
 package org.algorithmx.rulii.bind.match;
 
-import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.bind.BindingException;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
@@ -34,14 +34,13 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
 public interface ParameterResolver {
 
     /**
-     * Creates a the default implementation of the ParameterResolver.
+     * Creates ParameterResolverBuilder with auto convert turned on.
      *
-     * @return a new instance of the ParameterResolver.
+     * @return a new instance of ParameterResolverBuilder.
      */
-    static ParameterResolver create() {
-        return new DefaultParameterResolver();
+    static ParameterResolverBuilder builder() {
+        return new ParameterResolverBuilder(true);
     }
-
 
     /**
      * Matches the method parameters to an array of Bindings. We use the matching strategy to resolves each parameter.
@@ -68,4 +67,6 @@ public interface ParameterResolver {
      */
     Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
                      BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) throws BindingException;
+
+    boolean isAutoConvert();
 }

@@ -15,8 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.action;
 
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -34,7 +36,7 @@ public class AndThenAction implements Action {
     }
 
     @Override
-    public Void run(RuleContext context) throws ActionExecutionException {
+    public Void run(RuleContext context) throws UnrulyException {
         firstAction.run(context);
         secondAction.run(context);
         return null;
@@ -54,7 +56,12 @@ public class AndThenAction implements Action {
     }
 
     @Override
-    public String getSignature() {
-        return firstAction.getSignature() + ".andThen(" + secondAction.getSignature() + ")";
+    public String getName() {
+        return "andThen";
+    }
+
+    @Override
+    public String getDescription() {
+        return firstAction.getDescription() + ".andThen(" + secondAction.getDescription() + ")";
     }
 }

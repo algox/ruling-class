@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Runnable;
@@ -24,7 +25,8 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class DefaultRunnableRuleStream implements RunnableRuleStream<Void> {
 
-    private final String signature;
+    private final String name;
+    private final String description;
     private final Action preAction;
     private final Condition preCondition;
     private final Action postRunnableAction;
@@ -32,7 +34,8 @@ public class DefaultRunnableRuleStream implements RunnableRuleStream<Void> {
     private final boolean requiresScope;
     private final Runnable[] items;
 
-    public DefaultRunnableRuleStream(String signature,
+    public DefaultRunnableRuleStream(String name,
+                                     String description,
                                      Action preAction,
                                      Condition preCondition,
                                      Action postRunnableAction,
@@ -40,8 +43,9 @@ public class DefaultRunnableRuleStream implements RunnableRuleStream<Void> {
                                      boolean requiresScope,
                                      Runnable[] items) {
         super();
-        Assert.notNull(signature, "signature cannot be null.");
-        this.signature = signature;
+        Assert.notNull(name, "name cannot be null.");
+        this.name = name;
+        this.description = description;
         this.preAction = preAction;
         this.preCondition = preCondition;
         this.postRunnableAction = postRunnableAction;
@@ -81,7 +85,12 @@ public class DefaultRunnableRuleStream implements RunnableRuleStream<Void> {
     }
 
     @Override
-    public String getSignature() {
-        return signature;
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
     }
 }

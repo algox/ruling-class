@@ -15,11 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -45,7 +47,7 @@ public interface Condition extends Runnable<Boolean> {
     }
 
     @Override
-    default Boolean run(RuleContext context) throws ConditionExecutionException {
+    default Boolean run(RuleContext context) throws UnrulyException {
         return isTrue(context);
     }
 
@@ -54,18 +56,18 @@ public interface Condition extends Runnable<Boolean> {
      *
      * @param context Rule Context.
      * @return result of the function.
-     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
+     * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    boolean isTrue(RuleContext context) throws ConditionExecutionException;
+    boolean isTrue(RuleContext context) throws UnrulyException;
 
     /**
      * Derives all the arguments and executes this Condition.
      *
      * @param params Condition Parameters.
      * @return true if the Condition passed; false otherwise.
-     * @throws ConditionExecutionException thrown if there are any errors during the Condition execution.
+     * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    default boolean isTrue(BindingDeclaration...params) throws ConditionExecutionException {
+    default boolean isTrue(BindingDeclaration...params) throws UnrulyException {
         Bindings bindings = Bindings.builder().standard(params);
         return isTrue(RuleContext.builder().build(bindings));
     }

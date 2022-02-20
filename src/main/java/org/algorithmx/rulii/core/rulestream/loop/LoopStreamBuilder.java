@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.loop;
 
 import org.algorithmx.rulii.bind.Bindings;
@@ -43,8 +44,13 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
     }
 
     @Override
-    protected String getSignature() {
-        return "loop(condition = " + condition.getSignature() + ")";
+    protected String getName() {
+        return "loop";
+    }
+
+    @Override
+    protected String getDescription() {
+        return "loop(" + condition.getDescription() + ")";
     }
 
     public Condition getCondition() {
@@ -60,23 +66,24 @@ public class LoopStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStr
         RunnableRuleStream stream = super.build();
 
         Action loopAction = Action.builder()
-                .with((RuleContext ctx) -> {
-                    while (getCondition().run(ctx)) {
-                        Bindings scope = ctx.getBindings().addScope();
+                .with((RuleContext ruleContext) -> {
+                    while (getCondition().run(ruleContext)) {
+                        Bindings scope = ruleContext.getBindings().addScope();
 
                         try {
-                            stream.run(ctx);
-                            if (!stream.isActive(ctx)) break;
+                            stream.run(ruleContext);
+                            if (!stream.isActive(ruleContext)) break;
                         } finally {
-                            ctx.getBindings().removeScope(scope);
+                            ruleContext.getBindings().removeScope(scope);
                         }
                     }
                 })
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
+                .displayName("loop")
                 .build();
 
-        return build(getSignature(), null, null, null, null, false, loopAction);
+        return build(getName(), getDescription(), null, null, null, null, false, loopAction);
     }
 }

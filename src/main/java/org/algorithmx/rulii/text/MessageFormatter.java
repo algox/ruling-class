@@ -15,15 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.text;
 
 import java.util.Locale;
 
 public interface MessageFormatter {
 
-    static MessageFormatter create() {
-        return new DefaultMessageFormatter();
+    static MessageFormatterBuilder builder() {
+        return MessageFormatterBuilder.getInstance();
     }
 
     String format(Locale locale, String message, Object...args);

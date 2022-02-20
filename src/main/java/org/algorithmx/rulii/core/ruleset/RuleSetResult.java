@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.core.rule.RuleExecutionStatus;
@@ -158,9 +159,14 @@ public class RuleSetResult implements Iterable<RuleResult> {
 
     @Override
     public String toString() {
-        return "RuleResultSet{" +
-                "results=" + results +
-                ", preConditionCheck=" + preConditionCheck +
-                '}';
+        StringBuilder result = new StringBuilder("pre = " + preConditionCheck + "; ");
+        int size = size();
+
+        for (int i = 0; i < size; i++) {
+            result.append(results.get(i).getRuleName() + ":" + results.get(i).getStatus().name());
+            if (i < size - 1) result.append(",");
+        }
+
+        return result.toString();
     }
 }

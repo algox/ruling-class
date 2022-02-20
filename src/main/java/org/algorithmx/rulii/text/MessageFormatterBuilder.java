@@ -15,31 +15,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.text;
 
-package org.algorithmx.rulii.core.rulestream;
+public final class MessageFormatterBuilder {
 
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.action.Action;
+    private static final MessageFormatterBuilder instance = new MessageFormatterBuilder();
 
-public class RuleStreamExecutionException extends UnrulyException {
-
-    private final Action action;
-
-    public RuleStreamExecutionException(String message) {
-        this(null, message);
+    private MessageFormatterBuilder() {
+        super();
     }
 
-    public RuleStreamExecutionException(Action action, String message) {
-        super(message);
-        this.action = action;
+    public static MessageFormatterBuilder getInstance() {
+        return instance;
     }
 
-    public RuleStreamExecutionException(Action action, String message, Throwable cause) {
-        super(message, cause);
-        this.action = action;
-    }
-
-    public Action getAction() {
-        return action;
+    public MessageFormatter build() {
+        return new DefaultMessageFormatter();
     }
 }

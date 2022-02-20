@@ -15,8 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.condition;
 
+import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -57,7 +59,7 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws ConditionExecutionException {
+    public boolean isTrue(RuleContext context) throws UnrulyException {
         boolean leftResult = leftOperand.isTrue(context);
         boolean rightResult = rightOperand.isTrue(context);
         return predicate.test(leftResult, rightResult);
@@ -69,7 +71,12 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
-    public String getSignature() {
-        return "(" + leftOperand.getSignature() + " " + symbol + " " + rightOperand.getSignature() + ")";
+    public String getName() {
+        return symbol;
+    }
+
+    @Override
+    public String getDescription() {
+        return "(" + leftOperand.getDescription() + " " + symbol + " " + rightOperand.getDescription() + ")";
     }
 }

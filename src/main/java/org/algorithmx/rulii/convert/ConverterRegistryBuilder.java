@@ -15,37 +15,34 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.convert;
 
-package org.algorithmx.rulii.event;
-
-import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-public class RuleSetExecution<T> {
+public final class ConverterRegistryBuilder {
 
-    private final RuleSet rules;
-    private final T executingElement;
+    private final ConverterRegistry registry;
 
-    public RuleSetExecution(RuleSet rules, T executingElement) {
+    private ConverterRegistryBuilder(ConverterRegistry registry) {
         super();
-        Assert.notNull(rules, "rules cannot be null.");
-        this.rules = rules;
-        this.executingElement = executingElement;
+        Assert.notNull("registry", "registry cannot be null.");
+        this.registry = registry;
     }
 
-    public RuleSet getRules() {
-        return rules;
+    public static ConverterRegistryBuilder empty() {
+        return new ConverterRegistryBuilder(new DefaultConverterRegistry(false));
     }
 
-    public T getExecutingElement() {
-        return executingElement;
+    public static ConverterRegistryBuilder standard() {
+        return new ConverterRegistryBuilder(new DefaultConverterRegistry(true));
     }
 
-    @Override
-    public String toString() {
-        return "RuleSetExecution{" +
-                "rules=" + rules +
-                ", executingElement=" + executingElement +
-                '}';
+    public ConverterRegistryBuilder converter(Converter converter) {
+        registry.register(converter);
+        return this;
+    }
+
+    public ConverterRegistry build() {
+        return registry;
     }
 }

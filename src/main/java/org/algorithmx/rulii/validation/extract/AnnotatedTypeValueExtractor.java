@@ -15,30 +15,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.validation.extract;
 
 import org.algorithmx.rulii.annotation.Extract;
-import org.algorithmx.rulii.annotation.Validate;
-import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
-import org.algorithmx.rulii.validation.rules.notnull.NotNull;
-import org.algorithmx.rulii.validation.types.AnnotatedArrayTypeDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedParameterizedTypeDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinitionBuilder;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeKind;
-import org.algorithmx.rulii.validation.types.AnnotatedTypeVariableDefinition;
-import org.algorithmx.rulii.validation.types.AnnotatedWildcardTypeDefinition;
+import org.algorithmx.rulii.validation.types.*;
 
-import java.lang.reflect.AnnotatedType;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class AnnotatedTypeValueExtractor {
 
@@ -198,7 +183,7 @@ public class AnnotatedTypeValueExtractor {
         }
     }
 
-    @Validate
+    /*@Validate
     private Map<@NotNull String, @NotNull Map<@NotNull @Validate ? extends List<@NotNull ?>, @Validate @NotNull ?>> field1 = new HashMap<>();
     private List<@NotNull List<@NotNull String>> field2 = new ArrayList<>();
 
@@ -221,11 +206,11 @@ public class AnnotatedTypeValueExtractor {
         valueExtractor.field2.add(Arrays.asList("e"));
 
         List<ExtractedTypeValue> extractedValues = valueExtractor.extract(definition, valueExtractor.field1,
-                ExtractorRegistry.create(), ObjectFactory.create());
+                ExtractorRegistry.builder().build(), ObjectFactory.create());
 
         System.err.println("XXX Extracted Values");
         for (ExtractedTypeValue value : extractedValues) {
             System.err.println("Extracted ["+ value.getValue() + "] Defn [" + value.getValue().getClass() + "]");
         }
-    }
+    }*/
 }

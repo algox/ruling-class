@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.iff;
 
 import org.algorithmx.rulii.core.action.Action;
@@ -44,7 +45,12 @@ public class ElseeStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleSt
     }
 
     @Override
-    protected String getSignature() {
+    protected String getName() {
+        return "elsee";
+    }
+
+    @Override
+    protected String getDescription() {
         return "elsee()";
     }
 

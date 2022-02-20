@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.context;
 
 import org.algorithmx.rulii.bind.ScopedBindings;
@@ -26,6 +25,7 @@ import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.event.EventProcessor;
+import org.algorithmx.rulii.event.ExecutionTracker;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -35,6 +35,7 @@ import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 import java.time.Clock;
 import java.util.Date;
 import java.util.Locale;
+import java.util.UUID;
 
 /**
  * Responsible for state management during Rule execution. This class provides access to everything that is required
@@ -45,11 +46,11 @@ import java.util.Locale;
  */
 public class RuleContext {
 
+    private final String id = UUID.randomUUID().toString();
     private final Date creationTime = new Date();
 
     private final ScopedBindings bindings;
     private final Locale locale;
-    private final BindingMatchingStrategy matchingStrategy;
     private final ParameterResolver parameterResolver;
     private final MessageResolver messageResolver;
     private final MessageFormatter messageFormatter;
@@ -59,8 +60,10 @@ public class RuleContext {
     private final RuleRegistry ruleRegistry;
     private final EventProcessor eventProcessor;
     private final Clock clock;
+    private final ExecutionTracker executionContext = new ExecutionTracker();
+    private BindingMatchingStrategy matchingStrategy;
 
-    public RuleContext(ScopedBindings bindings, Locale locale, BindingMatchingStrategy matchingStrategy,
+    RuleContext(ScopedBindings bindings, Locale locale, BindingMatchingStrategy matchingStrategy,
                        ParameterResolver parameterResolver, MessageResolver messageResolver,
                        MessageFormatter messageFormatter, ObjectFactory objectFactory,
                        EventProcessor eventProcessor, ConverterRegistry converterRegistry,
@@ -73,6 +76,7 @@ public class RuleContext {
         Assert.notNull(messageFormatter, "messageFormatter cannot be null.");
         Assert.notNull(messageResolver, "messageResolver cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
+        Assert.notNull(eventProcessor, "eventProcessor cannot be null.");
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
@@ -89,6 +93,7 @@ public class RuleContext {
         this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
         this.clock = clock;
+        eventProcessor.addEventListener(executionContext);
     }
 
     public static RuleContextBuilderBuilder builder() {
@@ -127,6 +132,11 @@ public class RuleContext {
      */
     public BindingMatchingStrategy getMatchingStrategy() {
         return matchingStrategy;
+    }
+
+    public void setMatchingStrategy(BindingMatchingStrategy matchingStrategy) {
+        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
+        this.matchingStrategy = matchingStrategy;
     }
 
     /**
@@ -184,12 +194,16 @@ public class RuleContext {
         return clock;
     }
 
+    public String getId() {
+        return id;
+    }
+
     public Date getCreationTime() {
         return creationTime;
     }
 
     @Override
     public String toString() {
-        return "RuleContext created at " + creationTime;
+        return "ruleContext{id = " + id + "}";
     }
 }

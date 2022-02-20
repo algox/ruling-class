@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -71,5 +71,9 @@ public interface BindingDeclaration<T> extends Function<String, T>, Serializable
      */
     default T value() {
         return apply(name());
+    }
+
+    default String getDescription() {
+        return name() + " = " + RuleUtils.getSummaryTextValue(value());
     }
 }

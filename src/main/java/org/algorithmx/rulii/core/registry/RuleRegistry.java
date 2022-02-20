@@ -21,11 +21,12 @@ package org.algorithmx.rulii.core.registry;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
 
 public interface RuleRegistry {
 
-    static RuleRegistry create() {
-        return new DefaultRuleRegistry();
+    static RuleRegistryBuilder builder() {
+        return new RuleRegistryBuilder();
     }
 
     boolean isNameInUse(String name);
@@ -38,7 +39,7 @@ public interface RuleRegistry {
 
     RuleSet[] getRuleSets();
 
-    void register(Rule rule);
+    RuleStream[] getRuleStreams();
 
-    void register(RuleSet rules);
+    void register(Runnable rule);
 }

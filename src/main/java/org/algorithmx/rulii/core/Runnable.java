@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
@@ -23,7 +24,7 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.RuleExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
-public interface Runnable<T> {
+public interface Runnable<T> extends Identifiable {
 
     T run(RuleContext context) throws UnrulyException;
 
@@ -49,9 +50,5 @@ public interface Runnable<T> {
     default T run(BindingDeclaration...params) throws RuleExecutionException {
         Bindings bindings = Bindings.builder().standard(params);
         return run(RuleContext.builder().build(bindings));
-    }
-
-    default String getSignature() {
-        return null;
     }
 }

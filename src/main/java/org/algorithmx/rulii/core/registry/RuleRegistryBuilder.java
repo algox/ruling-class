@@ -15,37 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package org.algorithmx.rulii.core.registry;
 
-package org.algorithmx.rulii.event;
+public final class RuleRegistryBuilder {
 
-import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+    private final RuleRegistry registry;
 
-public class RuleSetExecutionError {
-
-    private final RuleSet rules;
-    private final Exception error;
-
-    public RuleSetExecutionError(RuleSet rules, Exception error) {
+    public RuleRegistryBuilder() {
         super();
-        Assert.notNull(rules, "rules cannot be null.");
-        this.rules = rules;
-        this.error = error;
+        this.registry = new DefaultRuleRegistry();
     }
 
-    public RuleSet getRules() {
-        return rules;
+    public RuleRegistryBuilder register(Runnable runnable) {
+        return this;
     }
 
-    public Exception getError() {
-        return error;
-    }
-
-    @Override
-    public String toString() {
-        return "RuleSetExecutionError{" +
-                "rules=" + rules +
-                ", error=" + error +
-                '}';
+    public RuleRegistry build() {
+        return registry;
     }
 }

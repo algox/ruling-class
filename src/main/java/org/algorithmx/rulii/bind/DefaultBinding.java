@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -164,11 +163,8 @@ public class DefaultBinding<T> implements Binding<T> {
 
     @Override
     public String toString() {
-        return "Name = " + name +
-                ", Type = " + getTypeName() +
-                ", Value = " + RuleUtils.getTextValue(value, 80) +
-                ", Primary = " + primary +
-                ", Editable = " + editable +
-                ", Description = " + description;
+        return "(Binding : name = " + name +
+                ", type = " + getTypeName() +
+                ", value = " + RuleUtils.getSummaryTextValue(value) + ")";
     }
 }

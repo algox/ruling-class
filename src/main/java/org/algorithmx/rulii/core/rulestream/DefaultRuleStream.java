@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.*;
@@ -28,7 +29,6 @@ import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.context.RuleContextOptions;
 import org.algorithmx.rulii.core.rule.RuleExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.RuleUtils;
 
 public class DefaultRuleStream<T> implements RuleStream<T> {
 
@@ -40,6 +40,8 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     private final Condition preCondition;
     private final Action postRunnableAction;
     private final Action postAction;
+
+    private final String description;
 
     public DefaultRuleStream(RuleStreamDefinition definition, RuleContextOptions options,
                              Action preAction, Condition preCondition, Action postRunnableAction, Action postAction,
@@ -54,22 +56,23 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
         this.preCondition = preCondition;
         this.postRunnableAction = postRunnableAction;
         this.postAction = postAction;
+        this.description = definition.getDescription() != null ? definition.getDescription() : "ruleStream(name = " + getName() + ")";
         Assert.notNullArray(ruleStreamItems, "ruleStreamItems");
     }
 
     @Override
-    public T run() throws RuleStreamExecutionException {
+    public T run() throws UnrulyException {
         return run((RuleContext) null);
     }
 
     @Override
-    public T run(RuleContext context) throws RuleStreamExecutionException {
+    public T run(RuleContext context) throws UnrulyException {
         RuleContext ctx = createRuleContext(context);
         return doRun(ctx);
     }
 
     @Override
-    public T run(Bindings bindings) throws RuleExecutionException {
+    public T run(Bindings bindings) throws UnrulyException {
         Assert.notNull(bindings, "bindings cannot be null.");
         RuleContext ctx = createRuleContext(null);
         ctx.getBindings().addScope("ruleStream", bindings);
@@ -77,19 +80,21 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     }
 
     @Override
-    public T run(BindingDeclaration... params) throws RuleExecutionException {
+    public T run(BindingDeclaration... params) throws UnrulyException {
         RuleContext ctx = createRuleContext(null);
         ctx.getBindings().bind(params);
         return doRun(ctx);
     }
 
-    protected T doRun(RuleContext ctx) throws RuleStreamExecutionException {
+    protected T doRun(RuleContext ctx) throws UnrulyException {
         Bindings ruleStreamScope = createRuleStreamScope(ctx);
 
         RuleStreamResult<T> result;
 
         try {
             RuleStream.super.run(ctx);
+            result = getResult(ctx);
+        } catch (RuleStreamReturnException e) {
             result = getResult(ctx);
         } finally {
             ctx.getBindings().removeScope(ruleStreamScope);
@@ -127,38 +132,6 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     }
 
     @Override
-    public String getSignature() {
-        return "ruleStream(name = " + getName() + ")";
-    }
-
-    public String prettyPrint() {
-        StringBuilder result = new StringBuilder();
-
-        result.append("RuleStream : " + getName());
-        result.append(System.lineSeparator());
-        result.append(RuleUtils.TAB);
-        if (getPreCondition() != null) result.append("preAction : " + getPreAction().getSignature());
-        result.append(System.lineSeparator());
-        result.append(RuleUtils.TAB);
-        if (getPreCondition() != null) result.append("preCondition : " + getPreCondition().getSignature());
-        result.append(System.lineSeparator());
-        result.append(RuleUtils.TAB);
-        if (getPostRunnableAction() != null) result.append("postRunnableAction : " + getPostRunnableAction().getSignature());
-        result.append(System.lineSeparator());
-        result.append(RuleUtils.TAB);
-        if (getPostAction() != null) result.append("postAction : " + getPostAction().getSignature());
-        result.append("Items");
-        result.append(System.lineSeparator());
-        for (Runnable runnable : getItems()) {
-            result.append(RuleUtils.TAB);
-            result.append(RuleUtils.TAB);
-            result.append(runnable.getSignature());
-            result.append(System.lineSeparator());
-        }
-        return result.toString();
-    }
-
-    @Override
     public RuleStreamDefinition getDefinition() {
         return definition;
     }
@@ -170,7 +143,7 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
 
     @Override
     public String getDescription() {
-        return getDefinition().getDescription();
+        return description;
     }
 
     @Override

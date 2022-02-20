@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -62,6 +61,8 @@ public class MethodHandleMethodExecutor implements MethodExecutor {
         try {
             // Execute the method with the derived parameters
             return (T) methodHandle.invokeWithArguments(args);
+        } catch (UnrulyException e) {
+            throw e;
         } catch (Throwable e) {
             // Something went wrong with the execution
             throw new UnrulyException("Unexpected error trying to execute [" + getMethod()

@@ -15,16 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.text;
 
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Locale;
-import java.util.MissingResourceException;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 
 public class CompositeResourceBundleMessageResolver implements MessageResolver {
 
@@ -48,8 +41,11 @@ public class CompositeResourceBundleMessageResolver implements MessageResolver {
         for (String baseName : baseNames) {
             try {
                 ResourceBundle bundle = ResourceBundle.getBundle(baseName, locale != null ? locale : Locale.getDefault());
-                result = bundle.getString(code);
-                break;
+
+                if (bundle.containsKey(code)) {
+                    result = bundle.getString(code);
+                    break;
+                }
             } catch (MissingResourceException e) {}
         }
 

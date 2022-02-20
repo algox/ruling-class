@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.Runnable;
@@ -45,7 +46,9 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return getParent();
     }
 
-    protected abstract String getSignature();
+    protected abstract String getName();
+
+    protected abstract String getDescription();
 
     protected Action getPreAction() {
         return null;
@@ -82,12 +85,12 @@ public abstract class ChildRuleStreamBuilder<P extends RuleStreamBuilder, T exte
         return children.toArray(new RunnableRuleStream[children.size()]);
     }
 
-    protected RunnableRuleStream<Void> build(String signature, Action preAction, Condition preCondition, Action postRunnableAction,
+    protected RunnableRuleStream<Void> build(String name, String description, Action preAction, Condition preCondition, Action postRunnableAction,
                                              Action postAction, boolean requiresScope, Runnable...items) {
-        return new DefaultRunnableRuleStream(signature, preAction, preCondition, postRunnableAction, postAction, requiresScope, items);
+        return new DefaultRunnableRuleStream(name, description, preAction, preCondition, postRunnableAction, postAction, requiresScope, items);
     }
 
     protected RunnableRuleStream<Void> build() {
-        return build(getSignature(), getPreAction(), getPreCondition(), getPostRunnableAction(), getPostAction(), requiresScope(), getItems());
+        return build(getName(), getDescription(), getPreAction(), getPreCondition(), getPostRunnableAction(), getPostAction(), requiresScope(), getItems());
     }
 }

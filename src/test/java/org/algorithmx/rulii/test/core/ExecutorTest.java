@@ -109,7 +109,7 @@ public class ExecutorTest {
 
         rule.run(RuleContext.builder()
                 .with(bindings)
-                .paramResolver(ParameterResolver.create())
+                .paramResolver(ParameterResolver.builder().build())
                 .build());
         Assert.assertTrue(bindings.getValue("x", Integer.class) == 0);
     }

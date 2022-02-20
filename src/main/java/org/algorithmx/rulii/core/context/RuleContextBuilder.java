@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.context;
 
 import org.algorithmx.rulii.bind.*;
@@ -26,6 +25,7 @@ import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.event.EventProcessor;
 import org.algorithmx.rulii.event.ExecutionListener;
+import org.algorithmx.rulii.event.ExecutionTracker;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -93,7 +93,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.messageResolver = configuration.getMessageResolver();
         this.messageFormatter = configuration.getMessageFormatter();
         this.objectFactory = configuration.getObjectFactory();
-        this.eventProcessor = EventProcessor.create();
+        this.eventProcessor = EventProcessor.builder().build();
         this.converterRegistry = configuration.getConverterRegistry();
         this.extractorRegistry = configuration.getExtractorRegistry();
         this.ruleRegistry = configuration.getRuleRegistry();
@@ -158,7 +158,7 @@ public class RuleContextBuilder implements RuleContextOptions {
 
     public RuleContextBuilder messageResolver(String...baseNames) {
         Assert.notNull(baseNames, "baseNames cannot be null.");
-        this.messageResolver = MessageResolver.create(baseNames);
+        this.messageResolver = MessageResolver.builder(baseNames).build();
         return this;
     }
 

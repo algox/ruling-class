@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.test.rulestream;
 
+import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.rulestream.DefaultRuleStream;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.validation.rules.alpha.AlphaValidationRule;
@@ -39,7 +40,7 @@ public class RuleStreamTest {
     public void test1() {
         RuleStream<Integer> ruleStream = RuleStream.builder()
                 .with("firstRuleStream")
-                //.bind(a -> 1601, b -> 500, c -> "abc")
+                .bind(a -> 1601, b -> 500, c -> "abc")
                 .iff(condition((Integer a) -> a >= 200 && a < 350))
                     .run(action((a) -> System.out.println("XXX Hello1! [" + a + "]")))
                 .elseIff(condition((Integer a) -> a > 400 && a < 500))
@@ -76,7 +77,7 @@ public class RuleStreamTest {
                 .endIff()
                 .tryy()
                     .run(action(() -> System.out.println("XXX Try block")))
-                    //.run(Action.builder().build(() -> {throw new RuntimeException("Exception");}))
+                    .run(Action.builder().with(() -> {throw new RuntimeException("Exception");}).build())
                 .catchh(IOException.class)
                     .run(action((ex) -> System.out.println("XXX Caught 1[" + ex + "]")))
                 .catchh(Exception.class)

@@ -15,17 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.MethodDefinition;
-import org.algorithmx.rulii.event.EventType;
-import org.algorithmx.rulii.event.ExecutionEvent;
-import org.algorithmx.rulii.event.FunctionExecution;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -39,44 +36,38 @@ public class DefaultFunction<T> implements Function<T> {
     private final MethodDefinition methodDefinition;
     private final MethodExecutor methodExecutor;
     private final Object target;
+    private final String displayName;
+    private final String description;
 
     /**
      * Ctor taking meta information and the target object.
      *
      * @param methodDefinition meta info.
      * @param target action target.
+     * @param displayName name of the function.
      */
-    public DefaultFunction(Object target, MethodDefinition methodDefinition) {
+    public DefaultFunction(Object target, String displayName, MethodDefinition methodDefinition) {
         super();
         Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
         this.methodDefinition = methodDefinition;
         this.target = target;
+        this.displayName = displayName != null ? displayName : "function";
+        this.description = methodDefinition.getDescription() != null
+                ? methodDefinition.getDescription()
+                : getDefinition().getReturnType().getTypeName() + " " + getDisplayName() + "(" + getDefinition().getMethodParameterSignature() + ")";
         this.methodExecutor = MethodExecutor.create(methodDefinition.getMethod());
     }
 
     @Override
-    public T apply(RuleContext context) throws FunctionExecutionException {
+    public T apply(RuleContext context) throws UnrulyException {
         Assert.notNull(context, "context cannot be null.");
 
-        ParameterMatch[] matches = null;
-        Object[] values = null;
-        ExecutionEvent<FunctionExecution> event = null;
-
-        try {
-            matches = context.match(getDefinition());
-            values = context.resolve(matches, getDefinition());
-            T result = apply(values);
-            event = new ExecutionEvent(EventType.ON_FUNCTION,
-                    new FunctionExecution(this, result, getDefinition(), RuleUtils.immutable(matches), values));
-            return result;
-        } catch (Exception e) {
-            event = new ExecutionEvent(EventType.ON_FUNCTION,
-                    new FunctionExecution(this, e, getDefinition(), RuleUtils.immutable(matches), values));
-            throw new FunctionExecutionException("Unexpected error occurred trying to execute Function.",
-                    e, this, matches, values);
-        } finally {
-            if (event != null) context.getEventProcessor().fireListeners(event);
-        }
+        ParameterMatch[] matches = context.match(getDefinition());
+        Object[] values = context.resolve(matches, getDefinition());
+        context.getEventProcessor().firePreEvent(this,  matches, values);
+        T result = apply(values);
+        context.getEventProcessor().firePostEvent(this,  result, matches, values);
+        return result;
     }
 
     /**
@@ -87,7 +78,7 @@ public class DefaultFunction<T> implements Function<T> {
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     public T apply(Object... args) throws UnrulyException {
-        // Execute the Action Method
+        // Execute the Function Method
         return methodExecutor.execute(target, args);
     }
 
@@ -101,9 +92,18 @@ public class DefaultFunction<T> implements Function<T> {
         return target;
     }
 
+    public String getDisplayName() {
+        return displayName;
+    }
+
     @Override
-    public String getSignature() {
-        return methodDefinition.getReturnType().getTypeName() + " function(" + methodDefinition.getMethodParameterSignature() + ")";
+    public String getName() {
+        return displayName;
+    }
+
+    @Override
+    public String getDescription() {
+        return description;
     }
 
     @Override

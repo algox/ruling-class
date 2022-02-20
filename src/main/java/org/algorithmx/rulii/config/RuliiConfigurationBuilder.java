@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.config;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
@@ -23,7 +22,6 @@ import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.script.ScriptLanguageManager;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
@@ -35,17 +33,17 @@ import java.util.Locale;
 
 public class RuliiConfigurationBuilder {
 
-    private BindingMatchingStrategy matchingStrategy = BindingMatchingStrategy.create();
-    private ParameterResolver parameterResolver = ParameterResolver.create();
-    private MethodResolver methodResolver = MethodResolver.create();
-    private MessageFormatter messageFormatter = MessageFormatter.create();
-    private ConverterRegistry converterRegistry = ConverterRegistry.create();
-    private ExtractorRegistry extractorRegistry = ExtractorRegistry.create();
-    private RuleRegistry ruleRegistry = RuleRegistry.create();
-    private ObjectFactory objectFactory = ObjectFactory.create();
+    private BindingMatchingStrategy matchingStrategy = BindingMatchingStrategy.builder().build();
+    private ParameterResolver parameterResolver = ParameterResolver.builder().build();
+    private MethodResolver methodResolver = MethodResolver.builder().build();
+    private MessageFormatter messageFormatter = MessageFormatter.builder().build();
+    private ConverterRegistry converterRegistry = ConverterRegistry.builder().build();
+    private ExtractorRegistry extractorRegistry = ExtractorRegistry.builder().build();
+    private RuleRegistry ruleRegistry = RuleRegistry.builder().build();
+    private ObjectFactory objectFactory = ObjectFactory.builder().build();
     private Clock clock = Clock.systemDefaultZone();
     private Locale locale = Locale.getDefault();
-    private MessageResolver messageResolver = MessageResolver.create();
+    private MessageResolver messageResolver = MessageResolver.builder().build();
     private String scriptLanguage = null;
 
     RuliiConfigurationBuilder() {
@@ -119,7 +117,7 @@ public class RuliiConfigurationBuilder {
     }
 
     public RuliiConfigurationBuilder messageResolver(String...baseNames) {
-        this.messageResolver = MessageResolver.create(baseNames);
+        this.messageResolver = MessageResolver.builder(baseNames).build();
         return this;
     }
 

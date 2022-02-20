@@ -15,12 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.tryy;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
@@ -28,9 +30,6 @@ import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RuleStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.RunnableRuleStream;
-
-import static org.algorithmx.rulii.core.action.Actions.action;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleStreamBuilder<P, TryCatchFinallyStreamBuilder<P>> {
 
@@ -62,7 +61,12 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
     }
 
     @Override
-    protected String getSignature() {
+    protected String getName() {
+        return "tryy";
+    }
+
+    @Override
+    protected String getDescription() {
         return "tryy()";
     }
 
@@ -72,12 +76,12 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
 
     @Override
     protected RunnableRuleStream<Void> build() {
-        return build(getSignature(), tryyPreAction(), null, null, null,
+        return build(getName(), getDescription(), tryyPreAction(), null, null, null,
                 true, buildTryyAction());
     }
 
     private static final Action tryyPreAction() {
-        return action((RuleContext ruleContext) -> {
+        return Action.builder().with((RuleContext ruleContext) -> {
 
             if (!(ruleContext.getBindings().getCurrentScope() instanceof PromiscuousBinder)) {
                 throw new UnrulyException("IllegalState CurrentScope not PromiscuousBinder");
@@ -88,11 +92,16 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
                             .with(ReservedBindings.TRYY_STREAM_STATUS.getName())
                             .value(true)
                             .build());
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("tryy-pre-action")
+                .build();
     }
 
     static final Condition tryConditionCheck() {
-        return condition((RuleContext ruleContext) -> {
+        return Condition.builder().with((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.TRYY_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {
@@ -100,11 +109,16 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
             }
 
             return iffBinding.getValue();
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("tryy-condition-check")
+                .build();
     }
 
     static final Action tryyRunnablePostAction() {
-        return action((RuleContext ruleContext) -> {
+        return Action.builder().with((RuleContext ruleContext) -> {
             Binding<Boolean> iffBinding = ruleContext.getBindings().getBinding(ReservedBindings.TRYY_STREAM_STATUS.getName());
 
             if (iffBinding == null || iffBinding.getValue() == null || !(iffBinding.getValue() instanceof Boolean)) {
@@ -112,13 +126,18 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
             }
 
             iffBinding.setValue(false);
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("tryy-post-action")
+                .build();
     }
 
     private Action buildTryyAction() {
-        RunnableRuleStream stream = build(getSignature(), null, null, null, null, false, getItems());
+        RunnableRuleStream stream = build(getName(), getDescription(), null, null, null, null, false, getItems());
 
-        return action((RuleContext ruleContext) -> {
+        return Action.builder().with((RuleContext ruleContext) -> {
             try {
                 stream.run(ruleContext);
             } catch (Exception ex) {
@@ -126,7 +145,7 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
 
                 try {
                     ruleContext.getBindings().bind("ex", ex);
-                    build(getSignature(), tryyPreAction(), null, null, null,
+                    build(getName(), getDescription(), tryyPreAction(), null, null, null,
                             false, getChildren()).run(ruleContext);
                 } finally {
                     ruleContext.getBindings().removeScope(catchScope);
@@ -134,6 +153,11 @@ public class TryCatchFinallyStreamBuilder<P extends RuleStreamBuilder> extends C
             } finally {
                 if (finallyyStream != null) finallyyStream.run(ruleContext);
             }
-        });
+        })
+                    .param(0)
+                        .matchUsing(MatchByTypeMatchingStrategy.class)
+                    .build()
+                    .displayName("tryy-action")
+                .build();
     }
 }

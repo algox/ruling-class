@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream.scope;
 
 import org.algorithmx.rulii.core.rulestream.ChildRuleStreamBuilder;
@@ -41,7 +42,12 @@ public class ScopeStreamBuilder<P extends RuleStreamBuilder> extends ChildRuleSt
     }
 
     @Override
-    protected String getSignature() {
+    protected String getName() {
+        return "scope";
+    }
+
+    @Override
+    protected String getDescription() {
         return "scope()";
     }
 }

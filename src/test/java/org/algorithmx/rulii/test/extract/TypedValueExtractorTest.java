@@ -163,7 +163,7 @@ public class TypedValueExtractorTest {
         testClass.field2.add(Arrays.asList("e"));*/
 
         List<ExtractedTypeValue> extractedValues = valueExtractor.extract(definition, testClass.field1,
-                ExtractorRegistry.create(), ObjectFactory.create());
+                ExtractorRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertTrue(extractedValues.size() == 5);
     }
