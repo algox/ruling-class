@@ -23,6 +23,7 @@ import org.algorithmx.rulii.annotation.ValidationMarker;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
@@ -45,7 +46,7 @@ public class MethodValidator {
         Assert.notNull(method, "method cannot be null.");
 
         this.violations = new RuleViolations();
-        this.methodDefinition = MethodDefinition.load(method);
+        this.methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
 
         Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
                 || methodDefinition.getParameterCount() == args.length, "Args dont match the required method params");
@@ -72,7 +73,7 @@ public class MethodValidator {
         Assert.notNull(method, "method cannot be null.");
 
         this.violations = new RuleViolations();
-        this.methodDefinition = MethodDefinition.load(method);
+        this.methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
 
         if (methodDefinition.getReturnType().equals(void.class) || methodDefinition.getReturnType().equals(Void.class)) {
             return violations;

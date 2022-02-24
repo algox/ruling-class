@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
@@ -27,9 +26,10 @@ import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
-import org.algorithmx.rulii.event.EventProcessor;
-import org.algorithmx.rulii.event.ExecutionListener;
+import org.algorithmx.rulii.trace.EventProcessor;
+import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -168,7 +168,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
     }
 
     public <T> RuleStream<T> build() {
-        RuleStreamDefinition definition = new RuleStreamDefinition(name, description,
+        RuleStreamDefinition definition = new RuleStreamDefinition(name, description, SourceDefinition.create(),
                 preCondition != null ? preCondition.getDefinition() : null);
         return new DefaultRuleStream(definition, builder.getOptions(), preAction, preCondition, postRunnableAction, postAction, getItems());
     }

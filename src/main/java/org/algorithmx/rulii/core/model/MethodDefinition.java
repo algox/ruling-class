@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
@@ -45,6 +46,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     private static final Map<Method, MethodDefinition> CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
 
     private final Method method;
+    private final SourceDefinition sourceDefinition;
     private final ParameterDefinition[] parameterDefinitions;
     private final ReturnTypeDefinition returnTypeDefinition;
     private final Map<String, ParameterDefinition> paramNameMap = new HashMap<>();
@@ -59,6 +61,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     private Type returnType;
 
     public MethodDefinition(Method method, int order, String description,
+                            SourceDefinition sourceDefinition,
                             ReturnTypeDefinition returnTypeDefinition,
                             ParameterDefinition...parameterDefinitions) {
         super();
@@ -68,6 +71,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         this.order = order;
         this.description = description;
         this.returnType = method.getGenericReturnType();
+        this.sourceDefinition = sourceDefinition;
         this.returnTypeDefinition = returnTypeDefinition;
         this.parameterDefinitions = parameterDefinitions != null ? parameterDefinitions : new ParameterDefinition[0];
         createParameterNameIndex();
@@ -95,28 +99,29 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      *
      * @param c container class.
      * @param predicate matcher.
+     * @param sourceDefinition source details.
      * @return all matching MethodDefinitions
      */
-    public static MethodDefinition[] load(Class<?> c, Predicate<Method> predicate) {
+    public static MethodDefinition[] load(Class<?> c, Predicate<Method> predicate, SourceDefinition sourceDefinition) {
         Method[] matches = ReflectionUtils.getMethods(c, predicate);
         List<MethodDefinition> result = new ArrayList<>(matches.length);
-        Arrays.stream(matches).forEach(m -> result.add(load(m)));
+        Arrays.stream(matches).forEach(m -> result.add(load(m, sourceDefinition)));
         return result.toArray(new MethodDefinition[matches.length]);
     }
 
-    public static MethodDefinition load(Method method) {
+    public static MethodDefinition load(Method method, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
-        return CACHE.computeIfAbsent(method, m -> loadInternal(m));
+        return CACHE.computeIfAbsent(method, m -> loadInternal(m, sourceDefinition));
     }
 
-    private static MethodDefinition loadInternal(Method method) {
+    private static MethodDefinition loadInternal(Method method, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null");
         Description descriptionAnnotation = method.getAnnotation(Description.class);
         Order orderAnnotation = method.getAnnotation(Order.class);
         MethodDefinition result = new MethodDefinition(method, orderAnnotation != null ? orderAnnotation.value() : Ordered.LOWEST_PRECEDENCE,
-                descriptionAnnotation != null ? descriptionAnnotation.value() : null,
-                ReturnTypeDefinition.load(method),
-                ParameterDefinition.load(method));
+                descriptionAnnotation != null ? descriptionAnnotation.value() : null, sourceDefinition,
+                ReturnTypeDefinition.load(method, sourceDefinition),
+                ParameterDefinition.load(method, sourceDefinition));
         return result;
     }
 
@@ -251,6 +256,11 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         this.returnType = returnType;
     }
 
+    @Override
+    public SourceDefinition getSource() {
+        return sourceDefinition;
+    }
+
     /**
      * Determines whether the method is static.
      *
@@ -302,11 +312,14 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     public String toString() {
         return "MethodDefinition{" +
                 "method=" + method +
+                ", source=" + sourceDefinition +
                 ", parameterDefinitions=" + Arrays.toString(parameterDefinitions) +
+                ", returnTypeDefinition=" + returnTypeDefinition +
                 ", paramNameMap=" + paramNameMap +
                 ", name='" + name + '\'' +
                 ", order=" + order +
                 ", description='" + description + '\'' +
+                ", returnType=" + returnType +
                 '}';
     }
 }

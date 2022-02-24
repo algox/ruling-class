@@ -36,7 +36,7 @@ import org.algorithmx.rulii.core.rulestream.loop.LoopStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.scope.ScopeStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.tryy.TryCatchFinallyStreamBuilder;
 import org.algorithmx.rulii.core.rulestream.validate.ValidateStreamBuilder;
-import org.algorithmx.rulii.event.ExecutionListener;
+import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
 import org.algorithmx.rulii.util.RuleUtils;

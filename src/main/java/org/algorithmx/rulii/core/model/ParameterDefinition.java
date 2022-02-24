@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Default;
@@ -62,12 +61,13 @@ public final class ParameterDefinition implements Definition {
     private final Annotation[] annotations;
     private boolean bindingType;
     private Type underlyingType;
+    private SourceDefinition sourceDefinition;
 
     private Object defaultValue = null;
 
     private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, String description,
                                 String defaultValueText, Class<? extends BindingMatchingStrategy> matchUsing,
-                                Annotation...annotations) {
+                                SourceDefinition sourceDefinition, Annotation...annotations) {
         super();
         Assert.isTrue(index >= 0, "Parameter index must be >= 0");
         setName(name);
@@ -78,6 +78,7 @@ public final class ParameterDefinition implements Definition {
         this.annotations = annotations;
         this.defaultValueText = defaultValueText;
         this.matchUsing = matchUsing;
+        this.sourceDefinition = sourceDefinition;
         validate();
     }
 
@@ -89,18 +90,19 @@ public final class ParameterDefinition implements Definition {
         }
     }
 
-    public static ParameterDefinition[] load(Method method) {
+    public static ParameterDefinition[] load(Method method, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
-        return CACHE.computeIfAbsent(method, m -> loadInternal(m));
+        return CACHE.computeIfAbsent(method, m -> loadInternal(m, sourceDefinition));
     }
 
     /**
      * Loads the parameter definitions for the given method.
      *
      * @param method desired method
+     * @param sourceDefinition source details.
      * @return all the parameter definitions for the given method.
      */
-    public static ParameterDefinition[] loadInternal(Method method) {
+    public static ParameterDefinition[] loadInternal(Method method, SourceDefinition sourceDefinition) {
         String[] parameterNames = ReflectionUtils.getParameterNames(method);
         Assert.isTrue(parameterNames.length == method.getParameterTypes().length,
                 "parameterNames length does not match parameter types length");
@@ -112,7 +114,7 @@ public final class ParameterDefinition implements Definition {
             result[i] = new ParameterDefinition(i, parameterNames[i], method.getGenericParameterTypes()[i],
                     method.getAnnotatedParameterTypes()[i],
                     descriptionAnnotation != null ? descriptionAnnotation.value() : null, defaultValueText,
-                    getMatchUsing(method, i), method.getParameterAnnotations()[i]);
+                    getMatchUsing(method, i), sourceDefinition, method.getParameterAnnotations()[i]);
         }
 
         return result;
@@ -311,16 +313,24 @@ public final class ParameterDefinition implements Definition {
     }
 
     @Override
+    public SourceDefinition getSource() {
+        return sourceDefinition;
+    }
+
+    @Override
     public String toString() {
         return "ParameterDefinition{" +
                 "index=" + index +
                 ", name='" + name + '\'' +
                 ", description='" + description + '\'' +
                 ", type=" + type +
+                ", annotatedType=" + annotatedType +
                 ", defaultValueText='" + defaultValueText + '\'' +
                 ", matchUsing=" + matchUsing +
                 ", annotations=" + Arrays.toString(annotations) +
                 ", bindingType=" + bindingType +
+                ", underlyingType=" + underlyingType +
+                ", sourceDefinition=" + sourceDefinition +
                 ", defaultValue=" + defaultValue +
                 '}';
     }

@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.event.EventType;
+import org.algorithmx.rulii.trace.EventType;
 
 public class RuleExecutionException extends UnrulyException {
 

@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.*;
@@ -27,7 +26,6 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.context.RuleContextOptions;
-import org.algorithmx.rulii.core.rule.RuleExecutionException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class DefaultRuleStream<T> implements RuleStream<T> {
@@ -66,8 +64,8 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
     }
 
     @Override
-    public T run(RuleContext context) throws UnrulyException {
-        RuleContext ctx = createRuleContext(context);
+    public T run(RuleContext ruleContext) throws UnrulyException {
+        RuleContext ctx = createRuleContext(ruleContext);
         return doRun(ctx);
     }
 
@@ -86,18 +84,21 @@ public class DefaultRuleStream<T> implements RuleStream<T> {
         return doRun(ctx);
     }
 
-    protected T doRun(RuleContext ctx) throws UnrulyException {
-        Bindings ruleStreamScope = createRuleStreamScope(ctx);
+    protected T doRun(RuleContext ruleContext) throws UnrulyException {
+        Bindings ruleStreamScope = createRuleStreamScope(ruleContext);
 
         RuleStreamResult<T> result;
 
         try {
-            RuleStream.super.run(ctx);
-            result = getResult(ctx);
+            RuleStream.super.run(ruleContext);
+            result = getResult(ruleContext);
         } catch (RuleStreamReturnException e) {
-            result = getResult(ctx);
+            result = getResult(ruleContext);
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
         } finally {
-            ctx.getBindings().removeScope(ruleStreamScope);
+            ruleContext.getBindings().removeScope(ruleStreamScope);
         }
 
         return result.getValue();

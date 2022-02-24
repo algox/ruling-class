@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.bind.Bindings;
@@ -70,41 +69,44 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public RuleResult run(RuleContext context) throws UnrulyException {
-        Assert.notNull(context, "context cannot be null");
+    public RuleResult run(RuleContext ruleContext) throws UnrulyException {
+        Assert.notNull(ruleContext, "context cannot be null");
 
         // Rule Start Event
-        context.getEventProcessor().firePreEvent(this);
-        Bindings ruleScope = context.getBindings().addScope(getName() + "-scope");
+        ruleContext.getEventProcessor().firePreEvent(this);
+        Bindings ruleScope = ruleContext.getBindings().addScope(getName() + "-scope");
 
         try {
             boolean preConditionCheck = true;
 
             // Check the Pre-Condition
-            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(context);
+            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(ruleContext);
             // We did not pass the Pre-Condition
             if (!preConditionCheck) return new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
 
             // Check the given condition
-            boolean conditionCheck = getCondition() != null ? getCondition().run(context) : true;
+            boolean conditionCheck = getCondition() != null ? getCondition().run(ruleContext) : true;
 
             // The Condition passed
             if (conditionCheck) {
                 // Execute associated Actions.
                 for (Action action : getActions()) {
-                    action.run(context);
+                    action.run(ruleContext);
                 }
             } else {
                 // Execute otherwise Action.
-                if (getOtherwiseAction() != null) getOtherwiseAction().run(context);
+                if (getOtherwiseAction() != null) getOtherwiseAction().run(ruleContext);
             }
 
             RuleResult result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
             // Rule End Event
-            context.getEventProcessor().firePostEvent(this, result);
+            ruleContext.getEventProcessor().firePostEvent(this, result);
             return result;
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
         } finally {
-            context.getBindings().removeScope(ruleScope);
+            ruleContext.getBindings().removeScope(ruleScope);
         }
 
     }

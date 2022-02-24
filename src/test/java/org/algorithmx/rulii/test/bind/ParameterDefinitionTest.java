@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.bind;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -23,6 +22,7 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.function.TriFunction;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
@@ -48,7 +48,7 @@ public class ParameterDefinitionTest {
     @Test
     public void testParameterTypes() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod0", String.class, List.class, Binding.class, Map.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
 
         Assert.assertTrue(parameters[0].getType().equals(String.class));
         Assert.assertTrue(parameters[1].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
@@ -60,7 +60,7 @@ public class ParameterDefinitionTest {
     @Test
     public void testBindableParameter1() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod1", int.class, Map.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
         Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(int.class));
         Assert.assertTrue(!parameters[1].isBindingType());
     }
@@ -68,14 +68,14 @@ public class ParameterDefinitionTest {
     @Test
     public void testBindableParameter2() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod2", Binding.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
         Assert.assertTrue(parameters[0].isBindingType() && parameters[0].getUnderlyingType().equals(Integer.class));
     }
 
     @Test
     public void testBindableParameter3() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod3", String.class, Integer.class, Binding.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
         Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(String.class));
         Assert.assertTrue(!parameters[1].isBindingType() && parameters[1].getType().equals(Integer.class));
         Assert.assertTrue(parameters[2].isBindingType() && parameters[2].getUnderlyingType().equals(
@@ -88,7 +88,7 @@ public class ParameterDefinitionTest {
         SerializedLambda lambda = LambdaUtils.getSerializedLambda(condition);
         Class c = LambdaUtils.getImplementationClass(lambda);
         Method m = LambdaUtils.getImplementationMethod(lambda, c);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
         Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(Integer.class));
         Assert.assertTrue(parameters[1].isBindingType() && parameters[1].getUnderlyingType().equals(Object.class));
     }

@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.test.rulestream;
 
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.rulestream.DefaultRuleStream;
+import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.validation.rules.alpha.AlphaValidationRule;
 import org.junit.Test;
@@ -77,11 +77,19 @@ public class RuleStreamTest {
                 .endIff()
                 .tryy()
                     .run(action(() -> System.out.println("XXX Try block")))
-                    .run(Action.builder().with(() -> {throw new RuntimeException("Exception");}).build())
+                    .run(action((RuleContext ruleContext) -> {
+                        Exception source = new RuntimeException("Exception");
+                        UnrulyException e = new UnrulyException(source);
+                        throw e;
+                        }))
                 .catchh(IOException.class)
                     .run(action((ex) -> System.out.println("XXX Caught 1[" + ex + "]")))
                 .catchh(Exception.class)
-                    .run(action((ex) -> System.out.println("XXX Caught 2[" + ex + "]")))
+                    .run(action((RuntimeException ex) -> {
+                        System.out.println("XXX Caught 2[" + ex + "]");
+                        ex.printStackTrace();
+                        //throw ex;
+                    }))
                 .finallyy()
                     .run(action((ex) -> System.out.println("XXX Finally [" + ex + "]")))
                 .endTryy()
@@ -89,8 +97,6 @@ public class RuleStreamTest {
                 .build();
 
         Integer x = ruleStream.run(a -> 1601, b -> 500, c -> "abc");
-        System.err.println(x);
-        System.err.println(((DefaultRuleStream) ruleStream).prettyPrint());
 
     }
 }

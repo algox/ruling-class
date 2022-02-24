@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.context;
 
 import org.algorithmx.rulii.bind.ScopedBindings;
@@ -24,8 +25,8 @@ import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
-import org.algorithmx.rulii.event.EventProcessor;
-import org.algorithmx.rulii.event.ExecutionTracker;
+import org.algorithmx.rulii.trace.EventProcessor;
+import org.algorithmx.rulii.trace.ExecutionTracker;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -202,8 +203,12 @@ public class RuleContext {
         return creationTime;
     }
 
+    public ExecutionTracker getExecutionContext() {
+        return executionContext;
+    }
+
     @Override
     public String toString() {
-        return "ruleContext{id = " + id + "}";
+        return "ruleContext{}";
     }
 }

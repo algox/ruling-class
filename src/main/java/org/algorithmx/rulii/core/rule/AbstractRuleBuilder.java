@@ -15,11 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
@@ -163,6 +165,7 @@ public abstract class AbstractRuleBuilder<T> {
         }
 
         return new RuleDefinition(getRuleClass(), inline, getName(), getDescription(), getOrder(),
+                SourceDefinition.create(),
                 getConditionDefinition(getPreCondition()),
                 getConditionDefinition(getCondition()),
                 thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),

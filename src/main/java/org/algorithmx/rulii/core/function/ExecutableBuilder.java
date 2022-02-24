@@ -15,13 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 
@@ -63,7 +63,7 @@ public abstract class ExecutableBuilder {
         // If this happens we have a bug in getImplementationMethod().
         if (implementationMethod == null) throw new UnrulyException("Unable to find implementation method for [" + targetMethod + "]");
 
-        return new MethodInfo(target, MethodDefinition.load(implementationMethod));
+        return new MethodInfo(target, MethodDefinition.load(implementationMethod, SourceDefinition.create()));
     }
 
     /**
@@ -82,7 +82,7 @@ public abstract class ExecutableBuilder {
         try {
             Class<?> implementationClass = LambdaUtils.getImplementationClass(serializedLambda);
             Method implementationMethod = LambdaUtils.getImplementationMethod(serializedLambda, implementationClass);
-            MethodDefinition implementationMethodDefinition = MethodDefinition.load(implementationMethod);
+            MethodDefinition implementationMethodDefinition = MethodDefinition.load(implementationMethod, SourceDefinition.create());
 
             ParameterDefinition[] parameterDefinitions = new ParameterDefinition[functionMethod.getParameterCount()];
             int delta = implementationMethod.getParameterCount() - functionMethod.getParameterCount();
@@ -94,7 +94,7 @@ public abstract class ExecutableBuilder {
             }
 
             methodDefinition = new MethodDefinition(functionMethod, implementationMethodDefinition.getOrder(),
-                    implementationMethodDefinition.getDescription(),
+                    implementationMethodDefinition.getDescription(), SourceDefinition.create(),
                     implementationMethodDefinition.getReturnTypeDefinition(),
                     parameterDefinitions);
             methodDefinition.setReturnType(implementationMethod.getGenericReturnType());
@@ -104,7 +104,7 @@ public abstract class ExecutableBuilder {
         }
 
         if (methodDefinition == null) {
-            methodDefinition = MethodDefinition.load(functionMethod);
+            methodDefinition = MethodDefinition.load(functionMethod, SourceDefinition.create());
         }
 
         return new MethodInfo(function, methodDefinition);

@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.condition;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -54,15 +53,20 @@ public class DefaultCondition implements Condition, Identifiable, DefinitionAwar
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws UnrulyException {
-        Assert.notNull(context, "context cannot be null.");
+    public boolean isTrue(RuleContext ruleContext) throws UnrulyException {
+        Assert.notNull(ruleContext, "ruleContext cannot be null.");
 
-        ParameterMatch[] matches = context.match(getDefinition());
-        Object[] values = context.resolve(matches, getDefinition());
-        context.getEventProcessor().firePreEvent(this,  matches, values);
-        boolean result = isTrue(values);
-        context.getEventProcessor().firePostEvent(this, result, matches, values);
-        return result;
+        try {
+            ParameterMatch[] matches = ruleContext.match(getDefinition());
+            Object[] values = ruleContext.resolve(matches, getDefinition());
+            ruleContext.getEventProcessor().firePreEvent(this,  matches, values);
+            boolean result = isTrue(values);
+            ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
+            return result;
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
+        }
     }
 
     public boolean isTrue(Object... args) throws UnrulyException {

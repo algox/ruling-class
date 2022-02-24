@@ -15,13 +15,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 /**
@@ -43,6 +46,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
     private final boolean inline;
     // Order of the Rule
     private final Integer order;
+    private final SourceDefinition sourceDefinition;
 
     // Rule class
     private final Class<?> ruleClass;
@@ -63,12 +67,14 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
      * @param name Rule name.
      * @param description Rule description.
      * @param order rule order.
+     * @param sourceDefinition source details.
      * @param preConditionDefinition Pre-Condition meta information.
      * @param conditionDefinition Given condition meta information.
      * @param thenActionDefinitions Then Action(s) meta information.
      * @param otherwiseActionDefinition Otherwise Action meta information.
      */
     public RuleDefinition(Class<?> ruleClass, boolean inline, String name, String description, int order,
+                          SourceDefinition sourceDefinition,
                           MethodDefinition preConditionDefinition,
                           MethodDefinition conditionDefinition,
                           MethodDefinition[] thenActionDefinitions,
@@ -80,6 +86,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
         this.inline = inline;
         this.description = description;
         this.order = order;
+        this.sourceDefinition = sourceDefinition;
         this.preConditionDefinition = preConditionDefinition;
         this.conditionDefinition = conditionDefinition;
         this.thenActionDefinitions = thenActionDefinitions;
@@ -164,6 +171,11 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
         return otherwiseActionDefinition;
     }
 
+    @Override
+    public SourceDefinition getSource() {
+        return sourceDefinition;
+    }
+
     /**
      * Determines if the conditionDefinition is a statically implemented method call (such as a lambda).
      *
@@ -195,10 +207,16 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
     @Override
     public String toString() {
         return "RuleDefinition{" +
-                "ruleClass=" + ruleClass +
-                ", name='" + name + '\'' +
+                "name='" + name + '\'' +
                 ", description='" + description + '\'' +
+                ", inline=" + inline +
+                ", order=" + order +
+                ", sourceDefinition=" + sourceDefinition +
+                ", ruleClass=" + ruleClass +
+                ", preConditionDefinition=" + preConditionDefinition +
                 ", conditionDefinition=" + conditionDefinition +
+                ", thenActionDefinitions=" + Arrays.toString(thenActionDefinitions) +
+                ", otherwiseActionDefinition=" + otherwiseActionDefinition +
                 '}';
     }
 }

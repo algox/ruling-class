@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
@@ -29,33 +28,40 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-public class ReturnTypeDefinition {
+public class ReturnTypeDefinition implements Definition {
 
     private static final Map<Method, ReturnTypeDefinition> CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
 
-    private String description;
-    private Type type;
-    private AnnotatedType annotatedType;
-    private Annotation[] annotations;
+    private final String description;
+    private final Type type;
+    private final AnnotatedType annotatedType;
+    private final Annotation[] annotations;
+    private final SourceDefinition sourceDefinition;
 
-    private ReturnTypeDefinition(String description, Type type, AnnotatedType annotatedType,
+    private ReturnTypeDefinition(String description, Type type, AnnotatedType annotatedType, SourceDefinition sourceDefinition,
                                 Annotation...annotations) {
         super();
         this.description = description;
         this.type = type;
         this.annotatedType = annotatedType;
+        this.sourceDefinition = sourceDefinition;
         this.annotations = annotations;
     }
 
-    public static ReturnTypeDefinition load(Method method) {
+    public static ReturnTypeDefinition load(Method method, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
-        return CACHE.computeIfAbsent(method, m -> loadInternal(m));
+        return CACHE.computeIfAbsent(method, m -> loadInternal(m, sourceDefinition));
     }
 
-    private static ReturnTypeDefinition loadInternal(Method method) {
+    private static ReturnTypeDefinition loadInternal(Method method, SourceDefinition sourceDefinition) {
         Description descriptionAnnotation = method.getAnnotatedReturnType().getAnnotation(Description.class);
         return new ReturnTypeDefinition(descriptionAnnotation != null ? descriptionAnnotation.value() : null,
-                method.getGenericReturnType(), method.getAnnotatedReturnType(), method.getDeclaredAnnotations());
+                method.getGenericReturnType(), method.getAnnotatedReturnType(), sourceDefinition, method.getDeclaredAnnotations());
+    }
+
+    @Override
+    public String getName() {
+        return "return";
     }
 
     public String getDescription() {
@@ -72,5 +78,9 @@ public class ReturnTypeDefinition {
 
     public Annotation[] getAnnotations() {
         return annotations;
+    }
+
+    public SourceDefinition getSource() {
+        return sourceDefinition;
     }
 }

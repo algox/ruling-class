@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -62,21 +61,21 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
-    public RuleSetResult run(RuleContext context) throws UnrulyException {
-        Assert.notNull(context, "context cannot be null");
+    public RuleSetResult run(RuleContext ruleContext) throws UnrulyException {
+        Assert.notNull(ruleContext, "context cannot be null");
 
         // RuleSet Start Event
-        context.getEventProcessor().firePreEvent(this);
+        ruleContext.getEventProcessor().firePreEvent(this);
 
         RuleSetResult result = new RuleSetResult();
         // Create a new Scope for the RuleSet to use
-        Bindings ruleSetScope = createRuleSetScope(context, result);
+        Bindings ruleSetScope = createRuleSetScope(ruleContext, result);
 
         try {
             // Run the PreCondition if there is one.
             boolean preConditionCheck = true;
 
-            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(context);
+            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(ruleContext);
             result.setPreConditionCheck(preConditionCheck);
 
             // RuleSet did not pass the precondition; Do not execute the rules.
@@ -85,20 +84,23 @@ public class RulingFamily implements RuleSet {
             // Execute the rules/actions in order; STOP if the stopCondition is met.
             for (Rule rule : getRules()) {
                 // Run the rule/action
-                RuleResult executionResult = rule.run(context);
+                RuleResult executionResult = rule.run(ruleContext);
                 result.add(executionResult);
 
                 // Check to see if we need to stop the execution?
                 if (getStopCondition() != null) {
-                    boolean isStop = getStopCondition().run(context);
+                    boolean isStop = getStopCondition().run(ruleContext);
                     if (isStop) break;
                 }
             }
 
             // RuleSet Start Event
-            context.getEventProcessor().firePostEvent(this, result);
+            ruleContext.getEventProcessor().firePostEvent(this, result);
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
         } finally {
-            removeRuleSetScope(context, ruleSetScope);
+            removeRuleSetScope(ruleContext, ruleSetScope);
         }
 
         return result;

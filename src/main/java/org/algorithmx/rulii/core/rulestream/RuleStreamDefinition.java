@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
@@ -29,14 +29,16 @@ public final class RuleStreamDefinition implements Definition {
     private String name;
     // Description of the RuleStream
     private final String description;
+    private final SourceDefinition sourceDefinition;
     // PreCondition method details
     private final MethodDefinition preConditionDefinition;
 
-    public RuleStreamDefinition(String name, String description,
+    public RuleStreamDefinition(String name, String description, SourceDefinition sourceDefinition,
                                 MethodDefinition preConditionDefinition) {
         super();
         setName(name);
         this.description = description;
+        this.sourceDefinition = sourceDefinition;
         this.preConditionDefinition = preConditionDefinition;
     }
 
@@ -48,6 +50,11 @@ public final class RuleStreamDefinition implements Definition {
     @Override
     public String getDescription() {
         return description;
+    }
+
+    @Override
+    public SourceDefinition getSource() {
+        return sourceDefinition;
     }
 
     public MethodDefinition getPreConditionDefinition() {

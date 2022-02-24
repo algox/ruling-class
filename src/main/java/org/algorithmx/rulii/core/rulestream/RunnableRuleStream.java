@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.rulestream;
 
 import org.algorithmx.rulii.bind.BindingDeclaration;
@@ -33,29 +34,32 @@ import java.util.Iterator;
 public interface RunnableRuleStream<T> extends Runnable<T>, Iterable<Runnable> {
 
     @Override
-    default T run(RuleContext context) throws UnrulyException {
-        if (!isActive(context)) return null;
+    default T run(RuleContext ruleContext) throws UnrulyException {
+        if (!isActive(ruleContext)) return null;
 
         Bindings scope = null;
 
-        if (requiresScope()) scope = context.getBindings().addScope();
+        if (requiresScope()) scope = ruleContext.getBindings().addScope();
 
-        if (getPreAction() != null) getPreAction().run(context);
-        if (getPreCondition() != null && !getPreCondition().isTrue(context)) return null;
+        if (getPreAction() != null) getPreAction().run(ruleContext);
+        if (getPreCondition() != null && !getPreCondition().isTrue(ruleContext)) return null;
 
         try {
             for (Runnable runnable : getItems()) {
-                runnable.run(context);
-                if (!isActive(context)) break;
+                runnable.run(ruleContext);
+                if (!isActive(ruleContext)) break;
 
                 if (getPostRunnableAction() != null) {
-                    getPostRunnableAction().run(context);
-                    if (!isActive(context)) break;
+                    getPostRunnableAction().run(ruleContext);
+                    if (!isActive(ruleContext)) break;
                 }
             }
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
         } finally {
-            if (getPostAction() != null) getPostAction().run(context);
-            if (scope != null) context.getBindings().removeScope(scope);
+            if (getPostAction() != null) getPostAction().run(ruleContext);
+            if (scope != null) ruleContext.getBindings().removeScope(scope);
         }
 
         return null;

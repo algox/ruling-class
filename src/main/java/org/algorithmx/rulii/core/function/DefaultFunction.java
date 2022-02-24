@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.function;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -59,15 +58,20 @@ public class DefaultFunction<T> implements Function<T> {
     }
 
     @Override
-    public T apply(RuleContext context) throws UnrulyException {
-        Assert.notNull(context, "context cannot be null.");
+    public T apply(RuleContext ruleContext) throws UnrulyException {
+        Assert.notNull(ruleContext, "context cannot be null.");
 
-        ParameterMatch[] matches = context.match(getDefinition());
-        Object[] values = context.resolve(matches, getDefinition());
-        context.getEventProcessor().firePreEvent(this,  matches, values);
-        T result = apply(values);
-        context.getEventProcessor().firePostEvent(this,  result, matches, values);
-        return result;
+        try {
+            ParameterMatch[] matches = ruleContext.match(getDefinition());
+            Object[] values = ruleContext.resolve(matches, getDefinition());
+            ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            T result = apply(values);
+            ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
+            return result;
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
+        }
     }
 
     /**

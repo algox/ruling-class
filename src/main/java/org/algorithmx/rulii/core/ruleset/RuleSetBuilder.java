@@ -15,6 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -24,6 +25,7 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -153,7 +155,7 @@ public class RuleSetBuilder {
             definitions.add(r.getDefinition());
         });
 
-        RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(),
+        RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(), SourceDefinition.create(),
                 getPreCondition() != null ? getPreCondition().getDefinition() : null,
                 getStopCondition() != null ? getStopCondition().getDefinition() : null,
                 definitions.toArray(new RuleDefinition[definitions.size()]));

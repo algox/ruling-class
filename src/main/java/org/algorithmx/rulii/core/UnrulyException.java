@@ -15,8 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core;
+
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
  * Parent class of all Rule Runtime exceptions.
@@ -34,8 +35,10 @@ public class UnrulyException extends RuntimeException {
 
     private static final long serialVersionUID = 0L;
 
+    private boolean filled = false;
+
     protected UnrulyException() {
-        super();
+        super(null, null, true, true);
     }
 
     /**
@@ -44,7 +47,7 @@ public class UnrulyException extends RuntimeException {
      * @param message error message.
      */
     public UnrulyException(String message) {
-        super(message);
+        super(message, null, true, true);
     }
 
     /**
@@ -53,7 +56,7 @@ public class UnrulyException extends RuntimeException {
      * @param cause exception.
      */
     public UnrulyException(Throwable cause) {
-        super(cause);
+        super(null, cause, true, true);
     }
 
     /**
@@ -63,6 +66,16 @@ public class UnrulyException extends RuntimeException {
      * @param cause exception.
      */
     public UnrulyException(String message, Throwable cause) {
-        super(message, cause);
+        super(message, cause, true, true);
+    }
+
+    public boolean isFilled() {
+        return filled;
+    }
+
+    public void fillStack(StackTraceElement[] stack) {
+        Assert.notNull(stack, "stack cannot be null.");
+        super.setStackTrace(stack);
+        this.filled = true;
     }
 }

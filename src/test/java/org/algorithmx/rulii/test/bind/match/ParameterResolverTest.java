@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.bind.match;
 
 import org.algorithmx.rulii.annotation.Default;
@@ -29,6 +28,7 @@ import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.core.model.MethodDefinition;
+import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.junit.Assert;
@@ -57,7 +57,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameTest1() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("a", String.class, "Hello World!");
@@ -86,7 +86,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameTest2() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("a", int.class, 10);
@@ -111,7 +111,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameTest3() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", int.class, 255);
@@ -133,7 +133,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameTest4() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("a", String.class, "Hello world!");
@@ -159,7 +159,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByTypeTest1() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("a", String.class, "Ruling class");
@@ -188,7 +188,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByTypeTest2() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod2"), SourceDefinition.create());
 
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind("key1", Integer.class, 23);
@@ -213,7 +213,7 @@ public class ParameterResolverTest {
     @Test(expected = BindingException.class)
     public void matchByTypeTest3() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod3"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "Ruling class");
@@ -234,7 +234,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByTypeTest4() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"), SourceDefinition.create());
 
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind(Binding.builder().with("key1").value("test").build());
@@ -257,7 +257,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameAndTypeTest1() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("a", String.class, "Ruling class");
@@ -286,7 +286,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameAndTypeTest2() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"), SourceDefinition.create());
 
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind("a", String.class, "Ruling class");
@@ -317,7 +317,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameThenByTypeTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"), SourceDefinition.create());
 
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind("a", String.class, "Ruling class");
@@ -348,7 +348,7 @@ public class ParameterResolverTest {
     @Test
     public void matchByNameAndTypeThenByTypeTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod4"), SourceDefinition.create());
 
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind("a", String.class, "Ruling class");
@@ -378,7 +378,7 @@ public class ParameterResolverTest {
     @Test
     public void valueResolverTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod1"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().scoped();
         bindings.bind("a", String.class, "Ruling class");
@@ -400,7 +400,7 @@ public class ParameterResolverTest {
     @Test
     public void valueResolverDefaultValueTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("c", new BigDecimal("100.00"));
@@ -418,7 +418,7 @@ public class ParameterResolverTest {
     @Test
     public void valueResolverNoMatchTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod5"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
 
@@ -431,7 +431,7 @@ public class ParameterResolverTest {
     @Test
     public void autoConvertTest() {
         ParameterResolver resolver = ParameterResolver.builder().build();
-        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod6"));
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod6"), SourceDefinition.create());
 
         Bindings bindings = Bindings.builder().standard();
         bindings.bind(a -> "Hello");

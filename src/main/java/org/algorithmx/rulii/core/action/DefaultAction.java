@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.core.action;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -63,16 +62,20 @@ public class DefaultAction implements Action, Identifiable, DefinitionAware<Meth
     }
 
     @Override
-    public Void run(RuleContext context) throws UnrulyException {
-        Assert.notNull(context, "context cannot be null.");
+    public Void run(RuleContext ruleContext) throws UnrulyException {
+        Assert.notNull(ruleContext, "context cannot be null.");
 
-        ParameterMatch[] matches = context.match(getDefinition());
-        Object[] values = context.resolve(matches, getDefinition());
-        context.getEventProcessor().firePreEvent(this,  matches, values);
-        run(values);
-        context.getEventProcessor().firePostEvent(this,  null, matches, values);
-
-        return null;
+        try {
+            ParameterMatch[] matches = ruleContext.match(getDefinition());
+            Object[] values = ruleContext.resolve(matches, getDefinition());
+            ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            run(values);
+            ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
+            return null;
+        } catch (UnrulyException e) {
+            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            throw e;
+        }
     }
 
     protected void run(Object... args) {
