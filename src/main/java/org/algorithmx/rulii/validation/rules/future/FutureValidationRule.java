@@ -59,11 +59,11 @@ public class FutureValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
 
         if (value == null) return true;
 
-        Integer result = TimeComparator.compare(value, context.getClock());
+        Integer result = TimeComparator.compare(value, ruleContext.getClock());
 
         if (result == null) {
             throw new ValidationRuleException("FutureRule only applies to Date related classes. Supported Types ["
@@ -74,8 +74,8 @@ public class FutureValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected void customizeViolation(RuleContext context, RuleViolationBuilder builder) {
-        builder.param("clock", context.getClock());
+    protected void customizeViolation(RuleContext ruleContext, RuleViolationBuilder builder) {
+        builder.param("clock", ruleContext.getClock());
     }
 
     @Override

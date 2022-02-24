@@ -269,4 +269,19 @@ public class ValidationTest {
         rules.run(RuleContext.builder().with(bindings).build());
         Assert.assertTrue(errors.size() == 1);
     }
+
+    @Test
+    public void testLambdaValidationRule() {
+        RuleViolations errors = new RuleViolations();
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", 22);
+        bindings.bind("e", errors);
+
+        Rule rule = Rule.builder()
+                .validationRule("testRule", "errorCode.100")
+                .given(condition((Integer a) -> a < 20)).build();
+
+        rule.run(RuleContext.builder().with(bindings).build());
+        Assert.assertTrue(errors.size() == 1);
+    }
 }

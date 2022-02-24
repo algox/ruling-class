@@ -45,12 +45,12 @@ public class InValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
         return values.contains(value);
     }
 
     @Override
-    protected void customizeViolation(RuleContext context, RuleViolationBuilder builder) {
+    protected void customizeViolation(RuleContext ruleContext, RuleViolationBuilder builder) {
         builder.param("values", values.toString());
     }
 

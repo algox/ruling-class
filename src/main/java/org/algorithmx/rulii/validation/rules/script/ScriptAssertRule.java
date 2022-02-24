@@ -38,11 +38,11 @@ public class ScriptAssertRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
         return ScriptProcessor.builder()
                 .with(language)
                 .condition(scriptCondition)
-                .run(context);
+                .run(ruleContext);
     }
 
     @Override

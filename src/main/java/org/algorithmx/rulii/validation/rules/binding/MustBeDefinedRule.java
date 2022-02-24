@@ -54,16 +54,16 @@ public class MustBeDefinedRule extends ValidationRule {
     }
 
     @Given
-    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
-        return context.getBindings().contains(bindingName);
+    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+        return ruleContext.getBindings().contains(bindingName);
     }
 
     @Otherwise
-    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context,
-                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations violations) {
+    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
+                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
         RuleViolationBuilder builder = createRuleViolationBuilder()
                 .param("bindingName", bindingName);
-        violations.add(builder.build(context.getMessageResolver(), context.getMessageFormatter(), context.getLocale()));
+        ruleViolations.add(builder.build(ruleContext.getMessageResolver(), ruleContext.getMessageFormatter(), ruleContext.getLocale()));
     }
 
     public String getBindingName() {

@@ -59,11 +59,11 @@ public class PastValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
 
         if (value == null) return true;
 
-        Integer result = TimeComparator.compare(value, context.getClock());
+        Integer result = TimeComparator.compare(value, ruleContext.getClock());
 
         if (result == null) {
             throw new ValidationRuleException("PastValidationRule only applies to Date related classes. Like ["

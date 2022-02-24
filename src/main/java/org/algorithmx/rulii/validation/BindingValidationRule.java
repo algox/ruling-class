@@ -29,8 +29,8 @@ public abstract class BindingValidationRule extends ValidationRule {
     }
 
     @PreCondition
-    public boolean checkType(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
-        Object value = getBindingValue(context);
+    public boolean checkType(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+        Object value = getBindingValue(ruleContext);
 
         boolean result = value == null || isSupported(value.getClass());
         if (!result) {
@@ -40,34 +40,34 @@ public abstract class BindingValidationRule extends ValidationRule {
     }
 
     @Given
-    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
-        return isValid(context, getBindingValue(context));
+    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+        return isValid(ruleContext, getBindingValue(ruleContext));
     }
 
     @Otherwise
-    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context,
-                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations violations) {
-        Object value = getBindingValue(context);
+    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
+                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
+        Object value = getBindingValue(ruleContext);
         RuleViolationBuilder builder = createRuleViolationBuilder()
-                .param(bindingSupplier.getName(context), value);
+                .param(bindingSupplier.getName(ruleContext), value);
 
-        String parentName = bindingSupplier.getParentName(context);
+        String parentName = bindingSupplier.getParentName(ruleContext);
         if (parentName != null) builder.param("parent", parentName);
 
-        customizeViolation(context, builder);
-        violations.add(builder.build(context.getMessageResolver(), context.getMessageFormatter(), context.getLocale()));
+        customizeViolation(ruleContext, builder);
+        ruleViolations.add(builder.build(ruleContext.getMessageResolver(), ruleContext.getMessageFormatter(), ruleContext.getLocale()));
     }
 
-    protected abstract boolean isValid(RuleContext context, Object value);
+    protected abstract boolean isValid(RuleContext ruleContext, Object value);
 
-    protected void customizeViolation(RuleContext context, RuleViolationBuilder builder) {}
+    protected void customizeViolation(RuleContext ruleContext, RuleViolationBuilder builder) {}
 
     protected BindingSupplier getBindingSupplier() {
         return bindingSupplier;
     }
 
-    protected Object getBindingValue(RuleContext context) {
-        return bindingSupplier.getValue(context);
+    protected Object getBindingValue(RuleContext ruleContext) {
+        return bindingSupplier.getValue(ruleContext);
     }
 
     public abstract Class<?>[] getSupportedTypes();

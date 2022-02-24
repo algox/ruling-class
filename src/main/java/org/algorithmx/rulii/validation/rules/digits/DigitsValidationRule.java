@@ -52,7 +52,7 @@ public class DigitsValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
         if (value == null) return true;
 
         BigDecimal number = null;
@@ -81,7 +81,7 @@ public class DigitsValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected void customizeViolation(RuleContext context, RuleViolationBuilder builder) {
+    protected void customizeViolation(RuleContext ruleContext, RuleViolationBuilder builder) {
         builder
                 .param("maxIntegerLength", maxIntegerLength)
                 .param("maxFractionLength", maxFractionLength);

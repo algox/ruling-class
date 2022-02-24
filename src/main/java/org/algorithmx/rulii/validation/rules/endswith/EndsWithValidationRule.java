@@ -49,7 +49,7 @@ public class EndsWithValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
 
         if (value == null) return true;
 
@@ -71,7 +71,7 @@ public class EndsWithValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected void customizeViolation(RuleContext context, RuleViolationBuilder builder) {
+    protected void customizeViolation(RuleContext ruleContext, RuleViolationBuilder builder) {
         builder.param("suffixes", Arrays.toString(suffixes));
     }
 

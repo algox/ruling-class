@@ -76,4 +76,12 @@ public final class RuleBuilder {
     public LambdaBasedRuleBuilder<?> name(String ruleName, String description) {
         return new LambdaBasedRuleBuilder(ruleName, description);
     }
+
+    public ValidationRuleBuilder<?> validationRule(String name, String errorCode) {
+        return validationRule(name, null, errorCode);
+    }
+
+    public ValidationRuleBuilder<?> validationRule(String name, String description, String errorCode) {
+        return new ValidationRuleBuilder<>(name, description, errorCode);
+    }
 }

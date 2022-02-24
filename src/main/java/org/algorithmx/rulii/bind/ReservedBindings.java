@@ -30,7 +30,8 @@ public enum ReservedBindings {
     RULE_STREAM_STATUS ("ruleStreamStatus"),
     RULE_STREAM_RESULT ("ruleStreamResult"),
     IFF_STREAM_STATUS ("iffStatus"),
-    TRYY_STREAM_STATUS ("tryyStatus");
+    TRYY_STREAM_STATUS ("tryyStatus"),
+    RULE_VIOLATIONS ("ruleViolations");
 
     private static final List<String> names = new ArrayList<>();
 

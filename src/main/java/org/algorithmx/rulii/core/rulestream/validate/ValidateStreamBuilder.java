@@ -18,6 +18,9 @@
 
 package org.algorithmx.rulii.core.rulestream.validate;
 
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.PromiscuousBinder;
+import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
@@ -79,7 +82,12 @@ public class ValidateStreamBuilder<P extends RuleStreamBuilder> extends ChildRul
     private Action createPreAction() {
         return Action.builder()
                 .with((RuleContext ruleContext) -> {
-                    ruleContext.getBindings().bind("violations", new RuleViolations());
+                    ((PromiscuousBinder) (ruleContext.getBindings().getCurrentScope()))
+                            .promiscuousBind(Binding.builder()
+                                    .with(ReservedBindings.RULE_VIOLATIONS.getName())
+                                    .type(RuleViolations.class)
+                                    .value(new RuleViolations())
+                                    .build());
                 })
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)

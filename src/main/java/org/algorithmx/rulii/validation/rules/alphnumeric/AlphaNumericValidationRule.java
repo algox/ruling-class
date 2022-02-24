@@ -43,7 +43,7 @@ public class AlphaNumericValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
         if (value == null) return true;
 
         if (!(value instanceof CharSequence))

@@ -36,7 +36,7 @@ public class NotNullValidationRule extends BindingValidationRule {
     }
 
     @Override
-    protected boolean isValid(RuleContext context, Object value) {
+    protected boolean isValid(RuleContext ruleContext, Object value) {
         return value != null;
     }
 

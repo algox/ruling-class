@@ -53,6 +53,8 @@ public class DefaultParameterResolver implements ParameterResolver {
     public ParameterMatch[] match(MethodDefinition definition, Bindings bindings,
                                               BindingMatchingStrategy matchingStrategy,
                                               ObjectFactory objectFactory) throws BindingException {
+        if (definition == null) return null;
+
         ParameterMatch[] result = new ParameterMatch[definition.getParameterDefinitions().length];
         int index = 0;
 
