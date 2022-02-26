@@ -33,11 +33,44 @@ public interface RuleRegistry {
 
     int getCount();
 
-    Runnable get(String name);
+    <T extends Runnable> T get(String name);
+
+    default <T extends Runnable> T get(String name, Class<T> type) {
+        return get(name);
+    }
+
+    default Rule getRule(String name) {
+        return get(name, Rule.class);
+    }
+
+    default Rule getRule(Class<?> ruleClass) {
+        Rule[] rules = getRules();
+
+        if (rules == null || rules.length == 0) return null;
+
+        Rule result = null;
+
+        for (Rule rule : rules) {
+            if (rule.getDefinition().getRuleClass().equals(ruleClass)) {
+                result = rule;
+                break;
+            }
+        }
+
+        return result;
+    }
 
     Rule[] getRules();
 
+    default RuleSet getRuleSet(String name) {
+        return get(name, RuleSet.class);
+    }
+
     RuleSet[] getRuleSets();
+
+    default RuleStream getRuleStream(String name) {
+        return get(name, RuleStream.class);
+    }
 
     RuleStream[] getRuleStreams();
 

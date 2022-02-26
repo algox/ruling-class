@@ -28,25 +28,25 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class RulesAction {
 
-    private final String ruleSetName;
+    private final String name;
 
-    public RulesAction(String ruleSetName) {
+    public RulesAction(String name) {
         super();
-        Assert.notNull(ruleSetName, "ruleSetName cannot be null.");
-        this.ruleSetName = ruleSetName;
+        Assert.notNull(name, "name cannot be null.");
+        this.name = name;
     }
 
     @Action
     public void bind(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
-        Runnable runnable = context.getRuleRegistry().get(getRuleSetName());
+        Runnable runnable = context.getRuleRegistry().get(getName());
 
-        if (runnable == null) throw new UnrulyException("RuleSet [" + ruleSetName + "] not found");
+        if (runnable == null) throw new UnrulyException("Runnable [" + getName() + "] not found");
 
         runnable.run(context);
     }
 
 
-    public String getRuleSetName() {
-        return ruleSetName;
+    public String getName() {
+        return name;
     }
 }

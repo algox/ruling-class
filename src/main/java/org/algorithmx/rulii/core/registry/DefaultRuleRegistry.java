@@ -43,45 +43,24 @@ public class DefaultRuleRegistry implements RuleRegistry {
     }
 
     @Override
+    public <T extends Runnable> T get(String name) {
+        Assert.notNull(name, "name cannot be null.");
+        return (T) registry.get(name);
+    }
+
+    @Override
     public Rule[] getRules() {
-        List<Rule> result = new ArrayList<>();
-
-        registry.values()
-                .stream()
-                .filter(r -> r instanceof Rule)
-                .forEach(r -> result.add((Rule) r));
-
-        return result.toArray(new Rule[result.size()]);
+        return filter(Rule.class);
     }
 
     @Override
     public RuleSet[] getRuleSets() {
-        List<RuleSet> result = new ArrayList<>();
-
-        registry.values()
-                .stream()
-                .filter(r -> r instanceof RuleSet)
-                .forEach(r -> result.add((RuleSet) r));
-
-        return result.toArray(new RuleSet[result.size()]);
+        return filter(RuleSet.class);
     }
 
     @Override
     public RuleStream[] getRuleStreams() {
-        List<RuleStream> result = new ArrayList<>();
-
-        registry.values()
-                .stream()
-                .filter(r -> r instanceof RuleStream)
-                .forEach(r -> result.add((RuleStream) r));
-
-        return result.toArray(new RuleStream[result.size()]);
-    }
-
-    @Override
-    public Runnable get(String name) {
-        Assert.notNull(name, "name cannot be null.");
-        return registry.get(name);
+        return filter(RuleStream.class);
     }
 
     @Override
@@ -98,6 +77,17 @@ public class DefaultRuleRegistry implements RuleRegistry {
         }
 
         registry.putIfAbsent(rule.getName(), rule);
+    }
+
+    private <T extends Runnable> T[] filter(Class<T> type) {
+        List<T> result = new ArrayList<>();
+
+        registry.values()
+                .stream()
+                .filter(r -> type.isAssignableFrom(r.getClass()))
+                .forEach(r -> result.add((T) r));
+
+        return (T[]) result.toArray(new Runnable[result.size()]);
     }
 }
 
