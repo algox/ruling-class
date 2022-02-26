@@ -31,9 +31,7 @@ import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class RuleSetBuilder {
 
@@ -116,6 +114,22 @@ public class RuleSetBuilder {
         Assert.notNull(rule, "rule cannot be null");
         Assert.isTrue(index >= 0, "index must be >= 0");
         getRules().add(index, rule);
+        return this;
+    }
+
+    public RuleSetBuilder rules(Rule...rules) {
+        Assert.notNullArray(rules, "rules cannot be null.");
+        Arrays.stream(rules).forEach(this::rule);
+        return this;
+    }
+
+    public RuleSetBuilder rules(int index, Rule...rules) {
+        Assert.notNullArray(rules, "rules cannot be null.");
+
+        for (int i = rules.length - 1; i >= 0; i--) {
+            rule(index, rules[i]);
+        }
+
         return this;
     }
 

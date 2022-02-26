@@ -22,6 +22,12 @@ import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
 import org.algorithmx.rulii.core.rulestream.RuleStream;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public interface RuleRegistry {
 
@@ -61,6 +67,16 @@ public interface RuleRegistry {
     }
 
     Rule[] getRules();
+
+    default Rule[] getRule(Predicate<Rule> filter) {
+        Assert.notNull(filter, "filter cannot be null.");
+        Rule[] rules = getRules();
+        if (rules == null || rules.length == 0) return rules;
+        List<Rule> result = Arrays.stream(rules)
+                .filter(filter)
+                .collect(Collectors.toList());
+        return result.toArray(new Rule[result.size()]);
+    }
 
     default RuleSet getRuleSet(String name) {
         return get(name, RuleSet.class);
