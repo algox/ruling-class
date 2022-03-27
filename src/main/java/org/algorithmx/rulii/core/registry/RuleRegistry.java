@@ -42,7 +42,9 @@ public interface RuleRegistry {
     <T extends Runnable> T get(String name);
 
     default <T extends Runnable> T get(String name, Class<T> type) {
-        return get(name);
+        Runnable result = get(name);
+        if (result == null) return null;
+        return (type.isAssignableFrom(result.getClass())) ? (T) result : null;
     }
 
     default Rule getRule(String name) {
@@ -68,7 +70,7 @@ public interface RuleRegistry {
 
     Rule[] getRules();
 
-    default Rule[] getRule(Predicate<Rule> filter) {
+    default Rule[] getRules(Predicate<Rule> filter) {
         Assert.notNull(filter, "filter cannot be null.");
         Rule[] rules = getRules();
         if (rules == null || rules.length == 0) return rules;
@@ -76,6 +78,10 @@ public interface RuleRegistry {
                 .filter(filter)
                 .collect(Collectors.toList());
         return result.toArray(new Rule[result.size()]);
+    }
+
+    default Rule[] getRules(String packageName) {
+        return getRules(r -> r.getTarget() != null && r.getTarget().getClass().getPackage().getName().equals(packageName));
     }
 
     default RuleSet getRuleSet(String name) {
