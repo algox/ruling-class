@@ -29,11 +29,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 public class AnnotatedBeanTypeDefinitionBuilder {
 
@@ -80,14 +76,15 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder method(Method method, AnnotatedTypeDefinition definition) {
+    public AnnotatedBeanTypeDefinitionBuilder method(Method method, AnnotatedTypeDefinition definition,
+                                                     AnnotatedTypeDefinition...parameterDefinitions) {
         Assert.notNull(method, "method cannot be null.");
         Assert.notNull(definition, "definition cannot be null.");
-        methodDefinitions.put(method, new MethodHolder(method, definition));
+        methodDefinitions.put(method, new MethodHolder(method, definition, parameterDefinitions));
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder methodParameter(Method method, int index, AnnotatedTypeDefinition definition) {
+    /*public AnnotatedBeanTypeDefinitionBuilder methodParameter(Method method, int index, AnnotatedTypeDefinition definition) {
         Assert.notNull(method, "method cannot be null.");
         Assert.isTrue(index >= 0, "index must be >= 0");
         Assert.notNull(definition, "definition cannot be null.");
@@ -96,9 +93,9 @@ public class AnnotatedBeanTypeDefinitionBuilder {
 
         if (methodHolder == null) throw new IllegalStateException("setup method(Method method, AnnotatedTypeDefinition definition) first.");
 
-        methodHolder.setParameter(index, definition);
+        //methodHolder.setParameter(index, definition);
         return this;
-    }
+    }*/
 
     public AnnotatedBeanTypeDefinitionBuilder loadFields() {
         ReflectionUtils.doWithFields(type,
@@ -129,15 +126,14 @@ public class AnnotatedBeanTypeDefinitionBuilder {
             AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
                     .with(method.getAnnotatedReturnType(), markerAnnotationType, introspectionAnnotationType);
 
-            method(method, builder.build());
-
-            AnnotatedType[] annotatedTypes = method.getAnnotatedParameterTypes();
-
-            for (int i = 0; i < annotatedTypes.length; i++) {
+            List<AnnotatedTypeDefinition> parameterDefinitions = new LinkedList<>();
+            for (AnnotatedType annotatedType : method.getAnnotatedParameterTypes()) {
                 AnnotatedTypeDefinitionBuilder parameterDefinitionBuilder = AnnotatedTypeDefinitionBuilder
-                        .with(annotatedTypes[i], markerAnnotationType, introspectionAnnotationType);
-                methodParameter(method, i, parameterDefinitionBuilder.build());
+                        .with(annotatedType, markerAnnotationType, introspectionAnnotationType);
+                parameterDefinitions.add(parameterDefinitionBuilder.build());
             }
+
+            method(method, builder.build(), parameterDefinitions.toArray(new AnnotatedTypeDefinition[parameterDefinitions.size()]));
         });
 
         return this;

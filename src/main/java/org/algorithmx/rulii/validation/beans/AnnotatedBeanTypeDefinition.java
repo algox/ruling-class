@@ -72,9 +72,8 @@ public class AnnotatedBeanTypeDefinition {
         return propertyDefinitions.get(descriptor);
     }
 
-    public AnnotatedTypeDefinition getMethodDefinition(Method method) {
-        MethodHolder holder = methodDefinitions.get(method);
-        return holder != null ? holder.getDefinition() : null;
+    public MethodHolder getMethodDefinition(Method method) {
+        return methodDefinitions.get(method);
     }
 
     public FieldHolder[] getFields() {
@@ -90,12 +89,6 @@ public class AnnotatedBeanTypeDefinition {
     public MethodHolder[] getMethods() {
         Collection<MethodHolder> result = methodDefinitions.values();
         return result.toArray(new MethodHolder[result.size()]);
-    }
-
-
-    public AnnotatedTypeDefinition getMethodParameterDefinition(Method method, int index) {
-        MethodHolder holder = methodDefinitions.get(method);
-        return holder != null ? holder.getParameterTypeDefinition(index) : null;
     }
 
     public Class<?> getType() {

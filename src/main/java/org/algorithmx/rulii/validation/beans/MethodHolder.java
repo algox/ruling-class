@@ -27,15 +27,17 @@ import java.util.Arrays;
 public class MethodHolder implements SourceHolder<Method> {
 
     private final Method method;
-    private final AnnotatedTypeDefinition typeDefinition;
-    private AnnotatedTypeDefinition[] parameterDefinitions;
+    private final AnnotatedTypeDefinition definition;
+    private final AnnotatedTypeDefinition[] parameterDefinitions;
+    private final boolean requiresProcessing;
 
-    public MethodHolder(Method method, AnnotatedTypeDefinition typeDefinition) {
+    public MethodHolder(Method method, AnnotatedTypeDefinition definition, AnnotatedTypeDefinition...parameterDefinitions) {
         super();
         Assert.notNull(method, "method cannot be null.");
         this.method = method;
-        this.typeDefinition = typeDefinition;
-        this.parameterDefinitions = new AnnotatedTypeDefinition[method.getParameterCount()];
+        this.definition = definition;
+        this.parameterDefinitions = parameterDefinitions;
+        this.requiresProcessing = requiresProcessing(definition, parameterDefinitions);
     }
 
     @Override
@@ -45,7 +47,7 @@ public class MethodHolder implements SourceHolder<Method> {
 
     @Override
     public AnnotatedTypeDefinition getDefinition() {
-        return typeDefinition;
+        return definition;
     }
 
     @Override
@@ -58,24 +60,41 @@ public class MethodHolder implements SourceHolder<Method> {
         return null;
     }
 
+    public boolean requiresProcessing() {
+        return requiresProcessing;
+    }
+
     @Override
     public SourceHolder<Method> copy(AnnotatedTypeDefinition definition) {
         return new MethodHolder(method, definition);
     }
 
-    public AnnotatedTypeDefinition getParameterTypeDefinition(int index) {
-        return parameterDefinitions[index];
+    public AnnotatedTypeDefinition[] getParameterDefinitions() {
+        return parameterDefinitions;
     }
 
-    public void setParameter(int index, AnnotatedTypeDefinition definition) {
-        this.parameterDefinitions[index] = definition;
+    private static boolean requiresProcessing(AnnotatedTypeDefinition definition, AnnotatedTypeDefinition...parameterDefinitions) {
+        if (definition == null) return false;
+        if (definition.requiresProcessing()) return true;
+        if (parameterDefinitions == null || parameterDefinitions.length == 0) return false;
+
+        boolean result = false;
+
+        for (AnnotatedTypeDefinition parameterDefinition : parameterDefinitions) {
+            if (parameterDefinition.requiresProcessing()) {
+                result = true;
+                break;
+            }
+        }
+
+        return result;
     }
 
     @Override
     public String toString() {
         return "MethodHolder{" +
                 "method=" + method +
-                ", typeDefinition=" + typeDefinition +
+                ", definition=" + definition +
                 ", parameterDefinitions=" + Arrays.toString(parameterDefinitions) +
                 '}';
     }
