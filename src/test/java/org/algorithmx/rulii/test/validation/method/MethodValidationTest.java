@@ -18,7 +18,6 @@
 
 package org.algorithmx.rulii.test.validation.method;
 
-import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
@@ -27,9 +26,10 @@ import org.algorithmx.rulii.validation.RuleViolation;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.beans.MethodValidator;
-import org.junit.Assert;
+import org.junit.Test;
 
 import java.lang.reflect.Method;
+
 import static org.algorithmx.rulii.core.action.Actions.action;
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
@@ -39,17 +39,14 @@ public class MethodValidationTest {
         super();
     }
 
-    //@Test
+    @Test
     public void test1() throws NoSuchMethodException {
         Method method = TestService.class.getMethod("addCustomer", String.class, String.class, Integer.class);
         RuleContext context = RuleContext.builder().build();
         context.getRuleRegistry().register(createLastNameRuleSet());
 
         MethodValidator validator = new MethodValidator();
-
-        RuleViolations violations = validator.validateBefore(context, method, "Michael", "Jordan", 50);
-        //System.err.println(violations);
-        Assert.assertTrue(violations.size() == 2);
+        validator.validate(context, method, "Michael", "Jordan", 50);
     }
 
     private RuleSet createLastNameRuleSet() {

@@ -20,24 +20,29 @@ package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
+import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
 public class MethodHolder implements SourceHolder<Method> {
 
     private final Method method;
-    private final AnnotatedTypeDefinition definition;
+    private final MarkedAnnotation[] markedAnnotations;
+    private final Annotation introspectionAnnotation;
     private final AnnotatedTypeDefinition[] parameterDefinitions;
     private final boolean requiresProcessing;
 
-    public MethodHolder(Method method, AnnotatedTypeDefinition definition, AnnotatedTypeDefinition...parameterDefinitions) {
+    public MethodHolder(Method method, MarkedAnnotation[] markedAnnotations, Annotation introspectionAnnotation,
+                        AnnotatedTypeDefinition...parameterDefinitions) {
         super();
         Assert.notNull(method, "method cannot be null.");
         this.method = method;
-        this.definition = definition;
+        this.markedAnnotations = markedAnnotations;
+        this.introspectionAnnotation = introspectionAnnotation;
         this.parameterDefinitions = parameterDefinitions;
-        this.requiresProcessing = requiresProcessing(definition, parameterDefinitions);
+        this.requiresProcessing = requiresProcessing(markedAnnotations, introspectionAnnotation, parameterDefinitions);
     }
 
     @Override
@@ -47,7 +52,7 @@ public class MethodHolder implements SourceHolder<Method> {
 
     @Override
     public AnnotatedTypeDefinition getDefinition() {
-        return definition;
+        return null;
     }
 
     @Override
@@ -60,22 +65,32 @@ public class MethodHolder implements SourceHolder<Method> {
         return null;
     }
 
+    public MarkedAnnotation[] getMarkedAnnotations() {
+        return markedAnnotations;
+    }
+
+    public Annotation getIntrospectionAnnotation() {
+        return introspectionAnnotation;
+    }
+
     public boolean requiresProcessing() {
         return requiresProcessing;
     }
 
     @Override
     public SourceHolder<Method> copy(AnnotatedTypeDefinition definition) {
-        return new MethodHolder(method, definition);
+        return new MethodHolder(method, markedAnnotations, introspectionAnnotation, parameterDefinitions);
     }
 
     public AnnotatedTypeDefinition[] getParameterDefinitions() {
         return parameterDefinitions;
     }
 
-    private static boolean requiresProcessing(AnnotatedTypeDefinition definition, AnnotatedTypeDefinition...parameterDefinitions) {
-        if (definition == null) return false;
-        if (definition.requiresProcessing()) return true;
+    private static boolean requiresProcessing(MarkedAnnotation[] markedAnnotations, Annotation introspectionAnnotation,
+                                              AnnotatedTypeDefinition...parameterDefinitions) {
+
+        if (markedAnnotations != null && markedAnnotations.length > 0) return true;
+        if (introspectionAnnotation != null) return true;
         if (parameterDefinitions == null || parameterDefinitions.length == 0) return false;
 
         boolean result = false;
@@ -94,8 +109,10 @@ public class MethodHolder implements SourceHolder<Method> {
     public String toString() {
         return "MethodHolder{" +
                 "method=" + method +
-                ", definition=" + definition +
+                ", markedAnnotations=" + Arrays.toString(markedAnnotations) +
+                ", introspectionAnnotation=" + introspectionAnnotation +
                 ", parameterDefinitions=" + Arrays.toString(parameterDefinitions) +
+                ", requiresProcessing=" + requiresProcessing +
                 '}';
     }
 }

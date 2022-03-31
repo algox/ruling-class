@@ -42,14 +42,14 @@ public final class AnnotatedTypeDefinitionBuilder<T> {
         Assert.notNull(annotatedType, "annotatedType cannot be null.");
         Assert.notNull(markerAnnotationType, "markerAnnotationType cannot be null.");
         this.annotatedType = annotatedType;
-        this.introspectionAnnotationType = introspectionAnnotationType;
         this.markerAnnotationType = markerAnnotationType;
+        this.introspectionAnnotationType = introspectionAnnotationType;
     }
 
     public static AnnotatedTypeDefinitionBuilder with(AnnotatedType annotatedType,
                                                       Class<? extends Annotation> markerAnnotationType,
                                                       Class<? extends Annotation> introspectionAnnotationType) {
-        return new AnnotatedTypeDefinitionBuilder(annotatedType, introspectionAnnotationType, markerAnnotationType);
+        return new AnnotatedTypeDefinitionBuilder(annotatedType, markerAnnotationType, introspectionAnnotationType);
     }
 
     public AnnotatedTypeDefinition build() {

@@ -18,13 +18,19 @@
 
 package org.algorithmx.rulii.test.validation.method;
 
-import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.annotation.Validate;
+import org.algorithmx.rulii.validation.actions.rules.Rules;
 import org.algorithmx.rulii.validation.rules.min.Min;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
 
-public interface TestService {
-    void addCustomer(@NotNull @Min(10) @Param("firstName") String firstName,
-                     @Param("lastName") @Validate String lastName,
-                     @Min(100) @Param("age") Integer age);
+public class TestService {
+
+    public TestService() {
+        super();
+    }
+
+    @Rules("lastNameRules") @Validate
+    public void addCustomer(@NotNull @Min(10) String firstName,
+                            @Validate String lastName,
+                            @Min(100) Integer age) {}
 }

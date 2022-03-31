@@ -18,10 +18,13 @@
 
 package org.algorithmx.rulii.validation.beans;
 
+import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotation;
+import org.algorithmx.rulii.lib.spring.core.annotation.MergedAnnotations;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinitionBuilder;
+import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
 import java.beans.BeanInfo;
 import java.beans.PropertyDescriptor;
@@ -49,7 +52,6 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         super();
         Assert.notNull(type, " type cannot be null.");
         Assert.notNull(markerAnnotationType, " markerAnnotationType cannot be null.");
-        Assert.notNull(introspectionAnnotationType, " introspectionAnnotationType cannot be null.");
         this.type = type;
         this.beanInfo = org.algorithmx.rulii.util.reflect.ReflectionUtils.loadBeanInfo(type);
         this.markerAnnotationType = markerAnnotationType;
@@ -59,7 +61,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     public static AnnotatedBeanTypeDefinitionBuilder with(Class<?> type,
                                                           Class<? extends Annotation> markerAnnotationType,
                                                           Class<? extends Annotation> introspectionAnnotationType) {
-        return new AnnotatedBeanTypeDefinitionBuilder(type, introspectionAnnotationType, markerAnnotationType);
+        return new AnnotatedBeanTypeDefinitionBuilder(type, markerAnnotationType, introspectionAnnotationType);
     }
 
     public AnnotatedBeanTypeDefinitionBuilder field(Field field, AnnotatedTypeDefinition definition) {
@@ -76,26 +78,13 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder method(Method method, AnnotatedTypeDefinition definition,
+    public AnnotatedBeanTypeDefinitionBuilder method(Method method, MarkedAnnotation[] markedAnnotations,
+                                                     Annotation introspectionAnnotation,
                                                      AnnotatedTypeDefinition...parameterDefinitions) {
         Assert.notNull(method, "method cannot be null.");
-        Assert.notNull(definition, "definition cannot be null.");
-        methodDefinitions.put(method, new MethodHolder(method, definition, parameterDefinitions));
+        methodDefinitions.put(method, new MethodHolder(method, markedAnnotations, introspectionAnnotation, parameterDefinitions));
         return this;
     }
-
-    /*public AnnotatedBeanTypeDefinitionBuilder methodParameter(Method method, int index, AnnotatedTypeDefinition definition) {
-        Assert.notNull(method, "method cannot be null.");
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        Assert.notNull(definition, "definition cannot be null.");
-
-        MethodHolder methodHolder = methodDefinitions.get(method);
-
-        if (methodHolder == null) throw new IllegalStateException("setup method(Method method, AnnotatedTypeDefinition definition) first.");
-
-        //methodHolder.setParameter(index, definition);
-        return this;
-    }*/
 
     public AnnotatedBeanTypeDefinitionBuilder loadFields() {
         ReflectionUtils.doWithFields(type,
@@ -122,21 +111,38 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     }
 
     public AnnotatedBeanTypeDefinitionBuilder loadMethods() {
-        ReflectionUtils.doWithMethods(type, method -> {
-            AnnotatedTypeDefinitionBuilder builder = AnnotatedTypeDefinitionBuilder
-                    .with(method.getAnnotatedReturnType(), markerAnnotationType, introspectionAnnotationType);
 
+        ReflectionUtils.doWithMethods(type, method -> {
             List<AnnotatedTypeDefinition> parameterDefinitions = new LinkedList<>();
+
             for (AnnotatedType annotatedType : method.getAnnotatedParameterTypes()) {
                 AnnotatedTypeDefinitionBuilder parameterDefinitionBuilder = AnnotatedTypeDefinitionBuilder
                         .with(annotatedType, markerAnnotationType, introspectionAnnotationType);
                 parameterDefinitions.add(parameterDefinitionBuilder.build());
             }
 
-            method(method, builder.build(), parameterDefinitions.toArray(new AnnotatedTypeDefinition[parameterDefinitions.size()]));
+            method(method, extractMarkedAnnotations(method), extractIntrospectionAnnotation(method),
+                    parameterDefinitions.toArray(new AnnotatedTypeDefinition[parameterDefinitions.size()]));
         });
 
         return this;
+    }
+
+    protected MarkedAnnotation[] extractMarkedAnnotations(Method method) {
+        List<MarkedAnnotation> result = new ArrayList<>();
+
+        MergedAnnotations.from(method.getAnnotations())
+                .stream(markerAnnotationType)
+                .filter(a -> a != null)
+                .forEach(a -> result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource() != null ? a.getMetaSource().synthesize() : null)));
+
+        return result.toArray(new MarkedAnnotation[result.size()]);
+    }
+
+    protected <T extends Annotation> T extractIntrospectionAnnotation(Method method) {
+        if (introspectionAnnotationType == null) return null;
+        MergedAnnotation<?> mergedAnnotation = MergedAnnotations.from(method.getAnnotations()).get(introspectionAnnotationType);
+        return mergedAnnotation != null && mergedAnnotation.isPresent() ? (T) mergedAnnotation.synthesize() : null;
     }
 
     public AnnotatedBeanTypeDefinition build() {

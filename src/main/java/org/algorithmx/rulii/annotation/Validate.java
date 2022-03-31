@@ -26,7 +26,7 @@ import java.lang.annotation.Target;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 @Documented
-@Target(value={ElementType.TYPE_USE})
+@Target(value={ElementType.TYPE_USE, ElementType.FIELD, ElementType.METHOD})
 @Retention(RUNTIME)
 public @interface Validate {
 

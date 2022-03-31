@@ -41,11 +41,24 @@ public class MethodValidator {
         super();
     }
 
+    public void validate(RuleContext context, Method method, Object...args) {
+        Assert.notNull(context, "context cannot be null.");
+        Assert.notNull(method, "method cannot be null.");
+
+        Class<?> c = method.getDeclaringClass();
+        AnnotatedBeanTypeDefinition definition = AnnotatedBeanTypeDefinitionFactory.create(c, ValidationMarker.class, Validate.class);
+        MethodHolder methodHolder = definition.getMethodDefinition(method);
+        //System.err.println(methodHolder);
+    }
+
     public RuleViolations validateBefore(RuleContext context, Method method, Object...args) {
         Assert.notNull(context, "context cannot be null.");
         Assert.notNull(method, "method cannot be null.");
 
-        this.violations = new RuleViolations();
+        Class<?> c = method.getDeclaringClass();
+        AnnotatedBeanTypeDefinition definition = AnnotatedBeanTypeDefinitionFactory.create(c, ValidationMarker.class, Validate.class);
+        MethodHolder methodHolder = definition.getMethodDefinition(method);
+
         this.methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
 
         Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
@@ -54,7 +67,7 @@ public class MethodValidator {
         Bindings rootMethodScope = createRootMethodScope(methodDefinition, args);
         context.getBindings().addScope("rootMethodScope", rootMethodScope);
 
-        try {
+        /*try {
             for (int i = 0; i < methodDefinition.getParameterCount(); i++) {
                 RuleViolations parameterViolations = validateParam(context, methodDefinition, i, args[i]);
                 this.violations.addAll(parameterViolations.getViolations());
@@ -63,9 +76,9 @@ public class MethodValidator {
             throw new MethodValidationException(method, violations, "Error trying to validate method [" + method + "]", e);
         } finally {
             context.getBindings().removeScope(rootMethodScope);
-        }
+        }*/
 
-        return violations;
+        return null;
     }
 
     public RuleViolations validateAfter(RuleContext context, Method method, Object result, Object...args) {
