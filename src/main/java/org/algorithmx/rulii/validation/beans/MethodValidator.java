@@ -20,10 +20,14 @@ package org.algorithmx.rulii.validation.beans;
 
 import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.annotation.ValidationMarker;
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.PromiscuousBinder;
+import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.SourceDefinition;
+import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
@@ -34,21 +38,8 @@ import java.lang.reflect.Method;
 
 public class MethodValidator {
 
-    private RuleViolations violations;
-    private MethodDefinition methodDefinition;
-
     public MethodValidator() {
         super();
-    }
-
-    public void validate(RuleContext context, Method method, Object...args) {
-        Assert.notNull(context, "context cannot be null.");
-        Assert.notNull(method, "method cannot be null.");
-
-        Class<?> c = method.getDeclaringClass();
-        AnnotatedBeanTypeDefinition definition = AnnotatedBeanTypeDefinitionFactory.create(c, ValidationMarker.class, Validate.class);
-        MethodHolder methodHolder = definition.getMethodDefinition(method);
-        //System.err.println(methodHolder);
     }
 
     public RuleViolations validateBefore(RuleContext context, Method method, Object...args) {
@@ -56,58 +47,51 @@ public class MethodValidator {
         Assert.notNull(method, "method cannot be null.");
 
         Class<?> c = method.getDeclaringClass();
-        AnnotatedBeanTypeDefinition definition = AnnotatedBeanTypeDefinitionFactory.create(c, ValidationMarker.class, Validate.class);
-        MethodHolder methodHolder = definition.getMethodDefinition(method);
-
-        this.methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
+        AnnotatedBeanTypeDefinition typeDefinition = AnnotatedBeanTypeDefinitionFactory.get(c, ValidationMarker.class, Validate.class);
+        MethodHolder methodHolder = typeDefinition.getMethod(method);
+        MethodDefinition methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
 
         Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
                 || methodDefinition.getParameterCount() == args.length, "Args dont match the required method params");
 
-        Bindings rootMethodScope = createRootMethodScope(methodDefinition, args);
+        RuleViolations result = new RuleViolations();
+        Bindings rootMethodScope = createRootMethodScope(methodDefinition, result, args);
         context.getBindings().addScope("rootMethodScope", rootMethodScope);
 
-        /*try {
-            for (int i = 0; i < methodDefinition.getParameterCount(); i++) {
-                RuleViolations parameterViolations = validateParam(context, methodDefinition, i, args[i]);
-                this.violations.addAll(parameterViolations.getViolations());
-            }
-        } catch (Exception e) {
-            throw new MethodValidationException(method, violations, "Error trying to validate method [" + method + "]", e);
+        try {
+            RuleStream stream = context.getBeanRuleFactory().getRules(method, context.getObjectFactory());
+            if (stream != null) stream.run(context);
         } finally {
             context.getBindings().removeScope(rootMethodScope);
-        }*/
+        }
 
-        return null;
+        return result;
     }
 
     public RuleViolations validateAfter(RuleContext context, Method method, Object result, Object...args) {
         Assert.notNull(context, "context cannot be null.");
         Assert.notNull(method, "method cannot be null.");
 
-        this.violations = new RuleViolations();
-        this.methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
+        return null;
+    }
 
-        if (methodDefinition.getReturnType().equals(void.class) || methodDefinition.getReturnType().equals(Void.class)) {
-            return violations;
+    protected Bindings createRootMethodScope(MethodDefinition definition, RuleViolations violations, Object...args) {
+        Bindings result = Bindings.builder().standard();
+        Binding<RuleViolations> binding = Binding.builder()
+                .with(ReservedBindings.RULE_VIOLATIONS.getName())
+                .value(violations)
+                .build();
+
+        ((PromiscuousBinder) result).promiscuousBind(binding);
+
+        if (definition.getParameterCount() == 0) return result;
+
+        for (int i = 0; i < definition.getParameterCount(); i++) {
+            if (i >= args.length) break;
+            result.bind(definition.getParameterDefinition(i).getName(), args[i]);
         }
 
-        Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
-                || methodDefinition.getParameterCount() == args.length, "Args dont match the required method params");
-
-        Bindings rootMethodScope = createRootMethodScope(methodDefinition, args);
-        bindResult(rootMethodScope, result);
-        context.getBindings().addScope("rootMethodScope", rootMethodScope);
-
-        AnnotatedTypeDefinition typeDefinition = AnnotatedTypeDefinitionBuilder
-                .with(methodDefinition.getReturnTypeDefinition().getAnnotatedType(),
-                        getIntrospectionAnnotation(), getMarkerAnnotation())
-                .build();
-        //MethodReturnTypeHolder holder = new MethodReturnTypeHolder(methodDefinition.getMethod(),
-        //        methodDefinition.getReturnTypeDefinition(), typeDefinition, result);
-        BeanValidator beanValidator = new BeanValidator();
-
-        return beanValidator.validate(context, result, null);
+        return result;
     }
 
     public RuleViolations validateParam(RuleContext context, MethodDefinition methodDefinition, int index, Object value) {
@@ -122,18 +106,6 @@ public class MethodValidator {
         return beanValidator.validate(context, value, null);
     }
 
-    protected Bindings createRootMethodScope(MethodDefinition definition, Object...args) {
-        Bindings result = Bindings.builder().standard();
-
-        if (definition.getParameterCount() == 0) return result;
-
-        for (int i = 0; i < definition.getParameterCount(); i++) {
-            result.bind(definition.getParameterDefinition(i).getName(), args[i]);
-        }
-
-        return result;
-    }
-    
     protected void bindResult(Bindings bindings, Object result) {
         bindings.bind("result", result);
     }

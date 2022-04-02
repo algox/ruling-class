@@ -33,7 +33,7 @@ public final class AnnotatedBeanTypeDefinitionFactory {
         super();
     }
 
-    public static AnnotatedBeanTypeDefinition create(Class<?> type,
+    public static AnnotatedBeanTypeDefinition get(Class<?> type,
                                                      Class<? extends Annotation> markerAnnotation,
                                                      Class<? extends Annotation> introspectionAnnotation) {
         Assert.notNull(type, "type cannot be null.");

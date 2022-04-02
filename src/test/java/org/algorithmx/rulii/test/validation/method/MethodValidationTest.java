@@ -21,11 +21,11 @@ package org.algorithmx.rulii.test.validation.method;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.validation.RuleViolation;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.beans.MethodValidator;
+import org.junit.Assert;
 import org.junit.Test;
 
 import java.lang.reflect.Method;
@@ -46,20 +46,21 @@ public class MethodValidationTest {
         context.getRuleRegistry().register(createLastNameRuleSet());
 
         MethodValidator validator = new MethodValidator();
-        validator.validate(context, method, "Michael", "Jordan", 50);
+        RuleViolations violations = validator.validateBefore(context, method, "Michael", "Jerdon", 50);
+        Assert.assertTrue(violations.size() == 1);
     }
 
     private RuleSet createLastNameRuleSet() {
-        RuleSet result = RuleSetBuilder.with("lastNameRules")
+        RuleSet result = RuleSet.builder().with("lastNameRules")
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String lastName) -> lastName.startsWith("Jor")))
-                        .otherwise(action((String lastName, RuleViolations violations) -> {
+                        .otherwise(action((String lastName, RuleViolations ruleViolations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")
                                     .errorCode("error.101")
                                     .param("lastName", lastName);
-                            violations.add(builder.build());
+                            ruleViolations.add(builder.build());
                         }))
                         .build())
                 .build();

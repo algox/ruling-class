@@ -54,7 +54,7 @@ public class ValidationTest {
 
     @Test
     public void test1() {
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet1", "Test Rule Set")
                     .rule(Rule.builder().build(TestRule1.class))
                     .rule(Rule.builder().build(TestRule2.class))
@@ -72,7 +72,7 @@ public class ValidationTest {
 
     @Test
     public void test2() {
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(TestRule1.class))
                     .rule(Rule.builder().build(TestRule2.class))
@@ -92,7 +92,7 @@ public class ValidationTest {
         bindings.bind("value",1);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(new NotNullValidationRule("value")))
                 .build();
@@ -109,7 +109,7 @@ public class ValidationTest {
         bindings.bind("b", String.class, null);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(new NullValidationRule("value")))
                 .build();
@@ -125,7 +125,7 @@ public class ValidationTest {
         bindings.bind("value", String.class, "  ");
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(new SizeValidationRule("value", 1, Integer.MAX_VALUE)))
                 .build();
@@ -141,7 +141,7 @@ public class ValidationTest {
         bindings.bind("value", String.class, "  a");
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(new NotBlankValidationRule("value")))
                 .build();
@@ -157,7 +157,7 @@ public class ValidationTest {
         bindings.bind("value", String.class, "ababab");
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet2", "Test Rule Set")
                     .rule(Rule.builder().build(new PatternValidationRule("value","[z]*")))
                 .build();
@@ -174,7 +174,7 @@ public class ValidationTest {
         bindings.bind("value", new Date());
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .rule(Rule.builder().build(new FutureValidationRule("value")))
                 .build();
@@ -189,7 +189,7 @@ public class ValidationTest {
         bindings.bind("value", new Date());
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .rule(Rule.builder().build(new PastValidationRule("value")))
                 .build();
@@ -206,7 +206,7 @@ public class ValidationTest {
         bindings.bind("value", 25);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .rule(Rule.builder().build(new MaxValidationRule("value", 50)))
                     .rule(Rule.builder().build(new MaxValidationRule("value", 20)))
@@ -223,7 +223,7 @@ public class ValidationTest {
         bindings.bind("value", 10);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .rule(Rule.builder().build(new MinValidationRule("value", 11)))
                     .rule(Rule.builder().build(new MinValidationRule("value", 5)))
@@ -242,7 +242,7 @@ public class ValidationTest {
         bindings.bind("a", 22);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .pre(condition(() -> true))
                     .rule(Rule.builder().build(new MustBeDefinedRule("c")))
@@ -260,7 +260,7 @@ public class ValidationTest {
         bindings.bind("a", 22);
         bindings.bind("e", errors);
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
                     .rule(Rule.builder().build(new MustNotBeDefinedRule("a")))
                     .rule(Rule.builder().build(new MustNotBeDefinedRule("c")))

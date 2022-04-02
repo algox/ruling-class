@@ -58,7 +58,7 @@ public class RuleSetTest {
                 .then(action((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                 .build();
 
-        RuleSet rules = RuleSetBuilder
+        RuleSet rules = RuleSet.builder()
                 .with("RuleSet1", "Test Rule Set")
                 .rule(Rule.builder()
                         .name("Rule1")
@@ -97,7 +97,7 @@ public class RuleSetTest {
         bindings.bind("c", Integer.class, 20);
         bindings.bind("x", BigDecimal.class, new BigDecimal("100.00"));
 
-        RuleSet rules = RuleSetBuilder.with("TestRuleSet", "Sample Test RuleSet using a Class")
+        RuleSet rules = RuleSet.builder().with("TestRuleSet", "Sample Test RuleSet using a Class")
                 .rule(Rule.builder()
                         .name("Rule1")
                             .given(condition((String y) -> y.equals("")))

@@ -83,7 +83,7 @@ public class BeanValidationRuleBuilderTest {
     }
 
     private RuleSet createAddressRuleSet() {
-        RuleSet result = RuleSetBuilder.with("addressRules")
+        RuleSet result = RuleSet.builder().with("addressRules")
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String streetNumber) -> streetNumber.length() > 1))

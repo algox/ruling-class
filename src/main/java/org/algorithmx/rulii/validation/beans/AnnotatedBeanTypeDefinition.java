@@ -72,7 +72,7 @@ public class AnnotatedBeanTypeDefinition {
         return propertyDefinitions.get(descriptor);
     }
 
-    public MethodHolder getMethodDefinition(Method method) {
+    public MethodHolder getMethod(Method method) {
         return methodDefinitions.get(method);
     }
 

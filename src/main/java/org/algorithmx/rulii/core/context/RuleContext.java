@@ -31,6 +31,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -59,6 +60,7 @@ public class RuleContext {
     private final ConverterRegistry converterRegistry;
     private final ExtractorRegistry extractorRegistry;
     private final RuleRegistry ruleRegistry;
+    private final BeanRuleFactory beanRuleFactory;
     private final EventProcessor eventProcessor;
     private final Clock clock;
     private final ExecutionTracker executionContext = new ExecutionTracker();
@@ -68,7 +70,8 @@ public class RuleContext {
                        ParameterResolver parameterResolver, MessageResolver messageResolver,
                        MessageFormatter messageFormatter, ObjectFactory objectFactory,
                        EventProcessor eventProcessor, ConverterRegistry converterRegistry,
-                       ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry, Clock clock) {
+                       ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
+                       BeanRuleFactory beanRuleFactory, Clock clock) {
         super();
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -81,6 +84,7 @@ public class RuleContext {
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
+        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
         this.bindings = bindings;
         this.locale = locale;
@@ -93,6 +97,7 @@ public class RuleContext {
         this.converterRegistry = converterRegistry;
         this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
+        this.beanRuleFactory = beanRuleFactory;
         this.clock = clock;
         eventProcessor.addEventListener(executionContext);
     }
@@ -189,6 +194,10 @@ public class RuleContext {
 
     public EventProcessor getEventProcessor() {
         return eventProcessor;
+    }
+
+    public BeanRuleFactory getBeanRuleFactory() {
+        return beanRuleFactory;
     }
 
     public Clock getClock() {

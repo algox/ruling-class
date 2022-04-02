@@ -23,12 +23,13 @@ import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
-import org.algorithmx.rulii.trace.EventProcessor;
-import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
+import org.algorithmx.rulii.trace.EventProcessor;
+import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -55,6 +56,7 @@ public class RuleContextBuilder implements RuleContextOptions {
     private ConverterRegistry converterRegistry;
     private ExtractorRegistry extractorRegistry;
     private RuleRegistry ruleRegistry;
+    private BeanRuleFactory beanRuleFactory;
     private Clock clock;
     private Locale locale;
     private List<ExecutionListener> listeners = new LinkedList<>();
@@ -80,6 +82,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.converterRegistry = context.getConverterRegistry();
         this.extractorRegistry = context.getExtractorRegistry();
         this.ruleRegistry = context.getRuleRegistry();
+        this.beanRuleFactory = context.getBeanRuleFactory();
         this.clock = context.getClock();
         this.locale = context.getLocale();
         this.bindings = context.getBindings();
@@ -96,6 +99,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.converterRegistry = configuration.getConverterRegistry();
         this.extractorRegistry = configuration.getExtractorRegistry();
         this.ruleRegistry = configuration.getRuleRegistry();
+        this.beanRuleFactory = configuration.getBeanRuleFactory();
         this.clock = configuration.getClock();
         this.locale = configuration.getLocale();
     }
@@ -111,6 +115,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         if (options.getConverterRegistry() != null) this.converterRegistry = options.getConverterRegistry();
         if (options.getExtractorRegistry() != null) this.extractorRegistry = options.getExtractorRegistry();
         if (options.getRuleRegistry() != null) this.ruleRegistry = options.getRuleRegistry();
+        if (options.getBeanRuleFactory() != null) this.beanRuleFactory = options.getBeanRuleFactory();
         if (options.getClock() != null) this.clock = options.getClock();
         if (options.getLocale() != null) this.locale = options.getLocale();
         if (options.getExecutionListeners() != null && options.getExecutionListeners().length > 0) {
@@ -203,6 +208,12 @@ public class RuleContextBuilder implements RuleContextOptions {
         return this;
     }
 
+    public RuleContextBuilder beanRuleFactory(BeanRuleFactory beanRuleFactory) {
+        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
+        this.beanRuleFactory = beanRuleFactory;
+        return this;
+    }
+
     public RuleContextBuilder locale(Locale locale) {
         Assert.notNull(locale, "locale cannot be null.");
         this.locale = locale;
@@ -255,6 +266,11 @@ public class RuleContextBuilder implements RuleContextOptions {
         return ruleRegistry;
     }
 
+    @Override
+    public BeanRuleFactory getBeanRuleFactory() {
+        return beanRuleFactory;
+    }
+
     public Clock getClock() {
         return clock;
     }
@@ -277,7 +293,7 @@ public class RuleContextBuilder implements RuleContextOptions {
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, extractorRegistry,
-                ruleRegistry, clock);
+                ruleRegistry, beanRuleFactory, clock);
         // Make the Context avail in the bindings.
         ((PromiscuousBinder) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())

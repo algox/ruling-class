@@ -9,6 +9,7 @@ import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -33,6 +34,8 @@ public interface RuleContextOptions {
     ExtractorRegistry getExtractorRegistry();
 
     RuleRegistry getRuleRegistry();
+
+    BeanRuleFactory getBeanRuleFactory();
 
     Clock getClock();
 

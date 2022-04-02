@@ -24,7 +24,6 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinition;
 import org.algorithmx.rulii.validation.types.AnnotatedTypeDefinitionBuilder;
-import org.algorithmx.rulii.validation.types.MarkedAnnotation;
 
 import java.beans.BeanInfo;
 import java.beans.PropertyDescriptor;
@@ -78,11 +77,10 @@ public class AnnotatedBeanTypeDefinitionBuilder {
         return this;
     }
 
-    public AnnotatedBeanTypeDefinitionBuilder method(Method method, MarkedAnnotation[] markedAnnotations,
-                                                     Annotation introspectionAnnotation,
+    public AnnotatedBeanTypeDefinitionBuilder method(Method method, Annotation introspectionAnnotation,
                                                      AnnotatedTypeDefinition...parameterDefinitions) {
         Assert.notNull(method, "method cannot be null.");
-        methodDefinitions.put(method, new MethodHolder(method, markedAnnotations, introspectionAnnotation, parameterDefinitions));
+        methodDefinitions.put(method, new MethodHolder(method, introspectionAnnotation, parameterDefinitions));
         return this;
     }
 
@@ -98,6 +96,7 @@ public class AnnotatedBeanTypeDefinitionBuilder {
     }
 
     public AnnotatedBeanTypeDefinitionBuilder loadProperties() {
+        // TODO : Should it be method annotations instead
         Arrays.asList(beanInfo.getPropertyDescriptors()).stream()
                 .filter(d -> d.getReadMethod() != null)
                 .forEach(d -> {
@@ -121,22 +120,11 @@ public class AnnotatedBeanTypeDefinitionBuilder {
                 parameterDefinitions.add(parameterDefinitionBuilder.build());
             }
 
-            method(method, extractMarkedAnnotations(method), extractIntrospectionAnnotation(method),
+            method(method, extractIntrospectionAnnotation(method),
                     parameterDefinitions.toArray(new AnnotatedTypeDefinition[parameterDefinitions.size()]));
         });
 
         return this;
-    }
-
-    protected MarkedAnnotation[] extractMarkedAnnotations(Method method) {
-        List<MarkedAnnotation> result = new ArrayList<>();
-
-        MergedAnnotations.from(method.getAnnotations())
-                .stream(markerAnnotationType)
-                .filter(a -> a != null)
-                .forEach(a -> result.add(new MarkedAnnotation(a.synthesize(), a.getMetaSource() != null ? a.getMetaSource().synthesize() : null)));
-
-        return result.toArray(new MarkedAnnotation[result.size()]);
     }
 
     protected <T extends Annotation> T extractIntrospectionAnnotation(Method method) {

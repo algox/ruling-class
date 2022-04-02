@@ -26,6 +26,8 @@ import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
+import org.algorithmx.rulii.validation.beans.DefaultBeanRuleFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -40,6 +42,7 @@ public class RuliiConfigurationBuilder {
     private ConverterRegistry converterRegistry = ConverterRegistry.builder().build();
     private ExtractorRegistry extractorRegistry = ExtractorRegistry.builder().build();
     private RuleRegistry ruleRegistry = RuleRegistry.builder().build();
+    private BeanRuleFactory beanRuleFactory = new DefaultBeanRuleFactory();
     private ObjectFactory objectFactory = ObjectFactory.builder().build();
     private Clock clock = Clock.systemDefaultZone();
     private Locale locale = Locale.getDefault();
@@ -92,6 +95,12 @@ public class RuliiConfigurationBuilder {
         return this;
     }
 
+    public RuliiConfigurationBuilder beanRuleFactory(BeanRuleFactory beanRuleFactory) {
+        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
+        this.beanRuleFactory = beanRuleFactory;
+        return this;
+    }
+
     public RuliiConfigurationBuilder objectFactory(ObjectFactory objectFactory) {
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         this.objectFactory = objectFactory;
@@ -129,7 +138,7 @@ public class RuliiConfigurationBuilder {
 
     public RuliiConfiguration build() {
         return new RuliiConfiguration(matchingStrategy, parameterResolver, methodResolver, messageResolver,
-                messageFormatter, converterRegistry, extractorRegistry, ruleRegistry,
+                messageFormatter, converterRegistry, extractorRegistry, ruleRegistry, beanRuleFactory,
                 objectFactory, scriptLanguage, clock, locale);
     }
 }

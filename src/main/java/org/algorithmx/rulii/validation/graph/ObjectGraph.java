@@ -114,7 +114,7 @@ public class ObjectGraph {
 
         if (!isValid(candidate.getTarget().getClass())) return Collections.emptyList();
 
-        AnnotatedBeanTypeDefinition typeDefinition = AnnotatedBeanTypeDefinitionFactory.create(candidate.getTarget().getClass(),
+        AnnotatedBeanTypeDefinition typeDefinition = AnnotatedBeanTypeDefinitionFactory.get(candidate.getTarget().getClass(),
                 getMarkerAnnotation(), getIntrospectionAnnotation());
         List<GraphNode> result = new ArrayList<>();
 

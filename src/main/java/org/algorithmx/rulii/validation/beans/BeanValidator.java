@@ -44,7 +44,7 @@ public class BeanValidator extends AbstractObjectVisitor {
 
     private final Map<Integer, Bindings> beanScopes = new HashMap<>();
 
-    private BeanRuleFactory ruleFactory = new BeanRuleFactory();
+    private BeanRuleFactory ruleFactory = new DefaultBeanRuleFactory();
     private WeakReference<RuleContext> context;
     private RuleViolations violations;
 
@@ -105,7 +105,7 @@ public class BeanValidator extends AbstractObjectVisitor {
     }
 
     protected void processClassRules(GraphNode node, Class<?> clazz) {
-        RuleStream classRules = ruleFactory.getRules(getContext().getObjectFactory(), clazz);
+        RuleStream classRules = ruleFactory.getRules(clazz, getContext().getObjectFactory());
 
         if (classRules == null || classRules.isEmpty()) return;
 
@@ -123,7 +123,7 @@ public class BeanValidator extends AbstractObjectVisitor {
 
         if (node.getTypeDefinition() == null || !node.getTypeDefinition().hasDeclaredRules()) return;
 
-        RuleStream candidateRules = ruleFactory.getRules(getContext().getObjectFactory(), node.getTypeDefinition());
+        RuleStream candidateRules = ruleFactory.getRules(node.getTypeDefinition(), getContext().getObjectFactory());
 
         if (candidateRules == null || candidateRules.isEmpty()) return;
 

@@ -30,6 +30,7 @@ import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -45,6 +46,7 @@ public class RuliiConfiguration implements RuleContextOptions {
     private ConverterRegistry converterRegistry;
     private ExtractorRegistry extractorRegistry;
     private RuleRegistry ruleRegistry;
+    private BeanRuleFactory ruleFactory;
     private String scriptLanguage;
     private ObjectFactory objectFactory;
     private Clock clock;
@@ -54,7 +56,7 @@ public class RuliiConfiguration implements RuleContextOptions {
                               MethodResolver methodResolver, MessageResolver messageResolver,
                               MessageFormatter messageFormatter, ConverterRegistry converterRegistry,
                               ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
-                              ObjectFactory objectFactory, String scriptLanguage,
+                              BeanRuleFactory ruleFactory, ObjectFactory objectFactory, String scriptLanguage,
                               Clock clock, Locale locale) {
         super();
         Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
@@ -65,6 +67,7 @@ public class RuliiConfiguration implements RuleContextOptions {
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
+        Assert.notNull(ruleFactory, "ruleFactory cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -76,6 +79,7 @@ public class RuliiConfiguration implements RuleContextOptions {
         this.converterRegistry = converterRegistry;
         this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
+        this.ruleFactory = ruleFactory;
         this.objectFactory = objectFactory;
         this.clock = clock;
         this.locale = locale;
@@ -112,6 +116,10 @@ public class RuliiConfiguration implements RuleContextOptions {
 
     public RuleRegistry getRuleRegistry() {
         return ruleRegistry;
+    }
+
+    public BeanRuleFactory getBeanRuleFactory() {
+        return ruleFactory;
     }
 
     public ObjectFactory getObjectFactory() {
@@ -188,6 +196,10 @@ public class RuliiConfiguration implements RuleContextOptions {
         this.ruleRegistry = ruleRegistry;
     }
 
+    void setBeanRuleFactory(BeanRuleFactory ruleFactory) {
+        this.ruleFactory = ruleFactory;
+    }
+
     void setObjectFactory(ObjectFactory objectFactory) {
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         this.objectFactory = objectFactory;
@@ -213,7 +225,9 @@ public class RuliiConfiguration implements RuleContextOptions {
                 ", messageFormatter=" + messageFormatter +
                 ", converterRegistry=" + converterRegistry +
                 ", extractorRegistry=" + extractorRegistry +
-                ", scriptLanguage=" + scriptLanguage +
+                ", ruleRegistry=" + ruleRegistry +
+                ", ruleFactory=" + ruleFactory +
+                ", scriptLanguage='" + scriptLanguage + '\'' +
                 ", objectFactory=" + objectFactory +
                 ", clock=" + clock +
                 ", locale=" + locale +

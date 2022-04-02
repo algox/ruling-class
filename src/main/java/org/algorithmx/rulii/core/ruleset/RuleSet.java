@@ -34,6 +34,10 @@ import org.algorithmx.rulii.core.rule.Rule;
  */
 public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, DefinitionAware<RuleSetDefinition> {
 
+    static RuleSetBuilderBuilder builder() {
+        return RuleSetBuilderBuilder.getInstance();
+    }
+
     RuleSetResult run(RuleContext context) throws UnrulyException;
 
     /**
