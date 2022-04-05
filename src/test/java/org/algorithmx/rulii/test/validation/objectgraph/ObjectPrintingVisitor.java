@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.test.validation.objectgraph;
 
+import org.algorithmx.rulii.validation.graph.GraphContext;
 import org.algorithmx.rulii.validation.graph.GraphNode;
 import org.algorithmx.rulii.validation.graph.ObjectVisitor;
 
@@ -28,19 +29,19 @@ public class ObjectPrintingVisitor implements ObjectVisitor {
     }
 
     @Override
-    public boolean visitRoot(GraphNode rootNode) {
+    public boolean visitRoot(GraphNode rootNode, GraphContext context) {
         System.err.println("XXX Root [" + rootNode + "]");
         return true;
     }
 
     @Override
-    public boolean visitCandidateStart(GraphNode node) {
+    public boolean visitCandidateStart(GraphNode node, GraphContext context) {
         System.err.println("XXX Candidate [" + node + "]");
         return true;
     }
 
     @Override
-    public void traversalComplete() {
+    public void traversalComplete(GraphContext context) {
         System.err.println("XXX Done");
     }
 }

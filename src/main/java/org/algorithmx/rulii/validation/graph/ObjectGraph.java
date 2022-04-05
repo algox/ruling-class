@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -67,11 +67,11 @@ public class ObjectGraph {
         this.introspectionAnnotation = introspectionAnnotation;
     }
 
-    public void traverse(GraphNode root, ObjectVisitor visitor) {
+    public void traverse(GraphNode root, GraphContext context, ObjectVisitor visitor) {
         Assert.notNull(visitor, "visitor cannot be null.");
         candidates.clear();
 
-        if (!visitor.visitRoot(root)) return;
+        if (!visitor.visitRoot(root, context)) return;
 
         try {
             // Add the root object(s)
@@ -83,19 +83,19 @@ public class ObjectGraph {
                 GraphNode candidate = candidates.remove();
 
                 if (candidate.isStartNode()) {
-                    flag = visitor.visitCandidateStart(candidate);
+                    flag = visitor.visitCandidateStart(candidate, context);
 
                     if (flag && isIntrospectionRequired(candidate)) {
                         addCandidates(introspectCandidate(candidate, getExtractorRegistry(), getObjectFactory()), true);
                         introspected(candidate);
                     }
                 } else if (candidate.isEndNode()) {
-                    flag = visitor.visitCandidateEnd(candidate);
+                    flag = visitor.visitCandidateEnd(candidate, context);
                 }
 
             }
         } finally {
-            visitor.traversalComplete();
+            visitor.traversalComplete(context);
             candidates.clear();
             introspectedCandidates.clear();
         }

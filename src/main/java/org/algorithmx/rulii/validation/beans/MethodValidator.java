@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,9 +46,6 @@ public class MethodValidator {
         Assert.notNull(context, "context cannot be null.");
         Assert.notNull(method, "method cannot be null.");
 
-        Class<?> c = method.getDeclaringClass();
-        AnnotatedBeanTypeDefinition typeDefinition = AnnotatedBeanTypeDefinitionFactory.get(c, ValidationMarker.class, Validate.class);
-        MethodHolder methodHolder = typeDefinition.getMethod(method);
         MethodDefinition methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
 
         Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
@@ -61,6 +58,11 @@ public class MethodValidator {
         try {
             RuleStream stream = context.getBeanRuleFactory().getRules(method, context.getObjectFactory());
             if (stream != null) stream.run(context);
+
+            for (int index = 0; index < args.length; index++) {
+                RuleViolations parameterViolations = validateParam(context, methodDefinition, index, args[index]);
+                if (parameterViolations != null) result.addAll(parameterViolations.getViolations());
+            }
         } finally {
             context.getBindings().removeScope(rootMethodScope);
         }
@@ -73,6 +75,21 @@ public class MethodValidator {
         Assert.notNull(method, "method cannot be null.");
 
         return null;
+    }
+
+    public RuleViolations validateParam(RuleContext context, MethodDefinition methodDefinition, int index, Object value) {
+        AnnotatedTypeDefinition typeDefinition = AnnotatedTypeDefinitionBuilder
+                .with(methodDefinition.getParameterDefinition(index).getAnnotatedType(),
+                        getMarkerAnnotation(), getIntrospectionAnnotation())
+                .build();
+
+        if (!typeDefinition.isIntrospectionRequired()) return null;
+
+        MethodParameterHolder sourceHolder = new MethodParameterHolder(methodDefinition.getMethod(),
+                methodDefinition.getParameterDefinition(index), typeDefinition, value);
+        BeanValidator beanValidator = new BeanValidator();
+
+        return beanValidator.validate(context, value, sourceHolder);
     }
 
     protected Bindings createRootMethodScope(MethodDefinition definition, RuleViolations violations, Object...args) {
@@ -92,18 +109,6 @@ public class MethodValidator {
         }
 
         return result;
-    }
-
-    public RuleViolations validateParam(RuleContext context, MethodDefinition methodDefinition, int index, Object value) {
-        AnnotatedTypeDefinition typeDefinition = AnnotatedTypeDefinitionBuilder
-                .with(methodDefinition.getParameterDefinition(index).getAnnotatedType(),
-                        getIntrospectionAnnotation(), getMarkerAnnotation())
-                .build();
-        //MethodParameterHolder holder = new MethodParameterHolder(methodDefinition.getMethod(),
-        //        methodDefinition.getParameterDefinition(index), typeDefinition, value);
-        BeanValidator beanValidator = new BeanValidator();
-
-        return beanValidator.validate(context, value, null);
     }
 
     protected void bindResult(Bindings bindings, Object result) {

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,7 +31,9 @@ public enum ReservedBindings {
     RULE_STREAM_RESULT ("ruleStreamResult"),
     IFF_STREAM_STATUS ("iffStatus"),
     TRYY_STREAM_STATUS ("tryyStatus"),
-    RULE_VIOLATIONS ("ruleViolations");
+    RULE_VIOLATIONS ("ruleViolations"),
+    ROOT_BEAN("$rootBean"),
+    BINDING_NAME("$bindingName");
 
     private static final List<String> names = new ArrayList<>();
 
