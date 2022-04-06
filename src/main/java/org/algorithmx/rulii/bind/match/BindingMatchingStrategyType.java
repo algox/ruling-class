@@ -45,7 +45,9 @@ public enum BindingMatchingStrategyType {
     MATCH_BY_NAME_THEN_BY_TYPE (
             new CompositeBindingMatchingStrategy(true,
                     new MatchByNameMatchingStrategy(),
-                    new MatchByTypeMatchingStrategy()));
+                    new MatchByTypeMatchingStrategy())),
+
+    MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE (new MatchByNameThenByNonJvmType());
 
     private final BindingMatchingStrategy strategy;
 
@@ -77,6 +79,6 @@ public enum BindingMatchingStrategyType {
      * @return default strategy type.
      */
     public static BindingMatchingStrategyType getDefault() {
-        return MATCH_BY_NAME;
+        return MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE;
     }
 }
