@@ -33,7 +33,8 @@ public enum ReservedBindings {
     TRYY_STREAM_STATUS ("tryyStatus"),
     RULE_VIOLATIONS ("ruleViolations"),
     ROOT_BEAN("$rootBean"),
-    BINDING_NAME("$bindingName");
+    BINDING_NAME("$bindingName"),
+    METHOD_RESULT("$result");
 
     private static final List<String> names = new ArrayList<>();
 

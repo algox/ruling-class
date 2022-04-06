@@ -51,7 +51,7 @@ public class BeanValidationRuleBuilderTest {
         RuleContext context = RuleContext.builder().build();
         context.getRuleRegistry().register(createAddressRuleSet());
 
-        BeanValidator validator = new BeanValidator();
+        BeanValidator validator = BeanValidator.create();
         RuleViolations violations = validator.validate(context, person, new BeanHolder(person, Person.class));
         //System.err.println(violations);
         Assert.assertTrue(violations.size() == 10);
@@ -60,7 +60,7 @@ public class BeanValidationRuleBuilderTest {
     @Test
     public void test2() {
         RuleContext context = RuleContext.builder().build();
-        BeanValidator validator = new BeanValidator();
+        BeanValidator validator = BeanValidator.create();
         Persona person = new Persona();
         person.jobs = new Employment[1];
         person.jobs[0] = new Employment("1", "Uber", new BigDecimal("120000"), null);
@@ -87,24 +87,24 @@ public class BeanValidationRuleBuilderTest {
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String streetNumber) -> streetNumber.length() > 1))
-                        .otherwise(action((String streetNumber, RuleViolations ruleViolations) -> {
+                        .otherwise(action((RuleContext ruleContext, String streetNumber, RuleViolations ruleViolations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("MinStreetNumberRule")
                                     .errorCode("error.101")
                                     .param("streetNumber", streetNumber);
-                            ruleViolations.add(builder.build());
+                            ruleViolations.add(builder.build(ruleContext));
                         }))
                         .build())
                 .rule(Rule.builder()
                         .name("rule2")
                         .given(condition((String city, String state) -> city != null && state != null))
-                        .otherwise(action((String city, String state, RuleViolations ruleViolations) -> {
+                        .otherwise(action((RuleContext ruleContext, String city, String state, RuleViolations ruleViolations) -> {
                             ruleViolations.add(RuleViolation.builder()
                                     .with("CityStateCannotBeNullRule")
                                     .errorCode("error.102")
                                     .param("city", city)
                                     .param("state", state)
-                                    .build());
+                                    .build(ruleContext));
                         }))
                         .build())
                 .rule(Rule.builder().with(new BlankValidationRule("country", "error.102",

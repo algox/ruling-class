@@ -1,5 +1,6 @@
 package org.algorithmx.rulii.validation;
 
+import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
@@ -54,15 +55,17 @@ public class RuleViolationBuilder {
         return this;
     }
 
-    public RuleViolation build() {
-        return build(null, null , null);
+    public RuleViolation build(RuleContext context) {
+        return build(context.getMessageResolver(), context.getMessageFormatter() , context.getLocale());
     }
 
     public RuleViolation build(MessageResolver messageResolver, MessageFormatter messageFormatter, Locale locale) {
-        String message = messageResolver != null ? resolveErrorMessage(messageResolver, locale) : null;
+        String message = resolveErrorMessage(messageResolver, locale);
         RuleViolation result = new RuleViolation(ruleName, errorCode, severity,
                 message != null
-                        ? messageFormatter.format(locale, message, params.toArray(new ParameterInfo[params.size()]))
+                        ? messageFormatter != null
+                            ? messageFormatter.format(locale, message, params.toArray(new ParameterInfo[params.size()]))
+                            : message
                         : null);
 
         addRuleParameters(result, params);

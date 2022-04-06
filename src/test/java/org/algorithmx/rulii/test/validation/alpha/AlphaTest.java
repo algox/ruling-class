@@ -37,7 +37,7 @@ public class AlphaTest {
     @Test
     public void test1() {
         RuleContext context = RuleContext.builder().build();
-        BeanValidator validator = new BeanValidator();
+        BeanValidator validator = BeanValidator.create();
 
         AlphaTestClass1 alphaTest1 = new AlphaTestClass1();
         alphaTest1.setField1("$");

@@ -18,7 +18,6 @@
 
 package org.algorithmx.rulii.test.validation.method;
 
-import org.algorithmx.rulii.annotation.Validate;
 import org.algorithmx.rulii.validation.actions.rules.Rules;
 import org.algorithmx.rulii.validation.rules.min.Min;
 import org.algorithmx.rulii.validation.rules.notnull.NotNull;
@@ -29,8 +28,8 @@ public class TestService {
         super();
     }
 
-    @Rules("lastNameRules") @Validate
+    @Rules("lastNameRules")
     public void addCustomer(@NotNull @Min(10) String firstName,
-                            @Validate String lastName,
+                            String lastName,
                             @Min(100) Integer age) {}
 }

@@ -25,6 +25,10 @@ import java.lang.reflect.Method;
 
 public interface BeanRuleFactory {
 
+    static BeanRuleFactory create() {
+        return new DefaultBeanRuleFactory();
+    }
+
     RuleStream getRules(Class<?> clazz, ObjectFactory objectFactory);
 
     RuleStream getRules(Method method, ObjectFactory objectFactory);

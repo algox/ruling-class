@@ -27,6 +27,8 @@ import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
+import org.algorithmx.rulii.validation.beans.BeanValidator;
+import org.algorithmx.rulii.validation.beans.MethodValidator;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -114,6 +116,15 @@ public final class RuliiSystem {
     public void setBeanRuleFactory(BeanRuleFactory beanRuleFactory) {
         getConfiguration().setBeanRuleFactory(beanRuleFactory);
     }
+
+    public void setBeanValidator(BeanValidator beanValidator) {
+        getConfiguration().setBeanValidator(beanValidator);
+    }
+
+    public void setMethodValidator(MethodValidator methodValidator) {
+        getConfiguration().setMethodValidator(methodValidator);
+    }
+
 
     public ObjectFactory getObjectFactory() {
         return getConfiguration().getObjectFactory();

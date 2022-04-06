@@ -45,9 +45,9 @@ public class MethodValidationTest {
         RuleContext context = RuleContext.builder().build();
         context.getRuleRegistry().register(createLastNameRuleSet());
 
-        MethodValidator validator = new MethodValidator();
+        MethodValidator validator = MethodValidator.create();
         RuleViolations violations = validator.validateBefore(context, method, "Michael", "Jerdon", 50);
-        Assert.assertTrue(violations.size() == 1);
+        Assert.assertTrue(violations.size() == 3);
     }
 
     private RuleSet createLastNameRuleSet() {
@@ -55,12 +55,13 @@ public class MethodValidationTest {
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String lastName) -> lastName.startsWith("Jor")))
-                        .otherwise(action((String lastName, RuleViolations ruleViolations) -> {
+                        .otherwise(action((RuleContext ruleContext, String lastName, RuleViolations ruleViolations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")
                                     .errorCode("error.101")
+                                    .errorMessage("Last Name must start with [Jor]. Given [" + lastName + "]")
                                     .param("lastName", lastName);
-                            ruleViolations.add(builder.build());
+                            ruleViolations.add(builder.build(ruleContext));
                         }))
                         .build())
                 .build();

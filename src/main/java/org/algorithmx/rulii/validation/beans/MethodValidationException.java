@@ -29,8 +29,8 @@ public class MethodValidationException extends UnrulyException {
     private Method method;
     private RuleViolations violations;
 
-    public MethodValidationException(Method method, RuleViolations violations, String message, Throwable cause) {
-        super(message, cause);
+    public MethodValidationException(Method method, RuleViolations violations, Throwable cause) {
+        super(cause);
         this.method = method;
         this.violations = violations;
     }

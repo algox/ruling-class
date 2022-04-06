@@ -31,6 +31,8 @@ import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
+import org.algorithmx.rulii.validation.beans.BeanValidator;
+import org.algorithmx.rulii.validation.beans.MethodValidator;
 import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
@@ -46,7 +48,9 @@ public class RuliiConfiguration implements RuleContextOptions {
     private ConverterRegistry converterRegistry;
     private ExtractorRegistry extractorRegistry;
     private RuleRegistry ruleRegistry;
-    private BeanRuleFactory ruleFactory;
+    private BeanRuleFactory beanRuleFactory;
+    private BeanValidator beanValidator;
+    private MethodValidator methodValidator;
     private String scriptLanguage;
     private ObjectFactory objectFactory;
     private Clock clock;
@@ -56,7 +60,8 @@ public class RuliiConfiguration implements RuleContextOptions {
                               MethodResolver methodResolver, MessageResolver messageResolver,
                               MessageFormatter messageFormatter, ConverterRegistry converterRegistry,
                               ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
-                              BeanRuleFactory ruleFactory, ObjectFactory objectFactory, String scriptLanguage,
+                              BeanRuleFactory beanRuleFactory, BeanValidator beanValidator,
+                              MethodValidator methodValidator, ObjectFactory objectFactory, String scriptLanguage,
                               Clock clock, Locale locale) {
         super();
         Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
@@ -67,7 +72,9 @@ public class RuliiConfiguration implements RuleContextOptions {
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
-        Assert.notNull(ruleFactory, "ruleFactory cannot be null.");
+        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
+        Assert.notNull(beanValidator, "beanValidator cannot be null.");
+        Assert.notNull(methodValidator, "methodValidator cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -79,7 +86,9 @@ public class RuliiConfiguration implements RuleContextOptions {
         this.converterRegistry = converterRegistry;
         this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
-        this.ruleFactory = ruleFactory;
+        this.beanRuleFactory = beanRuleFactory;
+        this.beanValidator = beanValidator;
+        this.methodValidator = methodValidator;
         this.objectFactory = objectFactory;
         this.clock = clock;
         this.locale = locale;
@@ -119,7 +128,17 @@ public class RuliiConfiguration implements RuleContextOptions {
     }
 
     public BeanRuleFactory getBeanRuleFactory() {
-        return ruleFactory;
+        return beanRuleFactory;
+    }
+
+    @Override
+    public BeanValidator getBeanValidator() {
+        return beanValidator;
+    }
+
+    @Override
+    public MethodValidator getMethodValidator() {
+        return methodValidator;
     }
 
     public ObjectFactory getObjectFactory() {
@@ -196,8 +215,16 @@ public class RuliiConfiguration implements RuleContextOptions {
         this.ruleRegistry = ruleRegistry;
     }
 
-    void setBeanRuleFactory(BeanRuleFactory ruleFactory) {
-        this.ruleFactory = ruleFactory;
+    void setBeanRuleFactory(BeanRuleFactory beanRuleFactory) {
+        this.beanRuleFactory = beanRuleFactory;
+    }
+
+    void setBeanValidator(BeanValidator beanValidator) {
+        this.beanValidator = beanValidator;
+    }
+
+    void setMethodValidator(MethodValidator methodValidator) {
+        this.methodValidator = methodValidator;
     }
 
     void setObjectFactory(ObjectFactory objectFactory) {
@@ -217,20 +244,20 @@ public class RuliiConfiguration implements RuleContextOptions {
 
     @Override
     public String toString() {
-        return "RuliiConfiguration{" +
-                "matchingStrategy=" + matchingStrategy +
-                ", parameterResolver=" + parameterResolver +
-                ", messageResolver=" + messageResolver +
-                ", methodResolver=" + methodResolver +
-                ", messageFormatter=" + messageFormatter +
-                ", converterRegistry=" + converterRegistry +
-                ", extractorRegistry=" + extractorRegistry +
-                ", ruleRegistry=" + ruleRegistry +
-                ", ruleFactory=" + ruleFactory +
-                ", scriptLanguage='" + scriptLanguage + '\'' +
-                ", objectFactory=" + objectFactory +
-                ", clock=" + clock +
+        return "RuleContext{" +
                 ", locale=" + locale +
+                ", parameterResolver=" + parameterResolver.getClass().getSimpleName() +
+                ", messageResolver=" + messageResolver.getClass().getSimpleName() +
+                ", messageFormatter=" + messageFormatter.getClass().getSimpleName() +
+                ", objectFactory=" + objectFactory.getClass().getSimpleName() +
+                ", converterRegistry=" + converterRegistry.getClass().getSimpleName() +
+                ", extractorRegistry=" + extractorRegistry.getClass().getSimpleName() +
+                ", ruleRegistry=" + ruleRegistry.getClass().getSimpleName() +
+                ", beanRuleFactory=" + beanRuleFactory.getClass().getSimpleName() +
+                ", beanValidator=" + beanValidator.getClass().getSimpleName() +
+                ", methodValidator=" + methodValidator.getClass().getSimpleName() +
+                ", clock=" + clock +
+                ", matchingStrategy=" + matchingStrategy.getClass().getSimpleName() +
                 '}';
     }
 }
