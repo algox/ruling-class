@@ -18,6 +18,7 @@
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.core.UnrulyException;
 
 /**
@@ -45,6 +46,8 @@ public interface ObjectFactory {
     <T> T createCondition(Class<T> type) throws UnrulyException;
 
     <T> T createFunction(Class<T> type) throws UnrulyException;
+
+    <T, R> Converter<T, R> createConverter(Class<? extends Converter<T, R>> type) throws UnrulyException;
 
     <T> T createRule(Class<T> type) throws UnrulyException;
 

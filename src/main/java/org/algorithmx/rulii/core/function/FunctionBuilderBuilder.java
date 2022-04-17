@@ -308,9 +308,7 @@ public final class FunctionBuilderBuilder {
 
     private static String extractName(Method method) {
         org.algorithmx.rulii.annotation.Function function = AnnotationUtils.getAnnotation(method, org.algorithmx.rulii.annotation.Function.class);
-
-        if (function == null) return null;
-
-        return org.algorithmx.rulii.annotation.Function.NOT_APPLICABLE.equals(function.name()) ? null : function.name();
+        if (function == null) return method.getName();
+        return org.algorithmx.rulii.annotation.Function.NOT_APPLICABLE.equals(function.name()) ? method.getName() : function.name();
     }
 }

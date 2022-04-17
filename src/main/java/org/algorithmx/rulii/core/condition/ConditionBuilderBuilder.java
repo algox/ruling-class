@@ -307,10 +307,9 @@ public final class ConditionBuilderBuilder {
     }
 
     private static String extractName(Method method) {
+        Assert.notNull(method, "method cannot be null.");
         org.algorithmx.rulii.annotation.Condition condition = AnnotationUtils.getAnnotation(method, org.algorithmx.rulii.annotation.Condition.class);
-
-        if (condition == null) return null;
-
-        return org.algorithmx.rulii.annotation.Condition.NOT_APPLICABLE.equals(condition.name()) ? null : condition.name();
+        if (condition == null) return method.getName();
+        return org.algorithmx.rulii.annotation.Condition.NOT_APPLICABLE.equals(condition.name()) ? method.getName() : condition.name();
     }
 }

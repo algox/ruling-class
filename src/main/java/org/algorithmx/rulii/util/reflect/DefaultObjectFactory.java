@@ -18,6 +18,7 @@
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -70,6 +71,11 @@ public class DefaultObjectFactory implements ObjectFactory {
 
     @Override
     public <T> T createRule(Class<T> type) throws UnrulyException {
+        return create(type, isUseCache());
+    }
+
+    @Override
+    public <T, R> Converter<T, R> createConverter(Class<? extends Converter<T, R>> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 

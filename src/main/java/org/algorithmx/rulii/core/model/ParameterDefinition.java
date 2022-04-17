@@ -57,6 +57,7 @@ public final class ParameterDefinition implements Definition {
     private Type type;
     private AnnotatedType annotatedType;
     private String defaultValueText;
+    private Class<? extends Converter<String, ?>> defaultValueConverter;
     private Class<? extends BindingMatchingStrategy> matchUsing;
     private final Annotation[] annotations;
     private boolean bindingType;
@@ -66,7 +67,8 @@ public final class ParameterDefinition implements Definition {
     private Object defaultValue = null;
 
     private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, String description,
-                                String defaultValueText, Class<? extends BindingMatchingStrategy> matchUsing,
+                                String defaultValueText, Class<? extends Converter<String, ?>> defaultValueConverter,
+                                Class<? extends BindingMatchingStrategy> matchUsing,
                                 SourceDefinition sourceDefinition, Annotation...annotations) {
         super();
         Assert.isTrue(index >= 0, "Parameter index must be >= 0");
@@ -77,6 +79,7 @@ public final class ParameterDefinition implements Definition {
         this.index = index;
         this.annotations = annotations;
         this.defaultValueText = defaultValueText;
+        this.defaultValueConverter = defaultValueConverter;
         this.matchUsing = matchUsing;
         this.sourceDefinition = sourceDefinition;
         validate();
@@ -109,12 +112,11 @@ public final class ParameterDefinition implements Definition {
         ParameterDefinition[] result = new ParameterDefinition[method.getParameterTypes().length];
 
         for (int i = 0; i < method.getGenericParameterTypes().length; i++) {
-            String defaultValueText = getDefaultValueText(method, i);
             Description descriptionAnnotation = method.getParameters()[i].getAnnotation(Description.class);
             result[i] = new ParameterDefinition(i, parameterNames[i], method.getGenericParameterTypes()[i],
                     method.getAnnotatedParameterTypes()[i],
-                    descriptionAnnotation != null ? descriptionAnnotation.value() : null, defaultValueText,
-                    getMatchUsing(method, i), sourceDefinition, method.getParameterAnnotations()[i]);
+                    descriptionAnnotation != null ? descriptionAnnotation.value() : null, getDefaultValueText(method, i),
+                    getDefaultConverter(method, i), getMatchUsing(method, i), sourceDefinition, method.getParameterAnnotations()[i]);
         }
 
         return result;
@@ -123,6 +125,12 @@ public final class ParameterDefinition implements Definition {
     private static String getDefaultValueText(Method method, int index) {
         Default defaultAnnotation = method.getParameters()[index].getAnnotation(Default.class);
         return defaultAnnotation != null ? defaultAnnotation.value() : null;
+    }
+
+    private static Class<? extends Converter<String, ?>> getDefaultConverter(Method method, int index) {
+        Default defaultAnnotation = method.getParameters()[index].getAnnotation(Default.class);
+        if (defaultAnnotation == null) return null;
+        return defaultAnnotation.convertUsing().equals(Default.DummyConverter.class) ? null : defaultAnnotation.convertUsing();
     }
 
     private static Class<? extends BindingMatchingStrategy> getMatchUsing(Method method, int index) {
@@ -244,6 +252,14 @@ public final class ParameterDefinition implements Definition {
 
     public void setDefaultValueText(String defaultValueText) {
         this.defaultValueText = defaultValueText;
+    }
+
+    public Class<? extends Converter<String, ?>> getDefaultValueConverter() {
+        return defaultValueConverter;
+    }
+
+    public void setDefaultValueConverter(Class<? extends Converter<String, ?>> defaultValueConverter) {
+        this.defaultValueConverter = defaultValueConverter;
     }
 
     /**

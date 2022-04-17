@@ -107,7 +107,8 @@ public class DefaultParameterResolver implements ParameterResolver {
 
     @Override
     public Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
-                            BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) throws BindingException {
+                            BindingMatchingStrategy matchingStrategy, ConverterRegistry registry,
+                            ObjectFactory objectFactory) throws BindingException {
         if (matches == null) return null;
 
         Object[] result = new Object[matches.length];
@@ -115,22 +116,24 @@ public class DefaultParameterResolver implements ParameterResolver {
         for (int i = 0; i < result.length; i++) {
             // Make sure matches are passed
             if (matches[i] == null) throw new UnrulyException("Invalid state. You cannot have a null match");
-            // Strict checks that the binding exists; non strict lets the consumer deal with the consequences.
-            result[i] = getValue(matches[i], definition, matchingStrategy, registry);
+            // Strict checks that the binding exists; non-strict lets the consumer deal with the consequences.
+            result[i] = getValue(matches[i], definition, matchingStrategy, registry, objectFactory);
         }
 
         return result;
     }
 
     protected Object getValue(ParameterMatch match, MethodDefinition definition,
-                              BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) {
+                              BindingMatchingStrategy matchingStrategy,
+                              ConverterRegistry registry,
+                              ObjectFactory objectFactory) {
         Assert.notNull(match, "match cannot be null.");
 
         if (match.getDefinition().isBindingType()) {
             return match.getBinding();
         }
 
-        if (match.getBinding() == null) return getDefaultValue(match, definition, matchingStrategy, registry);
+        if (match.getBinding() == null) return getDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
 
         Object result = match.getBinding().getValue();
 
@@ -153,32 +156,40 @@ public class DefaultParameterResolver implements ParameterResolver {
     }
 
     protected Object getDefaultValue(ParameterMatch match, MethodDefinition definition,
-                                     BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) {
+                                     BindingMatchingStrategy matchingStrategy,
+                                     ConverterRegistry registry,
+                                     ObjectFactory objectFactory) {
         Object result = ReflectionUtils.getDefaultValue(match.getDefinition().getType());
 
         if (match.getDefinition().getDefaultValueText() != null) {
-            result = getValueFromDefaultText(match, definition, matchingStrategy, registry);
+            result = getValueFromDefaultText(match, definition, matchingStrategy, registry, objectFactory);
         }
 
         return result;
     }
 
     protected Object getValueFromDefaultText(ParameterMatch match, MethodDefinition definition,
-                                             BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) {
-        Object result = null;
-        if (match.getDefinition().getDefaultValueText() != null) {
-            Converter<String, ?> converter = registry.find(String.class, match.getDefinition().getType());
+                                             BindingMatchingStrategy matchingStrategy,
+                                             ConverterRegistry registry,
+                                             ObjectFactory objectFactory) {
+        if (match.getDefinition().getDefaultValueText() == null) return null;
 
-            if (converter == null) {
-                throw new BindingException("Cannot find a converter that will convert default value ["
-                        + match.getDefinition().getDefaultValueText() + "] to type ["
-                        + match.getDefinition().getType() + "]", definition, match.getDefinition(),
-                        matchingStrategy, null);
-            }
+        Converter<String, ?> converter = match.getDefinition().getDefaultValueConverter() != null ?
+                getDefaultConverter(match.getDefinition().getDefaultValueConverter(), objectFactory) :
+                registry.find(String.class, match.getDefinition().getType());
 
-            result = match.getDefinition().getDefaultValue(converter);
+        if (converter == null) {
+            throw new BindingException("Cannot find a converter that will convert default value ["
+                    + match.getDefinition().getDefaultValueText() + "] to type ["
+                    + match.getDefinition().getType() + "]", definition, match.getDefinition(),
+                    matchingStrategy, null);
         }
 
+        return match.getDefinition().getDefaultValue(converter);
+    }
+
+    private Converter<String, ?> getDefaultConverter(Class<? extends Converter<String, ?>> converter, ObjectFactory objectFactory) {
+        Converter<String, Object> result = objectFactory.createConverter((Class<? extends Converter<String, Object>>) converter);
         return result;
     }
 

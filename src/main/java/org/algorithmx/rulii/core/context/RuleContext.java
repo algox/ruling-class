@@ -120,7 +120,7 @@ public class RuleContext {
     }
 
     public Object[] resolve(ParameterMatch[] matches, MethodDefinition definition) {
-        return getParameterResolver().resolve(matches, definition, getBindings(), matchingStrategy, getConverterRegistry());
+        return getParameterResolver().resolve(matches, definition, getBindings(), matchingStrategy, getConverterRegistry(), getObjectFactory());
     }
 
     public String resolveMessage(String code) {

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.annotation;
 
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
@@ -27,10 +26,22 @@ import java.lang.annotation.Target;
 import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
-@Documented
-@Target({ ANNOTATION_TYPE })
+/**
+ * Annotation to mark an annotation as Validation Runnable.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see AnnotatedRunnableBuilder
+ */
+@Target({ANNOTATION_TYPE})
 @Retention(RUNTIME)
+@Documented
 public @interface ValidationMarker {
 
+    /**
+     * Builder class to build the Runnable.
+     *
+     * @return builder class.
+     */
     Class<? extends AnnotatedRunnableBuilder> value();
 }

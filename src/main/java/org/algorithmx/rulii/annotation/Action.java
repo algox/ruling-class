@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.annotation;
 
 import java.lang.annotation.Documented;
@@ -30,6 +29,8 @@ import java.lang.annotation.Target;
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see Then
+ * @see Otherwise
  */
 @Target({ElementType.METHOD, ElementType.ANNOTATION_TYPE})
 @Retention(RetentionPolicy.RUNTIME)
@@ -39,5 +40,10 @@ public @interface Action {
 
     String NOT_APPLICABLE = "N/A";
 
+    /**
+     * Name of the action. If one isn't provided then it defaults to the method's name.
+     *
+     * @return name of the Action.
+     */
     String name() default NOT_APPLICABLE;
 }

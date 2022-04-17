@@ -63,10 +63,12 @@ public interface ParameterResolver {
      * @param bindings available bindings.
      * @param matchingStrategy matching strategy to use to resolve the bindings.
      * @param registry converter registry.
+     * @param objectFactory factory that to be used to create custom BindingStrategies.
      * @return resulting values.
      */
     Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
-                     BindingMatchingStrategy matchingStrategy, ConverterRegistry registry) throws BindingException;
+                     BindingMatchingStrategy matchingStrategy, ConverterRegistry registry,
+                     ObjectFactory objectFactory) throws BindingException;
 
     boolean isAutoConvert();
 }

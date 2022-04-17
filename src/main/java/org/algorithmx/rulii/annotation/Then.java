@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.annotation;
 
 import java.lang.annotation.Documented;
@@ -24,12 +23,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-
 /**
  * Annotation to mark the Then method of a Rule.
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see Action
  */
 @Target({ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)
@@ -38,5 +37,5 @@ import java.lang.annotation.Target;
 public @interface Then {
 
     @AliasFor(annotation = Action.class, attribute = "name")
-    String name() default "";
+    String name() default "then";
 }

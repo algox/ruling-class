@@ -308,10 +308,9 @@ public final class ActionBuilderBuilder {
     }
 
     private static String extractName(Method method) {
+        Assert.notNull(method, "method cannot be null.");
         org.algorithmx.rulii.annotation.Action action = AnnotationUtils.getAnnotation(method, org.algorithmx.rulii.annotation.Action.class);
-
-        if (action == null) return null;
-
-        return org.algorithmx.rulii.annotation.Action.NOT_APPLICABLE.equals(action.name()) ? null : action.name();
+        if (action == null) return method.getName();
+        return org.algorithmx.rulii.annotation.Action.NOT_APPLICABLE.equals(action.name()) ? method.getName() : action.name();
     }
 }
