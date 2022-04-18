@@ -24,12 +24,12 @@ import java.lang.reflect.Type;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class SupplierBinding<T> extends DefaultBinding<T> {
+public class BindingSupplier<T> extends DefaultBinding<T> {
 
     private final Supplier<T> getter;
     private final Consumer<T> setter;
 
-    public SupplierBinding(String name, Type type, Supplier<T> getter, Consumer<T> setter, boolean primary, String description) {
+    public BindingSupplier(String name, Type type, Supplier<T> getter, Consumer<T> setter, boolean primary, String description) {
         super(name, type, setter != null, primary, description);
         Assert.notNull(getter, "getter cannot be null.");
         this.getter = getter;

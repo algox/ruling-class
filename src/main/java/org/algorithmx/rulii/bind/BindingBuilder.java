@@ -230,7 +230,7 @@ public class BindingBuilder {
         }
 
         return (getter != null)
-                ? new SupplierBinding(name, bindingType, getter, setter, primary, description)
+                ? new BindingSupplier(name, bindingType, getter, setter, primary, description)
                 : new DefaultBinding(name, bindingType, bindingValue, editable, primary, description);
     }
 }
