@@ -29,11 +29,9 @@ public class SupplierBinding<T> extends DefaultBinding<T> {
     private final Supplier<T> getter;
     private final Consumer<T> setter;
 
-    public SupplierBinding(String name, Type type, Supplier<T> getter, Consumer<T> setter,
-                           boolean editable, boolean primary, String description) {
-        super(name, type, editable, primary, description);
+    public SupplierBinding(String name, Type type, Supplier<T> getter, Consumer<T> setter, boolean primary, String description) {
+        super(name, type, setter != null, primary, description);
         Assert.notNull(getter, "getter cannot be null.");
-        Assert.notNull(setter, "setter cannot be null.");
         this.getter = getter;
         this.setter = setter;
     }
@@ -45,6 +43,6 @@ public class SupplierBinding<T> extends DefaultBinding<T> {
 
     @Override
     protected void setValueInternal(T value) {
-        setter.accept(value);
+        if (setter != null) setter.accept(value);
     }
 }

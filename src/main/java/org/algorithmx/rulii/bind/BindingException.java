@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -80,6 +80,8 @@ public class BindingException extends UnrulyException {
     private static String generateMessage(String message, MethodDefinition methodDefinition,
                                           BindingMatchingStrategy matchingStrategy,
                                           Collection<Binding<Object>> matches) {
+        Assert.notNull(methodDefinition, "definition cannot be null.");
+        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
         return message + System.lineSeparator()
                 + RuleUtils.TAB + "Method : "  + methodDefinition.getSignature() + System.lineSeparator()
                 + RuleUtils.TAB + "Possible Matches (using " + matchingStrategy.getClass().getSimpleName()

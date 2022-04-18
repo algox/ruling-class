@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -116,9 +116,17 @@ public class BindingBuilder {
         return value(supplier.get());
     }
 
+    /**
+     * Delegating Binding where the value is get/set using a supplier. This is useful for cases
+     * where the value is retrieved from Bean using getter/setter.
+     *
+     * @param getter getter supplier.
+     * @param setter setter supplier.
+     * @param <T> type of the Binding.
+     * @return this for fluency.
+     */
     public <T> BindingBuilder delegate(Supplier<T> getter, Consumer<T> setter) {
         Assert.notNull(getter, "getter cannot be null");
-        Assert.notNull(setter, "setter cannot be null");
         this.getter = getter;
         this.setter = setter;
         return this;
@@ -221,8 +229,8 @@ public class BindingBuilder {
             bindingValue = ReflectionUtils.getDefaultValue(bindingType);
         }
 
-        return (getter != null && setter != null)
-                ? new SupplierBinding(name, bindingType, getter, setter, editable, primary, description)
+        return (getter != null)
+                ? new SupplierBinding(name, bindingType, getter, setter, primary, description)
                 : new DefaultBinding(name, bindingType, bindingValue, editable, primary, description);
     }
 }

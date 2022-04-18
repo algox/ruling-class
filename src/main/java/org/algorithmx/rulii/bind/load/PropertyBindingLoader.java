@@ -138,15 +138,18 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
                     }
                 };
 
-                Consumer setter = (value) -> {
-                    try {
-                        setterMethod.invoke(bean, value);
-                    } catch (IllegalAccessException | InvocationTargetException e) {
-                        throw new UnrulyException("Unable to set property value ["
-                                + getterMethod.getDeclaringClass().getSimpleName() + "." + propertyDescriptor.getName() + "]", e);
-                    }
-                };
+                Consumer setter = null;
 
+                if (setterMethod != null) {
+                    setter = (value) -> {
+                        try {
+                            setterMethod.invoke(bean, value);
+                        } catch (IllegalAccessException | InvocationTargetException e) {
+                            throw new UnrulyException("Unable to set property value ["
+                                    + getterMethod.getDeclaringClass().getSimpleName() + "." + propertyDescriptor.getName() + "]", e);
+                        }
+                    };
+                }
 
                 String bindingName = nameGenerator != null ? nameGenerator.apply(propertyDescriptor) : propertyDescriptor.getName();
                 // Bind the property

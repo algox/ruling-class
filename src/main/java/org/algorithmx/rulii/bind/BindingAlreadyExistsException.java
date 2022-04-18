@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
  * Thrown when you attempt to declare an already existing Binding.
@@ -31,7 +32,7 @@ public class BindingAlreadyExistsException extends UnrulyException {
 
 	private static final long serialVersionUID = 0L;
 
-	private Binding existingBinding;
+	private final Binding existingBinding;
 
 	/**
 	 * Ctor with the existing binding.
@@ -39,12 +40,17 @@ public class BindingAlreadyExistsException extends UnrulyException {
 	 * @param existingBinding existing binding.
 	 */
 	public BindingAlreadyExistsException(Binding existingBinding) {
-		super(String.format("Binding with name [%s] type [%s] value [%s] already exists.",
-				existingBinding.getName(), existingBinding.getType().getTypeName(), existingBinding.getTextValue()));
+		super(getMessage(existingBinding));
 		this.existingBinding = existingBinding;
 	}
 
 	public Binding getExistingBinding() {
 		return existingBinding;
+	}
+
+	private static String getMessage(Binding binding) {
+		Assert.notNull(binding, "binding cannot be null.");
+		return String.format("Binding with name [%s] type [%s] value [%s] already exists.",
+				binding.getName(), binding.getType().getTypeName(), binding.getTextValue());
 	}
 }

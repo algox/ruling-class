@@ -28,7 +28,7 @@ import java.lang.reflect.Method;
 import java.util.function.Function;
 
 /**
- * Convenient Function to defaultObjectFactory Bindings in the form of name -&gt; value.
+ * Convenient Function to create Bindings in the form of name -&gt; value.
  *
  * For Example : name -&gt; String, value -&gt; Integer, salary -&gt; java.util.BigDecimal.
  *
@@ -73,6 +73,11 @@ public interface BindingDeclaration<T> extends Function<String, T>, Serializable
         return apply(name());
     }
 
+    /**
+     * Binding description.
+     *
+     * @return description.
+     */
     default String getDescription() {
         return name() + " = " + RuleUtils.getSummaryTextValue(value());
     }

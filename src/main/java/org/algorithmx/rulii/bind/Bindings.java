@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,13 +27,20 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The interface that is used to store and find Bindings.
+ * The Binding Container.
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see Binding
+ * @see BindingBuilder
  */
 public interface Bindings extends Iterable<Binding<?>> {
 
+    /**
+     * Bindings builder.
+     *
+     * @return builder.
+     */
     static BindingsBuilder builder() {
         return BindingsBuilder.getInstance();
     }
