@@ -30,6 +30,7 @@ import java.util.Collections;
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see BindingMatchingStrategy
  */
 public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 

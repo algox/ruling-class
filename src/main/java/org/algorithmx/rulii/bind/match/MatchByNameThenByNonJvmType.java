@@ -24,6 +24,14 @@ import org.algorithmx.rulii.util.TypeReference;
 import java.util.Collection;
 import java.util.LinkedList;
 
+/**
+ * Default Matching Strategy which matches by name first and if no matches were found
+ * then it will search by type (for classes that are not loaded by the primordial classloader)
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see BindingMatchingStrategy
+ */
 public class MatchByNameThenByNonJvmType implements BindingMatchingStrategy {
 
     private final MatchByNameMatchingStrategy nameMatchingStrategy = new MatchByNameMatchingStrategy();

@@ -117,7 +117,7 @@ public class BindingBuilder {
      */
     public <T> BindingBuilder value(Supplier<T> supplier) {
         Assert.notNull(supplier, "supplier cannot be null");
-        return value(supplier.get());
+        return delegate(supplier, null);
     }
 
     /**
@@ -133,52 +133,7 @@ public class BindingBuilder {
         Assert.notNull(getter, "getter cannot be null");
         this.getter = getter;
         this.setter = setter;
-        return this;
-    }
-
-    /**
-     * Value of the Bindings.
-     *
-     * @param supplier value supplier of the Binding. If supplier.get() throws a NullPointerException then the
-     *                 value will be null.
-     * @param <T> generic type of the supplier.
-     * @return this for fluency.
-     */
-    public <T> BindingBuilder nullSafeValue(Supplier<T> supplier) {
-        return nullSafeValue(supplier, null);
-    }
-
-    /**
-     * Value of the Bindings.
-     *
-     * @param supplier value supplier of the Binding. If supplier.get() throws a NullPointerException then the
-     *                 value will use the defaultValue.
-     * @param defaultValue value to use in case if the Supplier throws a NullPointerException.
-     * @param <T> generic type of the supplier.
-     * @return this for fluency.
-     */
-    public <T> BindingBuilder nullSafeValue(Supplier<T> supplier, T defaultValue) {
-        Assert.notNull(supplier, "supplier cannot be null");
-
-        try {
-            value(supplier.get());
-        } catch (NullPointerException e) {
-            value(defaultValue);
-        }
-        
-        return this;
-    }
-
-    /**
-     * Value of the Bindings.
-     *
-     * @param optionalValue optional value of the Binding. optionalValue.get() will be called immediately.
-     * @param <T> generic type of the Optional value.
-     * @return this for fluency.
-     */
-    public <T> BindingBuilder value(Optional<T> optionalValue) {
-        Assert.notNull(optionalValue, "optionalValue cannot be null");
-        if (optionalValue.isPresent()) value(optionalValue.get());
+        if (setter == null) editable(false);
         return this;
     }
 
@@ -215,7 +170,6 @@ public class BindingBuilder {
         return this;
     }
 
-
     private Type getDefaultType() {
         return Object.class;
     }
@@ -227,11 +181,7 @@ public class BindingBuilder {
      */
     public <T> Binding<T> build() {
         Type bindingType = typeRef != null ? typeRef.getType() : getDefaultType();
-        Object bindingValue = value;
-
-        if (bindingValue == null) {
-            bindingValue = ReflectionUtils.getDefaultValue(bindingType);
-        }
+        Object bindingValue = value != null ? value : ReflectionUtils.getDefaultValue(bindingType);
 
         return (getter != null)
                 ? new BindingSupplier(name, bindingType, getter, setter, primary, description)

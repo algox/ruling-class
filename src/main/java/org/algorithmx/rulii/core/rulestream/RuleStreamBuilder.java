@@ -170,6 +170,37 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
         return getBuilder();
     }
 
+    // TODO : nullSafeBind
+    /*
+     * Value of the Bindings.
+     *
+     * @param supplier value supplier of the Binding. If supplier.get() throws a NullPointerException then the
+     *                 value will be null.
+     * @param <T> generic type of the supplier.
+     * @return this for fluency.
+     public <T> BindingBuilder nullSafeValue(Supplier<T> supplier) {
+        return nullSafeValue(supplier, null);
+    }
+
+     * Value of the Bindings.
+     *
+     * @param supplier value supplier of the Binding. If supplier.get() throws a NullPointerException then the
+     *                 value will use the defaultValue.
+     * @param defaultValue value to use in case if the Supplier throws a NullPointerException.
+     * @param <T> generic type of the supplier.
+     * @return this for fluency.
+    public <T> BindingBuilder nullSafeValue(Supplier<T> supplier, T defaultValue) {
+        Assert.notNull(supplier, "supplier cannot be null");
+
+        try {
+            value(supplier.get());
+        } catch (Exception e) {
+            value(defaultValue);
+        }
+
+        return this;
+    }*/
+
     default ForEachStreamBuilder<T> forEach(BindingDeclaration declaration) {
         return new ForEachStreamBuilder(getBuilder(), declaration);
     }

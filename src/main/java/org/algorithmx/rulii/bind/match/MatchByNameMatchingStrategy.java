@@ -32,6 +32,7 @@ import java.util.List;
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see BindingMatchingStrategy
  */
 public class MatchByNameMatchingStrategy implements BindingMatchingStrategy {
 

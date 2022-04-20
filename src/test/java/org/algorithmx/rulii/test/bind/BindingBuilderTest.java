@@ -129,7 +129,11 @@ public class BindingBuilderTest {
 
     @Test
     public void bindUsingNameTypeValuesTest() {
-        Binding binding = Binding.builder().with("key1").value(() -> "Hello world!").build();
+        Binding binding = Binding.builder()
+                .with("key1")
+                .value(() -> "Hello world!")
+                .type(String.class)
+                .build();
         Assert.assertTrue(binding.getName().equals("key1"));
         Assert.assertTrue(binding.getType().equals(String.class));
         Assert.assertTrue(binding.getValue().equals("Hello world!"));
@@ -137,34 +141,20 @@ public class BindingBuilderTest {
         Optional<String> value = Optional.empty();
         binding = Binding.builder().with("key2").value(value).build();
         Assert.assertTrue(binding.getName().equals("key2"));
-        Assert.assertTrue(binding.getType().equals(Object.class));
-        Assert.assertTrue(binding.getValue() == null);
+        Assert.assertTrue(binding.getType().equals(Optional.class));
+        Assert.assertTrue(binding.getValue().equals(value));
 
         value = Optional.of("Hello world!");
         binding = Binding.builder().with("key2").value(value).build();
         Assert.assertTrue(binding.getName().equals("key2"));
-        Assert.assertTrue(binding.getType().equals(String.class));
-        Assert.assertTrue(binding.getValue().equals("Hello world!"));
-    }
-
-    @Test
-    public void bindNullSafeTest() {
-        String nullString = null;
-        Binding binding = Binding.builder().with("key1").nullSafeValue(() -> nullString.substring(1)).build();
-        Assert.assertTrue(binding.getName().equals("key1"));
-        Assert.assertTrue(binding.getType().equals(Object.class));
-        Assert.assertTrue(binding.getValue() == null);
-
-        binding = Binding.builder().with("key1").nullSafeValue(() -> nullString.substring(1), "default value").build();
-        Assert.assertTrue(binding.getName().equals("key1"));
-        Assert.assertTrue(binding.getType().equals(String.class));
-        Assert.assertTrue(binding.getValue().equals("default value"));
+        Assert.assertTrue(binding.getType().equals(Optional.class));
+        Assert.assertTrue(binding.getValue().equals(value));
     }
 
     @Test(expected = InvalidBindingException.class)
     public void bindEditableTest() {
         Binding binding1 = Binding.builder().with("key1").value(() -> "Hello world!").editable(true).build();
-        Assert.assertTrue(binding1.isEditable());
+        Assert.assertTrue(!binding1.isEditable());
         Binding binding2 = Binding.builder().with("key2").value(() -> "Hello world!").editable(false).build();
         Assert.assertTrue(!binding2.isEditable());
         binding2.setValue("new value");
