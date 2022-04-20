@@ -74,6 +74,11 @@ public class BindTest {
     public void testBind4() {
         BindingBuilder bindingBuilder = Binding.builder().with(a -> null);
         Assert.assertTrue(bindingBuilder != null);
+        Binding binding = Binding.builder().with(a -> "hello").build();
+        Assert.assertTrue(binding != null);
+        Assert.assertEquals("a", binding.getName());
+        Assert.assertEquals("hello", binding.getValue());
+        Assert.assertEquals(String.class, binding.getType());
     }
 
     @Test

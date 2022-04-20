@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.test.bind.convert;
+package org.algorithmx.rulii.test.convert;
 
 import org.algorithmx.rulii.convert.ConversionException;
 import org.algorithmx.rulii.convert.Converter;
