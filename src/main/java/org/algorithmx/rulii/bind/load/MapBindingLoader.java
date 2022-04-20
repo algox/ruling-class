@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind.load;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -97,13 +96,8 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
             if (filter != null && !filter.apply(entry.getKey())) return;
             String bindingName = nameGenerator != null ? nameGenerator.apply(entry.getKey()) : entry.getKey();
 
-            Supplier getter = () -> {
-                return map.get(entry.getKey());
-            };
-
-            Consumer setter = (value) -> {
-                map.put(entry.getKey(), value);
-            };
+            Supplier getter = () -> map.get(entry.getKey());
+            Consumer setter = (value) -> map.put(entry.getKey(), value);
 
             bindings.bind(Binding.builder()
                     .with(bindingName)

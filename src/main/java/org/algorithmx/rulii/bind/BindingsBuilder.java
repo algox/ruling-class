@@ -37,36 +37,72 @@ public final class BindingsBuilder {
     }
 
     /**
-     * Default Bindings.
+     * Create Default Bindings.
      *
      * @return Default Bindings.
      */
     public Bindings standard() {
         return new DefaultBindings();
     }
-    
-    public Bindings standard(BindingDeclaration...params) {
+
+    /**
+     * Create Default Bindings with some initial Bindings.
+     *
+     * @param bindings initial bindings.
+     * @return Default Bindings.
+     */
+    public Bindings standard(BindingDeclaration...bindings) {
         Bindings result = standard();
-        if (params != null) result.bind(params);
+        if (bindings != null) result.bind(bindings);
         return result;
     }
 
-    public ImmutableBindings immutable(Bindings bindings) {
-        return bindings.asImmutableBindings();
-    }
-
+    /**
+     * Create Scoped Bindings.
+     *
+     * @return Scoped Bindings.
+     */
     public ScopedBindings scoped() {
         return new DefaultScopedBindings(ScopedBindings.ROOT_SCOPE);
     }
 
+    /**
+     * Create Scoped Bindings with the given name.
+     *
+     * @param name bindings name.
+     * @return Scoped Bindings.
+     */
     public ScopedBindings scoped(String name) {
         return new DefaultScopedBindings(name);
     }
 
+    /**
+     * Create Scoped Bindings with the given name.
+     *
+     * @param name bindings name.
+     * @param bindings initial bindings.
+     * @return Scoped Bindings.
+     */
     public ScopedBindings scoped(String name, Bindings bindings) {
         return new DefaultScopedBindings(name, bindings);
     }
 
+    /**
+     * Creates an immutable Bindings with initial bindings.
+     *
+     * @param bindings initial bindings.
+     * @return immutable bindings.
+     */
+    public ImmutableBindings immutable(Bindings bindings) {
+        return bindings.asImmutableBindings();
+    }
+
+    /**
+     * Creates an immutable Bindings with initial bindings.
+     *
+     * @param bindings initial bindings.
+     * @return immutable bindings.
+     */
     public ImmutableScopedBindings immutable(ScopedBindings bindings) {
         return bindings.asImmutableBindings();
     }

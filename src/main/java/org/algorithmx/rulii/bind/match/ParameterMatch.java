@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -49,6 +48,11 @@ public class ParameterMatch {
         return binding;
     }
 
+    /**
+     * Determines whether the given match is for a Binding itself.
+     *
+     * @return true if its for a Binding; false otherwise.
+     */
     public boolean isBinding() {
         return definition.isBindingType();
     }

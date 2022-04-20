@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -24,6 +23,12 @@ import java.lang.reflect.Type;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/**
+ * Delegates the value get/set functions. This is used for cases where the value resides inside a Bean. The Binding
+ * does not hold the actual value (as it may change) and delegates the retrieval and saving to the getter/setter.
+ *
+ * @param <T> Binding Type.
+ */
 public class BindingSupplier<T> extends DefaultBinding<T> {
 
     private final Supplier<T> getter;

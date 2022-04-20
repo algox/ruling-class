@@ -1,11 +1,28 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2022, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.util.TypeReference;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Collection;
+import java.util.LinkedList;
 
 public class MatchByNameThenByNonJvmType implements BindingMatchingStrategy {
 
@@ -17,10 +34,10 @@ public class MatchByNameThenByNonJvmType implements BindingMatchingStrategy {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
-        Map<String, Binding<T>> result = new HashMap<>();
+    public <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+        Collection<Binding<T>> result = new LinkedList<>();
 
-        result.putAll(nameMatchingStrategy.match(bindings, name, type));
+        result.addAll(nameMatchingStrategy.match(bindings, name, type));
         if (result.size() > 0) return result;
 
         if (type.getType() instanceof Class) {
@@ -31,7 +48,7 @@ public class MatchByNameThenByNonJvmType implements BindingMatchingStrategy {
             if (clazz.getPackage().getName().startsWith("java")) return result;
         }
 
-        result.putAll(typeMatchingStrategy.match(bindings, name, type));
+        result.addAll(typeMatchingStrategy.match(bindings, name, type));
 
         return result;
     }

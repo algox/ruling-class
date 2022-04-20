@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,18 +15,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.Type;
 
+/**
+ * Immutable version of a Binding. The value cannot be changed with this Binding.
+ *
+ * @param <T> Binding Type.
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class ImmutableBinding<T> implements Binding<T>  {
 
     private final Binding<T> target;
 
-    public ImmutableBinding(Binding<T> target) {
+    ImmutableBinding(Binding<T> target) {
         super();
         Assert.notNull(target, "target cannot be null.");
         this.target = target;

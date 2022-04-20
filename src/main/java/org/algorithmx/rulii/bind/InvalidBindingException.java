@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.Type;
 
@@ -50,8 +50,14 @@ public class InvalidBindingException extends UnrulyException {
 	 * @param attemptedValue value trying to set.
 	 */
 	public InvalidBindingException(String name, Type type, Object attemptedValue) {
-		super(String.format("Error trying to set binding [%s] of type [%s] with value [%s] type [%s]",
-                name, type.getTypeName(), attemptedValue != null ? attemptedValue.toString() : "N/A",
-				attemptedValue != null ? attemptedValue.getClass().toString() : "N/A"));
+		super(getMessage(name, type, attemptedValue));
+	}
+
+	private static String getMessage(String name, Type type, Object attemptedValue) {
+		Assert.notNull(name, "name cannot be null.");
+		Assert.notNull(type, "type cannot be null.");
+		return String.format("Error trying to set binding [%s] of type [%s] with value [%s] type [%s]",
+				name, type.getTypeName(), attemptedValue != null ? attemptedValue.toString() : "N/A",
+				attemptedValue != null ? attemptedValue.getClass().toString() : "N/A");
 	}
 }

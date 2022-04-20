@@ -43,19 +43,9 @@ public class BindTest {
     }
 
     @Test
-    public void testBindWithNoType() {
-        List<Integer> values = new ArrayList<>();
-
-        Bindings bindings = Bindings.builder().standard();
-        bindings.bind("a", 25);
-        bindings.bind("b", "Hello world");
-        bindings.bind("c", values);
-        bindings.bind("d", Integer.class, null);
-
-        Assert.assertTrue(bindings.size() == 4);
-        Assert.assertTrue(bindings.contains("a", int.class));
-        Assert.assertTrue(bindings.contains("b", String.class));
-        Assert.assertTrue(bindings.contains("c", ArrayList.class));
+    public void testBuilder() {
+        Binding binding = Binding.builder().with("name").build();
+        Assert.assertTrue(binding != null && Object.class.equals(binding.getType()));
     }
 
     @Test
@@ -65,8 +55,25 @@ public class BindTest {
         Assert.assertTrue(binding.getValue().equals(200));
     }
 
-    @Test
+    @Test(expected = IllegalArgumentException.class)
     public void testBind1() {
+        Binding.builder().with("a b c");
+    }
+
+    @Test
+    public void testBind2() {
+        BindingBuilder bindingBuilder = Binding.builder().with("a");
+        Assert.assertTrue(bindingBuilder != null);
+    }
+
+    @Test
+    public void testBind3() {
+        BindingBuilder bindingBuilder = Binding.builder().with(a -> null);
+        Assert.assertTrue(bindingBuilder != null);
+    }
+
+    @Test
+    public void testBindings1() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key", String.class, "value");
         Binding<String> var = bindings.getBinding("key");
@@ -76,7 +83,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind2() {
+    public void testBindings2() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key", Double.class);
         Binding<Double> var = bindings.getBinding("key");
@@ -86,7 +93,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind3() {
+    public void testBindings3() {
         List<Integer> values = new ArrayList<>();
         values.add(1);
         values.add(2);
@@ -99,14 +106,14 @@ public class BindTest {
     }
 
     @Test(expected = BindingAlreadyExistsException.class)
-    public void testBind4() {
+    public void testBindings4() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key", String.class, "value");
         bindings.bind("key", new TypeReference<List<Integer>>(){});
     }
 
     @Test
-    public void testBind5() {
+    public void testBindings5() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<Integer>>(){});
@@ -115,7 +122,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind6() {
+    public void testBindings6() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<Integer>>(){});
@@ -124,7 +131,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind7() {
+    public void testBindings7() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>(){});
@@ -138,7 +145,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind8() {
+    public void testBindings8() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>(){});
@@ -152,7 +159,7 @@ public class BindTest {
     }
 
     @Test
-    public void testBind9() {
+    public void testBindings9() {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("key1", String.class, "value");
         bindings.bind("key2", new TypeReference<List<?>>() {});
@@ -168,12 +175,29 @@ public class BindTest {
     }
 
     @Test
-    public void testBind10() {
+    public void testBindings10() {
         Bindings bindings1 = Bindings.builder().standard();
         bindings1.bind(key1 -> "hello", a -> 123, c -> 12.11);
         Assert.assertTrue(bindings1.contains("key1", String.class));
         Assert.assertTrue(bindings1.contains("a", int.class));
         Assert.assertTrue(bindings1.contains("c", double.class));
     }
+
+    @Test
+    public void ttestBindingsWithNoType() {
+        List<Integer> values = new ArrayList<>();
+
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind("a", 25);
+        bindings.bind("b", "Hello world");
+        bindings.bind("c", values);
+        bindings.bind("d", Integer.class, null);
+
+        Assert.assertTrue(bindings.size() == 4);
+        Assert.assertTrue(bindings.contains("a", int.class));
+        Assert.assertTrue(bindings.contains("b", String.class));
+        Assert.assertTrue(bindings.contains("c", ArrayList.class));
+    }
+
 }
 

@@ -15,9 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -51,6 +53,8 @@ public class BindingBuilder {
      */
     BindingBuilder(String name) {
         super();
+        Assert.isTrue(RuleUtils.isValidName(name), "Invalid Binding name [" + name
+                + "]. It must adhere to [" + RuleUtils.NAME_REGEX + "]");
         this.name = name;
     }
 

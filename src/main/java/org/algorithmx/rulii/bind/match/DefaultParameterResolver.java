@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -32,6 +31,7 @@ import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
+import java.util.Collection;
 import java.util.Map;
 
 /**
@@ -39,6 +39,7 @@ import java.util.Map;
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see ParameterResolver
  */
 public class DefaultParameterResolver implements ParameterResolver {
 
@@ -69,20 +70,21 @@ public class DefaultParameterResolver implements ParameterResolver {
             }
 
             // Find all the matching bindings
-            Map<String, Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
+            Collection<Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
                     TypeReference.with(parameterDefinition.getUnderlyingType()));
             int matchesCount = matches.size();
 
             if (matchesCount == 0) {
                 result[index] = new ParameterMatch(parameterDefinition, null);
             } else if (matchesCount == 1) {
-                Binding<Object> binding = matches.values().stream().findFirst().get();
+                Binding<Object> binding = matches.stream().findFirst().get();
                 result[index] = new ParameterMatch(parameterDefinition, binding);
             } else {
                 // More than one match found; let's see if there is a primary candidate
                 Binding<Object> primaryBinding = null;
 
-                for (Binding<Object> binding : matches.values()) {
+                for (Binding<Object> binding : matches) {
+                    // Primary candidate found
                     if (binding.isPrimary()) {
                         primaryBinding = binding;
                         break;
@@ -95,7 +97,7 @@ public class DefaultParameterResolver implements ParameterResolver {
                     // Too many matches found; cannot proceed.
                     throw new BindingException("Multiple Bindings found using ("
                             + matchingStrategy.getClass().getSimpleName() + "). Perhaps specify a primary Binding? ",
-                            definition, parameterDefinition, matchingStrategy, matches.values());
+                            definition, parameterDefinition, matchingStrategy, matches);
                 }
             }
 
@@ -123,20 +125,33 @@ public class DefaultParameterResolver implements ParameterResolver {
         return result;
     }
 
+    /**
+     * Get the match value.
+     *
+     * @param match binding match.
+     * @param definition method definition.
+     * @param matchingStrategy strategy used.
+     * @param registry converter registry.
+     * @param objectFactory object factory.
+     * @return match value.
+     */
     protected Object getValue(ParameterMatch match, MethodDefinition definition,
                               BindingMatchingStrategy matchingStrategy,
                               ConverterRegistry registry,
                               ObjectFactory objectFactory) {
         Assert.notNull(match, "match cannot be null.");
 
+        // Looks like they want the Binding itself
         if (match.getDefinition().isBindingType()) {
             return match.getBinding();
         }
 
+        // Binding was not found; use the default
         if (match.getBinding() == null) return getDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
 
         Object result = match.getBinding().getValue();
 
+        // Perhaps we need to convert value?
         if (result != null && isAutoConvert()) {
             result = autoConvert(result, match, registry);
         }
@@ -144,23 +159,59 @@ public class DefaultParameterResolver implements ParameterResolver {
         return result;
     }
 
+    /**
+     * Convert the value if needed.
+     *
+     * @param result original value.
+     * @param match match.
+     * @param registry converter registry.
+     * @return converted value.
+     */
     protected Object autoConvert(Object result, ParameterMatch match, ConverterRegistry registry) {
+        Assert.notNull(match, "match cannot be null.");
+        Assert.notNull(registry, "registry cannot be null.");
+
+        // We don't have a binding move on
         if (match.getBinding() == null) return result;
+        // We don't have a definition move on
+        if (match.getDefinition() == null) return result;
 
         if (!TypeUtils.isAssignable(match.getDefinition().getType(), match.getBinding().getType())) {
+            // Find a converter to convert to desired type
             Converter converter = registry.find(match.getBinding().getType(), match.getDefinition().getType());
+            // Found a converter, let's try and convert it
             if (converter != null) result = converter.convert(result, match.getDefinition().getType());
         }
 
         return result;
     }
 
+    /**
+     * Retrieves a default value for the given match.
+     *
+     * @param match parameter match.
+     * @param definition method definition.
+     * @param matchingStrategy strategy used.
+     * @param registry converter registry.
+     * @param objectFactory object factory.
+     * @return default value.
+     */
     protected Object getDefaultValue(ParameterMatch match, MethodDefinition definition,
                                      BindingMatchingStrategy matchingStrategy,
                                      ConverterRegistry registry,
                                      ObjectFactory objectFactory) {
+        Assert.notNull(match, "match cannot be null.");
+        Assert.notNull(definition, "definition cannot be null.");
+        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
+        Assert.notNull(registry, "registry cannot be null.");
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
+
+        if (match.getDefinition() == null) return null;
+
+        // Default type value.
         Object result = ReflectionUtils.getDefaultValue(match.getDefinition().getType());
 
+        // Looks like we have a default text
         if (match.getDefinition().getDefaultValueText() != null) {
             result = getValueFromDefaultText(match, definition, matchingStrategy, registry, objectFactory);
         }
@@ -168,10 +219,26 @@ public class DefaultParameterResolver implements ParameterResolver {
         return result;
     }
 
+    /**
+     * Retrieves the default value from text.
+     *
+     * @param match parameter match.
+     * @param definition method definition.
+     * @param matchingStrategy strategy used.
+     * @param registry converter registry.
+     * @param objectFactory object factory.
+     * @return default value.
+     */
     protected Object getValueFromDefaultText(ParameterMatch match, MethodDefinition definition,
                                              BindingMatchingStrategy matchingStrategy,
                                              ConverterRegistry registry,
                                              ObjectFactory objectFactory) {
+        Assert.notNull(match, "match cannot be null.");
+        Assert.notNull(definition, "definition cannot be null.");
+        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
+        Assert.notNull(registry, "registry cannot be null.");
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
+
         if (match.getDefinition().getDefaultValueText() == null) return null;
 
         Converter<String, ?> converter = match.getDefinition().getDefaultValueConverter() != null ?
@@ -188,7 +255,16 @@ public class DefaultParameterResolver implements ParameterResolver {
         return match.getDefinition().getDefaultValue(converter);
     }
 
+    /**
+     * Creates a new default converter using Object factory.
+     *
+     * @param converter converter class.
+     * @param objectFactory object factory.
+     * @return default converter.
+     */
     private Converter<String, ?> getDefaultConverter(Class<? extends Converter<String, ?>> converter, ObjectFactory objectFactory) {
+        Assert.notNull(converter, "converter cannot be null.");
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
         Converter<String, Object> result = objectFactory.createConverter((Class<? extends Converter<String, Object>>) converter);
         return result;
     }

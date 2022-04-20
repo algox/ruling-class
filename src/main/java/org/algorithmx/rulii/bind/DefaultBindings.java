@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -34,14 +33,14 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
 
     // Stores all the Bindings
     private final Map<String, Binding<?>> bindings = createBindings();
-    private final Set<String> reservedWords = new HashSet<>();
+    //private final Set<String> reservedWords = new HashSet<>();
 
     /**
      * Default Ctor. Self Reference added.
      */
     DefaultBindings() {
         super();
-        this.reservedWords.addAll(ReservedBindings.reservedBindings());
+        //this.reservedWords.addAll(ReservedBindings.reservedBindings());
     }
 
     @Override
@@ -137,11 +136,22 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
         return bindings.keySet();
     }
 
-    public boolean isReserved(String name) {
-        return reservedWords.contains(name);
+    /**
+     * Checks to see if the name is reserved.
+     *
+     * @param name name
+     * @return true if reserved; false otherwise.
+     */
+    protected boolean isReserved(String name) {
+        return ReservedBindings.isReserved(name);
     }
 
-    public void checkForReservedWord(Binding binding) {
+    /**
+     * Checks to see if the name is reserved.
+     * @param binding binding.
+     * @throws InvalidBindingException if the name is reserved.
+     */
+    protected void checkForReservedWord(Binding binding) throws InvalidBindingException {
         if (isReserved(binding.getName())) {
             throw new InvalidBindingException("Binding name [" + binding.getName() + "] is a reserved name. " +
                     "Please rename and try again. Given Binding [" + binding + "]");
@@ -171,6 +181,7 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
         return Objects.hash(bindings);
     }
 
+    @Override
     public String prettyPrint(String prefix) {
         StringBuilder result = new StringBuilder(System.lineSeparator());
 

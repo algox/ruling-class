@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -23,9 +22,10 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * Composite Strategy class that aggregates the matches by running the given delegator Strategies. The exit point can
@@ -33,6 +33,7 @@ import java.util.Map;
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see BindingMatchingStrategy
  */
 public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy {
 
@@ -49,22 +50,21 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
         super();
         Assert.notNull(strategies, "strategies cannot be null");
         Assert.isTrue(strategies.length > 1, "CompositeBindingMatchingStrategy takes in at least 2 BindingMatchingStrategies");
-
         this.stopWhenMatched = stopWhenMatched;
         this.strategies = strategies;
     }
 
     @Override
-    public <T> Map<String, Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
-        Map<String, Binding<T>> result = new HashMap<>();
+    public <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+        List<Binding<T>> result = new LinkedList<>();
 
         for (BindingMatchingStrategy strategy : strategies) {
             // Add all the matches
-            result.putAll(strategy.match(bindings, name, type));
+            result.addAll(strategy.match(bindings, name, type));
             // Check to see if we should stop
             if (stopWhenMatched && result.size() > 0) break;
         }
 
-        return Collections.unmodifiableMap(result);
+        return Collections.unmodifiableCollection(result);
     }
 }

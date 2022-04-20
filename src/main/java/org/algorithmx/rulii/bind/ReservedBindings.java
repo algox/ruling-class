@@ -17,10 +17,17 @@
  */
 package org.algorithmx.rulii.bind;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 
+/**
+ * Reserved Binding Names used by Rulii.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
@@ -36,7 +43,7 @@ public enum ReservedBindings {
     BINDING_NAME("$bindingName"),
     METHOD_RESULT("$result");
 
-    private static final List<String> names = new ArrayList<>();
+    private static final Set<String> names = new HashSet<>();
 
     static {
         Arrays.stream(ReservedBindings.values()).forEach(r -> names.add(r.name));
@@ -52,8 +59,12 @@ public enum ReservedBindings {
         return name;
     }
 
-    public static List<String> reservedBindings() {
+    public static Collection<String> reservedBindingNames() {
         return names;
+    }
+
+    public static boolean isReserved(String name) {
+        return names.contains(name);
     }
 
     @Override

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.util.TypeReference;
@@ -23,11 +22,13 @@ import org.algorithmx.rulii.util.TypeReference;
 import java.util.Map;
 
 /**
- * Bindings with Scopes. Allows the user to defaultObjectFactory/remove scopes around the Bindings. Each Binding is tied to a
+ * Bindings with Scopes. Allows the user to add/remove scopes around the Bindings. Each Binding is tied to a
  * Scope and Binding is removed once the Scope is removed. Binding is treated much like a Local variable on a method stack.
  *
  * @author Max Arulananthan
  * @since 1.0
+ * @see Binding
+ * @see Bindings
  */
 public interface ScopedBindings extends Bindings {
 
@@ -55,8 +56,18 @@ public interface ScopedBindings extends Bindings {
      */
     Bindings getRootScope();
 
+    /**
+     * Global Binding Scope is just below the Root Scope in the stack.
+     *
+     * @return global scope.
+     */
     Bindings getGlobalScope();
 
+    /**
+     * Creates a new scope with a generated name.
+     *
+     * @return added scope.
+     */
     Bindings addScope();
 
     /**
@@ -67,14 +78,38 @@ public interface ScopedBindings extends Bindings {
      */
     Bindings addScope(String name);
 
+    /**
+     * Creates a new scope with the given name and initial Bindings.
+     *
+     * @param name scope name.
+     * @param bindings initial bindings.
+     */
     void addScope(String name, Bindings bindings);
 
+    /**
+     * Retrieves scope with the desired name.
+     *
+     * @param name scope name.
+     * @return scope if found; null otherwise.
+     */
     Bindings getScope(String name);
 
+    /**
+     * Determines whether a scope exists with the given name.
+     *
+     * @param name scope name
+     * @return true if scope exists; false otherwise.
+     */
     default boolean containsScope(String name) {
         return getScope(name) != null;
     }
 
+    /**
+     * Retrieves the scope name given the actual bindings instance.
+     *
+     * @param bindings bindings.
+     * @return scope name if found; null otherwise.
+     */
     String getScopeName(Bindings bindings);
 
     /**
@@ -84,6 +119,12 @@ public interface ScopedBindings extends Bindings {
      */
     Bindings removeScope();
 
+    /**
+     * Removes the scope with the given name.
+     *
+     * @param name scope name.
+     * @return removed Bindings if a match was found; null otherwise.
+     */
     Bindings removeScope(String name);
 
     /**

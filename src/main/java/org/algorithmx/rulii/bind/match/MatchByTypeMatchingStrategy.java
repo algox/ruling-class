@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2022, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -23,8 +22,8 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.util.Collection;
 import java.util.Collections;
-import java.util.Map;
 
 /**
  * BindingMatchingStrategy that matches Bindings by the given Type.
@@ -40,9 +39,9 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> Map<String, Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
-        return Collections.unmodifiableMap(bindings.getBindings(type));
+        return Collections.unmodifiableCollection(bindings.getBindings(type).values());
     }
 }

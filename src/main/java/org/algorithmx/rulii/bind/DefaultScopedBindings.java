@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -46,6 +45,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     DefaultScopedBindings(String name, Bindings bindings) {
         super();
+        Assert.notNull(name, "name cannot be null.");
         Assert.notNull(bindings, "bindings cannot be null.");
         this.scopes.push(new NamedScope(name, bindings));
     }
