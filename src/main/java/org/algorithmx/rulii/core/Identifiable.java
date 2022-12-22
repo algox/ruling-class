@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.core;
 
 /**
- * Marks a class to be Identifiable by a Name. Used to Identify Rule/RuleSets.
+ * Marks a class to be Identifiable by a Name. Used to Identify Binding/Rule/RuleSets.
  *
  * @author Max Arulananthan
  * @since 1.0
