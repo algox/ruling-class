@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Annotation to mark a Functional method.
+ * Annotation to mark a Functional method. A Functional method takes an arbitrary numbers of arguments
+ * and returns a computed value.
  *
  * @author Max Arulananthan
  * @since 1.0

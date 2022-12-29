@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -55,7 +55,7 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
     }
 
     @Override
-    public <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
         List<Binding<T>> result = new LinkedList<>();
 
         for (BindingMatchingStrategy strategy : strategies) {
@@ -65,6 +65,6 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
             if (stopWhenMatched && result.size() > 0) break;
         }
 
-        return Collections.unmodifiableCollection(result);
+        return Collections.unmodifiableList(result);
     }
 }

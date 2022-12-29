@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,6 +28,8 @@ import java.util.function.Supplier;
  * does not hold the actual value (as it may change) and delegates the retrieval and saving to the getter/setter.
  *
  * @param <T> Binding Type.
+ * @author Max Arulananthan
+ * @since 1.0
  */
 public class BindingSupplier<T> extends DefaultBinding<T> {
 

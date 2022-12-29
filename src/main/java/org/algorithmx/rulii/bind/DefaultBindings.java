@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,14 +33,12 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
 
     // Stores all the Bindings
     private final Map<String, Binding<?>> bindings = createBindings();
-    //private final Set<String> reservedWords = new HashSet<>();
 
     /**
      * Default Ctor. Self Reference added.
      */
     DefaultBindings() {
         super();
-        //this.reservedWords.addAll(ReservedBindings.reservedBindings());
     }
 
     @Override
@@ -101,9 +99,8 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     public <T> Binding<T> getBinding(String name, TypeReference<T> typeRef) {
         Binding<T> result = getBinding(name);
         // Make sure it also matches the Type
-        return result != null && result.isTypeAcceptable(typeRef.getType())
-                ? result
-                : null;
+        if (result == null || !result.isTypeAcceptable(typeRef.getType())) return null;
+        return result;
     }
 
     @Override

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -48,7 +47,7 @@ public class BindingAlreadyExistsException extends UnrulyException {
 		return existingBinding;
 	}
 
-	private static String getMessage(Binding binding) {
+	protected static String getMessage(Binding binding) {
 		Assert.notNull(binding, "binding cannot be null.");
 		return String.format("Binding with name [%s] type [%s] value [%s] already exists.",
 				binding.getName(), binding.getType().getTypeName(), binding.getTextValue());

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,7 +35,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
- * Loads the desired fields in the give Bean as separate Bindings.
+ * Loads the desired fields in the given Bean as separate Bindings.
  *
  * You do have the option to control which fields get added by using the (Filter/IgnoreFields/IncludeFields)
  * You also have the option to change the BindingName using the NameGenerator property.
@@ -47,8 +47,8 @@ import java.util.stream.Collectors;
  */
 public class FieldBindingLoader<T> implements BindingLoader<T> {
 
-    private Predicate<Field> filter = null;
-    private Function<Field, String> nameGenerator = null;
+    private Predicate<Field> filter = new DefaultFieldFilter();
+    private Function<Field, String> nameGenerator = field -> field.getName();
 
     public FieldBindingLoader() {
         super();
@@ -60,6 +60,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
      * @param nameGenerator Function that takes a Field and changes the name of the Property into the desired Binding name,
      */
     public void setNameGenerator(Function<Field, String> nameGenerator) {
+        Assert.notNull(nameGenerator, "nameGenerator cannot be null.");
         this.nameGenerator = nameGenerator;
     }
 
@@ -69,6 +70,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
      * @param filter restricting Filter.
      */
     public void setFilter(Predicate<Field> filter) {
+        Assert.notNull(filter, "filter cannot be null.");
         this.filter = filter;
     }
 
@@ -85,7 +87,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
 
     public void setIgnoreFields(Set<String> names) {
         Assert.notNull(names, "names cannot be null.");
-        this.filter = field -> !names.contains(field.getName());
+        this.filter = this.filter.and(field -> !names.contains(field.getName()));
     }
 
     /**
@@ -106,7 +108,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
      */
     public void setIncludeFields(Set<String> names) {
         Assert.notNull(names, "names cannot be null.");
-        this.filter = field -> names.contains(field.getName());
+        this.filter = this.filter.and(field -> names.contains(field.getName()));
     }
 
     @Override
@@ -118,7 +120,7 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
 
         ReflectionUtils.doWithFields(type, field -> {
             if (filter != null && !filter.test(field)) return;
-            String bindingName = nameGenerator != null ? nameGenerator.apply(field) : field.getName();
+            String bindingName = nameGenerator.apply(field);
             if (names.contains(bindingName)) return;
 
             ReflectionUtils.makeAccessible(field);

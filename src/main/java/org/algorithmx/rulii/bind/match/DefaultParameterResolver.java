@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,6 +32,7 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -70,14 +71,14 @@ public class DefaultParameterResolver implements ParameterResolver {
             }
 
             // Find all the matching bindings
-            Collection<Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
+            List<Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
                     TypeReference.with(parameterDefinition.getUnderlyingType()));
             int matchesCount = matches.size();
 
             if (matchesCount == 0) {
                 result[index] = new ParameterMatch(parameterDefinition, null);
             } else if (matchesCount == 1) {
-                Binding<Object> binding = matches.stream().findFirst().get();
+                Binding<Object> binding = matches.get(0);
                 result[index] = new ParameterMatch(parameterDefinition, binding);
             } else {
                 // More than one match found; let's see if there is a primary candidate

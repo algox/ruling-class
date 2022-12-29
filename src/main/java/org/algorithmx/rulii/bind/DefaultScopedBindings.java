@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -45,23 +45,26 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     DefaultScopedBindings(String name, Bindings bindings) {
         super();
-        Assert.notNull(name, "name cannot be null.");
+        Assert.hasText(name, "name cannot be null/empty.");
         Assert.notNull(bindings, "bindings cannot be null.");
         this.scopes.push(new NamedScope(name, bindings));
     }
 
+    @Override
     public Bindings addScope() {
-        return addScope("anonymous-" + UUID.randomUUID() + "-scope");
+        return addScope("anonymous-scope-" + UUID.randomUUID());
     }
 
+    @Override
     public Bindings addScope(String name) {
-        Bindings result = createScope();
+        Bindings result = createBindings();
         addScope(name, result);
         return result;
     }
 
+    @Override
     public void addScope(String name, Bindings bindings) {
-        Assert.notNull(name, "name cannot be null.");
+        Assert.hasText(name, "name cannot be empty/null.");
         Assert.notNull(bindings, "bindings cannot be null.");
         Bindings existing = getScope(name);
 
@@ -72,6 +75,7 @@ public class DefaultScopedBindings implements ScopedBindings {
         scopes.push(new NamedScope(name, bindings));
     }
 
+    @Override
     public Bindings getScope(String name) {
         Bindings result = null;
 
@@ -86,6 +90,7 @@ public class DefaultScopedBindings implements ScopedBindings {
         return result;
     }
 
+    @Override
     public String getScopeName(Bindings bindings) {
         String result = null;
 
@@ -110,6 +115,7 @@ public class DefaultScopedBindings implements ScopedBindings {
         return scopes.pop().bindings;
     }
 
+    @Override
     public Bindings removeScope(String name) {
         Bindings bindings = getScope(name);
 
@@ -119,6 +125,7 @@ public class DefaultScopedBindings implements ScopedBindings {
         return removeScope(bindings);
     }
 
+    @Override
     public Bindings removeScope(Bindings target) {
         // Check to make sure we are not removing the root scope
         if (scopes.size() == 1) {
@@ -143,7 +150,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
         // We know the Scope exists;
         do {
-            // Pop will we find out target
+            // Pop until we find our target
             result = removeScope();
         } while (result != target);
 
@@ -155,15 +162,17 @@ public class DefaultScopedBindings implements ScopedBindings {
         return scopes.peek().bindings;
     }
 
+    @Override
     public Bindings getParentScope() {
         return getScopeSize() > 2 ? scopes.get(getScopeSize() - 2).bindings : null;
     }
 
     @Override
     public Bindings getRootScope() {
-        return scopes.get(0).bindings;
+        return getScopeSize() > 0 ? scopes.get(0).bindings : null;
     }
 
+    @Override
     public Bindings getGlobalScope() {
         return getScope(ScopedBindings.GLOBAL_SCOPE);
     }
@@ -226,6 +235,7 @@ public class DefaultScopedBindings implements ScopedBindings {
         return result;
     }
 
+    @Override
     public int getScopeSize() {
         return scopes.size();
     }
@@ -264,6 +274,7 @@ public class DefaultScopedBindings implements ScopedBindings {
      *
      * @return all bindings (reverse order).
      */
+    @Override
     public Iterator<Binding<?>> iterator() {
         NamedScope[] scopes = getScopes();
         Set<Binding<?>> result = new HashSet<>();
@@ -283,7 +294,7 @@ public class DefaultScopedBindings implements ScopedBindings {
      *
      * @return newly created Bindings.
      */
-    protected Bindings createScope() {
+    protected Bindings createBindings() {
         return Bindings.builder().standard();
     }
 

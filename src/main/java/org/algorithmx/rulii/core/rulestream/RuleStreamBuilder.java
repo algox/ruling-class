@@ -138,7 +138,7 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
         Action bindingAction = Action.builder()
                 .with((RuleContext ruleContext) -> {
-                    ruleContext.getBindings().bindUsing(loader, bean);})
+                    ruleContext.getBindings().load(loader, bean);})
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()
@@ -157,7 +157,7 @@ public interface RuleStreamBuilder<T extends RuleStreamBuilder> {
 
         Action bindingAction = Action.builder()
                 .with((RuleContext ruleContext) -> {
-                    ruleContext.getBindings().bindUsing(loader, beanFunction.run(ruleContext));})
+                    ruleContext.getBindings().load(loader, beanFunction.run(ruleContext));})
                     .param(0)
                         .matchUsing(MatchByTypeMatchingStrategy.class)
                     .build()

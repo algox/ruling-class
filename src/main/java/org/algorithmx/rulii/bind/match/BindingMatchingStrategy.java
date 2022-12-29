@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,7 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -50,7 +51,7 @@ public interface BindingMatchingStrategy {
      * @param <T> generic type of the Binding.
      * @return Bindings that match the criteria.
      */
-    default <T> Collection<Binding<T>> match(Bindings bindings, String name, Class<T> type) {
+    default <T> List<Binding<T>> match(Bindings bindings, String name, Class<T> type) {
         return match(bindings, name, TypeReference.with(type));
     }
 
@@ -63,5 +64,5 @@ public interface BindingMatchingStrategy {
      * @param <T> generic type of the Binding.
      * @return Bindings that match the criteria.
      */
-    <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type);
+    <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type);
 }

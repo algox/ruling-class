@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -34,7 +33,7 @@ import java.util.function.Supplier;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class BindingBuilder {
+public final class BindingBuilder {
 
     private final String name;
     private TypeReference typeRef = null;
@@ -56,17 +55,6 @@ public class BindingBuilder {
         Assert.isTrue(RuleUtils.isValidName(name), "Invalid Binding name [" + name
                 + "]. It must adhere to [" + RuleUtils.NAME_REGEX + "]");
         this.name = name;
-    }
-
-    /**
-     * Type of the Bindings.
-     *
-     * @param type type of the Binding.
-     * @return this for fluency.
-     */
-    public BindingBuilder type(Class<?> type) {
-        this.typeRef = TypeReference.with(type);
-        return this;
     }
 
     /**
@@ -101,6 +89,7 @@ public class BindingBuilder {
     public BindingBuilder value(Object value) {
         this.value = value;
         if (typeRef == null) {
+            // TODO : Handle dynamic proxies
             this.typeRef = value != null ?
                     TypeReference.with(value.getClass())
                     : TypeReference.with(Object.class);

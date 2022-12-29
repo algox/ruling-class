@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Detail description of the resource. This description will be available at runtime and can be added to class, field and methods.
+ * Detail description of the resource.
+ * This description will be available at runtime and can be added to class, field and methods.
  *
  * @author Max Arulananthan
  * @since 1.0

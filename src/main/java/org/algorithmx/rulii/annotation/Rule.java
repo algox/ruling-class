@@ -20,11 +20,12 @@ package org.algorithmx.rulii.annotation;
 import java.lang.annotation.*;
 
 /**
- * Annotation to mark a Rule it also has to follow the "rules" of a being a Rule.
+ * Annotation to mark a Rule.
  *
- * The only requirement for a class to be considered a Rule is to have a public "when" method (aka Condition in standard Rule terms).
- * The when method can take arbitrary number of arguments but must return a boolean value. The boolean is the result of the rule.
+ * The main requirement for a class to be considered a Rule is to have a public "given" method (aka Condition in standard Rule terms).
+ * The given method can take arbitrary number of arguments but must return a boolean value. The boolean is the result of the rule.
  * The Rule class can also have optionally one or more "then" methods (aka Then action in standard Rule terms).
+ * The Rule class can also have an optional preCondition method which will determine whether the Rule should be run at all.
  *
  * Example:
  *
@@ -32,12 +33,18 @@ import java.lang.annotation.*;
  * {@code @Rule}
  * public class TestRule {
  *
+ *    // Default Ctor
  *    public TestRule() {
  *        super();
  *    }
  *
+ *    {@code @PreCondition}
+ *    public boolean given(Date age) {
+ *        // Pre-condition logic
+ *    }
+ *
  *    {@code @Given}
- *    public boolean when(Date age) {
+ *    public boolean given(Date age) {
  *      // Rule Logic
  *      return true;
  *    }
@@ -58,7 +65,7 @@ import java.lang.annotation.*;
  * @since 1.0
  * @see org.algorithmx.rulii.core.rule.Rule
  *
- * Please note that Rules created under a non continer(like Spring) managed environement will require a default constructor.
+ * Please note that Rules created under a non-managed environment(like Spring) will require a default constructor.
  */
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)

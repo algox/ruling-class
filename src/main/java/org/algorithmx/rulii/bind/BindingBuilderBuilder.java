@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,9 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.util.TypeReference;
+
+import java.lang.reflect.Type;
 
 /**
  * Builder to crete a BindingBuilder.
@@ -61,4 +64,42 @@ public final class BindingBuilderBuilder {
         return new BindingBuilder(name);
     }
 
+    /**
+     * Creates a new builder with the Binding name and value.
+     *
+     * @param name Binding name.
+     * @param value Binding value.
+     * @return new Binding Builder.
+     */
+    public BindingBuilder with(String name, Object value) {
+        BindingBuilder result = new BindingBuilder(name);
+        result.value(value);
+        return result;
+    }
+
+    /**
+     * Creates a new builder with the Binding name and type.
+     *
+     * @param name Binding name.
+     * @param type Binding type.
+     * @return new Binding Builder.
+     */
+    public BindingBuilder with(String name, Type type) {
+        BindingBuilder result = new BindingBuilder(name);
+        result.type(type);
+        return result;
+    }
+
+    /**
+     * Creates a new builder with the Binding name and type.
+     *
+     * @param name Binding name.
+     * @param type Binding type.
+     * @return new Binding Builder.
+     */
+    public BindingBuilder with(String name, TypeReference type) {
+        BindingBuilder result = new BindingBuilder(name);
+        result.type(type);
+        return result;
+    }
 }

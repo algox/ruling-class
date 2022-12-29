@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -88,6 +88,19 @@ public final class BindingsBuilder {
     }
 
     /**
+     * Create Scoped Bindings with the given name and set of initial declarations.
+     *
+     * @param name bindings name.
+     * @param bindings initial bindings.
+     * @return Scoped Bindings.
+     */
+    public ScopedBindings scoped(String name, BindingDeclaration...bindings) {
+        ScopedBindings result = new DefaultScopedBindings(name);
+        result.bind(bindings);
+        return result;
+    }
+
+    /**
      * Creates an immutable Bindings with initial bindings.
      *
      * @param bindings initial bindings.
@@ -95,6 +108,16 @@ public final class BindingsBuilder {
      */
     public ImmutableBindings immutable(Bindings bindings) {
         return bindings.asImmutableBindings();
+    }
+
+    /**
+     * Creates an immutable Bindings with initial bindings.
+     *
+     * @param bindings initial bindings.
+     * @return immutable bindings.
+     */
+    public ImmutableBindings immutable(BindingDeclaration...bindings) {
+        return standard(bindings).asImmutableBindings();
     }
 
     /**

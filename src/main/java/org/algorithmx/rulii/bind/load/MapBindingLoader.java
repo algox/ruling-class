@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -41,8 +42,8 @@ import java.util.stream.Collectors;
  */
 public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
 
-    private Function<String, Boolean> filter = null;
-    private Function<String, String> nameGenerator = null;
+    private Predicate<String> filter = key -> true;
+    private Function<String, String> nameGenerator = key -> key;
 
     public MapBindingLoader() {
         super();
@@ -54,6 +55,7 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
      * @param nameGenerator Function that takes a Key and changes into the desired Binding name,
      */
     public void setNameGenerator(Function<String, String> nameGenerator) {
+        Assert.notNull(nameGenerator, "nameGenerator cannot be null.");
         this.nameGenerator = nameGenerator;
     }
 
@@ -62,7 +64,8 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
      *
      * @param filter restricting Filter.
      */
-    public void setFilter(Function<String, Boolean> filter) {
+    public void setFilter(Predicate<String> filter) {
+        Assert.notNull(filter, "filter cannot be null.");
         this.filter = filter;
     }
 
@@ -74,7 +77,7 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
     public void setIgnoreKeys(String...names) {
         Assert.notNull(names, "names cannot be null.");
         Set<String> nameSet = Arrays.stream(names).collect(Collectors.toSet());
-        this.filter = key -> !nameSet.contains(key);
+        this.filter = this.filter.and(key -> !nameSet.contains(key));
     }
 
     /**
@@ -85,7 +88,7 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
     public void setIncludeKeys(String...names) {
         Assert.notNull(names, "names cannot be null.");
         Set<String> nameSet = Arrays.stream(names).collect(Collectors.toSet());
-        this.filter = key -> nameSet.contains(key);
+        this.filter = this.filter.and(key -> nameSet.contains(key));
     }
 
     @Override
@@ -93,8 +96,8 @@ public class MapBindingLoader implements BindingLoader<Map<String, Object>> {
         Assert.notNull(map, "map cannot be null.");
 
         for (Map.Entry<String, Object> entry : map.entrySet()) {
-            if (filter != null && !filter.apply(entry.getKey())) return;
-            String bindingName = nameGenerator != null ? nameGenerator.apply(entry.getKey()) : entry.getKey();
+            if (filter != null && !filter.test(entry.getKey())) return;
+            String bindingName = nameGenerator.apply(entry.getKey());
 
             Supplier getter = () -> map.get(entry.getKey());
             Consumer setter = (value) -> map.put(entry.getKey(), value);

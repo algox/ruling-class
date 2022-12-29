@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,6 +24,8 @@ import org.algorithmx.rulii.util.TypeReference;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * BindingMatchingStrategy that matches Bindings by the given Type.
@@ -40,9 +42,9 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> Collection<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
-        return Collections.unmodifiableCollection(bindings.getBindings(type).values());
+        return Collections.unmodifiableList(new LinkedList<>(bindings.getBindings(type).values()));
     }
 }

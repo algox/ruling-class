@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ package org.algorithmx.rulii.bind.load;
 import org.algorithmx.rulii.bind.Bindings;
 
 /**
- * Loader class that can load a collection of Bindings from the given Object.
+ * Loader class that can load a collection of Bindings from a given Object.
  *
  * For example : You may want to load all the properties/fields in an object as separate Bindings.
  *
@@ -33,7 +33,7 @@ import org.algorithmx.rulii.bind.Bindings;
 public interface BindingLoader<T> {
 
     /**
-     * Loads multiple Bindings from the given value.
+     * Loads multiple Bindings from the given value into the given Bindings.
      *
      * @param bindings Bindings to add to.
      * @param value input value (Bean/Map etc)

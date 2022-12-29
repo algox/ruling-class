@@ -49,8 +49,8 @@ import java.util.stream.Collectors;
  */
 public class PropertyBindingLoader<T> implements BindingLoader<T> {
 
-    private Predicate<PropertyDescriptor> filter = null;
-    private Function<PropertyDescriptor, String> nameGenerator = null;
+    private Predicate<PropertyDescriptor> filter = property -> true;
+    private Function<PropertyDescriptor, String> nameGenerator = propertyDescriptor -> propertyDescriptor.getDisplayName();
 
     public PropertyBindingLoader() {
         super();
@@ -62,6 +62,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
      * @param nameGenerator Function that takes a Property and changes the name of the Property into the desired Binding name,
      */
     public void setNameGenerator(Function<PropertyDescriptor, String> nameGenerator) {
+        Assert.notNull(nameGenerator, "nameGenerator cannot be null.");
         this.nameGenerator = nameGenerator;
     }
 
@@ -71,6 +72,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
      * @param filter restricting Filter.
      */
     public void setFilter(Predicate<PropertyDescriptor> filter) {
+        Assert.notNull(filter, "filter cannot be null.");
         this.filter = filter;
     }
 
@@ -87,7 +89,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
 
     public void setIgnoreProperties(Set<String> names) {
         Assert.notNull(names, "names cannot be null.");
-        this.filter = propertyDescriptor -> !names.contains(propertyDescriptor.getName());
+        this.filter = this.filter.and(propertyDescriptor -> !names.contains(propertyDescriptor.getName()));
     }
 
     /**
@@ -108,7 +110,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
      */
     public void setIncludeProperties(Set<String> names) {
         Assert.notNull(names, "names cannot be null.");
-        this.filter = propertyDescriptor -> names.contains(propertyDescriptor.getName());
+        this.filter = this.filter.and(propertyDescriptor -> names.contains(propertyDescriptor.getName()));
     }
 
     @Override
@@ -126,6 +128,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
                 Method getterMethod = propertyDescriptor.getReadMethod();
                 Method setterMethod = propertyDescriptor.getWriteMethod();
 
+                // There is no getter; ignore property
                 if (getterMethod == null) continue;
 
                 Supplier getter = () -> {
@@ -150,7 +153,7 @@ public class PropertyBindingLoader<T> implements BindingLoader<T> {
                     };
                 }
 
-                String bindingName = nameGenerator != null ? nameGenerator.apply(propertyDescriptor) : propertyDescriptor.getName();
+                String bindingName = nameGenerator.apply(propertyDescriptor);
                 // Bind the property
                 bindings.bind(Binding.builder().with(bindingName)
                         .type(propertyDescriptor.getReadMethod().getGenericReturnType())

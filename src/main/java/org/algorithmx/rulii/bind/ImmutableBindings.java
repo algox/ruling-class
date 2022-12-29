@@ -76,7 +76,7 @@ public class ImmutableBindings implements Bindings {
 
     @Override
     public <T> void setValue(String name, T value) {
-        throw new IllegalStateException("Binding [" + name + "] is immutable. It cannot be edited.");
+        throw new UnsupportedOperationException("Binding [" + name + "] is immutable. It cannot be edited.");
     }
 
     @Override
@@ -133,47 +133,47 @@ public class ImmutableBindings implements Bindings {
 
     @Override
     public final <T> void bind(Binding<T> binding) throws BindingAlreadyExistsException {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final void bind(BindingDeclaration... declarations) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final void bind(BindingDeclaration declaration) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final <T> void bind(String name, T initialValue) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final <T> void bind(String name, Class<T> type) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final <T> void bind(String name, TypeReference<T> type) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final <T> void bind(String name, Class<T> type, T initialValue) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public final <T> void bind(String name, TypeReference<T> type, T initialValue) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bindUsing(BindingLoader<T> loader, T value) {
-        throw new UnsupportedOperationException();
+    public final <T> void load(BindingLoader<T> loader, T value) {
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override

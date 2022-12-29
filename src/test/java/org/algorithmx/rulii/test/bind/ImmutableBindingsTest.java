@@ -87,7 +87,7 @@ public class ImmutableBindingsTest {
 
     @Test(expected = UnsupportedOperationException.class)
     public void immutabilityTest10() {
-        Bindings.builder().standard().asImmutableBindings().bindUsing(new PropertyBindingLoader<>(), new Object());
+        Bindings.builder().standard().asImmutableBindings().load(new PropertyBindingLoader<>(), new Object());
     }
 
     @Test

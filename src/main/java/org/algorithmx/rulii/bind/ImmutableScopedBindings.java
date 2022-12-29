@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -45,17 +45,17 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
 
     @Override
     public Bindings addScope() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public Bindings addScope(String name) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public void addScope(String name, Bindings bindings) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
@@ -70,16 +70,16 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
 
     @Override
     public Bindings removeScope(String name) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
     public Bindings removeScope() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public Bindings removeScope(Bindings target) { throw new UnsupportedOperationException(); }
+    public Bindings removeScope(Bindings target) { throw new UnsupportedOperationException("Bindings are immutable."); }
 
     @Override
     public Bindings getParentScope() {

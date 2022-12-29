@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ package org.algorithmx.rulii.bind;
 import org.algorithmx.rulii.core.UnrulyException;
 
 /**
- * Thrown when you attempt to declare an already existing Scope.
+ * Thrown when you attempt to declare an already existing Binding.
  *
  * @author Max Arulananthan
  * @since 1.0

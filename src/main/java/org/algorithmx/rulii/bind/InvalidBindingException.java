@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,6 @@ import java.lang.reflect.Type;
  *
  * @author Max Arulananthan
  * @since 1.0
- *
  */
 public class InvalidBindingException extends UnrulyException {
 
@@ -54,7 +53,7 @@ public class InvalidBindingException extends UnrulyException {
 	}
 
 	private static String getMessage(String name, Type type, Object attemptedValue) {
-		Assert.notNull(name, "name cannot be null.");
+		Assert.hasText(name, "name cannot be null.");
 		Assert.notNull(type, "type cannot be null.");
 		return String.format("Error trying to set binding [%s] of type [%s] with value [%s] type [%s]",
 				name, type.getTypeName(), attemptedValue != null ? attemptedValue.toString() : "N/A",

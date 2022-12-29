@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +25,7 @@ import java.lang.annotation.Target;
 
 /**
  * Annotation which indicates that the method parameter's name should be taken from this annotation.
+ * Example: <code>someMethod(@Param("name) String arg1)</code>
  *
  * @author Max Arulananthan
  * @since 1.0

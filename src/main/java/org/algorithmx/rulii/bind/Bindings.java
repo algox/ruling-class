@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2022, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.bind.load.BindingLoader;
@@ -27,7 +26,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The Binding Container.
+ * The Bindings Container.
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -55,8 +54,8 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, T initialValue) {
-        bind(Binding.builder().with(name).value(initialValue).build());
+    default <T> void bind(String name, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
+        bind(Binding.builder().with(name, initialValue).build());
     }
 
     /**
@@ -66,11 +65,10 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param type type of the Binding.
      * @param <T> generic type of the Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
-     * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, Class<T> type) {
-        bind(Binding.builder().with(name).type(type).build());
+    default <T> void bind(String name, Class<T> type) throws BindingAlreadyExistsException {
+        bind(Binding.builder().with(name, type).build());
     }
 
     /**
@@ -80,11 +78,10 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param type type reference of the Binding.
      * @param <T> generic type of the Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
-     * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, TypeReference<T> type) {
-        bind(Binding.builder().with(name).type(type).build());
+    default <T> void bind(String name, TypeReference<T> type) throws BindingAlreadyExistsException {
+        bind(Binding.builder().with(name, type).build());
     }
 
     /**
@@ -98,7 +95,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, Class<T> type, T initialValue) {
+    default <T> void bind(String name, Class<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
         bind(Binding.builder().with(name).type(type).value(initialValue).build());
     }
 
@@ -113,7 +110,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, TypeReference<T> type, T initialValue) {
+    default <T> void bind(String name, TypeReference<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
         bind(Binding.builder().with(name).type(type).value(initialValue).build());
     }
 
@@ -123,8 +120,10 @@ public interface Bindings extends Iterable<Binding<?>> {
      * type that is declared will NOT have any generic type.
      *
      * @param declaration declaration details.
+     * @throws BindingAlreadyExistsException thrown if the Binding already exists.
+     * @throws InvalidBindingException thrown if we cannot set initial value.
      */
-    default void bind(BindingDeclaration declaration) {
+    default void bind(BindingDeclaration declaration) throws BindingAlreadyExistsException, InvalidBindingException {
         Assert.notNull(declaration, "declaration cannot be null.");
         bind(Binding.builder().with(declaration).build());
     }
@@ -133,8 +132,10 @@ public interface Bindings extends Iterable<Binding<?>> {
      * Creates Bindings and adds them all.
      *
      * @param declarations binding declarations.
+     * @throws BindingAlreadyExistsException thrown if the Binding already exists.
+     * @throws InvalidBindingException thrown if we cannot set initial value.
      */
-    default void bind(BindingDeclaration...declarations)  {
+    default void bind(BindingDeclaration...declarations) throws BindingAlreadyExistsException, InvalidBindingException {
         Assert.notNullArray(declarations, "declarations cannot be null");
         Arrays.stream(declarations).forEach(this::bind);
     }
@@ -149,13 +150,13 @@ public interface Bindings extends Iterable<Binding<?>> {
     <T> void bind(Binding<T> binding) throws BindingAlreadyExistsException;
 
     /**
-     * Binding Loader an load a collection of Bindings from the given value object.
+     * Loads a collection of Bindings from the given value object.
      *
-     * @param loader BindingLoader to use (see PropertyBindingLoader, FieldBindingLoader, MapBindingLoader)
+     * @param loader BindingLoader to use (see: PropertyBindingLoader, FieldBindingLoader, MapBindingLoader)
      * @param value value object (Bean, Map, etc)
      * @param <T> generic type of the Value object.
      */
-    default <T> void bindUsing(BindingLoader<T> loader, T value) {
+    default <T> void load(BindingLoader<T> loader, T value) {
         Assert.notNull(loader, "loader cannot be null.");
         Assert.notNull(value, "value cannot be null.");
         loader.load(this, value);
@@ -303,8 +304,9 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param value desired new value.
      * @param <T> generic type of the Binding.
      * @throws NoSuchBindingException if Binding is not found.
+     * @throws InvalidBindingException unable to edit the value.
      */
-    default <T> void setValue(String name, T value) {
+    default <T> void setValue(String name, T value) throws NoSuchBindingException, InvalidBindingException {
         Binding<T> result = getBinding(name);
         // Could not find Binding
         if (result == null) throw new NoSuchBindingException(name);
@@ -312,13 +314,13 @@ public interface Bindings extends Iterable<Binding<?>> {
     }
 
     /**
-     * Creates a new Binding using a BindingDeclaration. The type of the Binding will be the type of the value.
-     * In case the value is null then the type is Object.class. Note that generics are not available and hence the
-     * type that is declared will NOT have any generic type.
+     * Sets the value of Binding using the given BindingDeclaration.
      *
      * @param declaration declaration details.
+     * @throws NoSuchBindingException if Binding is not found.
+     * @throws InvalidBindingException unable to edit the value.
      */
-    default void setValue(BindingDeclaration declaration) {
+    default void setValue(BindingDeclaration declaration) throws NoSuchBindingException, InvalidBindingException {
         setValue(declaration.name(), declaration.value());
     }
 
@@ -327,11 +329,10 @@ public interface Bindings extends Iterable<Binding<?>> {
      *
      * @param declarations binding declarations.
      */
-    default void setValues(BindingDeclaration...declarations)  {
+    default void setValues(BindingDeclaration...declarations) throws NoSuchBindingException, InvalidBindingException {
         Assert.notNullArray(declarations, "declarations cannot be null");
         Arrays.stream(declarations).forEach(this::setValue);
     }
-
 
     /**
      * Retrieves all the Binding Names (ie. keys).
