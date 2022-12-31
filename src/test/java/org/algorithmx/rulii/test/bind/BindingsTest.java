@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.bind;
 
 import org.algorithmx.rulii.bind.Binding;
@@ -61,21 +60,23 @@ public class BindingsTest {
     @Test
     public void testBindings1() {
         Bindings bindings = Bindings.builder().standard();
-        bindings.bind("key", String.class, "value");
+        Binding b = bindings.bind("key", String.class, "value");
         Binding<String> var = bindings.getBinding("key");
         Assert.assertEquals("key", var.getName());
         Assert.assertEquals(String.class, var.getType());
         Assert.assertEquals("value", var.getValue());
+        Assert.assertEquals(b, var);
     }
 
     @Test
     public void testBindings2() {
         Bindings bindings = Bindings.builder().standard();
-        bindings.bind("key", Double.class);
+        Binding b = bindings.bind("key", Double.class);
         Binding<Double> var = bindings.getBinding("key");
         var.setValue(33.33);
         double result = var.getValue();
         Assert.assertEquals(33.33, result, 0.00);
+        Assert.assertEquals(b, var);
     }
 
     @Test
@@ -85,10 +86,11 @@ public class BindingsTest {
         values.add(2);
         values.add(3);
         Bindings bindings = Bindings.builder().standard();
-        bindings.bind("key", new TypeReference<List<Integer>>(){});
+        Binding b = bindings.bind("key", new TypeReference<List<Integer>>(){});
         Binding<List<Integer>> var = bindings.getBinding("key", new TypeReference<List<Integer>>(){});
         var.setValue(values);
         Assert.assertEquals(values, var.getValue());
+        Assert.assertEquals(b, var);
     }
 
     @Test(expected = BindingAlreadyExistsException.class)
@@ -469,5 +471,18 @@ public class BindingsTest {
         Assert.assertTrue(matches.size() == 1);
         Map<String, Binding<Collection<?>>> matches1 = bindings.getBindings(new TypeReference<Collection<?>>() {});
         Assert.assertTrue(matches1.size() == 2);
+    }
+
+    @Test
+    public void bindTest22() {
+        Bindings bindings = Bindings.builder().standard();
+        Binding b1 = bindings.bind("a", String.class, "hello world");
+        Binding b2 = bindings.bind("b", new TypeReference<Set<Integer>>() {});
+
+        Assert.assertEquals(b1.getName(), "a");
+        Assert.assertEquals(b1.getType(), String.class);
+        Assert.assertEquals(b1.getValue(), "hello world");
+        Assert.assertEquals(b2.getName(), "b");
+        Assert.assertEquals(b2.getType(), new TypeReference<Set<Integer>>() {}.getType());
     }
 }

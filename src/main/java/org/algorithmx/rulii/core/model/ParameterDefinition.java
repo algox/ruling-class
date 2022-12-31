@@ -55,19 +55,20 @@ public final class ParameterDefinition implements Definition {
     private String name;
     private String description;
     private Type type;
-    private AnnotatedType annotatedType;
+    private final AnnotatedType annotatedType;
     private String defaultValueText;
-    private Class<? extends Converter<String, ?>> defaultValueConverter;
+    private Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter;
     private Class<? extends BindingMatchingStrategy> matchUsing;
     private final Annotation[] annotations;
     private boolean bindingType;
+    private boolean optionalType;
     private Type underlyingType;
     private SourceDefinition sourceDefinition;
 
     private Object defaultValue = null;
 
     private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, String description,
-                                String defaultValueText, Class<? extends Converter<String, ?>> defaultValueConverter,
+                                String defaultValueText, Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter,
                                 Class<? extends BindingMatchingStrategy> matchUsing,
                                 SourceDefinition sourceDefinition, Annotation...annotations) {
         super();
@@ -88,8 +89,13 @@ public final class ParameterDefinition implements Definition {
     public void validate() {
 
         if (isBindingType() && getDefaultValueText() != null) {
-            throw new UnrulyException("Bindable parameters Binding<?> cannot have default values. " +
-                    "For example : @Optional(defaultValue = \"10\") Binding<Integer> value" + toString());
+            throw new IllegalArgumentException("Bindable parameters Binding<?> cannot have default values. " +
+                    "For example : @Default(defaultValue = \"10\") Binding<Integer> value" + toString());
+        }
+
+        if (isOptionalType() && getDefaultValueText() != null) {
+            throw new IllegalArgumentException("Optional parameters Optional<?> cannot have default values. " +
+                    "For example : @Default(defaultValue = \"10\") Optional<Integer> value" + toString());
         }
     }
 
@@ -127,7 +133,7 @@ public final class ParameterDefinition implements Definition {
         return defaultAnnotation != null ? defaultAnnotation.value() : null;
     }
 
-    private static Class<? extends Converter<String, ?>> getDefaultConverter(Method method, int index) {
+    private static Class<? extends Converter<? extends CharSequence, ?>> getDefaultConverter(Method method, int index) {
         Default defaultAnnotation = method.getParameters()[index].getAnnotation(Default.class);
         if (defaultAnnotation == null) return null;
         return defaultAnnotation.convertUsing().equals(Default.DummyConverter.class) ? null : defaultAnnotation.convertUsing();
@@ -206,6 +212,11 @@ public final class ParameterDefinition implements Definition {
             this.bindingType = true;
             this.underlyingType = ReflectionUtils.getUnderlyingBindingType(type);
         }
+
+        if (ReflectionUtils.isOptional(type)) {
+            this.optionalType = true;
+            this.underlyingType = ReflectionUtils.getUnderlyingOptionalType(type);
+        }
     }
 
     /**
@@ -254,11 +265,11 @@ public final class ParameterDefinition implements Definition {
         this.defaultValueText = defaultValueText;
     }
 
-    public Class<? extends Converter<String, ?>> getDefaultValueConverter() {
+    public Class<? extends Converter<? extends CharSequence, ?>> getDefaultValueConverter() {
         return defaultValueConverter;
     }
 
-    public void setDefaultValueConverter(Class<? extends Converter<String, ?>> defaultValueConverter) {
+    public void setDefaultValueConverter(Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter) {
         this.defaultValueConverter = defaultValueConverter;
     }
 
@@ -313,6 +324,15 @@ public final class ParameterDefinition implements Definition {
      */
     public boolean isBindingType() {
         return bindingType;
+    }
+
+    /**
+     * Returns true if this is a Optional field.
+     *
+     * @return true if this is a Optional field; false otherwise.
+     */
+    public boolean isOptionalType() {
+        return optionalType;
     }
 
     public Type getUnderlyingType() {

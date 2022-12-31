@@ -28,6 +28,7 @@ import org.junit.Test;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -173,5 +174,35 @@ public class BindingBuilderTest {
         Binding binding = Binding.builder().with("key1").type(float.class).build();
         Assert.assertTrue(binding.getType().equals(float.class));
         Assert.assertTrue(binding.getValue().equals(0.0f));
+    }
+
+    @Test
+    public void bindDeclaration() {
+        Binding binding = Binding.builder().with(a -> "hello world").build();
+        Assert.assertTrue(binding.getName().equals("a"));
+        Assert.assertTrue(binding.getType().equals(String.class));
+        Assert.assertTrue(binding.getValue().equals("hello world"));
+    }
+
+    @Test
+    public void bindNameAndValue() {
+        Binding binding = Binding.builder().with("a", "hello world").build();
+        Assert.assertTrue(binding.getName().equals("a"));
+        Assert.assertTrue(binding.getType().equals(String.class));
+        Assert.assertTrue(binding.getValue().equals("hello world"));
+    }
+
+    @Test
+    public void bindNameAndType() {
+        Binding binding = Binding.builder().with("a", String.class).build();
+        Assert.assertTrue(binding.getName().equals("a"));
+        Assert.assertTrue(binding.getType().equals(String.class));
+    }
+
+    @Test
+    public void bindNameAndTypeReference() {
+        Binding binding = Binding.builder().with("a", new TypeReference<Map<String, BigDecimal>>() {}).build();
+        Assert.assertTrue(binding.getName().equals("a"));
+        Assert.assertTrue(binding.getType().equals(new TypeReference<Map<String, BigDecimal>>() {}.getType()));
     }
 }

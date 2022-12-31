@@ -102,4 +102,58 @@ public final class BindingBuilderBuilder {
         result.type(type);
         return result;
     }
+
+    /**
+     * Builds new constant Binding.
+     *
+     * @param name Binding name.
+     * @param value Binding value.
+     * @return new Constant Binding.
+     */
+    public Binding constant(String name, Object value) {
+        return with(name, value).editable(false).build();
+    }
+
+    /**
+     * Creates a new binding with the given name/value function.
+     *
+     * @param declaration function with name/value.
+     * @return new Binding.
+     */
+    public Binding build(BindingDeclaration declaration) {
+        return with(declaration).build();
+    }
+
+    /**
+     * Creates a new Binding name and value.
+     *
+     * @param name Binding name.
+     * @param value Binding value.
+     * @return new Binding.
+     */
+    public Binding build(String name, Object value) {
+        return with(name, value).build();
+    }
+
+    /**
+     * Creates a new Binding name and type.
+     *
+     * @param name Binding name.
+     * @param type Binding type.
+     * @return new Binding.
+     */
+    public Binding build(String name, Type type) {
+        return with(name, type).build();
+    }
+
+    /**
+     * Creates a new Binding name and type.
+     *
+     * @param name Binding name.
+     * @param type Binding type.
+     * @return new Binding.
+     */
+    public Binding build(String name, TypeReference type) {
+        return with(name, type).build();
+    }
 }

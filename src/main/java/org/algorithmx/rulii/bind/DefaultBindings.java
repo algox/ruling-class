@@ -99,7 +99,7 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     public <T> Binding<T> getBinding(String name, TypeReference<T> typeRef) {
         Binding<T> result = getBinding(name);
         // Make sure it also matches the Type
-        if (result == null || !result.isTypeAcceptable(typeRef.getType())) return null;
+        if (result == null || !result.isAssignable(typeRef.getType())) return null;
         return result;
     }
 
@@ -109,7 +109,7 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
         Map<String, Binding<T>> result = new HashMap<>();
 
         for (Binding<?> binding : bindings.values()) {
-            if (binding.isTypeAcceptable(typeRef.getType())) {
+            if (binding.isAssignable(typeRef.getType())) {
                 result.put(binding.getName(), (Binding<T>) binding);
             }
         }

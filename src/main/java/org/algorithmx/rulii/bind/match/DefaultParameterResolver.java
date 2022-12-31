@@ -263,7 +263,7 @@ public class DefaultParameterResolver implements ParameterResolver {
      * @param objectFactory object factory.
      * @return default converter.
      */
-    private Converter<String, ?> getDefaultConverter(Class<? extends Converter<String, ?>> converter, ObjectFactory objectFactory) {
+    private Converter<String, ?> getDefaultConverter(Class<? extends Converter<? extends CharSequence, ?>> converter, ObjectFactory objectFactory) {
         Assert.notNull(converter, "converter cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         Converter<String, Object> result = objectFactory.createConverter((Class<? extends Converter<String, Object>>) converter);

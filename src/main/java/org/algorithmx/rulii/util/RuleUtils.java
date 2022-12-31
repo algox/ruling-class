@@ -164,7 +164,7 @@ public final class RuleUtils {
                     result.append(prefix);
                     result.append("Matched Binding      : (" + matches[i].getBinding().getTypeAndName() + ")");
 
-                    boolean mismatch = matches[i].getBinding().isTypeAcceptable(methodDefinition.getParameterDefinition(i).getType());
+                    boolean mismatch = matches[i].getBinding().isAssignable(methodDefinition.getParameterDefinition(i).getType());
 
                     if (!mismatch) result.append(" ! Types Incompatible Expected ["
                             + methodDefinition.getParameterDefinition(i).getTypeName() + "]"

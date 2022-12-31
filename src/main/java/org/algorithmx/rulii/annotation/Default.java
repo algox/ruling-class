@@ -47,7 +47,7 @@ public @interface Default {
      *
      * @return converter class.
      */
-    Class<? extends Converter<String, ?>> convertUsing() default DummyConverter.class;
+    Class<? extends Converter<? extends CharSequence, ?>> convertUsing() default DummyConverter.class;
 
     /**
      * Dummy Default Converter class.

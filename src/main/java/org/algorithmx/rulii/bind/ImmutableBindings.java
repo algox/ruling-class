@@ -137,37 +137,37 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public final void bind(BindingDeclaration... declarations) {
+    public final Binding[] bind(BindingDeclaration... declarations) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final void bind(BindingDeclaration declaration) {
+    public final Binding bind(BindingDeclaration declaration) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bind(String name, T initialValue) {
+    public final <T> Binding<T> bind(String name, T initialValue) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bind(String name, Class<T> type) {
+    public final <T> Binding<T> bind(String name, Class<T> type) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bind(String name, TypeReference<T> type) {
+    public final <T> Binding<T> bind(String name, TypeReference<T> type) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bind(String name, Class<T> type, T initialValue) {
+    public final <T> Binding<T> bind(String name, Class<T> type, T initialValue) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final <T> void bind(String name, TypeReference<T> type, T initialValue) {
+    public final <T> Binding<T> bind(String name, TypeReference<T> type, T initialValue) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 

@@ -39,12 +39,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -287,22 +282,64 @@ public final class ReflectionUtils {
         executable.setAccessible(true);
     }
 
+    /**
+     * Determines whether the given Type is a Binding Declaration.
+     *
+     * @param type desired type.
+     * @return true if it is a Binding declaration; false otherwise.
+     */
     public static boolean isBinding(Type type) {
         return isWrapped(type, Binding.class);
     }
 
+    /**
+     * Returns the underlying Binding Type. For example: Binding&lt;String&gt; would return String.
+     * @param type desired type.
+     * @return underlying type.
+     */
     public static Type getUnderlyingBindingType(Type type) {
         return getUnderlyingType(type, Binding.class);
     }
 
-    private static boolean isWrapped(Type type, Class<?> wrapperClass) {
+    /**
+     * Determines whether the given Type is a Optional Declaration.
+     *
+     * @param type desired type.
+     * @return true if it is a Optional declaration; false otherwise.
+     */
+    public static boolean isOptional(Type type) {
+        return isWrapped(type, Optional.class);
+    }
+
+    /**
+     * Returns the underlying Optional Type. For example: Optional&lt;String&gt; would return String.
+     * @param type desired type.
+     * @return underlying type.
+     */
+    public static Type getUnderlyingOptionalType(Type type) {
+        return getUnderlyingType(type, Optional.class);
+    }
+
+    /**
+     * Determines whether Type is single Parameterized Type. Example: Binding, Optional
+     * @param type desired type.
+     * @param wrapperClass desired wrapper class.
+     * @return true if wrapped; false otherwise.
+     */
+    public static boolean isWrapped(Type type, Class<?> wrapperClass) {
         if (wrapperClass.equals(type)) return true;
         if (!(type instanceof ParameterizedType)) return false;
         ParameterizedType parameterizedType = (ParameterizedType) type;
         return wrapperClass.equals(parameterizedType.getRawType());
     }
 
-    private static Type getUnderlyingType(Type type, Class<?> wrapperClass) {
+    /**
+     * Returns the underlying type in a single parameterized Type. Example: Optional&lt;String&gt; would return String.
+     * @param type desired Type.
+     * @param wrapperClass wrapper class.
+     * @return parameterized type.
+     */
+    public static Type getUnderlyingType(Type type, Class<?> wrapperClass) {
         if (wrapperClass.equals(type)) return Object.class;
         if (!(type instanceof ParameterizedType)) throw new UnrulyException("Not a " + wrapperClass.getSimpleName()
                 + " Type [" + type + "]");

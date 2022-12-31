@@ -15,9 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.algorithmx.rulii.test.bind;
+package org.algorithmx.rulii.test.bind.match;
 
+import org.algorithmx.rulii.annotation.Default;
+import org.algorithmx.rulii.annotation.Match;
 import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.match.MatchByNameAndTypeMatchingStrategy;
+import org.algorithmx.rulii.convert.text.TextToIntegerConverter;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.function.TriFunction;
@@ -105,6 +109,56 @@ public class ParameterDefinitionTest {
         Assert.assertTrue(parameters[1].isBindingType() && parameters[1].getUnderlyingType().equals(new TypeReference<List<Integer>>() {}.getType()));
     }
 
+    @Test
+    public void testMethodParamDefinition1() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[0].getName().equals("arg1"));
+        Assert.assertTrue(parameters[0].getType().equals(Integer.class));
+        Assert.assertTrue(parameters[0].getDefaultValueText().equals("123"));
+        Assert.assertTrue(parameters[0].getDefaultValueConverter().equals(TextToIntegerConverter.class));
+    }
+
+    @Test
+    public void testMethodParamDefinition2() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[1].getName().equals("arg2"));
+        Assert.assertTrue(parameters[1].getType().equals(new TypeReference<Binding<Integer>>(){}.getType()));
+        Assert.assertTrue(parameters[1].getDefaultValueText() == null);
+        Assert.assertTrue(parameters[1].getDefaultValueConverter() == null);
+        Assert.assertTrue(parameters[1].isBindingType());
+        Assert.assertTrue(parameters[1].getUnderlyingType().equals(Integer.class));
+    }
+
+    @Test
+    public void testMethodParamDefinition3() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[2].getName().equals("arg3"));
+        Assert.assertTrue(parameters[2].getType().equals(new TypeReference<Optional<String>>(){}.getType()));
+        Assert.assertTrue(parameters[2].getDefaultValueText() == null);
+        Assert.assertTrue(parameters[2].getDefaultValueConverter() == null);
+        Assert.assertTrue(!parameters[2].isBindingType());
+        Assert.assertTrue(parameters[2].isOptionalType());
+        Assert.assertTrue(parameters[2].getUnderlyingType().equals(String.class));
+        Assert.assertTrue(parameters[2].getMatchUsing() == null);
+    }
+
+    @Test
+    public void testMethodParamDefinition4() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[3].getName().equals("arg4"));
+        Assert.assertTrue(parameters[3].getType().equals(String.class));
+        Assert.assertTrue(parameters[3].getDefaultValueText() == null);
+        Assert.assertTrue(parameters[3].getDefaultValueConverter() == null);
+        Assert.assertTrue(!parameters[3].isBindingType());
+        Assert.assertTrue(!parameters[3].isOptionalType());
+        Assert.assertTrue(parameters[3].getMatchUsing().equals(MatchByNameAndTypeMatchingStrategy.class));
+        Assert.assertTrue(parameters[3].getUnderlyingType().equals(String.class));
+    }
+
     private static class TestClass {
 
         public boolean testMethod0(String a, List<Integer> b, Binding<List<Integer>> c, Map<?, Long> d) {
@@ -120,6 +174,10 @@ public class ParameterDefinitionTest {
         public boolean testMethod3(String a, Integer b, Binding<List<Integer>> x) {
             return true;
         }
+
+        public void testMethod4(@Default(value = "123", convertUsing = TextToIntegerConverter.class) Integer arg1,
+                                Binding<Integer> arg2, Optional<String> arg3,
+                                @Match(using = MatchByNameAndTypeMatchingStrategy.class) String arg4) {}
 
     }
 }

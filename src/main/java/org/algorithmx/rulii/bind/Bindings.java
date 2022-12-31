@@ -50,12 +50,15 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param name name of the Binding.
      * @param initialValue initial value of the Binding.
      * @param <T> generic type of the Binding.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
-        bind(Binding.builder().with(name, initialValue).build());
+    default <T> Binding<T> bind(String name, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
+        Binding<T> result = Binding.builder().build(name, initialValue);
+        bind(result);
+        return result;
     }
 
     /**
@@ -64,11 +67,14 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param name name of the Binding.
      * @param type type of the Binding.
      * @param <T> generic type of the Binding.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
-    default <T> void bind(String name, Class<T> type) throws BindingAlreadyExistsException {
-        bind(Binding.builder().with(name, type).build());
+    default <T> Binding<T> bind(String name, Class<T> type) throws BindingAlreadyExistsException {
+        Binding<T> result = Binding.builder().build(name, type);
+        bind(result);
+        return result;
     }
 
     /**
@@ -77,11 +83,14 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param name name of the Binding.
      * @param type type reference of the Binding.
      * @param <T> generic type of the Binding.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
-    default <T> void bind(String name, TypeReference<T> type) throws BindingAlreadyExistsException {
-        bind(Binding.builder().with(name, type).build());
+    default <T> Binding<T> bind(String name, TypeReference<T> type) throws BindingAlreadyExistsException {
+        Binding<T> result = Binding.builder().build(name, type);
+        bind(result);
+        return result;
     }
 
     /**
@@ -91,12 +100,15 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param type type of the Binding.
      * @param initialValue initial value of the Binding.
      * @param <T> generic type of the Binding.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, Class<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
-        bind(Binding.builder().with(name).type(type).value(initialValue).build());
+    default <T> Binding<T> bind(String name, Class<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
+        Binding<T> result = Binding.builder().with(name, type).value(initialValue).build();
+        bind(result);
+        return result;
     }
 
     /**
@@ -106,12 +118,15 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param type type reference of the Binding.
      * @param initialValue initial value of the Binding.
      * @param <T> generic type of the Binding.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    default <T> void bind(String name, TypeReference<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
-        bind(Binding.builder().with(name).type(type).value(initialValue).build());
+    default <T> Binding<T> bind(String name, TypeReference<T> type, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
+        Binding<T> result = Binding.builder().with(name, type).value(initialValue).build();
+        bind(result);
+        return result;
     }
 
     /**
@@ -120,24 +135,34 @@ public interface Bindings extends Iterable<Binding<?>> {
      * type that is declared will NOT have any generic type.
      *
      * @param declaration declaration details.
+     * @return Binding.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      */
-    default void bind(BindingDeclaration declaration) throws BindingAlreadyExistsException, InvalidBindingException {
+    default Binding bind(BindingDeclaration declaration) throws BindingAlreadyExistsException, InvalidBindingException {
         Assert.notNull(declaration, "declaration cannot be null.");
-        bind(Binding.builder().with(declaration).build());
+        Binding result = Binding.builder().with(declaration).build();
+        bind(result);
+        return result;
     }
 
     /**
      * Creates Bindings and adds them all.
      *
      * @param declarations binding declarations.
+     * @return resulting Bindings.
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      */
-    default void bind(BindingDeclaration...declarations) throws BindingAlreadyExistsException, InvalidBindingException {
+    default Binding[] bind(BindingDeclaration...declarations) throws BindingAlreadyExistsException, InvalidBindingException {
         Assert.notNullArray(declarations, "declarations cannot be null");
-        Arrays.stream(declarations).forEach(this::bind);
+        Binding[] result = new Binding[declarations.length];
+
+        for (int i = 0; i < declarations.length; i++) {
+            result[i] = bind(declarations[i]);
+        }
+
+        return result;
     }
 
     /**

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,17 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingAlreadyExistsException;
-import org.algorithmx.rulii.bind.BindingBuilder;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.DefaultScopedBindings;
-import org.algorithmx.rulii.bind.InvalidBindingException;
-import org.algorithmx.rulii.bind.NoSuchBindingException;
-import org.algorithmx.rulii.bind.ScopedBindings;
+import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
@@ -78,11 +70,12 @@ public class ScopedBindTest {
     @Test
     public void bindTest3() {
         Bindings bindings = Bindings.builder().scoped();
-        bindings.bind("key1", 100);
+        Binding b = bindings.bind("key1", 100);
         Binding match = bindings.getBinding("key1");
         Assert.assertTrue(match.getName().equals("key1"));
         Assert.assertTrue(match.getValue().equals(100));
         Assert.assertTrue(match.getType().equals(Integer.class));
+        Assert.assertEquals(b, match);
     }
 
     @Test
@@ -98,12 +91,12 @@ public class ScopedBindTest {
     @Test
     public void bindTest5() {
         Bindings bindings = Bindings.builder().scoped();
-        bindings.bind("x", new TypeReference<List<Integer>>() {});
+        Binding b = bindings.bind("x", new TypeReference<List<Integer>>() {});
         Binding match = bindings.getBinding("x");
         Assert.assertTrue(match.getName().equals("x"));
-        Assert.assertTrue(match.getType().equals(new TypeReference<List<Integer>>() {
-        }.getType()));
+        Assert.assertTrue(match.getType().equals(new TypeReference<List<Integer>>() {}.getType()));
         Assert.assertTrue(match.getValue() == null);
+        Assert.assertEquals(b, match);
     }
 
     @Test
@@ -325,13 +318,14 @@ public class ScopedBindTest {
         Assert.assertTrue(bindings.getValue("key1").equals("value"));
         bindings.addScope();
         bindings.bind(Binding.builder().with("key1").type(String.class).value("value2").build());
+        Assert.assertTrue(bindings.getValue("key1").equals("value2"));
         Assert.assertTrue(bindings.size() == 2);
         bindings.removeScope();
         Assert.assertTrue(bindings.getValue("key1").equals("value"));
         Assert.assertTrue(bindings.size() == 1);
     }
 
-    @Test(expected = UnrulyException.class)
+    @Test(expected = CannotRemoveRootScopeException.class)
     public void bindTest22() {
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.removeScope();
@@ -438,10 +432,8 @@ public class ScopedBindTest {
     public void bindTest30() {
         ScopedBindings bindings = Bindings.builder().scoped();
         bindings.bind("a", new ArrayList<>());
-        bindings.addScope()
-                .bind("b", new HashSet<>());
-        bindings.addScope()
-                .bind("a", new BigDecimal("100"));
+        bindings.addScope().bind("b", new HashSet<>());
+        bindings.addScope().bind("a", new BigDecimal("100"));
 
         ScopedBindings immutableBindings = bindings.asImmutableBindings();
         Assert.assertTrue(immutableBindings.size() == 3);
@@ -452,5 +444,80 @@ public class ScopedBindTest {
     public void bindTest31() {
         ScopedBindings bindings = Bindings.builder().scoped().asImmutableBindings();
         bindings.bind("test", Integer.class);
+    }
+
+    @Test
+    public void bindTest32() {
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.addScope("scope-1");
+        bindings.addScope("scope-2");
+        bindings.addScope("scope-3");
+        Assert.assertTrue(bindings.getScopeSize() == 4);
+    }
+
+    @Test
+    public void bindTest33() {
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.addScope("scope-1");
+        bindings.addScope("scope-2");
+        bindings.addScope("scope-3");
+        Assert.assertTrue(bindings.containsScope(ScopedBindings.ROOT_SCOPE));
+        Assert.assertTrue(bindings.containsScope("scope-1"));
+        Assert.assertTrue(bindings.containsScope("scope-2"));
+        Assert.assertTrue(bindings.containsScope("scope-3"));
+    }
+
+    @Test
+    public void bindTest34() {
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.addScope("scope-1");
+        bindings.addScope("scope-2");
+        bindings.addScope("scope-3");
+        Assert.assertTrue(bindings.containsScope(ScopedBindings.ROOT_SCOPE));
+
+        bindings.removeScope("scope-3");
+        Assert.assertFalse(bindings.containsScope("scope-3"));
+        Assert.assertTrue(bindings.containsScope("scope-1"));
+        Assert.assertTrue(bindings.containsScope("scope-2"));
+
+        bindings.removeScope("scope-2");
+        Assert.assertFalse(bindings.containsScope("scope-3"));
+        Assert.assertFalse(bindings.containsScope("scope-2"));
+        Assert.assertTrue(bindings.containsScope("scope-1"));
+
+        bindings.removeScope("scope-1");
+        Assert.assertFalse(bindings.containsScope("scope-3"));
+        Assert.assertFalse(bindings.containsScope("scope-2"));
+        Assert.assertFalse(bindings.containsScope("scope-1"));
+    }
+
+    @Test
+    public void bindTest35() {
+        ScopedBindings bindings = Bindings.builder().scoped();
+        Bindings bindings1 = bindings.addScope("scope-1");
+        Bindings bindings2 = bindings.addScope("scope-2");
+        Bindings bindings3 = bindings.addScope("scope-3");
+
+        Assert.assertTrue(bindings3 == bindings.getCurrentScope());
+        Assert.assertTrue(bindings2 == bindings.getParentScope());
+        bindings.removeScope();
+        Assert.assertTrue(bindings2 == bindings.getCurrentScope());
+        Assert.assertTrue(bindings1 == bindings.getParentScope());
+        bindings.removeScope();
+        Assert.assertTrue(bindings1 == bindings.getCurrentScope());
+        Assert.assertTrue(bindings.getParentScope() == null);
+    }
+
+    @Test
+    public void bindTest36() {
+        ScopedBindings bindings = Bindings.builder().scoped();
+        bindings.addScope("scope-1");
+        bindings.addScope("scope-2");
+        bindings.addScope("scope-3");
+
+        bindings.removeScope("scope-1");
+        Assert.assertFalse(bindings.containsScope("scope-3"));
+        Assert.assertFalse(bindings.containsScope("scope-2"));
+        Assert.assertFalse(bindings.containsScope("scope-1"));
     }
 }

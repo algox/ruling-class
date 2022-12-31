@@ -104,22 +104,22 @@ public interface Binding<T> extends Identifiable {
 	void setValue(T value) throws InvalidBindingException;
 
 	/**
-	 * Determines whether the given type is acceptable (ie: can we set this value here).
+	 * Determines whether the Binding can be assigned to the desired Type.
 	 * 
 	 * @param type input type.
-	 * @return true if the given type matches the SimpleBinding type.
+	 * @return true if the Binding is assignable to the desired type.
 	 */
-	default boolean isTypeAcceptable(Type type) {
+	default boolean isAssignable(Type type) {
 		return TypeUtils.isAssignable(getType(), type);
 	}
 
 	/**
-	 * Determines whether the binding can be assigned to the given Type.
+	 * Determines whether the given Type can be assigned to this Binding.
 	 *
 	 * @param type desired type.
-	 * @return true if this Binding can be assigned to the desired type.
+	 * @return true if the desired type can be assigned to this Binding.
 	 */
-	default boolean isAssignable(Type type) {
+	default boolean isTypeAcceptable(Type type) {
 		return TypeUtils.isAssignable(type, getType());
 	}
 

@@ -22,6 +22,7 @@ import org.algorithmx.rulii.core.UnrulyException;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
+import java.util.Objects;
 
 /**
  * Reference to a Generic Type. This class is to used to capture the Generic Type at runtime.
@@ -55,7 +56,7 @@ public abstract class TypeReference<T> {
     /**
      * Find the declared generic type.
      */
-    private final Type captureType() {
+    private Type captureType() {
         Type superclass = getClass().getGenericSuperclass();
 
         if (!(superclass instanceof ParameterizedType)) {
@@ -74,5 +75,18 @@ public abstract class TypeReference<T> {
      */
     public static <T> TypeReference<T> with(Type type) {
         return new TypeReference<T>(type){};
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        TypeReference<?> that = (TypeReference<?>) o;
+        return type.equals(that.type);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(type);
     }
 }

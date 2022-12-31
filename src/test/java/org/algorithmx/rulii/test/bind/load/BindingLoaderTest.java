@@ -42,17 +42,6 @@ public class BindingLoaderTest {
     }
 
     @Test
-    public void propertyLoaderTest() {
-        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
-        Bindings bindings = Bindings.builder().standard();
-        bindings.load(new PropertyBindingLoader<>(), jordan);
-        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
-        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
-        Assert.assertTrue(bindings.getValue("age").equals(23));
-        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
-    }
-
-    @Test
     public void fieldLoaderTest() {
         Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
         Bindings bindings = Bindings.builder().standard();
@@ -61,6 +50,19 @@ public class BindingLoaderTest {
         Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
         Assert.assertTrue(bindings.getValue("age").equals(23));
         Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+        Assert.assertFalse(bindings.contains("serialVersionUID"));
+    }
+
+    @Test
+    public void propertyLoaderTest() {
+        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
+        Bindings bindings = Bindings.builder().standard();
+        bindings.load(new PropertyBindingLoader<>(), jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+        Assert.assertFalse(bindings.contains("team"));
     }
 
     @Test
@@ -82,6 +84,8 @@ public class BindingLoaderTest {
     }
 
     public static class Person {
+
+        private static final long serialVersionUID = 0l;
         private String firstName;
         private String lastName;
         private int age;
@@ -119,6 +123,7 @@ public class BindingLoaderTest {
 
     public static class Athlete extends Person {
         private BigDecimal salary;
+        private String team;
 
         public Athlete(String firstName, String lastName, int age, BigDecimal salary) {
             super(firstName, lastName, age);
@@ -133,5 +138,8 @@ public class BindingLoaderTest {
             this.salary = salary;
         }
 
+        public void setTeam(String team) {
+            this.team = team;
+        }
     }
 }
