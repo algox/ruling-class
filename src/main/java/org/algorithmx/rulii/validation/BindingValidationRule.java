@@ -1,8 +1,8 @@
 package org.algorithmx.rulii.validation;
 
 import org.algorithmx.rulii.annotation.Given;
-import org.algorithmx.rulii.annotation.Match;
 import org.algorithmx.rulii.annotation.Otherwise;
+import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.annotation.PreCondition;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
@@ -29,7 +29,7 @@ public abstract class BindingValidationRule extends ValidationRule {
     }
 
     @PreCondition
-    public boolean checkType(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+    public boolean checkType(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
         Object value = getBindingValue(ruleContext);
 
         boolean result = value == null || isSupported(value.getClass());
@@ -40,13 +40,13 @@ public abstract class BindingValidationRule extends ValidationRule {
     }
 
     @Given
-    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+    public boolean isValid(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
         return isValid(ruleContext, getBindingValue(ruleContext));
     }
 
     @Otherwise
-    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
-                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
+    public void otherwise(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
+                          @Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
         Object value = getBindingValue(ruleContext);
         RuleViolationBuilder builder = createRuleViolationBuilder()
                 .param(bindingSupplier.getName(ruleContext), value);

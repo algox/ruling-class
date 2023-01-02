@@ -17,11 +17,7 @@
  */
 package org.algorithmx.rulii.validation.rules.binding;
 
-import org.algorithmx.rulii.annotation.Description;
-import org.algorithmx.rulii.annotation.Given;
-import org.algorithmx.rulii.annotation.Match;
-import org.algorithmx.rulii.annotation.Otherwise;
-import org.algorithmx.rulii.annotation.Rule;
+import org.algorithmx.rulii.annotation.*;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
@@ -54,13 +50,13 @@ public class MustBeDefinedRule extends ValidationRule {
     }
 
     @Given
-    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+    public boolean isValid(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
         return ruleContext.getBindings().contains(bindingName);
     }
 
     @Otherwise
-    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
-                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
+    public void otherwise(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
+                          @Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
         RuleViolationBuilder builder = createRuleViolationBuilder()
                 .param("bindingName", bindingName);
         ruleViolations.add(builder.build(ruleContext.getMessageResolver(), ruleContext.getMessageFormatter(), ruleContext.getLocale()));

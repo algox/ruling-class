@@ -17,11 +17,20 @@
  */
 package org.algorithmx.rulii.annotation;
 
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.convert.ConversionException;
+import org.algorithmx.rulii.convert.Converter;
+import org.algorithmx.rulii.util.TypeReference;
+
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import java.lang.reflect.Type;
+import java.util.List;
 
 /**
  * Annotation which indicates that the method parameter's name should be taken from this annotation.
@@ -35,10 +44,46 @@ import java.lang.annotation.Target;
 @Documented
 public @interface Param {
 
+    String NOT_APPLICABLE = "N/A";
+
     /**
      * Parameter name.
      *
      * @return name of the parameter.
      */
-    String value();
+    @AliasFor("name")
+    String value() default NOT_APPLICABLE;
+
+    /**
+     * Parameter name.
+     *
+     * @return name of the parameter.
+     */
+    @AliasFor("value")
+    String name() default NOT_APPLICABLE;
+
+    /**
+     * Default textual value.
+     * @return default value.
+     */
+    String defaultValue() default NOT_APPLICABLE;
+
+    /**
+     * Determines the Binding strategy to use (during parameter matching).
+     *
+     * @return Binding Strategy to use.
+     */
+    Class<? extends BindingMatchingStrategy> matchUsing() default NoOpBindingMatchingStrategy.class;
+
+    class NoOpBindingMatchingStrategy implements BindingMatchingStrategy {
+
+        public NoOpBindingMatchingStrategy() {
+            super();
+        }
+
+        @Override
+        public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+            throw new UnsupportedOperationException();
+        }
+    }
 }

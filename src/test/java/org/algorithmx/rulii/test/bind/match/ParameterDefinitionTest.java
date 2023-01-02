@@ -17,13 +17,12 @@
  */
 package org.algorithmx.rulii.test.bind.match;
 
-import org.algorithmx.rulii.annotation.Default;
-import org.algorithmx.rulii.annotation.Match;
+import org.algorithmx.rulii.annotation.Description;
+import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.match.MatchByNameAndTypeMatchingStrategy;
-import org.algorithmx.rulii.convert.text.TextToIntegerConverter;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.function.TriFunction;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
 import org.algorithmx.rulii.core.model.SourceDefinition;
@@ -34,6 +33,7 @@ import org.junit.Test;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -116,7 +116,6 @@ public class ParameterDefinitionTest {
         Assert.assertTrue(parameters[0].getName().equals("arg1"));
         Assert.assertTrue(parameters[0].getType().equals(Integer.class));
         Assert.assertTrue(parameters[0].getDefaultValueText().equals("123"));
-        Assert.assertTrue(parameters[0].getDefaultValueConverter().equals(TextToIntegerConverter.class));
     }
 
     @Test
@@ -126,7 +125,6 @@ public class ParameterDefinitionTest {
         Assert.assertTrue(parameters[1].getName().equals("arg2"));
         Assert.assertTrue(parameters[1].getType().equals(new TypeReference<Binding<Integer>>(){}.getType()));
         Assert.assertTrue(parameters[1].getDefaultValueText() == null);
-        Assert.assertTrue(parameters[1].getDefaultValueConverter() == null);
         Assert.assertTrue(parameters[1].isBindingType());
         Assert.assertTrue(parameters[1].getUnderlyingType().equals(Integer.class));
     }
@@ -138,7 +136,6 @@ public class ParameterDefinitionTest {
         Assert.assertTrue(parameters[2].getName().equals("arg3"));
         Assert.assertTrue(parameters[2].getType().equals(new TypeReference<Optional<String>>(){}.getType()));
         Assert.assertTrue(parameters[2].getDefaultValueText() == null);
-        Assert.assertTrue(parameters[2].getDefaultValueConverter() == null);
         Assert.assertTrue(!parameters[2].isBindingType());
         Assert.assertTrue(parameters[2].isOptionalType());
         Assert.assertTrue(parameters[2].getUnderlyingType().equals(String.class));
@@ -152,11 +149,43 @@ public class ParameterDefinitionTest {
         Assert.assertTrue(parameters[3].getName().equals("arg4"));
         Assert.assertTrue(parameters[3].getType().equals(String.class));
         Assert.assertTrue(parameters[3].getDefaultValueText() == null);
-        Assert.assertTrue(parameters[3].getDefaultValueConverter() == null);
         Assert.assertTrue(!parameters[3].isBindingType());
         Assert.assertTrue(!parameters[3].isOptionalType());
         Assert.assertTrue(parameters[3].getMatchUsing().equals(MatchByNameAndTypeMatchingStrategy.class));
         Assert.assertTrue(parameters[3].getUnderlyingType().equals(String.class));
+    }
+
+    @Test
+    public void testMethodParamDefinition5() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod5", BigDecimal.class, BigDecimal.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[0].getName().equals("salary1"));
+        Assert.assertTrue(parameters[0].getDescription() == null);
+        Assert.assertTrue(parameters[1].getName().equals("salary2"));
+        Assert.assertTrue(parameters[1].getDescription().equals("salary 2"));
+    }
+
+    @Test
+    public void testMethodParamDefinition6() throws NoSuchMethodException {
+        Method m = TestClass.class.getDeclaredMethod("testMethod6", BigDecimal.class, Binding.class, Optional.class);
+        ParameterDefinition[] parameters = ParameterDefinition.load(m, SourceDefinition.create());
+        Assert.assertTrue(parameters[0].getName().equals("salary1"));
+        Assert.assertTrue(parameters[0].getDefaultValueText().equals("0.00"));
+        Assert.assertFalse(parameters[0].isMatchSpecified());
+        Assert.assertFalse(parameters[0].isBindingType());
+        Assert.assertFalse(parameters[0].isOptionalType());
+
+        Assert.assertTrue(parameters[1].getName().equals("salary2"));
+        Assert.assertTrue(parameters[1].getDefaultValueText() == null);
+        Assert.assertTrue(parameters[1].isMatchSpecified());
+        Assert.assertTrue(parameters[1].isBindingType());
+        Assert.assertFalse(parameters[1].isOptionalType());
+
+        Assert.assertTrue(parameters[2].getName().equals("firstName"));
+        Assert.assertTrue(parameters[2].getDefaultValueText() == null);
+        Assert.assertFalse(parameters[2].isMatchSpecified());
+        Assert.assertFalse(parameters[2].isBindingType());
+        Assert.assertTrue(parameters[2].isOptionalType());
     }
 
     private static class TestClass {
@@ -175,9 +204,15 @@ public class ParameterDefinitionTest {
             return true;
         }
 
-        public void testMethod4(@Default(value = "123", convertUsing = TextToIntegerConverter.class) Integer arg1,
+        public void testMethod4(@Param(defaultValue = "123") Integer arg1,
                                 Binding<Integer> arg2, Optional<String> arg3,
-                                @Match(using = MatchByNameAndTypeMatchingStrategy.class) String arg4) {}
+                                @Param(matchUsing = MatchByNameAndTypeMatchingStrategy.class) String arg4) {}
 
+        public void testMethod5(@Param("salary1") BigDecimal arg1,
+                                @Param(name = "salary2") @Description("salary 2") BigDecimal arg2) {}
+
+        public void testMethod6(@Param(value = "salary1", defaultValue = "0.00") BigDecimal arg1,
+                                @Param(value = "salary2", matchUsing = MatchByTypeMatchingStrategy.class) Binding<BigDecimal> arg2,
+                                Optional<String> firstName) {}
     }
 }

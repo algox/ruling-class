@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.validation.actions.script;
 
 import org.algorithmx.rulii.annotation.Action;
-import org.algorithmx.rulii.annotation.Match;
+import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
@@ -39,7 +39,7 @@ public class ScriptAction {
     }
 
     @Action
-    public void bind(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
+    public void bind(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext context) {
         ScriptProcessor.builder().with(getLanguage()).evaluate(getScript(), context.getBindings());
     }
 

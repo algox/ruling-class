@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.validation.actions.rules;
 
 import org.algorithmx.rulii.annotation.Action;
-import org.algorithmx.rulii.annotation.Match;
+import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -37,7 +37,7 @@ public class RulesAction {
     }
 
     @Action
-    public void bind(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext context) {
+    public void bind(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext context) {
         Runnable runnable = context.getRuleRegistry().get(getName());
 
         if (runnable == null) throw new UnrulyException("Runnable [" + getName() + "] not found");

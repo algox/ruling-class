@@ -50,13 +50,13 @@ public class MustNotBeDefinedRule extends ValidationRule {
     }
 
     @Given
-    public boolean isValid(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
+    public boolean isValid(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext) {
         return !ruleContext.getBindings().contains(bindingName);
     }
 
     @Otherwise
-    public void otherwise(@Match(using = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
-                          @Match(using = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
+    public void otherwise(@Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleContext ruleContext,
+                          @Param(matchUsing = MatchByTypeMatchingStrategy.class) RuleViolations ruleViolations) {
         RuleViolationBuilder builder = createRuleViolationBuilder()
                 .param("bindingName", bindingName);
         ruleViolations.add(builder.build(ruleContext.getMessageResolver(), ruleContext.getMessageFormatter(), ruleContext.getLocale()));

@@ -25,7 +25,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 
 /**
- * Resolves a method's parameters from the given Bindings and a MatchingStrategy.
+ * Resolves a method's parameters from the given Bindings using a MatchingStrategy.
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -52,7 +52,8 @@ public interface ParameterResolver {
      * @throws UnrulyException if the Binding Strategy failed.
      */
     ParameterMatch[] match(MethodDefinition definition, Bindings bindings,
-                                       BindingMatchingStrategy matchingStrategy, ObjectFactory objectFactory) throws BindingException;
+                           BindingMatchingStrategy matchingStrategy,
+                           ObjectFactory objectFactory) throws BindingException;
 
     /**
      * Resolves the parameter matches to actual values.

@@ -17,12 +17,11 @@
  */
 package org.algorithmx.rulii.core.model;
 
-import org.algorithmx.rulii.annotation.Default;
 import org.algorithmx.rulii.annotation.Description;
-import org.algorithmx.rulii.annotation.Match;
+import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.convert.Converter;
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
@@ -57,7 +56,6 @@ public final class ParameterDefinition implements Definition {
     private Type type;
     private final AnnotatedType annotatedType;
     private String defaultValueText;
-    private Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter;
     private Class<? extends BindingMatchingStrategy> matchUsing;
     private final Annotation[] annotations;
     private boolean bindingType;
@@ -68,8 +66,7 @@ public final class ParameterDefinition implements Definition {
     private Object defaultValue = null;
 
     private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, String description,
-                                String defaultValueText, Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter,
-                                Class<? extends BindingMatchingStrategy> matchUsing,
+                                String defaultValueText, Class<? extends BindingMatchingStrategy> matchUsing,
                                 SourceDefinition sourceDefinition, Annotation...annotations) {
         super();
         Assert.isTrue(index >= 0, "Parameter index must be >= 0");
@@ -80,7 +77,6 @@ public final class ParameterDefinition implements Definition {
         this.index = index;
         this.annotations = annotations;
         this.defaultValueText = defaultValueText;
-        this.defaultValueConverter = defaultValueConverter;
         this.matchUsing = matchUsing;
         this.sourceDefinition = sourceDefinition;
         validate();
@@ -90,12 +86,12 @@ public final class ParameterDefinition implements Definition {
 
         if (isBindingType() && getDefaultValueText() != null) {
             throw new IllegalArgumentException("Bindable parameters Binding<?> cannot have default values. " +
-                    "For example : @Default(defaultValue = \"10\") Binding<Integer> value" + toString());
+                    "For example : @Param(defaultValue = \"10\") Binding<Integer> value" + toString());
         }
 
         if (isOptionalType() && getDefaultValueText() != null) {
             throw new IllegalArgumentException("Optional parameters Optional<?> cannot have default values. " +
-                    "For example : @Default(defaultValue = \"10\") Optional<Integer> value" + toString());
+                    "For example : @Param(defaultValue = \"10\") Optional<Integer> value" + toString());
         }
     }
 
@@ -119,29 +115,24 @@ public final class ParameterDefinition implements Definition {
 
         for (int i = 0; i < method.getGenericParameterTypes().length; i++) {
             Description descriptionAnnotation = method.getParameters()[i].getAnnotation(Description.class);
+            Param param = AnnotationUtils.getAnnotation(method.getParameters()[i], Param.class);
             result[i] = new ParameterDefinition(i, parameterNames[i], method.getGenericParameterTypes()[i],
                     method.getAnnotatedParameterTypes()[i],
-                    descriptionAnnotation != null ? descriptionAnnotation.value() : null, getDefaultValueText(method, i),
-                    getDefaultConverter(method, i), getMatchUsing(method, i), sourceDefinition, method.getParameterAnnotations()[i]);
+                    descriptionAnnotation != null ? descriptionAnnotation.value() : null, getDefaultValueText(param),
+                    getMatchUsing(param), sourceDefinition, method.getParameterAnnotations()[i]);
         }
 
         return result;
     }
 
-    private static String getDefaultValueText(Method method, int index) {
-        Default defaultAnnotation = method.getParameters()[index].getAnnotation(Default.class);
-        return defaultAnnotation != null ? defaultAnnotation.value() : null;
+    private static String getDefaultValueText(Param param) {
+        if (param == null) return null;
+        return !Param.NOT_APPLICABLE.equals(param.defaultValue()) ? param.defaultValue() : null;
     }
 
-    private static Class<? extends Converter<? extends CharSequence, ?>> getDefaultConverter(Method method, int index) {
-        Default defaultAnnotation = method.getParameters()[index].getAnnotation(Default.class);
-        if (defaultAnnotation == null) return null;
-        return defaultAnnotation.convertUsing().equals(Default.DummyConverter.class) ? null : defaultAnnotation.convertUsing();
-    }
-
-    private static Class<? extends BindingMatchingStrategy> getMatchUsing(Method method, int index) {
-        Match result = method.getParameters()[index].getAnnotation(Match.class);
-        return result != null ? result.using() : null;
+    private static Class<? extends BindingMatchingStrategy> getMatchUsing(Param param) {
+        if (param == null) return null;
+        return !Param.NoOpBindingMatchingStrategy.class.equals(param.matchUsing()) ? param.matchUsing() : null;
     }
 
     /**
@@ -255,7 +246,7 @@ public final class ParameterDefinition implements Definition {
      * Default value text for this parameter if one is specified.
      *
      * @return default value text if specified; null otherwise.
-     * @see Default
+     * @see Param
      */
     public String getDefaultValueText() {
         return defaultValueText;
@@ -263,14 +254,6 @@ public final class ParameterDefinition implements Definition {
 
     public void setDefaultValueText(String defaultValueText) {
         this.defaultValueText = defaultValueText;
-    }
-
-    public Class<? extends Converter<? extends CharSequence, ?>> getDefaultValueConverter() {
-        return defaultValueConverter;
-    }
-
-    public void setDefaultValueConverter(Class<? extends Converter<? extends CharSequence, ?>> defaultValueConverter) {
-        this.defaultValueConverter = defaultValueConverter;
     }
 
     /**
@@ -298,7 +281,7 @@ public final class ParameterDefinition implements Definition {
      * Determines whether this parameter is using custom Match. This done by specifying @Match on the parameter.
      *
      * @return true if it is using Match; false otherwise.
-     * @see Match
+     * @see Param
      */
     public boolean isMatchSpecified() {
         return matchUsing != null;

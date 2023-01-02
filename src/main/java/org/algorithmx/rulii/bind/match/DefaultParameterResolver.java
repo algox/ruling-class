@@ -34,6 +34,7 @@ import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Default Parameter Resolver implementation.
@@ -46,6 +47,10 @@ public class DefaultParameterResolver implements ParameterResolver {
 
     private final boolean autoConvert;
 
+    public DefaultParameterResolver() {
+        this(true);
+    }
+
     public DefaultParameterResolver(boolean autoConvert) {
         super();
         this.autoConvert = autoConvert;
@@ -55,7 +60,7 @@ public class DefaultParameterResolver implements ParameterResolver {
     public ParameterMatch[] match(MethodDefinition definition, Bindings bindings,
                                               BindingMatchingStrategy matchingStrategy,
                                               ObjectFactory objectFactory) throws BindingException {
-        if (definition == null) return null;
+        if (definition == null) return new ParameterMatch[0];
 
         ParameterMatch[] result = new ParameterMatch[definition.getParameterDefinitions().length];
         int index = 0;
@@ -112,7 +117,7 @@ public class DefaultParameterResolver implements ParameterResolver {
     public Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
                             BindingMatchingStrategy matchingStrategy, ConverterRegistry registry,
                             ObjectFactory objectFactory) throws BindingException {
-        if (matches == null) return null;
+        if (matches == null) return new Object[0];
 
         Object[] result = new Object[matches.length];
 
@@ -155,6 +160,11 @@ public class DefaultParameterResolver implements ParameterResolver {
         // Perhaps we need to convert value?
         if (result != null && isAutoConvert()) {
             result = autoConvert(result, match, registry);
+        }
+
+        // Looks like it's an Optional param
+        if (match.getDefinition().isOptionalType()) {
+            result = Optional.of(result);
         }
 
         return result;
@@ -242,32 +252,16 @@ public class DefaultParameterResolver implements ParameterResolver {
 
         if (match.getDefinition().getDefaultValueText() == null) return null;
 
-        Converter<String, ?> converter = match.getDefinition().getDefaultValueConverter() != null ?
-                getDefaultConverter(match.getDefinition().getDefaultValueConverter(), objectFactory) :
-                registry.find(String.class, match.getDefinition().getType());
+        Converter<String, ?> converter = registry.find(String.class, match.getDefinition().getType());
 
         if (converter == null) {
             throw new BindingException("Cannot find a converter that will convert default value ["
                     + match.getDefinition().getDefaultValueText() + "] to type ["
-                    + match.getDefinition().getType() + "]", definition, match.getDefinition(),
+                    + match.getDefinition().getType() + "]. Add Converter to registry and try again.", definition, match.getDefinition(),
                     matchingStrategy, null);
         }
 
         return match.getDefinition().getDefaultValue(converter);
-    }
-
-    /**
-     * Creates a new default converter using Object factory.
-     *
-     * @param converter converter class.
-     * @param objectFactory object factory.
-     * @return default converter.
-     */
-    private Converter<String, ?> getDefaultConverter(Class<? extends Converter<? extends CharSequence, ?>> converter, ObjectFactory objectFactory) {
-        Assert.notNull(converter, "converter cannot be null.");
-        Assert.notNull(objectFactory, "objectFactory cannot be null.");
-        Converter<String, Object> result = objectFactory.createConverter((Class<? extends Converter<String, Object>>) converter);
-        return result;
     }
 
     @Override

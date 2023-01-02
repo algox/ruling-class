@@ -46,7 +46,7 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
      * @param stopWhenMatched determines if this CompositeBindingMatchingStrategy will stop once a match(es) are found.
      * @param strategies delegating sub BindingMatchingStrategies
      */
-    public CompositeBindingMatchingStrategy(boolean stopWhenMatched, BindingMatchingStrategy ... strategies) {
+    public CompositeBindingMatchingStrategy(boolean stopWhenMatched, BindingMatchingStrategy...strategies) {
         super();
         Assert.notNull(strategies, "strategies cannot be null");
         Assert.isTrue(strategies.length > 1, "CompositeBindingMatchingStrategy takes in at least 2 BindingMatchingStrategies");

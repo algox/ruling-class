@@ -28,7 +28,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
  */
 public final class BindingMatchingStrategyBuilder {
 
-    private BindingMatchingStrategyType type = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE;
+    private BindingMatchingStrategyType type;
 
     public BindingMatchingStrategyBuilder() {
         this(BindingMatchingStrategyType.getDefault());
@@ -46,6 +46,7 @@ public final class BindingMatchingStrategyBuilder {
      * @return this for fluency.
      */
     public BindingMatchingStrategyBuilder type(BindingMatchingStrategyType type) {
+        Assert.notNull(type, "type cannot be null.");
         this.type = type;
         return this;
     }

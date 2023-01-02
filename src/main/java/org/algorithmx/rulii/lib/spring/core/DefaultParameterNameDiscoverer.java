@@ -19,6 +19,7 @@ package org.algorithmx.rulii.lib.spring.core;
 
 import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.lib.apache.StringUtils;
+import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.Constructor;
@@ -79,9 +80,9 @@ public class DefaultParameterNameDiscoverer implements ParameterNameDiscoverer {
         boolean namesAvail = names != null && names.length  == parameters.length;
 
         for (int i = 0; i < parameters.length; i++) {
-            Param param = parameters[i].getAnnotation(Param.class);
+            Param param = AnnotationUtils.getAnnotation(parameters[i], Param.class);
 
-            if (param != null) {
+            if (param != null && !Param.NOT_APPLICABLE.equals(param.value())) {
                 result[i] = param.value();
             } else if (parameters[i].isNamePresent()) {
                 result[i] = parameters[i].getName();

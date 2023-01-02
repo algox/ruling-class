@@ -20,15 +20,11 @@ package org.algorithmx.rulii.test.core.action;
 
 import org.algorithmx.rulii.annotation.Condition;
 import org.algorithmx.rulii.annotation.Function;
-import org.algorithmx.rulii.annotation.Default;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.action.TriAction;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
-import org.algorithmx.rulii.core.function.FunctionBuilder;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
@@ -124,7 +120,7 @@ public class ActionBuilderTest {
     @Test
     public void test5Args() {
         Action action = Action.builder()
-                .with((String x, BigDecimal value, Integer c, Float d, @Default("yes") Boolean flag) -> {
+                .with((String x, BigDecimal value, Integer c, Float d, Boolean flag) -> {
                     return;
                 })
                 .param("d")
@@ -144,7 +140,7 @@ public class ActionBuilderTest {
     public void test6Args() {
         Action action = Action.builder()
                 .with((String x, BigDecimal value, Integer c, Float d,
-                       @Default("yes") Boolean flag, Binding<String> bindingValue) -> {
+                       Boolean flag, Binding<String> bindingValue) -> {
                     bindingValue.setValue("Hello world!");
                 })
                 .build();
@@ -159,7 +155,7 @@ public class ActionBuilderTest {
     public void test7Args() {
         Action action = Action.builder()
                 .with((String x, BigDecimal value, Integer c, Float d,
-                       @Default("yes") Boolean flag, Binding<String> bindingValue, List<Integer> listArg) -> {
+                       Boolean flag, Binding<String> bindingValue, List<Integer> listArg) -> {
                     bindingValue.setValue("Hello world!");
                 })
                 .build();
@@ -174,7 +170,7 @@ public class ActionBuilderTest {
     public void test8Args() {
         Action action = Action.builder()
                 .with((String x, BigDecimal value, Integer c, Float d,
-                       @Default("yes") Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
+                       Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
                        Map<String, Object> mapArg) -> {
                     mapArg.put("key", "Hello world!");
                 })
@@ -193,7 +189,7 @@ public class ActionBuilderTest {
     public void test9Args() {
         Action action = Action.builder()
                 .with((String x, BigDecimal value, Integer c, Float d,
-                       @Default("yes") Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
+                       Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
                        Map<String, Object> mapArg, List<String> someList) -> {
                     mapArg.put("key", "Hello world!");
                 })
@@ -212,7 +208,7 @@ public class ActionBuilderTest {
     public void test10Args() {
         Action action = Action.builder()
                 .with((String x, BigDecimal value, Integer c, Float d,
-                       @Default("yes") Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
+                       Boolean flag, Binding<String> bindingValue, List<Integer> listArg,
                        Map<String, Object> mapArg, List<String> someList, String tenthArg) -> {
                     mapArg.put("key", "Hello world!");
                 })

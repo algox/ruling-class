@@ -26,7 +26,6 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
  *
  * @author Max Arulananthan.
  * @since 1.0
- *
 */
 public class ParameterMatch {
 
@@ -46,15 +45,6 @@ public class ParameterMatch {
 
     public Binding<Object> getBinding() {
         return binding;
-    }
-
-    /**
-     * Determines whether the given match is for a Binding itself.
-     *
-     * @return true if its for a Binding; false otherwise.
-     */
-    public boolean isBinding() {
-        return definition.isBindingType();
     }
 
     @Override
