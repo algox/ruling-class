@@ -56,13 +56,13 @@ public class MethodValidationTest {
                 .rule(Rule.builder()
                         .name("rule1")
                         .given(condition((String lastName) -> lastName.startsWith("Jor")))
-                        .otherwise(action((RuleContext context, String lastName, RuleViolations ruleViolations) -> {
+                        .otherwise(action((RuleContext ruleContext, String lastName, RuleViolations ruleViolations) -> {
                             RuleViolationBuilder builder = RuleViolation.builder()
                                     .with("LastNamePrefixRule")
                                     .errorCode("error.101")
                                     .errorMessage("Last Name must start with [Jor]. Given [" + lastName + "]")
                                     .param("lastName", lastName);
-                            ruleViolations.add(builder.build(context));
+                            ruleViolations.add(builder.build(ruleContext));
                         }))
                         .build())
                 .build();

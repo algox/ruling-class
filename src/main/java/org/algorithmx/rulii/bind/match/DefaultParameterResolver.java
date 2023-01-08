@@ -77,7 +77,7 @@ public class DefaultParameterResolver implements ParameterResolver {
 
             // Find all the matching bindings
             List<Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
-                    TypeReference.with(parameterDefinition.getUnderlyingType()));
+                    parameterDefinition.getUnderlyingType(), parameterDefinition.containsGenericInfo());
             int matchesCount = matches.size();
 
             if (matchesCount == 0) {
@@ -101,8 +101,8 @@ public class DefaultParameterResolver implements ParameterResolver {
                     result[index] = new ParameterMatch(parameterDefinition, primaryBinding);
                 } else {
                     // Too many matches found; cannot proceed.
-                    throw new BindingException("Multiple Bindings found using ("
-                            + matchingStrategy.getClass().getSimpleName() + "). Perhaps specify a primary Binding? ",
+                    throw new BindingException("Multiple Bindings found for ("+ parameterDefinition.getTypeAndName() + ") using ("
+                            + matchingStrategy + ") Matches (" + getMatches(matches) + "). Perhaps specify a primary Binding? ",
                             definition, parameterDefinition, matchingStrategy, matches);
                 }
             }
@@ -146,14 +146,27 @@ public class DefaultParameterResolver implements ParameterResolver {
                               ConverterRegistry registry,
                               ObjectFactory objectFactory) {
         Assert.notNull(match, "match cannot be null.");
+        Assert.notNull(definition, "definition cannot be null.");
+        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
+        Assert.notNull(registry, "registry cannot be null.");
+        Assert.notNull(objectFactory, "objectFactory cannot be null.");
+
+        // Binding was not found; use the default
+        if (!match.isMatched()) {
+            if (match.getDefinition().isOptionalType()) return Optional.empty();
+            // Return the default value if one is provided
+            return getDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
+        }
 
         // Looks like they want the Binding itself
         if (match.getDefinition().isBindingType()) {
             return match.getBinding();
         }
 
-        // Binding was not found; use the default
-        if (match.getBinding() == null) return getDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
+        // Looks like they want a Optional<Binding>
+        if (match.getDefinition().isOptionalType() && ReflectionUtils.isBinding(match.getDefinition().getUnderlyingType())) {
+            return Optional.of(match.getBinding());
+        }
 
         Object result = match.getBinding().getValue();
 
@@ -162,12 +175,7 @@ public class DefaultParameterResolver implements ParameterResolver {
             result = autoConvert(result, match, registry);
         }
 
-        // Looks like it's an Optional param
-        if (match.getDefinition().isOptionalType()) {
-            result = Optional.of(result);
-        }
-
-        return result;
+        return match.getDefinition().isOptionalType() ? Optional.of(result) : result;
     }
 
     /**
@@ -267,5 +275,18 @@ public class DefaultParameterResolver implements ParameterResolver {
     @Override
     public boolean isAutoConvert() {
         return autoConvert;
+    }
+
+    private String getMatches(List<Binding<Object>> matches) {
+        if (matches == null || matches.size() == 0) return "";
+
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < matches.size(); i++) {
+            result.append(matches.get(i).getTypeAndName());
+            if (i < matches.size() - 1) result.append(", ");
+        }
+
+        return result.toString();
     }
 }

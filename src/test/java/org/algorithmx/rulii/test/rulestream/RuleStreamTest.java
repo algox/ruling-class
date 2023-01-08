@@ -91,7 +91,7 @@ public class RuleStreamTest {
                         //throw ex;
                     }))
                 .finallyy()
-                    .run(action((ex) -> System.out.println("XXX Finally [" + ex + "]")))
+                    .run(action(() -> System.out.println("XXX Finally")))
                 .endTryy()
                 .returnn(function(b -> b))
                 .build();

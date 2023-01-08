@@ -87,7 +87,7 @@ public class BindingsTest {
         values.add(3);
         Bindings bindings = Bindings.builder().standard();
         Binding b = bindings.bind("key", new TypeReference<List<Integer>>(){});
-        Binding<List<Integer>> var = bindings.getBinding("key", new TypeReference<List<Integer>>(){});
+        Binding<List<Integer>> var = bindings.getBinding("key", new TypeReference<List<Integer>>(){}.getType());
         var.setValue(values);
         Assert.assertEquals(values, var.getValue());
         Assert.assertEquals(b, var);
@@ -158,7 +158,7 @@ public class BindingsTest {
         Map<String, Binding<BigDecimal>> bindings1 = bindings.getBindings(BigDecimal.class);
         Assert.assertTrue(bindings1.size() == 2);
         Map<String, Binding<Map<? extends List<?>, List<Integer>>>> bindings2 = bindings.getBindings(
-                new TypeReference<Map<? extends List<?>, List<Integer>>>() {});
+                new TypeReference<Map<? extends List<?>, List<Integer>>>() {}.getType());
         Assert.assertTrue(bindings2.size() == 1);
     }
 
@@ -336,11 +336,11 @@ public class BindingsTest {
         Binding match1 = bindings.getBinding("x");
         Binding match2 = bindings.getBinding("X", Integer.class);
         Binding match3 = bindings.getBinding("y", new TypeReference<Map<List<Integer>, String>>() {
-        });
+        }.getType());
         Binding match4 = bindings.getBinding("a");
         Binding match5 = bindings.getBinding("a", Integer.class);
         Binding match6 = bindings.getBinding("a", new TypeReference<Map<List<Integer>, String>>() {
-        });
+        }.getType());
         Assert.assertTrue(match1.equals(binding1));
         Assert.assertTrue(match2.equals(binding2));
         Assert.assertTrue(match3.equals(binding3));
@@ -374,13 +374,13 @@ public class BindingsTest {
         Map<String, Binding<Map>> matches2 = bindings.getBindings(Map.class);
         Assert.assertTrue(matches2.containsValue(binding3));
         Map<String, Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {
-        });
+        }.getType());
         Assert.assertTrue(matches3.size() == 2 && matches3.containsValue(binding3) && matches3.containsValue(binding4));
         Map<String, Binding<Map<List<Integer>, String>>> matches4 = bindings.getBindings(new TypeReference<Map<List<Integer>, String>>() {
-        });
+        }.getType());
         Assert.assertTrue(matches4.size() == 1 && matches4.containsValue(binding3));
         Map<String, Binding<List<Integer>>> matches5 = bindings.getBindings(new TypeReference<List<Integer>>() {
-        });
+        }.getType());
         Assert.assertTrue(matches5.size() == 1 && matches5.containsValue(binding5));
     }
 
@@ -467,9 +467,9 @@ public class BindingsTest {
         bindings.bind("c", new TypeReference<List<Integer>>() {});
         bindings.bind("d", new TypeReference<Map<?, Long>>() {});
 
-        Map<String, Binding<List<?>>> matches = bindings.getBindings(new TypeReference<List<?>>() {});
+        Map<String, Binding<List<?>>> matches = bindings.getBindings(new TypeReference<List<?>>() {}.getType());
         Assert.assertTrue(matches.size() == 1);
-        Map<String, Binding<Collection<?>>> matches1 = bindings.getBindings(new TypeReference<Collection<?>>() {});
+        Map<String, Binding<Collection<?>>> matches1 = bindings.getBindings(new TypeReference<Collection<?>>() {}.getType());
         Assert.assertTrue(matches1.size() == 2);
     }
 

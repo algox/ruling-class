@@ -22,6 +22,7 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -42,9 +43,9 @@ public class MatchByNameAndTypeMatchingStrategy implements BindingMatchingStrate
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
-        Assert.notNull(name, "name cannot be bull");
+        Assert.hasText(name, "name cannot be bull");
         Assert.notNull(type, "type cannot be bull");
 
         List<Binding<T>> result = new LinkedList<>();

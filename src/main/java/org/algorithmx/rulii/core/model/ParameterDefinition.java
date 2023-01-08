@@ -54,6 +54,7 @@ public final class ParameterDefinition implements Definition {
     private String name;
     private String description;
     private Type type;
+    private boolean containsGenericInfo;
     private final AnnotatedType annotatedType;
     private String defaultValueText;
     private Class<? extends BindingMatchingStrategy> matchUsing;
@@ -65,13 +66,15 @@ public final class ParameterDefinition implements Definition {
 
     private Object defaultValue = null;
 
-    private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, String description,
-                                String defaultValueText, Class<? extends BindingMatchingStrategy> matchUsing,
+    private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, boolean containsGenericInfo,
+                                String description, String defaultValueText,
+                                Class<? extends BindingMatchingStrategy> matchUsing,
                                 SourceDefinition sourceDefinition, Annotation...annotations) {
         super();
         Assert.isTrue(index >= 0, "Parameter index must be >= 0");
         setName(name);
         setType(type);
+        setContainsGenericInfo(containsGenericInfo);
         setDescription(description);
         this.annotatedType = annotatedType;
         this.index = index;
@@ -95,9 +98,9 @@ public final class ParameterDefinition implements Definition {
         }
     }
 
-    public static ParameterDefinition[] load(Method method, SourceDefinition sourceDefinition) {
+    public static ParameterDefinition[] load(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
-        return CACHE.computeIfAbsent(method, m -> loadInternal(m, sourceDefinition));
+        return CACHE.computeIfAbsent(method, m -> loadInternal(m, containsGenericInfo, sourceDefinition));
     }
 
     /**
@@ -107,7 +110,7 @@ public final class ParameterDefinition implements Definition {
      * @param sourceDefinition source details.
      * @return all the parameter definitions for the given method.
      */
-    public static ParameterDefinition[] loadInternal(Method method, SourceDefinition sourceDefinition) {
+    private static ParameterDefinition[] loadInternal(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         String[] parameterNames = ReflectionUtils.getParameterNames(method);
         Assert.isTrue(parameterNames.length == method.getParameterTypes().length,
                 "parameterNames length does not match parameter types length");
@@ -117,7 +120,7 @@ public final class ParameterDefinition implements Definition {
             Description descriptionAnnotation = method.getParameters()[i].getAnnotation(Description.class);
             Param param = AnnotationUtils.getAnnotation(method.getParameters()[i], Param.class);
             result[i] = new ParameterDefinition(i, parameterNames[i], method.getGenericParameterTypes()[i],
-                    method.getAnnotatedParameterTypes()[i],
+                    method.getAnnotatedParameterTypes()[i], containsGenericInfo,
                     descriptionAnnotation != null ? descriptionAnnotation.value() : null, getDefaultValueText(param),
                     getMatchUsing(param), sourceDefinition, method.getParameterAnnotations()[i]);
         }
@@ -174,7 +177,7 @@ public final class ParameterDefinition implements Definition {
      *
      * @param name name of the parameter.
      */
-    public void setName(String name) {
+    void setName(String name) {
         Assert.isTrue(RuleUtils.isValidName(name), "Parameter name must match ["
                 + RuleUtils.NAME_REGEX + "] Given [" + name + "]");
         this.name = name;
@@ -194,7 +197,7 @@ public final class ParameterDefinition implements Definition {
      *
      * @param type desired type.
      */
-    public void setType(Type type) {
+    void setType(Type type) {
         Assert.notNull(type, "type cannot be null.");
         this.type = type;
         this.underlyingType = type;
@@ -208,6 +211,9 @@ public final class ParameterDefinition implements Definition {
             this.optionalType = true;
             this.underlyingType = ReflectionUtils.getUnderlyingOptionalType(type);
         }
+
+        // Assume the type was overridden correctly;
+        setContainsGenericInfo(true);
     }
 
     /**
@@ -238,8 +244,20 @@ public final class ParameterDefinition implements Definition {
      *
      * @param description description of this parameter.
      */
-    public void setDescription(String description) {
+    void setDescription(String description) {
         this.description = description;
+    }
+
+    /**
+     * Determines whether this parameter contains Generic Info.
+     * @return true if the parameter contains generic info; false otherwise.
+     */
+    public boolean containsGenericInfo() {
+        return containsGenericInfo;
+    }
+
+    void setContainsGenericInfo(boolean containsGenericInfo) {
+        this.containsGenericInfo = containsGenericInfo;
     }
 
     /**
@@ -252,7 +270,7 @@ public final class ParameterDefinition implements Definition {
         return defaultValueText;
     }
 
-    public void setDefaultValueText(String defaultValueText) {
+    void setDefaultValueText(String defaultValueText) {
         this.defaultValueText = defaultValueText;
     }
 
@@ -273,7 +291,7 @@ public final class ParameterDefinition implements Definition {
         return defaultValue;
     }
 
-    public void setDefaultValue(Object defaultValue) {
+    void setDefaultValue(Object defaultValue) {
         this.defaultValue = defaultValue;
     }
 
@@ -296,7 +314,7 @@ public final class ParameterDefinition implements Definition {
         return matchUsing;
     }
 
-    public void setMatchUsing(Class<? extends BindingMatchingStrategy> matchUsing) {
+    void setMatchUsing(Class<? extends BindingMatchingStrategy> matchUsing) {
         this.matchUsing = matchUsing;
     }
 
@@ -348,6 +366,7 @@ public final class ParameterDefinition implements Definition {
                 ", matchUsing=" + matchUsing +
                 ", annotations=" + Arrays.toString(annotations) +
                 ", bindingType=" + bindingType +
+                ", optionalType=" + optionalType +
                 ", underlyingType=" + underlyingType +
                 ", sourceDefinition=" + sourceDefinition +
                 ", defaultValue=" + defaultValue +

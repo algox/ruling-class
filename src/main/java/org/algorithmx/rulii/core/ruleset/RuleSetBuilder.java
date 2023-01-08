@@ -149,7 +149,7 @@ public class RuleSetBuilder {
             definitions.add(r.getDefinition());
         });
 
-        RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(), SourceDefinition.create(),
+        RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(), SourceDefinition.build(),
                 getPreCondition() != null ? getPreCondition().getDefinition() : null,
                 getStopCondition() != null ? getStopCondition().getDefinition() : null,
                 definitions.toArray(new RuleDefinition[definitions.size()]));

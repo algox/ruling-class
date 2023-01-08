@@ -47,6 +47,10 @@ public class ParameterMatch {
         return binding;
     }
 
+    public boolean isMatched() {
+        return binding != null;
+    }
+
     @Override
     public String toString() {
         return "ParameterMatch{" +

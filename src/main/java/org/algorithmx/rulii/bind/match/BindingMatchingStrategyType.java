@@ -29,7 +29,7 @@ public enum BindingMatchingStrategyType {
     MATCH_BY_NAME (new MatchByNameMatchingStrategy()),
 
     // Searches for Bindings with the given type.
-    MATCH_BY_TYPE (new MatchByTypeMatchingStrategy()),
+    MATCH_BY_TYPE (new SmartMatchByTypeMatchingStrategy()),
 
     // Searches for Bindings with the given name & type
     MATCH_BY_NAME_AND_TYPE (new MatchByNameAndTypeMatchingStrategy()),
@@ -38,15 +38,13 @@ public enum BindingMatchingStrategyType {
     MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE (
             new CompositeBindingMatchingStrategy(true,
                     new MatchByNameAndTypeMatchingStrategy(),
-                    new MatchByTypeMatchingStrategy())),
+                    new SmartMatchByTypeMatchingStrategy())),
 
     // Searches for Bindings with the given name if nothing is found then continues to search by Type
     MATCH_BY_NAME_THEN_BY_TYPE (
             new CompositeBindingMatchingStrategy(true,
                     new MatchByNameMatchingStrategy(),
-                    new MatchByTypeMatchingStrategy())),
-
-    MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE (new MatchByNameThenByNonJvmType());
+                    new SmartMatchByTypeMatchingStrategy()));
 
     private final BindingMatchingStrategy strategy;
 
@@ -78,6 +76,6 @@ public enum BindingMatchingStrategyType {
      * @return default strategy type.
      */
     public static BindingMatchingStrategyType getDefault() {
-        return MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE;
+        return MATCH_BY_NAME_THEN_BY_TYPE;
     }
 }

@@ -98,7 +98,7 @@ public final class FunctionBuilderBuilder {
         for (int i = 0; i < candidates.length; i++) {
             String name = extractName(candidates[0]);
             Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
-            FunctionBuilder builder = with(target, MethodDefinition.load(candidate, SourceDefinition.create()));
+            FunctionBuilder builder = with(target, MethodDefinition.load(candidate, true, SourceDefinition.build()));
             if (name != null) builder.name(name);
             result[i] = builder.build();
         }

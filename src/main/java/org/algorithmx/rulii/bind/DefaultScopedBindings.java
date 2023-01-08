@@ -21,6 +21,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -194,7 +195,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     @Override
-    public <T> Binding<T> getBinding(String name, TypeReference<T> type) {
+    public <T> Binding<T> getBinding(String name, Type type) {
         NamedScope[] scopes = getScopes();
 
         Binding<T> result = null;
@@ -208,7 +209,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getBindings(TypeReference<T> type) {
+    public <T> Map<String, Binding<T>> getBindings(Type type) {
         Map<String, Binding<T>> result = new HashMap<>();
         NamedScope[] scopes = getScopes();
 
@@ -223,7 +224,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getAllBindings(TypeReference<T> type) {
+    public <T> Map<String, Binding<T>> getAllBindings(Type type) {
         Map<String, Binding<T>> result = new HashMap<>();
         NamedScope[] scopes = getScopes();
 

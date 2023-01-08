@@ -41,7 +41,7 @@ public class SourceDefinition {
         this.lineNumber = lineNumber;
     }
 
-    public static SourceDefinition create() {
+    public static SourceDefinition build() {
         StackTraceElement element = findElement((new Exception()).getStackTrace());
 
         return element != null

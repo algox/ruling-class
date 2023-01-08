@@ -82,7 +82,7 @@ public @interface Param {
         }
 
         @Override
-        public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+        public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean lambda) {
             throw new UnsupportedOperationException();
         }
     }

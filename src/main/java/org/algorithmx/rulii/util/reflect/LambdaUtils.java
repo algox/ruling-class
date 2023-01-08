@@ -150,6 +150,21 @@ public final class LambdaUtils {
     }
 
     /**
+     * Finds the implementation method of a Lambda.
+     *
+     * @param target lambda object.
+     * @return implementation method if one is found.
+     */
+    public static Method getImplementationMethod(Object target) {
+        Assert.notNull(target, "target cannot be null.");
+        SerializedLambda lambda = getSafeSerializedLambda(target);
+
+        if (lambda == null) throw new UnrulyException("Target not a Lambda");
+        Class<?> clazz = getImplementationClass(lambda);
+        return getImplementationMethod(lambda, clazz);
+    }
+
+    /**
      * Finds the writeReplace method.
      *
      * @param c target class.

@@ -19,13 +19,12 @@ package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.ScopedBindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.lang.reflect.Type;
+import java.util.*;
 
 /**
  * BindingMatchingStrategy that matches Bindings by the given Type.
@@ -42,9 +41,12 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
-        return Collections.unmodifiableList(new LinkedList<>(bindings.getBindings(type).values()));
+        Map<String, Binding<T>> map = bindings instanceof ScopedBindings
+                ? ((ScopedBindings) bindings).getAllBindings(type)
+                : bindings.getBindings(type);
+        return Collections.unmodifiableList(new LinkedList<>(map.values()));
     }
 }

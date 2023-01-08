@@ -20,6 +20,7 @@ package org.algorithmx.rulii.bind;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -96,20 +97,20 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     }
 
     @Override
-    public <T> Binding<T> getBinding(String name, TypeReference<T> typeRef) {
+    public <T> Binding<T> getBinding(String name, Type typeRef) {
         Binding<T> result = getBinding(name);
         // Make sure it also matches the Type
-        if (result == null || !result.isAssignable(typeRef.getType())) return null;
+        if (result == null || !result.isAssignable(typeRef)) return null;
         return result;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> Map<String, Binding<T>> getBindings(TypeReference<T> typeRef) {
+    public <T> Map<String, Binding<T>> getBindings(Type typeRef) {
         Map<String, Binding<T>> result = new HashMap<>();
 
         for (Binding<?> binding : bindings.values()) {
-            if (binding.isAssignable(typeRef.getType())) {
+            if (binding.isAssignable(typeRef)) {
                 result.put(binding.getName(), (Binding<T>) binding);
             }
         }

@@ -168,7 +168,7 @@ public class RootRuleStreamBuilder extends AbstractRuleStreamBuilder<RootRuleStr
     }
 
     public <T> RuleStream<T> build() {
-        RuleStreamDefinition definition = new RuleStreamDefinition(name, description, SourceDefinition.create(),
+        RuleStreamDefinition definition = new RuleStreamDefinition(name, description, SourceDefinition.build(),
                 preCondition != null ? preCondition.getDefinition() : null);
         return new DefaultRuleStream(definition, builder.getOptions(), preAction, preCondition, postRunnableAction, postAction, getItems());
     }

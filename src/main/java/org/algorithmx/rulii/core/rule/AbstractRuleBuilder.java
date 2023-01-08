@@ -165,7 +165,7 @@ public abstract class AbstractRuleBuilder<T> {
         }
 
         return new RuleDefinition(getRuleClass(), inline, getName(), getDescription(), getOrder(),
-                SourceDefinition.create(),
+                SourceDefinition.build(),
                 getConditionDefinition(getPreCondition()),
                 getConditionDefinition(getCondition()),
                 thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),

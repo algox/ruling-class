@@ -19,6 +19,7 @@ package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.Map;
 
 /**
@@ -92,7 +93,7 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getAllBindings(TypeReference<T> type) {
+    public <T> Map<String, Binding<T>> getAllBindings(Type type) {
         return getTarget().getAllBindings(type);
     }
 

@@ -20,20 +20,27 @@ package org.algorithmx.rulii.test.util.reflect;
 
 import org.algorithmx.rulii.annotation.Action;
 import org.algorithmx.rulii.annotation.Then;
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.TriFunction;
+import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import org.junit.Assert;
 import org.junit.Test;
 
 import javax.annotation.PostConstruct;
+import javax.swing.text.html.Option;
 import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
+import java.lang.reflect.Type;
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Test cases related to ReflectionUtils.
@@ -128,6 +135,23 @@ public class ReflectionUtilsTest {
         Assert.assertTrue(methods.contains(method3));
         Assert.assertTrue(methods.contains(method4));
         Assert.assertTrue(!methods.contains(method5));
+    }
+
+    @Test
+    public void testUnderlyingTypes1() throws NoSuchMethodException {
+        Method method = Interface3.class.getDeclaredMethod("test", Binding.class, Optional.class, Optional.class);
+        Assert.assertEquals(ReflectionUtils.getUnderlyingType(method.getGenericParameterTypes()[0], Binding.class), String.class);
+        Assert.assertEquals(ReflectionUtils.getUnderlyingType(method.getGenericParameterTypes()[1], Optional.class), Integer.class);
+    }
+
+    @Test
+    public void testUnderlyingTypes2() throws NoSuchMethodException {
+        Condition condition = Condition.builder().with((Binding<Integer> bind, Optional<String> opt) -> true)
+                .build();
+        Method method = LambdaUtils.getImplementationMethod(condition.getTarget());
+        SerializedLambda lambda = LambdaUtils.getSafeSerializedLambda(condition.getTarget());
+        Assert.assertEquals(ReflectionUtils.getUnderlyingType(method.getGenericParameterTypes()[0], Binding.class), Object.class);
+        Assert.assertEquals(ReflectionUtils.getUnderlyingType(method.getGenericParameterTypes()[1], Optional.class), Object.class);
     }
 
     private static class SomeClass {
@@ -229,5 +253,10 @@ public class ReflectionUtilsTest {
 
         @Then
         void test(Integer a, String b);
+    }
+
+    private interface Interface3 {
+
+        void test(Binding<String> value1, Optional<Integer> value2, Optional<Binding<String>> value3);
     }
 }

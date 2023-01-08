@@ -47,7 +47,8 @@ public class DefaultMethodValidator implements MethodValidator {
         Assert.notNull(context, "context cannot be null.");
         Assert.notNull(method, "method cannot be null.");
 
-        MethodDefinition methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
+        // TODO : Lambda check
+        MethodDefinition methodDefinition = MethodDefinition.load(method, false, SourceDefinition.build());
 
         Assert.isTrue((methodDefinition.getParameterCount() == 0 && (args == null || args.length == 0))
                 || methodDefinition.getParameterCount() == args.length, "Args dont match the required method params");
@@ -80,7 +81,7 @@ public class DefaultMethodValidator implements MethodValidator {
         RuleViolations result = new RuleViolations();
 
         if (method.getReturnType().equals(void.class)) return result;
-        MethodDefinition methodDefinition = MethodDefinition.load(method, SourceDefinition.create());
+        MethodDefinition methodDefinition = MethodDefinition.load(method, false, SourceDefinition.build());
         AnnotatedTypeDefinition annotatedTypeDefinition = AnnotatedTypeDefinitionBuilder
                 .with(methodDefinition.getReturnTypeDefinition().getAnnotatedType(), ValidationMarker.class, Validate.class)
                 .build();

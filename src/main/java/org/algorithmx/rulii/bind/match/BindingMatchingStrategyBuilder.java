@@ -102,17 +102,6 @@ public final class BindingMatchingStrategyBuilder {
     }
 
     /**
-     * Use match by name first if none are found then use type (for non-primordial classes. Ex: String, Integer, List etc).
-     * This is the default strategy used by Rulii.
-     *
-     * @return this for fluency.
-     */
-    public BindingMatchingStrategyBuilder matchByNameThenByNonJvmType() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_NON_JVM_TYPE;
-        return this;
-    }
-
-    /**
      * Builds the BindingMatchingStrategy.
      * @return BindingMatchingStrategy.
      */

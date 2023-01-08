@@ -21,6 +21,7 @@ import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;
@@ -213,18 +214,6 @@ public interface Bindings extends Iterable<Binding<?>> {
     <T> Binding<T> getBinding(String name);
 
     /**
-     * Retrieves the Binding identified by the given name.
-     *
-     * @param name name of the Binding.
-     * @param type type of the Binding.
-     * @param <T> generic type of the Binding.
-     * @return Binding if found; null otherwise.
-     */
-    default <T> Binding<T> getBinding(String name, Class<T> type) {
-        return getBinding(name, TypeReference.with(type));
-    }
-
-    /**
      * Retrieves the Binding identified by the given name and type.
      *
      * @param name name of the Binding.
@@ -232,7 +221,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param <T> generic type of the Binding.
      * @return Binding if found; null otherwise.
      */
-    <T> Binding<T> getBinding(String name, TypeReference<T> type);
+    <T> Binding<T> getBinding(String name, Type type);
 
     /**
      * Determines if a Binding with given name exists.
@@ -278,9 +267,9 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param <T> generic type of the Binding.
      * @return all matching Bindings.
      */
-    default <T> Map<String, Binding<T>> getBindings(Class<T> type) {
+    /*default <T> Map<String, Binding<T>> getBindings(Class<T> type) {
         return getBindings(TypeReference.with(type));
-    }
+    }*/
 
     /**
      * Retrieves all the Bindings of the given type.
@@ -289,7 +278,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param <T> generic type of the Binding.
      * @return all matching Bindings.
      */
-    <T> Map<String, Binding<T>> getBindings(TypeReference<T> type);
+    <T> Map<String, Binding<T>> getBindings(Type type);
 
     /**
      * Retrieves the value of the Binding with the given name.

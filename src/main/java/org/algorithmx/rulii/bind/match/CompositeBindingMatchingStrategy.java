@@ -22,6 +22,7 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -55,12 +56,15 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
     }
 
     @Override
-    public <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type) {
+    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
+        Assert.hasText(name, "name cannot be null/empty.");
+        Assert.notNull(type, "type cannot be null/empty.");
+
         List<Binding<T>> result = new LinkedList<>();
 
         for (BindingMatchingStrategy strategy : strategies) {
             // Add all the matches
-            result.addAll(strategy.match(bindings, name, type));
+            result.addAll(strategy.match(bindings, name, type, containsGenericInfo));
             // Check to see if we should stop
             if (stopWhenMatched && result.size() > 0) break;
         }

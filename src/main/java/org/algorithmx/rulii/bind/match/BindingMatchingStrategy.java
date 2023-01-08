@@ -21,6 +21,7 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -51,8 +52,8 @@ public interface BindingMatchingStrategy {
      * @param <T> generic type of the Binding.
      * @return Bindings that match the criteria.
      */
-    default <T> List<Binding<T>> match(Bindings bindings, String name, Class<T> type) {
-        return match(bindings, name, TypeReference.with(type));
+    default <T> List<Binding<T>> match(Bindings bindings, String name, Type type) {
+        return match(bindings, name, type, true);
     }
 
     /**
@@ -61,8 +62,10 @@ public interface BindingMatchingStrategy {
      * @param bindings bindings.
      * @param name desired name.
      * @param type desired type.
+     * @param containsGenericInfo parameter contains generic info.
      * @param <T> generic type of the Binding.
      * @return Bindings that match the criteria.
      */
-    <T> List<Binding<T>> match(Bindings bindings, String name, TypeReference<T> type);
+    <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo);
+
 }

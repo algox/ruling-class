@@ -46,6 +46,8 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     private static final Map<Method, MethodDefinition> CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
 
     private final Method method;
+    // Determines whether this method parameters contain generic info
+    private final boolean containsGenericInfo;
     private final SourceDefinition sourceDefinition;
     private final ParameterDefinition[] parameterDefinitions;
     private final ReturnTypeDefinition returnTypeDefinition;
@@ -60,7 +62,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     // Return type of the method
     private Type returnType;
 
-    public MethodDefinition(Method method, int order, String description,
+    public MethodDefinition(Method method, boolean containsGenericInfo, int order, String description,
                             SourceDefinition sourceDefinition,
                             ReturnTypeDefinition returnTypeDefinition,
                             ParameterDefinition...parameterDefinitions) {
@@ -68,6 +70,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         Assert.notNull(method, "method cannot be null");
         this.method = method;
         this.name = method.getName();
+        this.containsGenericInfo = containsGenericInfo;
         this.order = order;
         this.description = description;
         this.returnType = method.getGenericReturnType();
@@ -105,23 +108,23 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     public static MethodDefinition[] load(Class<?> c, Predicate<Method> predicate, SourceDefinition sourceDefinition) {
         Method[] matches = ReflectionUtils.getMethods(c, predicate);
         List<MethodDefinition> result = new ArrayList<>(matches.length);
-        Arrays.stream(matches).forEach(m -> result.add(load(m, sourceDefinition)));
+        Arrays.stream(matches).forEach(m -> result.add(load(m, true, sourceDefinition)));
         return result.toArray(new MethodDefinition[matches.length]);
     }
 
-    public static MethodDefinition load(Method method, SourceDefinition sourceDefinition) {
+    public static MethodDefinition load(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
-        return CACHE.computeIfAbsent(method, m -> loadInternal(m, sourceDefinition));
+        return CACHE.computeIfAbsent(method, m -> loadInternal(m, containsGenericInfo, sourceDefinition));
     }
 
-    private static MethodDefinition loadInternal(Method method, SourceDefinition sourceDefinition) {
+    private static MethodDefinition loadInternal(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null");
         Description descriptionAnnotation = method.getAnnotation(Description.class);
         Order orderAnnotation = method.getAnnotation(Order.class);
-        MethodDefinition result = new MethodDefinition(method, orderAnnotation != null ? orderAnnotation.value() : Ordered.LOWEST_PRECEDENCE,
+        MethodDefinition result = new MethodDefinition(method, containsGenericInfo, orderAnnotation != null ? orderAnnotation.value() : Ordered.LOWEST_PRECEDENCE,
                 descriptionAnnotation != null ? descriptionAnnotation.value() : null, sourceDefinition,
                 ReturnTypeDefinition.load(method, sourceDefinition),
-                ParameterDefinition.load(method, sourceDefinition));
+                ParameterDefinition.load(method, containsGenericInfo, sourceDefinition));
         return result;
     }
 
@@ -189,6 +192,14 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     @Override
     public String getName() {
         return name;
+    }
+
+    /**
+     * Determines whether this method parameters contain generic info.
+     * @return true if the method parameters contain generic info; false otherwise.
+     */
+    public boolean isContainsGenericInfo() {
+        return containsGenericInfo;
     }
 
     /**

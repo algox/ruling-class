@@ -106,7 +106,7 @@ public final class ActionBuilderBuilder {
         for (int i = 0; i < candidates.length; i++) {
             String name = extractName(candidates[0]);
             Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
-            ActionBuilder builder = with(target, MethodDefinition.load(candidate, SourceDefinition.create()));
+            ActionBuilder builder = with(target, MethodDefinition.load(candidate, true, SourceDefinition.build()));
             if (name != null) builder.name(name);
             result[i] = builder.build();
         }
