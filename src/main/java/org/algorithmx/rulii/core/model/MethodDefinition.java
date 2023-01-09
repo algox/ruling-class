@@ -198,7 +198,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      * Determines whether this method parameters contain generic info.
      * @return true if the method parameters contain generic info; false otherwise.
      */
-    public boolean isContainsGenericInfo() {
+    public boolean containsGenericInfo() {
         return containsGenericInfo;
     }
 
@@ -311,7 +311,10 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         if (parameterDefinitions == null || parameterDefinitions.length == 0) return;
         paramNameMap.clear();
         // Create the param name map
-        Arrays.stream(parameterDefinitions).forEach(param -> paramNameMap.put(param.getName(), param));
+        Arrays.stream(parameterDefinitions).forEach(param -> {
+            if (paramNameMap.containsKey(param.getName())) throw new UnrulyException("Parameter [" + param.getName() + "] already exists.");
+            paramNameMap.put(param.getName(), param);
+        });
     }
 
     @Override

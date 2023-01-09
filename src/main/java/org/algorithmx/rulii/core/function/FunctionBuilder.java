@@ -88,6 +88,7 @@ public class FunctionBuilder<T> extends ExecutableBuilder {
      * @return a new Action.
      */
     public Function<T> build() {
+        getDefinition().createParameterNameIndex();
         getDefinition().validate();
         return new DefaultFunction(getTarget(), getDisplayName(), getDefinition());
     }

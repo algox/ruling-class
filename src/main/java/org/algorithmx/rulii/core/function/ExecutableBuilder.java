@@ -89,11 +89,10 @@ public abstract class ExecutableBuilder {
 
             for (int i = delta; i < implementationMethod.getParameterCount(); i++) {
                 int index = i - delta;
-                parameterDefinitions[index] = implementationMethodDefinition.getParameterDefinition(i);
-                parameterDefinitions[index].setIndex(index);
+                parameterDefinitions[index] = ParameterDefinition.copy(implementationMethodDefinition.getParameterDefinition(i), index, false);
             }
 
-            methodDefinition = new MethodDefinition(functionMethod, true, implementationMethodDefinition.getOrder(),
+            methodDefinition = new MethodDefinition(functionMethod, false, implementationMethodDefinition.getOrder(),
                     implementationMethodDefinition.getDescription(), SourceDefinition.build(),
                     implementationMethodDefinition.getReturnTypeDefinition(),
                     parameterDefinitions);

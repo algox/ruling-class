@@ -92,6 +92,7 @@ public class ConditionBuilder extends ExecutableBuilder {
      * @return a new Action.
      */
     public Condition build() {
+        getDefinition().createParameterNameIndex();
         getDefinition().validate();
         return new DefaultCondition(getTarget(), getDisplayName(), getDefinition());
     }

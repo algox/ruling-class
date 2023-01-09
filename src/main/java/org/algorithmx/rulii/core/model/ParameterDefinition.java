@@ -85,6 +85,12 @@ public final class ParameterDefinition implements Definition {
         validate();
     }
 
+    public static ParameterDefinition copy(ParameterDefinition original, int index, boolean containsGenericInfo) {
+        return new ParameterDefinition(index, original.getName(), original.type, original.getAnnotatedType(),
+                containsGenericInfo, original.getDescription(), original.getDefaultValueText(),
+                original.getMatchUsing(), original.getSource(), original.annotations);
+    }
+
     public void validate() {
 
         if (isBindingType() && getDefaultValueText() != null) {
@@ -145,11 +151,6 @@ public final class ParameterDefinition implements Definition {
      */
     public int getIndex() {
         return index;
-    }
-
-    public void setIndex(int index) {
-        Assert.isTrue(index >= 0, "index must be >= 0");
-        this.index = index;
     }
 
     /**

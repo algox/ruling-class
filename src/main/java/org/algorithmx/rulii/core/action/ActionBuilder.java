@@ -95,6 +95,7 @@ public final class ActionBuilder extends ExecutableBuilder {
      * @return a new Action.
      */
     public Action build() {
+        getDefinition().createParameterNameIndex();
         getDefinition().validate();
         return new DefaultAction(getTarget(), getDisplayName(), getDefinition());
     }

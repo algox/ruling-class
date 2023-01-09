@@ -67,5 +67,4 @@ public interface BindingMatchingStrategy {
      * @return Bindings that match the criteria.
      */
     <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo);
-
 }

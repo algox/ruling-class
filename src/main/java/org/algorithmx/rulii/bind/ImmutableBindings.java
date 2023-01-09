@@ -153,7 +153,7 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public final <T> Binding<T> bind(String name, Class<T> type) {
+    public final <T> Binding<T> bind(String name, Type type) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
@@ -163,7 +163,7 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public final <T> Binding<T> bind(String name, Class<T> type, T initialValue) {
+    public final <T> Binding<T> bind(String name, Type type, T initialValue) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 

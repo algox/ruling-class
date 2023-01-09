@@ -52,4 +52,9 @@ public class SmartMatchByTypeMatchingStrategy implements BindingMatchingStrategy
 
         return typeMatchingStrategy.match(bindings, name, type, containsGenericInfo);
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName();
+    }
 }

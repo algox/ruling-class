@@ -55,4 +55,9 @@ public class MatchByNameMatchingStrategy implements BindingMatchingStrategy {
 
         return Collections.unmodifiableList(result);
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName();
+    }
 }

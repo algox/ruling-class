@@ -49,4 +49,9 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
                 : bindings.getBindings(type);
         return Collections.unmodifiableList(new LinkedList<>(map.values()));
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName();
+    }
 }

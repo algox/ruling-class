@@ -71,4 +71,15 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
 
         return Collections.unmodifiableList(result);
     }
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < strategies.length; i++) {
+            result.append(strategies[i]);
+            if (i < strategies.length - 1) result.append(",");
+        }
+        return result.toString();
+    }
 }
