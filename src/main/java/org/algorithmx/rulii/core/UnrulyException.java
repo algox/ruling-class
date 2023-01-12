@@ -32,9 +32,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
  * @since 1.0
  */
 public class UnrulyException extends RuntimeException {
-
-    private static final long serialVersionUID = 0L;
-
+    
     private boolean filled = false;
 
     protected UnrulyException() {

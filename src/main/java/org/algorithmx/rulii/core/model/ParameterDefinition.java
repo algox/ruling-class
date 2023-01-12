@@ -23,6 +23,7 @@ import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.StringUtils;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -218,6 +219,15 @@ public final class ParameterDefinition implements Definition {
     }
 
     /**
+     * Determines if this parameter is of primitive type.
+     *
+     * @return true if primitive; false otherwise.
+     */
+    public boolean isPrimitive() {
+        return type instanceof Class && ((Class<?>) type).isPrimitive();
+    }
+
+    /**
      * Returns the name of the parameter type. In case of classes it returns the simple name otherwise the full type name.
      *
      * @return name of the parameter type.
@@ -276,24 +286,26 @@ public final class ParameterDefinition implements Definition {
     }
 
     /**
+     * Determines whether a default value has been defined for this parameter.
+     *
+     * @return true if default is defined; false otherwise.
+     */
+    public boolean hasDefaultValue() {
+        return defaultValueText != null;
+    }
+
+    /**
      * Returns the default value for this parameter definition.
      *
      * @param converter converter to be used.
      * @return default value if one exists; null otherwise.
      */
     public Object getDefaultValue(Converter<String, ?> converter) {
-
         if (defaultValue != null) return defaultValue;
-
         if (getDefaultValueText() == null) return null;
-
+        Assert.notNull(converter, "converter cannot be null.");
         this.defaultValue = converter.convert(getDefaultValueText(), getType());
-
         return defaultValue;
-    }
-
-    void setDefaultValue(Object defaultValue) {
-        this.defaultValue = defaultValue;
     }
 
     /**

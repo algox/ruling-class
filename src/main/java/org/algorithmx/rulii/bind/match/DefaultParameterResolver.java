@@ -206,39 +206,6 @@ public class DefaultParameterResolver implements ParameterResolver {
     }
 
     /**
-     * Retrieves a default value for the given match.
-     *
-     * @param match parameter match.
-     * @param definition method definition.
-     * @param matchingStrategy strategy used.
-     * @param registry converter registry.
-     * @param objectFactory object factory.
-     * @return default value.
-     */
-    protected Object getDefaultValue(ParameterMatch match, MethodDefinition definition,
-                                     BindingMatchingStrategy matchingStrategy,
-                                     ConverterRegistry registry,
-                                     ObjectFactory objectFactory) {
-        Assert.notNull(match, "match cannot be null.");
-        Assert.notNull(definition, "definition cannot be null.");
-        Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
-        Assert.notNull(registry, "registry cannot be null.");
-        Assert.notNull(objectFactory, "objectFactory cannot be null.");
-
-        if (match.getDefinition() == null) return null;
-
-        // Default type value.
-        Object result = ReflectionUtils.getDefaultValue(match.getDefinition().getType());
-
-        // Looks like we have a default text
-        if (match.getDefinition().getDefaultValueText() != null) {
-            result = getValueFromDefaultText(match, definition, matchingStrategy, registry, objectFactory);
-        }
-
-        return result;
-    }
-
-    /**
      * Retrieves the default value from text.
      *
      * @param match parameter match.
@@ -248,7 +215,7 @@ public class DefaultParameterResolver implements ParameterResolver {
      * @param objectFactory object factory.
      * @return default value.
      */
-    protected Object getValueFromDefaultText(ParameterMatch match, MethodDefinition definition,
+    protected Object getDefaultValue(ParameterMatch match, MethodDefinition definition,
                                              BindingMatchingStrategy matchingStrategy,
                                              ConverterRegistry registry,
                                              ObjectFactory objectFactory) {
@@ -258,7 +225,11 @@ public class DefaultParameterResolver implements ParameterResolver {
         Assert.notNull(registry, "registry cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
 
-        if (match.getDefinition().getDefaultValueText() == null) return null;
+        if (!match.getDefinition().hasDefaultValue()) {
+            return match.getDefinition().isPrimitive()
+                    ? ReflectionUtils.getDefaultValue(match.getDefinition().getType())
+                    : null;
+        }
 
         Converter<String, ?> converter = registry.find(String.class, match.getDefinition().getType());
 

@@ -105,16 +105,6 @@ public class ParameterDefinitionEditor<T> {
     }
 
     /**
-     * Update the default value.
-     * @param defaultValue parameter default value.
-     * @return this Editor.
-     */
-    public ParameterDefinitionEditor<T> defaultValue(Object defaultValue) {
-        target.setDefaultValue(defaultValue);
-        return this;
-    }
-
-    /**
      * Update the matching strategy.
      * @param matchUsing parameter matching strategy.
      * @return this Editor.

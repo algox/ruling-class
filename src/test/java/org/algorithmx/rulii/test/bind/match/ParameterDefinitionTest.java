@@ -305,7 +305,6 @@ public class ParameterDefinitionTest {
                 .param(3)
                     .description("arg 4")
                     .defaultValueText("hello")
-                    .defaultValue("dflt")
                 .build()
                 .build();
 
@@ -320,7 +319,6 @@ public class ParameterDefinitionTest {
 
         Assert.assertEquals(definition.getParameterDefinition(3).getDescription(), "arg 4");
         Assert.assertEquals(definition.getParameterDefinition("match").getDefaultValueText(), "hello");
-        Assert.assertEquals(definition.getParameterDefinition("match").getDefaultValue(null), "dflt");
     }
 
     @Test
@@ -330,7 +328,6 @@ public class ParameterDefinitionTest {
                     .name("arg1")
                     .description("desc")
                     .type(BigInteger.class)
-                    .defaultValue(100)
                     .defaultValueText("100")
                 .build()
                 .build();
@@ -338,7 +335,6 @@ public class ParameterDefinitionTest {
         MethodDefinition definition = action.getDefinition();
         Assert.assertEquals(definition.getParameterDefinition(0).getName(), "arg1");
         Assert.assertEquals(definition.getParameterDefinition(0).getType(), BigInteger.class);
-        Assert.assertEquals(definition.getParameterDefinition(0).getDefaultValue(null), 100);
         Assert.assertEquals(definition.getParameterDefinition(0).getDefaultValueText(), "100");
         Assert.assertEquals(definition.getParameterDefinition("arg1").getDescription(), "desc");
     }
@@ -350,7 +346,6 @@ public class ParameterDefinitionTest {
                     .name("arg1")
                     .description("desc")
                     .type(BigInteger.class)
-                    .defaultValue(100)
                     .defaultValueText("100")
                 .build()
                 .build();
@@ -359,7 +354,6 @@ public class ParameterDefinitionTest {
         Assert.assertEquals(definition.getParameterDefinition(0).getName(), "arg1");
         Assert.assertEquals(definition.getParameterDefinition("arg1").getDescription(), "desc");
         Assert.assertEquals(definition.getParameterDefinition(0).getType(), BigInteger.class);
-        Assert.assertEquals(definition.getParameterDefinition(0).getDefaultValue(null), 100);
         Assert.assertEquals(definition.getParameterDefinition(0).getDefaultValueText(), "100");
     }
 

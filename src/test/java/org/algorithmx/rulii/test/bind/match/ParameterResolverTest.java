@@ -22,6 +22,7 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingException;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ScopedBindings;
+import org.algorithmx.rulii.bind.match.MatchByNameMatchingStrategy;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
@@ -38,6 +39,7 @@ import org.junit.Test;
 
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.*;
 
 /**
@@ -501,6 +503,41 @@ public class ParameterResolverTest {
         Assert.assertEquals(values[3], Optional.empty());
         Assert.assertEquals(values[4], Optional.of(testClass));
         Assert.assertEquals(((Optional) values[4]).get(), testClass);
+    }
+
+    @Test
+    public void matchTest3() {
+        Action action = Action.builder().with((Integer num, Binding<BigDecimal> bind, Optional<List> opt, String match) -> {})
+                .param(0)
+                    .defaultValueText("100")
+                .build()
+                .param(1)
+                    .type(new TypeReference<Binding<BigDecimal>>() {})
+                .build()
+                .param(2)
+                    .matchUsing(MatchByNameMatchingStrategy.class)
+                .build()
+                .build();
+
+        ParameterResolver resolver = ParameterResolver.builder().build();
+        MethodDefinition definition = action.getDefinition();
+        ScopedBindings bindings = Bindings.builder().scoped();
+
+        Binding<BigDecimal> var2 = bindings.bind(bind -> new BigDecimal("1000.01"));
+        bindings.addScope();
+        bindings.bind(a -> "match");
+
+        ParameterMatch[] matches = resolver.match(definition, bindings,
+                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                ObjectFactory.builder().build());
+        Object[] values = resolver.resolve(matches, definition, bindings,
+                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+
+        Assert.assertEquals(values[0], 100);
+        Assert.assertEquals(values[1], var2);
+        Assert.assertEquals(values[2], Optional.empty());
+        Assert.assertEquals(values[3], "match");
     }
 
     private static class TestClass {

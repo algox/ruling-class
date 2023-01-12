@@ -29,8 +29,6 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
  */
 public class BindingAlreadyExistsException extends UnrulyException {
 
-	private static final long serialVersionUID = 0L;
-
 	private final Binding existingBinding;
 
 	/**
