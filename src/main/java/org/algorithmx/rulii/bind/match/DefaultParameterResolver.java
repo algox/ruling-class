@@ -27,17 +27,21 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
 import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
-import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 /**
  * Default Parameter Resolver implementation.
+ *
+ * Matching: Here is how we find matches(bindings) for the given parameter.
+ *  - if the parameter specifies its own matching strategy we use it
+ *  - if not we use the given matching strategy
+ *  - if a single match or none are found we are done.
+ *  - if more than 1 is found we check to see if there is a primary defined.
+ *  - if there are none then we throw an error.
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -76,23 +80,23 @@ public class DefaultParameterResolver implements ParameterResolver {
             }
 
             // Find all the matching bindings
-            List<Binding<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
+            List<BindingMatch<Object>> matches = matcher.match(bindings, parameterDefinition.getName(),
                     parameterDefinition.getUnderlyingType(), parameterDefinition.containsGenericInfo());
             int matchesCount = matches.size();
 
             if (matchesCount == 0) {
                 result[index] = new ParameterMatch(parameterDefinition, null);
             } else if (matchesCount == 1) {
-                Binding<Object> binding = matches.get(0);
+                Binding<Object> binding = matches.get(0).getBinding();
                 result[index] = new ParameterMatch(parameterDefinition, binding);
             } else {
                 // More than one match found; let's see if there is a primary candidate
                 Binding<Object> primaryBinding = null;
 
-                for (Binding<Object> binding : matches) {
+                for (BindingMatch<Object> m : matches) {
                     // Primary candidate found
-                    if (binding.isPrimary()) {
-                        primaryBinding = binding;
+                    if (m.getBinding().isPrimary()) {
+                        primaryBinding = m.getBinding();
                         break;
                     }
                 }
@@ -101,8 +105,8 @@ public class DefaultParameterResolver implements ParameterResolver {
                     result[index] = new ParameterMatch(parameterDefinition, primaryBinding);
                 } else {
                     // Too many matches found; cannot proceed.
-                    throw new BindingException("Multiple Bindings found for ("+ parameterDefinition.getTypeAndName() + ") using ("
-                            + matchingStrategy + ") Matches (" + getMatches(matches) + "). Perhaps specify a primary Binding? ",
+                    throw new BindingException("Multiple matches found for ("+ parameterDefinition.getTypeAndName()
+                            + "). Perhaps specify a primary Binding? ",
                             definition, parameterDefinition, matchingStrategy, matches);
                 }
             }
@@ -246,18 +250,5 @@ public class DefaultParameterResolver implements ParameterResolver {
     @Override
     public boolean isAutoConvert() {
         return autoConvert;
-    }
-
-    private String getMatches(List<Binding<Object>> matches) {
-        if (matches == null || matches.size() == 0) return "";
-
-        StringBuilder result = new StringBuilder();
-
-        for (int i = 0; i < matches.size(); i++) {
-            result.append(matches.get(i).getTypeAndName());
-            if (i < matches.size() - 1) result.append(", ");
-        }
-
-        return result.toString();
     }
 }

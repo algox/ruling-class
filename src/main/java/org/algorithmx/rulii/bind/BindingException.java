@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.bind;
 
+import org.algorithmx.rulii.bind.match.BindingMatch;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -38,7 +39,7 @@ public class BindingException extends UnrulyException {
     private final MethodDefinition methodDefinition;
     private final ParameterDefinition parameterDefinition;
     private final BindingMatchingStrategy matchingStrategy;
-    private final Collection<Binding<Object>> matches;
+    private final Collection<BindingMatch<Object>> matches;
 
     /**
      * Creates a BindException with the following parameters.
@@ -50,7 +51,7 @@ public class BindingException extends UnrulyException {
      * @param matches bind candidates.
      */
     public BindingException(String message, MethodDefinition methodDefinition, ParameterDefinition parameterDefinition,
-                            BindingMatchingStrategy matchingStrategy, Collection<Binding<Object>> matches) {
+                            BindingMatchingStrategy matchingStrategy, Collection<BindingMatch<Object>> matches) {
         super(generateMessage(message, methodDefinition, matchingStrategy, matches));
         Assert.notNull(methodDefinition, "methodDefinition cannot be null");
         Assert.notNull(matchingStrategy, "matchingStrategy cannot be null");
@@ -72,25 +73,25 @@ public class BindingException extends UnrulyException {
         return matchingStrategy;
     }
 
-    public Collection<Binding<Object>> getMatches() {
+    public Collection<BindingMatch<Object>> getMatches() {
         return matches;
     }
 
     private static String generateMessage(String message, MethodDefinition methodDefinition,
                                           BindingMatchingStrategy matchingStrategy,
-                                          Collection<Binding<Object>> matches) {
+                                          Collection<BindingMatch<Object>> matches) {
         Assert.notNull(methodDefinition, "definition cannot be null.");
         Assert.notNull(matchingStrategy, "matchingStrategy cannot be null.");
         return message + System.lineSeparator()
                 + RuleUtils.TAB + "Method : "  + methodDefinition.getSignature() + System.lineSeparator()
-                + RuleUtils.TAB + "Possible Matches (using " + matchingStrategy.getClass().getSimpleName()
+                + RuleUtils.TAB + "Matched Candidates (using " + matchingStrategy.getClass().getSimpleName()
                 + ") : {" + matchesText(matches) + "}";
     }
 
-    private static String matchesText(Collection<Binding<Object>> matches) {
+    private static String matchesText(Collection<BindingMatch<Object>> matches) {
         if (matches == null || matches.size() == 0) return "";
         return matches.stream()
-                .map(m -> m.getTypeAndName())
+                .map(m -> m.getBinding().getTypeAndName() + " (using " + m.getStrategyUsed().getSimpleName() + ")")
                 .collect(Collectors.joining(", "));
     }
 }

@@ -20,6 +20,7 @@ package org.algorithmx.rulii.test.bind.match;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ScopedBindings;
+import org.algorithmx.rulii.bind.match.BindingMatch;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
@@ -27,10 +28,7 @@ import org.junit.Test;
 
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Tests for BindingMatchingStrategy.
@@ -55,16 +53,16 @@ public class BindingMatchingStrategyTest {
         Binding<Integer> var2 = bindings.getBinding("key2");
         Binding<Map<?, ?>> var5 = bindings.getBinding("key5");
 
-        Collection<Binding<Object>> matches = BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings,
-                "key2", Object.class);
+        List<Binding<Object>> matches = convert(BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings,
+                "key2", Object.class));
         Assert.assertTrue(matches.size() == 1);
         Assert.assertTrue(matches.contains(var2));
 
-        matches = BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings, "key5", Object.class);
+        matches = convert(BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings, "key5", Object.class));
         Assert.assertTrue(matches.size() == 1);
         Assert.assertTrue(matches.contains(var5));
 
-        matches = BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings, "key6", Object.class);
+        matches = convert(BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy().match(bindings, "key6", Object.class));
         Assert.assertTrue(matches.size() == 0);
     }
 
@@ -85,37 +83,37 @@ public class BindingMatchingStrategyTest {
         Binding<Map<?, ?>> var5 = bindings.getBinding("key5");
         Binding<Map<String, String>> var6 = bindings.getBinding("key6");
 
-        Collection<Binding<Integer>> matches1 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, Integer.class);
+        Collection<Binding<Integer>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, Integer.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var2));
 
-        Collection<Binding<Number>> matches2 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, Number.class);
+        Collection<Binding<Number>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, Number.class));
         Assert.assertTrue(matches2.size() == 2);
         Assert.assertTrue(matches2.contains(var3) && matches2.contains(var2));
 
-        Collection<Binding<Map<?, ?>>> matches3 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, new TypeReference<Map<?, ?>>() {}.getType());
+        Collection<Binding<Map<?, ?>>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, new TypeReference<Map<?, ?>>() {}.getType()));
         Assert.assertTrue(matches3.size() == 2);
         Assert.assertTrue(matches3.contains(var5) && matches3.contains(var6));
 
-        Collection<Binding<List<Integer>>> matches4 = BindingMatchingStrategyType.MATCH_BY_TYPE
-                .getStrategy().match(bindings, null, new TypeReference<List<Integer>>() {}.getType());
+        Collection<Binding<List<Integer>>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE
+                .getStrategy().match(bindings, null, new TypeReference<List<Integer>>() {}.getType()));
         Assert.assertTrue(matches4.size() == 0);
 
-        Collection<Binding<CharSequence>> matches5 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, CharSequence.class);
+        Collection<Binding<CharSequence>> matches5 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, CharSequence.class));
         Assert.assertTrue(matches5.size() == 1);
         Assert.assertTrue(matches5.contains(var1));
 
-        Collection<Binding<Collection<?>>> matches6 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, new TypeReference<Collection<?>>() {}.getType());
+        Collection<Binding<Collection<?>>> matches6 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, new TypeReference<Collection<?>>() {}.getType()));
         Assert.assertTrue(matches6.size() == 1);
         Assert.assertTrue(matches6.contains(var4));
 
-        Collection<Binding<Map>> matches7 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
-                null, Map.class);
+        Collection<Binding<Map>> matches7 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy().match(bindings,
+                null, Map.class));
         Assert.assertTrue(matches7.size() == 2);
         Assert.assertTrue(matches7.contains(var5));
         Assert.assertTrue(matches7.contains(var6));
@@ -136,23 +134,23 @@ public class BindingMatchingStrategyTest {
         Binding<Map<?, ?>> var5 = bindings.getBinding("key5");
         Binding<Map<String, String>> var6 = bindings.getBinding("key6");
 
-        Collection<Binding<Integer>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
-                .getStrategy().match(bindings, "key1", Integer.class);
+        Collection<Binding<Integer>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
+                .getStrategy().match(bindings, "key1", Integer.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var1));
 
-        Collection<Binding<BigDecimal>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
-                .getStrategy().match(bindings, "x", BigDecimal.class);
+        Collection<Binding<BigDecimal>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
+                .getStrategy().match(bindings, "x", BigDecimal.class));
         Assert.assertTrue(matches2.size() == 1);
         Assert.assertTrue(matches2.contains(var3));
 
-        Collection<Binding<Map<?, ?>>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
-                .getStrategy().match(bindings, "x", new TypeReference<Map<?, ?>>() {}.getType());
+        Collection<Binding<Map<?, ?>>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
+                .getStrategy().match(bindings, "x", new TypeReference<Map<?, ?>>() {}.getType()));
         Assert.assertTrue(matches3.size() == 2);
         Assert.assertTrue(matches3.contains(var5) && matches3.contains(var6));
 
-        Collection<Binding<List<Integer>>> matches4 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
-                .getStrategy().match(bindings, "x", new TypeReference<List<Integer>>() {}.getType());
+        Collection<Binding<List<Integer>>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE
+                .getStrategy().match(bindings, "x", new TypeReference<List<Integer>>() {}.getType()));
         Assert.assertTrue(matches4.size() == 0);
     }
 
@@ -166,13 +164,13 @@ public class BindingMatchingStrategyTest {
         bindings.bind("key5", new TypeReference<Map<?, ?>>() {});
         bindings.bind("key6", new TypeReference<Map<String, String>>() {});
 
-        Collection<Binding<Number>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
-                .match(bindings, "key3", Number.class);
+        Collection<Binding<Number>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
+                .match(bindings, "key3", Number.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var3));
 
-        Collection<Binding<Number>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE
-                .getStrategy().match(bindings, "key7", Number.class);
+        Collection<Binding<Number>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE
+                .getStrategy().match(bindings, "key7", Number.class));
         Assert.assertTrue(matches2.size() == 2);
         Assert.assertTrue(matches2.contains(var3) && matches2.contains(var2));
     }
@@ -188,28 +186,28 @@ public class BindingMatchingStrategyTest {
         bindings.bind("key6", new TypeReference<Map<String, String>>() {});
         Binding<TestClass> var7 = bindings.bind("key7", new TestClass());
 
-        Collection<Binding<Number>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "key3", Number.class);
+        Collection<Binding<Number>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "key3", Number.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var3));
 
-        Collection<Binding<TestClass>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "x", TestClass.class);
+        Collection<Binding<TestClass>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "x", TestClass.class));
         Assert.assertTrue(matches2.size() == 1);
         Assert.assertTrue(matches2.contains(var7));
 
-        Collection<Binding<Integer>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "x", Integer.class);
+        Collection<Binding<Integer>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "x", Integer.class));
         Assert.assertTrue(matches3.size() == 1);
         Assert.assertTrue(matches3.contains(var2));
 
-        Collection<Binding<BigDecimal>> matches4 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "x", BigDecimal.class);
+        Collection<Binding<BigDecimal>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "x", BigDecimal.class));
         Assert.assertTrue(matches4.size() == 1);
         Assert.assertTrue(matches4.contains(var3));
 
-        Collection<Binding<Map>> matches5 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "x", Map.class, false);
+        Collection<Binding<Map>> matches5 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "x", Map.class, false));
         Assert.assertTrue(matches5.size() == 2);
     }
 
@@ -226,28 +224,28 @@ public class BindingMatchingStrategyTest {
         bindings.addScope();
         Binding<Long> var4 = bindings.bind("key1", Long.class, 1000l);
 
-        Collection<Binding<Long>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "key1", Long.class);
+        Collection<Binding<Long>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "key1", Long.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var4));
 
-        Collection<Binding<TestClass>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "testClass", TestClass.class);
+        Collection<Binding<TestClass>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "testClass", TestClass.class));
         Assert.assertTrue(matches3.size() == 1);
         Assert.assertTrue(matches3.contains(var3));
 
         bindings.removeScope();
 
-        Collection<Binding<String>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "key1", String.class);
+        Collection<Binding<String>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "key1", String.class));
         Assert.assertTrue(matches2.size() == 1);
         Assert.assertFalse(matches2.contains(var4));
         Assert.assertTrue(matches2.contains(var1));
 
         bindings.removeScope();
 
-        Collection<Binding<TestClass>> matches4 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "testClass", TestClass.class);
+        Collection<Binding<TestClass>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "testClass", TestClass.class));
         Assert.assertTrue(matches4.size() == 1);
         Assert.assertTrue(matches4.contains(var2));
     }
@@ -262,37 +260,37 @@ public class BindingMatchingStrategyTest {
         bindings.addScope();
         Binding<BigDecimal> var3 = bindings.bind("key3", BigDecimal.class);
 
-        Collection<Binding<TestClass>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy()
-                .match(bindings, "testClass", TestClass.class);
+        Collection<Binding<TestClass>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy()
+                .match(bindings, "testClass", TestClass.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var2));
 
-        Collection<Binding<String>> matches2 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy()
-                .match(bindings, "x", String.class);
+        Collection<Binding<String>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy()
+                .match(bindings, "x", String.class));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches2.contains(var1));
 
-        Collection<Binding<String>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
-                .match(bindings, "key1", String.class);
+        Collection<Binding<String>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
+                .match(bindings, "key1", String.class));
         Assert.assertTrue(matches3.size() == 1);
         Assert.assertTrue(matches3.contains(var1));
 
-        Collection<Binding<TestClass>> matches4 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "x", TestClass.class);
+        Collection<Binding<TestClass>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "x", TestClass.class));
         Assert.assertTrue(matches4.size() == 1);
         Assert.assertTrue(matches4.contains(var2));
 
-        Collection<Binding<TestClass>> matches5 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
-                .match(bindings, "key1", TestClass.class);
+        Collection<Binding<TestClass>> matches5 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
+                .match(bindings, "key1", TestClass.class));
         Assert.assertTrue(matches5.size() == 0);
 
-        Collection<Binding<TestClass>> matches6 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
-                .match(bindings, "x", TestClass.class);
+        Collection<Binding<TestClass>> matches6 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
+                .match(bindings, "x", TestClass.class));
         Assert.assertTrue(matches6.size() == 1);
         Assert.assertTrue(matches6.contains(var2));
 
-        Collection<Binding<BigDecimal>> matches7 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
-                .match(bindings, "key3", BigDecimal.class);
+        Collection<Binding<BigDecimal>> matches7 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
+                .match(bindings, "key3", BigDecimal.class));
         Assert.assertTrue(matches7.size() == 1);
         Assert.assertTrue(matches7.contains(var3));
     }
@@ -308,13 +306,13 @@ public class BindingMatchingStrategyTest {
         bindings.addScope();
         Binding<Integer> var4 = bindings.bind("c", int.class);
 
-        Collection<Binding<TestClass>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", Integer.class, false);
+        Collection<Binding<TestClass>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", Integer.class, false));
         Assert.assertTrue(matches1.size() == 2);
         Assert.assertTrue(matches1.contains(var4));
 
-        Collection<Binding<TestClass>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", BigDecimal.class, false);
+        Collection<Binding<TestClass>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", BigDecimal.class, false));
         Assert.assertTrue(matches2.size() == 1);
         Assert.assertTrue(matches2.contains(var3));
     }
@@ -335,40 +333,40 @@ public class BindingMatchingStrategyTest {
         Binding<TestClassDeux<TestClass>> var6 = bindings.bind("x", new TypeReference<TestClassDeux<TestClass>>() {
         });
 
-        Collection<Binding<TestClass>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", Collection.class, false);
+        Collection<Binding<TestClass>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", Collection.class, false));
         Assert.assertTrue(matches1.size() == 2);
         Assert.assertTrue(matches1.contains(var1));
         Assert.assertTrue(matches1.contains(var2));
 
-        Collection<Binding<Set<Integer>>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<Set<Integer>>(){}.getType(), false);
+        Collection<Binding<Set<Integer>>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<Set<Integer>>(){}.getType(), false));
         Assert.assertTrue(matches2.size() == 0);
 
-        Collection<Binding<Set<Integer>>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<Set<Integer>>(){}.getType(), true);
+        Collection<Binding<Set<Integer>>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<Set<Integer>>(){}.getType(), true));
         Assert.assertTrue(matches3.size() == 1);
 
-        Collection<Binding<Set<Integer>>> matches4 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true);
+        Collection<Binding<Set<Integer>>> matches4 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true));
         Assert.assertTrue(matches4.size() == 1);
         Assert.assertTrue(matches4.contains(var6));
 
-        Collection<Binding<Set<Integer>>> matches5 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<TestClassDeux<Integer>>(){}.getType(), true);
+        Collection<Binding<Set<Integer>>> matches5 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<TestClassDeux<Integer>>(){}.getType(), true));
         Assert.assertTrue(matches5.size() == 0);
 
-        Collection<Binding<Set<Integer>>> matches6 = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<Map<?,?>>(){}.getType(), false);
+        Collection<Binding<Set<Integer>>> matches6 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<Map<?,?>>(){}.getType(), false));
         Assert.assertTrue(matches6.size() == 0);
 
-        Collection<Binding<TestClass>> matches7 = BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy()
-                .match(bindings, "testClass", new TypeReference<TestClass>(){}.getType(), false);
+        Collection<Binding<TestClass>> matches7 = convert(BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy()
+                .match(bindings, "testClass", new TypeReference<TestClass>(){}.getType(), false));
         Assert.assertTrue(matches7.size() == 1);
         Assert.assertTrue(matches7.contains(var3));
 
-        Collection<Binding<Integer>> matches8 = BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<Integer>(){}.getType(), false);
+        Collection<Binding<Integer>> matches8 = convert(BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<Integer>(){}.getType(), false));
         Assert.assertTrue(matches8.size() == 1);
         Assert.assertTrue(matches8.contains(var5));
     }
@@ -389,18 +387,18 @@ public class BindingMatchingStrategyTest {
         Binding<TestClassDeux<Integer>> var7 = bindings.bind("e", new TypeReference<TestClassDeux<Integer>>() {
         });
 
-        Collection<Binding<TestClassDeux<TestClass>>> matches1 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
-                .match(bindings, "b", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true);
+        Collection<Binding<TestClassDeux<TestClass>>> matches1 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy()
+                .match(bindings, "b", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true));
         Assert.assertTrue(matches1.size() == 1);
         Assert.assertTrue(matches1.contains(var2));
 
-        Collection<Binding<TestClassDeux<TestClass>>> matches2 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true);
+        Collection<Binding<TestClassDeux<TestClass>>> matches2 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<TestClassDeux<TestClass>>(){}.getType(), true));
         Assert.assertTrue(matches2.size() == 1);
         Assert.assertTrue(matches2.contains(var2));
 
-        Collection<Binding<TestClassDeux<?>>> matches3 = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
-                .match(bindings, "z", new TypeReference<TestClassDeux<?>>(){}.getType(), true);
+        Collection<Binding<TestClassDeux<?>>> matches3 = convert(BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy()
+                .match(bindings, "z", new TypeReference<TestClassDeux<?>>(){}.getType(), true));
         Assert.assertTrue(matches3.size() == 2);
         Assert.assertTrue(matches3.contains(var2));
         Assert.assertTrue(matches3.contains(var7));
@@ -408,4 +406,11 @@ public class BindingMatchingStrategyTest {
     private static class TestClass {}
 
     private static class TestClassDeux<T> {}
+
+    private static <T> List<Binding<T>> convert(List<BindingMatch<T>> matches) {
+        if (matches == null) return null;
+        List<Binding<T>> result = new ArrayList<>();
+        matches.stream().forEach(m -> result.add(m.getBinding()));
+        return result;
+    }
 }

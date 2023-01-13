@@ -43,7 +43,7 @@ public class SmartMatchByTypeMatchingStrategy implements BindingMatchingStrategy
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
+    public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
 

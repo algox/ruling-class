@@ -117,7 +117,7 @@ public class RulingFamily implements RuleSet {
                 .promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET.getName()).type(RuleSet.class).value(this).build());
 
         ((PromiscuousBinder) (ruleContext.getBindings().getCurrentScope()))
-                .promiscuousBind(Binding.builder().with(ReservedBindings.RULE_STREAM_RESULT.getName()).type(RuleSetResult.class).value(ruleResultSet).build());
+                .promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_RESULT.getName()).type(RuleSetResult.class).value(ruleResultSet).build());
 
         return result;
     }

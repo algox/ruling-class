@@ -22,7 +22,7 @@ import org.algorithmx.rulii.core.model.ParameterDefinition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
- * Stores the parameter with it's corresponding matched binding(if one is found) for a given match.
+ * Stores the parameter with its corresponding matched binding(if one is found) for a given match.
  *
  * @author Max Arulananthan.
  * @since 1.0

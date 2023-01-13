@@ -19,6 +19,7 @@ package org.algorithmx.rulii.annotation;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.BindingMatch;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.convert.ConversionException;
 import org.algorithmx.rulii.convert.Converter;
@@ -82,7 +83,7 @@ public @interface Param {
         }
 
         @Override
-        public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean lambda) {
+        public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean lambda) {
             throw new UnsupportedOperationException();
         }
     }

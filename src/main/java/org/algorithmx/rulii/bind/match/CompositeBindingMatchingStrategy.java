@@ -56,11 +56,11 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
     }
 
     @Override
-    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
+    public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.hasText(name, "name cannot be null/empty.");
         Assert.notNull(type, "type cannot be null/empty.");
 
-        List<Binding<T>> result = new LinkedList<>();
+        List<BindingMatch<T>> result = new LinkedList<>();
 
         for (BindingMatchingStrategy strategy : strategies) {
             // Add all the matches

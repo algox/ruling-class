@@ -43,15 +43,15 @@ public class MatchByNameMatchingStrategy implements BindingMatchingStrategy {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
+    public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.hasText(name, "name cannot be bull");
 
-        List<Binding<T>> result = new LinkedList<>();
+        List<BindingMatch<T>> result = new LinkedList<>();
         // Look for the Binding by name
         Binding<T> binding = bindings.getBinding(name);
         // Add the Binding (if we found one)
-        if (binding != null) result.add(binding);
+        if (binding != null) result.add(new BindingMatch<T>(binding, getClass()));
 
         return Collections.unmodifiableList(result);
     }

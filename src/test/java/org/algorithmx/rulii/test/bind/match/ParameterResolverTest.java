@@ -22,11 +22,8 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingException;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ScopedBindings;
-import org.algorithmx.rulii.bind.match.MatchByNameMatchingStrategy;
+import org.algorithmx.rulii.bind.match.*;
 import org.algorithmx.rulii.convert.ConverterRegistry;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
-import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
@@ -39,7 +36,6 @@ import org.junit.Test;
 
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.util.*;
 
 /**
@@ -540,6 +536,53 @@ public class ParameterResolverTest {
         Assert.assertEquals(values[3], "match");
     }
 
+    @Test
+    public void matchTest4() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod7"), SourceDefinition.build());
+        ScopedBindings bindings = Bindings.builder().scoped();
+
+        bindings.bind(arg1 -> 1000l);
+        bindings.addScope();
+        bindings.bind(a -> 10l);
+
+        // Find the renamed parameter arg1
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Assert.assertEquals(values[0], 1000l);
+
+        // Find the default value
+        bindings = Bindings.builder().scoped();
+        bindings.bind(a -> 10l);
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Assert.assertEquals(values[0], 12345l);
+
+        // Auto Convert
+        bindings = Bindings.builder().scoped();
+        bindings.bind(arg1 -> "5555");
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Assert.assertEquals(values[0], 5555l);
+
+        // Match by Type
+        bindings = Bindings.builder().scoped();
+        bindings.bind(arg1 -> "5555");
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Assert.assertEquals(values[1], "5555");
+    }
+
+    @Test(expected = BindingException.class)
+    public void matchTest5() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod7"), SourceDefinition.build());
+        ScopedBindings bindings = Bindings.builder().scoped();
+
+        bindings.bind(x -> "1", y -> "2");
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+    }
+
+    private static Object[] resolveMatches(MethodDefinition definition, Bindings bindings, BindingMatchingStrategy strategy) {
+        ParameterResolver resolver = ParameterResolver.builder().build();
+        ParameterMatch[] matches = resolver.match(definition, bindings, strategy, ObjectFactory.builder().build());
+        return resolver.resolve(matches, definition, bindings, strategy, ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+    }
+
     private static class TestClass {
 
         public boolean testMethod1(String a, Set<Integer> b, Binding<List<Integer>> c, Map<?, Long> d) {
@@ -563,5 +606,8 @@ public class ParameterResolverTest {
         public boolean testMethod6(String a, Integer b, Binding<List<Integer>> x, @Param(defaultValue = "321") Long d) {
             return true;
         }
+
+        public void testMethod7(@Param(name = "arg1", matchUsing = MatchByNameMatchingStrategy.class, defaultValue = "12345") long a,
+                                String b) {}
     }
 }

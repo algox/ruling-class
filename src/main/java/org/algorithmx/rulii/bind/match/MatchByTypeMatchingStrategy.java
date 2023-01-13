@@ -21,13 +21,16 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ScopedBindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
-import java.util.*;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 
 /**
- * BindingMatchingStrategy that matches Bindings by the given Type.
+ * BindingMatchingStrategy that matches Bindings by the given Type. If the Bindings are scoped it will all the matches
+ * in all the scopes.
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -41,13 +44,17 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> List<Binding<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
+    public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
         Map<String, Binding<T>> map = bindings instanceof ScopedBindings
                 ? ((ScopedBindings) bindings).getAllBindings(type)
                 : bindings.getBindings(type);
-        return Collections.unmodifiableList(new LinkedList<>(map.values()));
+        List<BindingMatch<T>> result = new LinkedList<>();
+
+        map.values().stream().forEach(i -> result.add(new BindingMatch<>(i, getClass())));
+
+        return Collections.unmodifiableList(result);
     }
 
     @Override
