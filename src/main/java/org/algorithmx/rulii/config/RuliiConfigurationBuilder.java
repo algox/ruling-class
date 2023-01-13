@@ -20,18 +20,12 @@ package org.algorithmx.rulii.config;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
-import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
-import org.algorithmx.rulii.validation.beans.BeanValidator;
-import org.algorithmx.rulii.validation.beans.DefaultBeanRuleFactory;
-import org.algorithmx.rulii.validation.beans.MethodValidator;
-import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
 import java.util.Locale;
@@ -43,11 +37,7 @@ public class RuliiConfigurationBuilder {
     private MethodResolver methodResolver = MethodResolver.builder().build();
     private MessageFormatter messageFormatter = MessageFormatter.builder().build();
     private ConverterRegistry converterRegistry = ConverterRegistry.builder().build();
-    private ExtractorRegistry extractorRegistry = ExtractorRegistry.builder().build();
     private RuleRegistry ruleRegistry = RuleRegistry.builder().build();
-    private BeanRuleFactory beanRuleFactory = BeanRuleFactory.create();
-    private BeanValidator beanValidator = BeanValidator.create();
-    private MethodValidator methodValidator = MethodValidator.create();
     private ObjectFactory objectFactory = ObjectFactory.builder().build();
     private Clock clock = Clock.systemDefaultZone();
     private Locale locale = Locale.getDefault();
@@ -88,36 +78,11 @@ public class RuliiConfigurationBuilder {
         return this;
     }
 
-    public RuliiConfigurationBuilder converterRegistry(ExtractorRegistry extractorRegistry) {
-        Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
-        this.extractorRegistry = extractorRegistry;
-        return this;
-    }
-
     public RuliiConfigurationBuilder ruleRegistry(RuleRegistry ruleRegistry) {
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
         this.ruleRegistry = ruleRegistry;
         return this;
     }
-
-    public RuliiConfigurationBuilder beanRuleFactory(BeanRuleFactory beanRuleFactory) {
-        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
-        this.beanRuleFactory = beanRuleFactory;
-        return this;
-    }
-
-    public RuliiConfigurationBuilder beanValidator(BeanValidator beanValidator) {
-        Assert.notNull(beanValidator, "beanValidator cannot be null.");
-        this.beanValidator = beanValidator;
-        return this;
-    }
-
-    public RuliiConfigurationBuilder methodValidator(MethodValidator methodValidator) {
-        Assert.notNull(methodValidator, "methodValidator cannot be null.");
-        this.methodValidator = methodValidator;
-        return this;
-    }
-
 
     public RuliiConfigurationBuilder objectFactory(ObjectFactory objectFactory) {
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
@@ -156,7 +121,6 @@ public class RuliiConfigurationBuilder {
 
     public RuliiConfiguration build() {
         return new RuliiConfiguration(matchingStrategy, parameterResolver, methodResolver, messageResolver,
-                messageFormatter, converterRegistry, extractorRegistry, ruleRegistry, beanRuleFactory,
-                beanValidator, methodValidator, objectFactory, scriptLanguage, clock, locale);
+                messageFormatter, converterRegistry, ruleRegistry, objectFactory, scriptLanguage, clock, locale);
     }
 }

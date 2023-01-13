@@ -1,7 +1,5 @@
 package org.algorithmx.rulii.validation.rules.pattern;
 
-import org.algorithmx.rulii.annotation.ValidationMarker;
-import org.algorithmx.rulii.annotation.ValidationMarkerContainer;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
 import org.algorithmx.rulii.validation.AnnotatedRunnableBuilder;
@@ -15,7 +13,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
 import static java.lang.annotation.ElementType.ANNOTATION_TYPE;
-import static java.lang.annotation.ElementType.CONSTRUCTOR;
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.ElementType.METHOD;
 import static java.lang.annotation.ElementType.PARAMETER;
@@ -27,7 +24,6 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Inherited
 @Documented
 @Repeatable(Pattern.PatternList.class)
-@ValidationMarker(Pattern.PatternValidationRuleBuilder.class)
 public @interface Pattern {
 
     String NOT_APPLICABLE = "N/A";
@@ -65,7 +61,6 @@ public @interface Pattern {
     @Target({FIELD, METHOD, ANNOTATION_TYPE, PARAMETER, TYPE_USE})
     @Retention(RUNTIME)
     @Inherited @Documented
-    @ValidationMarkerContainer(Pattern.class)
     @interface PatternList {
         Pattern[] value();
     }

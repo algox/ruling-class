@@ -21,7 +21,6 @@ package org.algorithmx.rulii.core.registry;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.rulestream.RuleStream;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
@@ -89,12 +88,6 @@ public interface RuleRegistry {
     }
 
     RuleSet[] getRuleSets();
-
-    default RuleStream getRuleStream(String name) {
-        return get(name, RuleStream.class);
-    }
-
-    RuleStream[] getRuleStreams();
 
     void register(Runnable rule);
 }

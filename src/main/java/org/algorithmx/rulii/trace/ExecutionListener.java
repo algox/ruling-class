@@ -24,7 +24,6 @@ import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.rulestream.RuleStream;
 
 public interface ExecutionListener {
 
@@ -35,7 +34,6 @@ public interface ExecutionListener {
         else if (event.getData() instanceof Condition) onCondition((ExecutionEvent<Condition>) event);
         else if (event.getData() instanceof RuleSet) onRuleSet((ExecutionEvent<RuleSet>) event);
         else if (event.getData() instanceof Rule) onRule((ExecutionEvent<Rule>) event);
-        else if (event.getData() instanceof RuleStream) onRuleStream((ExecutionEvent<RuleStream>) event);
         else if (event.getData() instanceof Function) onFunction((ExecutionEvent<Function>) event);
     }
 
@@ -52,10 +50,6 @@ public interface ExecutionListener {
     }
 
     default void onRule(ExecutionEvent<Rule> event) {
-
-    }
-
-    default void onRuleStream(ExecutionEvent<RuleStream> event) {
 
     }
 

@@ -29,10 +29,6 @@ import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.trace.EventProcessor;
 import org.algorithmx.rulii.trace.ExecutionListener;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
-import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
-import org.algorithmx.rulii.validation.beans.BeanValidator;
-import org.algorithmx.rulii.validation.beans.MethodValidator;
-import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
 import java.util.Arrays;
@@ -56,11 +52,7 @@ public class RuleContextBuilder implements RuleContextOptions {
     private ObjectFactory objectFactory;
     private EventProcessor eventProcessor;
     private ConverterRegistry converterRegistry;
-    private ExtractorRegistry extractorRegistry;
     private RuleRegistry ruleRegistry;
-    private BeanRuleFactory beanRuleFactory;
-    private BeanValidator beanValidator;
-    private MethodValidator methodValidator;
     private Clock clock;
     private Locale locale;
     private List<ExecutionListener> listeners = new LinkedList<>();
@@ -84,11 +76,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.objectFactory = context.getObjectFactory();
         this.eventProcessor = context.getEventProcessor();
         this.converterRegistry = context.getConverterRegistry();
-        this.extractorRegistry = context.getExtractorRegistry();
         this.ruleRegistry = context.getRuleRegistry();
-        this.beanRuleFactory = context.getBeanRuleFactory();
-        this.beanValidator = context.getBeanValidator();
-        this.methodValidator = context.getMethodValidator();
         this.clock = context.getClock();
         this.locale = context.getLocale();
         this.bindings = context.getBindings();
@@ -103,11 +91,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.objectFactory = configuration.getObjectFactory();
         this.eventProcessor = EventProcessor.builder().build();
         this.converterRegistry = configuration.getConverterRegistry();
-        this.extractorRegistry = configuration.getExtractorRegistry();
         this.ruleRegistry = configuration.getRuleRegistry();
-        this.beanRuleFactory = configuration.getBeanRuleFactory();
-        this.beanValidator = configuration.getBeanValidator();
-        this.methodValidator = configuration.getMethodValidator();
         this.clock = configuration.getClock();
         this.locale = configuration.getLocale();
     }
@@ -121,11 +105,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         if (options.getObjectFactory() != null) this.objectFactory = options.getObjectFactory();
         if (options.getEventProcessor() != null) this.eventProcessor = options.getEventProcessor();
         if (options.getConverterRegistry() != null) this.converterRegistry = options.getConverterRegistry();
-        if (options.getExtractorRegistry() != null) this.extractorRegistry = options.getExtractorRegistry();
         if (options.getRuleRegistry() != null) this.ruleRegistry = options.getRuleRegistry();
-        if (options.getBeanRuleFactory() != null) this.beanRuleFactory = options.getBeanRuleFactory();
-        if (options.getBeanValidator() != null) this.beanValidator = options.getBeanValidator();
-        if (options.getMethodValidator() != null) this.methodValidator = options.getMethodValidator();
         if (options.getClock() != null) this.clock = options.getClock();
         if (options.getLocale() != null) this.locale = options.getLocale();
         if (options.getExecutionListeners() != null && options.getExecutionListeners().length > 0) {
@@ -206,33 +186,9 @@ public class RuleContextBuilder implements RuleContextOptions {
         return this;
     }
 
-    public RuleContextBuilder extractorRegistry(ExtractorRegistry extractorRegistry) {
-        Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
-        this.extractorRegistry = extractorRegistry;
-        return this;
-    }
-
     public RuleContextBuilder ruleRegistry(RuleRegistry ruleRegistry) {
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
         this.ruleRegistry = ruleRegistry;
-        return this;
-    }
-
-    public RuleContextBuilder beanRuleFactory(BeanRuleFactory beanRuleFactory) {
-        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
-        this.beanRuleFactory = beanRuleFactory;
-        return this;
-    }
-
-    public RuleContextBuilder beanValidator(BeanValidator beanValidator) {
-        Assert.notNull(beanValidator, "beanValidator cannot be null.");
-        this.beanValidator = beanValidator;
-        return this;
-    }
-
-    public RuleContextBuilder methodValidator(MethodValidator methodValidator) {
-        Assert.notNull(methodValidator, "methodValidator cannot be null.");
-        this.methodValidator = methodValidator;
         return this;
     }
 
@@ -288,28 +244,8 @@ public class RuleContextBuilder implements RuleContextOptions {
     }
 
     @Override
-    public ExtractorRegistry getExtractorRegistry() {
-        return extractorRegistry;
-    }
-
-    @Override
     public RuleRegistry getRuleRegistry() {
         return ruleRegistry;
-    }
-
-    @Override
-    public BeanRuleFactory getBeanRuleFactory() {
-        return beanRuleFactory;
-    }
-
-    @Override
-    public BeanValidator getBeanValidator() {
-        return beanValidator;
-    }
-
-    @Override
-    public MethodValidator getMethodValidator() {
-        return methodValidator;
     }
 
     public Clock getClock() {
@@ -333,8 +269,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         ScopedBindings scopedBindings = Bindings.builder().scoped();
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
-                messageFormatter, objectFactory, eventProcessor, converterRegistry, extractorRegistry,
-                ruleRegistry, beanRuleFactory, beanValidator, methodValidator, clock);
+                messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
         // Make the Context avail in the bindings.
         ((PromiscuousBinder) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())

@@ -25,16 +25,12 @@ import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
-import org.algorithmx.rulii.trace.EventProcessor;
-import org.algorithmx.rulii.trace.ExecutionTracker;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
+import org.algorithmx.rulii.trace.EventProcessor;
+import org.algorithmx.rulii.trace.ExecutionTracker;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
-import org.algorithmx.rulii.validation.beans.BeanRuleFactory;
-import org.algorithmx.rulii.validation.beans.BeanValidator;
-import org.algorithmx.rulii.validation.beans.MethodValidator;
-import org.algorithmx.rulii.validation.extract.ExtractorRegistry;
 
 import java.time.Clock;
 import java.util.Date;
@@ -60,11 +56,7 @@ public class RuleContext {
     private final MessageFormatter messageFormatter;
     private final ObjectFactory objectFactory;
     private final ConverterRegistry converterRegistry;
-    private final ExtractorRegistry extractorRegistry;
     private final RuleRegistry ruleRegistry;
-    private final BeanRuleFactory beanRuleFactory;
-    private final BeanValidator beanValidator;
-    private final MethodValidator methodValidator;
     private final EventProcessor eventProcessor;
     private final Clock clock;
     private final ExecutionTracker executionContext = new ExecutionTracker();
@@ -74,9 +66,7 @@ public class RuleContext {
                        ParameterResolver parameterResolver, MessageResolver messageResolver,
                        MessageFormatter messageFormatter, ObjectFactory objectFactory,
                        EventProcessor eventProcessor, ConverterRegistry converterRegistry,
-                       ExtractorRegistry extractorRegistry, RuleRegistry ruleRegistry,
-                       BeanRuleFactory beanRuleFactory, BeanValidator beanValidator,
-                       MethodValidator methodValidator, Clock clock) {
+                       RuleRegistry ruleRegistry, Clock clock) {
         super();
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -87,11 +77,7 @@ public class RuleContext {
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
         Assert.notNull(eventProcessor, "eventProcessor cannot be null.");
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
-        Assert.notNull(extractorRegistry, "extractorRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
-        Assert.notNull(beanRuleFactory, "beanRuleFactory cannot be null.");
-        Assert.notNull(beanValidator, "beanValidator cannot be null.");
-        Assert.notNull(methodValidator, "methodValidator cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
         this.bindings = bindings;
         this.locale = locale;
@@ -102,11 +88,7 @@ public class RuleContext {
         this.objectFactory = objectFactory;
         this.eventProcessor = eventProcessor;
         this.converterRegistry = converterRegistry;
-        this.extractorRegistry = extractorRegistry;
         this.ruleRegistry = ruleRegistry;
-        this.beanRuleFactory = beanRuleFactory;
-        this.beanValidator = beanValidator;
-        this.methodValidator = methodValidator;
         this.clock = clock;
         eventProcessor.addEventListener(executionContext);
     }
@@ -189,10 +171,6 @@ public class RuleContext {
         return converterRegistry;
     }
 
-    public ExtractorRegistry getExtractorRegistry() {
-        return extractorRegistry;
-    }
-
     public RuleRegistry getRuleRegistry() {
         return ruleRegistry;
     }
@@ -203,18 +181,6 @@ public class RuleContext {
 
     public EventProcessor getEventProcessor() {
         return eventProcessor;
-    }
-
-    public BeanRuleFactory getBeanRuleFactory() {
-        return beanRuleFactory;
-    }
-
-    public BeanValidator getBeanValidator() {
-        return beanValidator;
-    }
-
-    public MethodValidator getMethodValidator() {
-        return methodValidator;
     }
 
     public Clock getClock() {
@@ -245,11 +211,7 @@ public class RuleContext {
                 ", messageFormatter=" + messageFormatter.getClass().getSimpleName() +
                 ", objectFactory=" + objectFactory.getClass().getSimpleName() +
                 ", converterRegistry=" + converterRegistry.getClass().getSimpleName() +
-                ", extractorRegistry=" + extractorRegistry.getClass().getSimpleName() +
                 ", ruleRegistry=" + ruleRegistry.getClass().getSimpleName() +
-                ", beanRuleFactory=" + beanRuleFactory.getClass().getSimpleName() +
-                ", beanValidator=" + beanValidator.getClass().getSimpleName() +
-                ", methodValidator=" + methodValidator.getClass().getSimpleName() +
                 ", eventProcessor=" + eventProcessor.getClass().getSimpleName() +
                 ", clock=" + clock +
                 ", executionContext=" + executionContext.getClass().getSimpleName() +
