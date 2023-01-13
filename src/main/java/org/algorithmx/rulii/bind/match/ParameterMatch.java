@@ -30,32 +30,47 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 public class ParameterMatch {
 
     private final ParameterDefinition definition;
-    private final Binding<Object> binding;
+    private final BindingMatch<Object> bindingMatch;
+    private String description;
 
-    public ParameterMatch(ParameterDefinition definition, Binding<Object> binding) {
+    public ParameterMatch(ParameterDefinition definition, BindingMatch<Object> bindingMatch) {
         super();
         Assert.notNull(definition, "definition cannot be null.");
         this.definition = definition;
-        this.binding = binding;
+        this.bindingMatch = bindingMatch;
+        this.description = bindingMatch != null ? ("using " + bindingMatch.getStrategyUsed().getSimpleName()) : null;
     }
 
     public ParameterDefinition getDefinition() {
         return definition;
     }
 
+    public BindingMatch<Object> getBindingMatch() {
+        return bindingMatch;
+    }
+
     public Binding<Object> getBinding() {
-        return binding;
+        return bindingMatch != null ? bindingMatch.getBinding() : null;
     }
 
     public boolean isMatched() {
-        return binding != null;
+        return bindingMatch != null && bindingMatch.getBinding() != null;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     @Override
     public String toString() {
         return "ParameterMatch{" +
                 "definition=" + definition +
-                ", binding=" + binding +
+                ", bindingMatch=" + bindingMatch +
+                ", description='" + description + '\'' +
                 '}';
     }
 }

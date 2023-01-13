@@ -17,9 +17,9 @@
  */
 package org.algorithmx.rulii.bind.match;
 
-import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.BindingException;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.convert.ConversionException;
 import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.UnrulyException;
@@ -87,16 +87,15 @@ public class DefaultParameterResolver implements ParameterResolver {
             if (matchesCount == 0) {
                 result[index] = new ParameterMatch(parameterDefinition, null);
             } else if (matchesCount == 1) {
-                Binding<Object> binding = matches.get(0).getBinding();
-                result[index] = new ParameterMatch(parameterDefinition, binding);
+                result[index] = new ParameterMatch(parameterDefinition, matches.get(0));
             } else {
                 // More than one match found; let's see if there is a primary candidate
-                Binding<Object> primaryBinding = null;
+                BindingMatch<Object> primaryBinding = null;
 
                 for (BindingMatch<Object> m : matches) {
                     // Primary candidate found
                     if (m.getBinding().isPrimary()) {
-                        primaryBinding = m.getBinding();
+                        primaryBinding = m;
                         break;
                     }
                 }
@@ -183,33 +182,6 @@ public class DefaultParameterResolver implements ParameterResolver {
     }
 
     /**
-     * Convert the value if needed.
-     *
-     * @param result original value.
-     * @param match match.
-     * @param registry converter registry.
-     * @return converted value.
-     */
-    protected Object autoConvert(Object result, ParameterMatch match, ConverterRegistry registry) {
-        Assert.notNull(match, "match cannot be null.");
-        Assert.notNull(registry, "registry cannot be null.");
-
-        // We don't have a binding move on
-        if (match.getBinding() == null) return result;
-        // We don't have a definition move on
-        if (match.getDefinition() == null) return result;
-
-        if (!TypeUtils.isAssignable(match.getDefinition().getType(), match.getBinding().getType())) {
-            // Find a converter to convert to desired type
-            Converter converter = registry.find(match.getBinding().getType(), match.getDefinition().getType());
-            // Found a converter, let's try and convert it
-            if (converter != null) result = converter.convert(result, match.getDefinition().getType());
-        }
-
-        return result;
-    }
-
-    /**
      * Retrieves the default value from text.
      *
      * @param match parameter match.
@@ -230,9 +202,13 @@ public class DefaultParameterResolver implements ParameterResolver {
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
 
         if (!match.getDefinition().hasDefaultValue()) {
-            return match.getDefinition().isPrimitive()
-                    ? ReflectionUtils.getDefaultValue(match.getDefinition().getType())
-                    : null;
+            Object defaultValue = ReflectionUtils.getDefaultValue(match.getDefinition().getType());
+
+            if (defaultValue != null) {
+                match.setDescription("using primitive default");
+            }
+
+            return defaultValue;
         }
 
         Converter<String, ?> converter = registry.find(String.class, match.getDefinition().getType());
@@ -244,7 +220,42 @@ public class DefaultParameterResolver implements ParameterResolver {
                     matchingStrategy, null);
         }
 
+        match.setDescription("using default " + match.getDefinition().getDefaultValueText());
         return match.getDefinition().getDefaultValue(converter);
+    }
+
+    /**
+     * Convert the value if needed.
+     *
+     * @param result original value.
+     * @param match match.
+     * @param registry converter registry.
+     * @return converted value.
+     */
+    protected Object autoConvert(Object result, ParameterMatch match, ConverterRegistry registry) {
+        Assert.notNull(match, "match cannot be null.");
+        Assert.notNull(registry, "registry cannot be null.");
+
+        // We don't have a binding move on
+        if (match.getBinding() == null) return result;
+        // We don't have a definition move on
+        if (match.getDefinition() == null) return result;
+
+        if (!TypeUtils.isAssignable(match.getDefinition().getType(), match.getBinding().getType())) {
+            // Find a converter to convert to desired type
+            Converter converter = registry.find(match.getBinding().getType(), match.getDefinition().getType());
+            // Found a converter, let's try and convert it
+            if (converter != null) {
+                try {
+                    result = converter.convert(result, match.getDefinition().getType());
+                    match.setDescription("using auto-convert from " + match.getBinding().getType());
+                } catch (ConversionException e) {
+                    // Could not convert move on
+                }
+            }
+        }
+
+        return result;
     }
 
     @Override
