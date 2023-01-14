@@ -67,6 +67,18 @@ public final class BindingsBuilder {
     }
 
     /**
+     * Create Scoped Bindings with initial Bindings.
+     *
+     * @param bindings initial bindings.
+     * @return Scoped Bindings.
+     */
+    public ScopedBindings scoped(BindingDeclaration...bindings) {
+        ScopedBindings result = new DefaultScopedBindings(ScopedBindings.ROOT_SCOPE);
+        result.bind(bindings);
+        return result;
+    }
+
+    /**
      * Create Scoped Bindings with the given name.
      *
      * @param name bindings name.

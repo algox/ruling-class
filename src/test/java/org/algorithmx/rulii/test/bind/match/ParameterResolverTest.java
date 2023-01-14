@@ -26,11 +26,13 @@ import org.algorithmx.rulii.bind.match.*;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
+import org.algorithmx.rulii.core.function.Function;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.SourceDefinition;
 import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -574,7 +576,129 @@ public class ParameterResolverTest {
         ScopedBindings bindings = Bindings.builder().scoped();
 
         bindings.bind(x -> "1", y -> "2");
-        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
+        resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
+    }
+
+    @Test
+    public void matchTest6() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod8"), SourceDefinition.build());
+        ScopedBindings bindings = Bindings.builder().scoped();
+
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().build());
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(boolean.class), values[0]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(byte.class), values[1]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(char.class), values[2]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(double.class), values[3]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(float.class), values[4]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(int.class), values[5]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(long.class), values[6]);
+        Assert.assertEquals(ReflectionUtils.getDefaultValue(short.class), values[7]);
+    }
+
+    @Test
+    public void matchTest7() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod9"), SourceDefinition.build());
+
+        Object[] values = resolveMatches(definitions[0], Bindings.builder().standard(), BindingMatchingStrategy.builder().build());
+        Assert.assertEquals(Optional.empty(), values[0]);
+        Assert.assertEquals(Optional.empty(), values[1]);
+        Assert.assertEquals(Optional.empty(), values[2]);
+        Assert.assertEquals(Optional.empty(), values[3]);
+        Assert.assertEquals(Optional.empty(), values[4]);
+        Assert.assertEquals(Optional.empty(), values[5]);
+        Assert.assertEquals(Optional.empty(), values[6]);
+        Assert.assertEquals(Optional.empty(), values[7]);
+    }
+
+    @Test
+    public void matchTest8() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod10"), SourceDefinition.build());
+
+        TestClass x = new TestClass();
+        Bindings bindings = Bindings.builder().standard(arg1 -> x);
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameAndTypeThenByJustType());
+        Assert.assertEquals(x, values[0]);
+        Assert.assertEquals(x, values[1]);
+        Assert.assertEquals(x, values[2]);
+    }
+
+    @Test
+    public void matchTest9() {
+        Function function = Function.builder().with((Binding<Integer> num, Binding<BigDecimal> bind, Optional<List> opt, Binding<String> match) -> {return true;}).build();
+        MethodDefinition definition = function.getDefinition();
+        Bindings bindings = Bindings.builder().standard();
+        Binding bind1 = bindings.bind("num", 100);
+        Binding bind2 = bindings.bind("bind", new BigDecimal("999"));
+        Binding bind3 = bindings.bind("opt", new LinkedList<>());
+        Binding bind4 = bindings.bind("match", "hello");
+
+        Object[] values = resolveMatches(definition, bindings, BindingMatchingStrategy.builder().matchByNameAndTypeThenByJustType());
+        Assert.assertEquals(bind1, values[0]);
+        Assert.assertEquals(bind2, values[1]);
+        Assert.assertEquals(Optional.of(bind3.getValue()), values[2]);
+        Assert.assertEquals(bind4, values[3]);
+    }
+
+    @Test
+    public void matchTest10() {
+        MethodDefinition[] definitions = MethodDefinition.load(TestClass.class, method -> method.getName().equals("testMethod11"), SourceDefinition.build());
+        MethodDefinition definition = definitions[0];
+
+        Bindings bindings = Bindings.builder().standard();
+        Binding bind1 = bindings.bind("a", "abcd");
+        Binding bind2 = bindings.bind("b", 999);
+        Binding bind3 = bindings.bind("x", Arrays.asList(1,2,3,4,5));
+        Binding bind4 = bindings.bind("d", Long.MAX_VALUE);
+
+        Object[] values = resolveMatches(definition, bindings, BindingMatchingStrategy.builder().matchByNameAndType());
+        Assert.assertEquals(bind1, values[0]);
+        Assert.assertEquals(bind2, values[1]);
+        Assert.assertEquals(bind3, values[2]);
+        Assert.assertEquals(bind4, values[3]);
+    }
+
+    @Test
+    public void matchTest11() {
+        Condition function = Condition.builder().with((Binding<Integer> num, Binding<BigDecimal> bind, Optional<List> opt, Binding<String> match, Short sh) -> {return true;})
+                .param("num")
+                    .name("arg1")
+                    .matchUsing(MatchByNameMatchingStrategy.class)
+                .build()
+                .param(1)
+                    .name("arg2")
+                    .type(BigDecimal.class)
+                    .matchUsing(MatchByNameAndTypeMatchingStrategy.class)
+                .build()
+                .param("opt")
+                    .name("arg3")
+                    .type(List.class)
+                    .matchUsing(MatchByTypeMatchingStrategy.class)
+                .build()
+                .param(3)
+                    .name("arg4")
+                    .type(String.class)
+                    .matchUsing(SmartMatchByTypeMatchingStrategy.class)
+                .build()
+                .param(4)
+                    .name("arg5")
+                    .type(Short.class)
+                    .defaultValueText("123")
+                    .matchUsing(SmartMatchByTypeMatchingStrategy.class)
+                .build()
+                .build();
+        MethodDefinition definition = function.getDefinition();
+        Bindings bindings = Bindings.builder().standard();
+        Binding bind1 = bindings.bind("arg1", 100);
+        Binding bind2 = bindings.bind("arg2", new BigDecimal("999"));
+        Binding bind3 = bindings.bind("arg3", new LinkedList<>());
+        Binding bind4 = bindings.bind("x", "hello");
+
+        Object[] values = resolveMatches(definition, bindings, BindingMatchingStrategy.builder().matchByNameAndTypeThenByJustType());
+        Assert.assertEquals(bind1, values[0]);
+        Assert.assertEquals(bind2, values[1]);
+        Assert.assertEquals(Optional.of(bind3.getValue()), values[2]);
+        Assert.assertEquals(bind4, values[3]);
+        Assert.assertEquals(Short.valueOf("123"), values[4]);
     }
 
     private static Object[] resolveMatches(MethodDefinition definition, Bindings bindings, BindingMatchingStrategy strategy) {
@@ -609,5 +733,18 @@ public class ParameterResolverTest {
 
         public void testMethod7(@Param(name = "arg1", matchUsing = MatchByNameMatchingStrategy.class, defaultValue = "12345") long a,
                                 String b) {}
+
+        public void testMethod8(boolean a, byte b, char c, double d, float f, int i, long l, short s) {}
+
+        public void testMethod9(Optional<Boolean> a, Optional<Byte> b, Optional<Character> c, Optional<Double> d, Optional<Float> f,
+                                Optional<Integer> i, Optional<Long> l, Optional<Short> s) {}
+
+        public void testMethod10(@Param(name = "arg1", matchUsing = MatchByNameAndTypeMatchingStrategy.class) TestClass x,
+                                 @Param(matchUsing = MatchByTypeMatchingStrategy.class) TestClass y,
+                                 TestClass z) {}
+
+        public boolean testMethod11(Binding<String> a, Binding<Integer> b, Binding<List<Integer>> x, Binding<Long> d) {
+            return true;
+        }
     }
 }
