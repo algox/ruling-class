@@ -20,7 +20,7 @@ package org.algorithmx.rulii.bind.load;
 import org.algorithmx.rulii.bind.Bindings;
 
 /**
- * Loader class that can load a collection of Bindings from a given Object.
+ * Loader class that can load a collection of Bindings from a given Container.
  *
  * For example : You may want to load all the properties/fields in an object as separate Bindings.
  *
@@ -31,6 +31,15 @@ import org.algorithmx.rulii.bind.Bindings;
  */
 @FunctionalInterface
 public interface BindingLoader<T> {
+
+    /**
+     * Builder instance.
+     *
+     * @return builder.
+     */
+    static BindingLoaderBuilderBuilder builder() {
+        return BindingLoaderBuilderBuilder.getInstance();
+    }
 
     /**
      * Loads multiple Bindings from the given value into the given Bindings.

@@ -18,21 +18,17 @@
 package org.algorithmx.rulii.bind.load;
 
 import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingBuilder;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
-import java.util.Arrays;
+import java.lang.reflect.Modifier;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 /**
  * Loads the desired fields in the given Bean as separate Bindings.
@@ -45,70 +41,12 @@ import java.util.stream.Collectors;
  * @since 1.0
  * @see BindingLoader
  */
-public class FieldBindingLoader<T> implements BindingLoader<T> {
-
-    private Predicate<Field> filter = new DefaultFieldFilter();
-    private Function<Field, String> nameGenerator = field -> field.getName();
+public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
 
     public FieldBindingLoader() {
         super();
-    }
-
-    /**
-     * Function use to change the output BindingName,
-     *
-     * @param nameGenerator Function that takes a Field and changes the name of the Property into the desired Binding name,
-     */
-    public void setNameGenerator(Function<Field, String> nameGenerator) {
-        Assert.notNull(nameGenerator, "nameGenerator cannot be null.");
-        this.nameGenerator = nameGenerator;
-    }
-
-    /**
-     * Filter to restrict which fields become Bindings.
-     *
-     * @param filter restricting Filter.
-     */
-    public void setFilter(Predicate<Field> filter) {
-        Assert.notNull(filter, "filter cannot be null.");
-        this.filter = filter;
-    }
-
-    /**
-     * Array of field names that won't get added.
-     *
-     * @param names blacklisted field names.
-     */
-    public void setIgnoreFields(String...names) {
-        Assert.notNull(names, "names cannot be null.");
-        Set<String> nameSet = Arrays.stream(names).collect(Collectors.toSet());
-        setIgnoreFields(nameSet);
-    }
-
-    public void setIgnoreFields(Set<String> names) {
-        Assert.notNull(names, "names cannot be null.");
-        this.filter = this.filter.and(field -> !names.contains(field.getName()));
-    }
-
-    /**
-     * Array of field names that will get Bindings.
-     *
-     * @param names whitelisted field names.
-     */
-    public void setIncludeFields(String...names) {
-        Assert.notNull(names, "names cannot be null.");
-        Set<String> nameSet = Arrays.stream(names).collect(Collectors.toSet());
-        setIncludeFields(nameSet);
-    }
-
-    /**
-     * Set of field names that will get added.
-     *
-     * @param names whitelisted field names.
-     */
-    public void setIncludeFields(Set<String> names) {
-        Assert.notNull(names, "names cannot be null.");
-        this.filter = this.filter.and(field -> names.contains(field.getName()));
+        setFilter(field -> !field.isSynthetic() && !Modifier.isStatic(field.getModifiers()));
+        setNameGenerator(field -> field.getName());
     }
 
     @Override
@@ -119,9 +57,12 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
         Set<String> names = new HashSet<>();
 
         ReflectionUtils.doWithFields(type, field -> {
-            if (filter != null && !filter.test(field)) return;
-            String bindingName = nameGenerator.apply(field);
+            if (getFilter() != null && !getFilter().test(field)) return;
+            // In case its overridden field
+            String bindingName = getItemName(field);
+
             if (names.contains(bindingName)) return;
+            names.add(bindingName);
 
             ReflectionUtils.makeAccessible(field);
 
@@ -143,12 +84,17 @@ public class FieldBindingLoader<T> implements BindingLoader<T> {
                 }
             };
 
-            bindings.bind(Binding.builder().with(bindingName)
+            bindings.bind(Binding.builder()
+                    .with(getNameGenerator().apply(field))
                     .type(field.getGenericType())
                     .delegate(getter, setter)
                     .build());
-            names.add(bindingName);
         });
     }
 
+    @Override
+    protected String getItemName(Field item) {
+        Assert.notNull(item, "item cannot be null.");
+        return item.getName();
+    }
 }

@@ -19,12 +19,15 @@
 package org.algorithmx.rulii.test.bind.load;
 
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.rulii.bind.load.FieldBindingLoader;
 import org.algorithmx.rulii.bind.load.MapBindingLoader;
 import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
 import org.junit.Assert;
 import org.junit.Test;
 
+import java.beans.PropertyDescriptor;
+import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,6 +54,14 @@ public class BindingLoaderTest {
         Assert.assertTrue(bindings.getValue("age").equals(23));
         Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
         Assert.assertFalse(bindings.contains("serialVersionUID"));
+
+        bindings = Bindings.builder().standard();
+        bindings.loadFields(jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+        Assert.assertFalse(bindings.contains("serialVersionUID"));
     }
 
     @Test
@@ -58,6 +69,14 @@ public class BindingLoaderTest {
         Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
         Bindings bindings = Bindings.builder().standard();
         bindings.load(new PropertyBindingLoader<>(), jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+        Assert.assertFalse(bindings.contains("team"));
+
+        bindings = Bindings.builder().standard();
+        bindings.loadProperties(jordan);
         Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
         Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
         Assert.assertTrue(bindings.getValue("age").equals(23));
@@ -81,6 +100,132 @@ public class BindingLoaderTest {
         Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
         Assert.assertTrue(bindings.getValue("age").equals(23));
         Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+
+        bindings = Bindings.builder().standard();
+        bindings.loadMap(map);
+
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+    }
+
+    @Test
+    public void fieldLoaderTest2() {
+        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().fieldLoaderBuilder()
+                .ignored("firstName")
+                .build();
+
+        bindings.load(loader, jordan);
+        Assert.assertFalse(bindings.contains("firstName"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+
+        bindings = Bindings.builder().standard();
+        loader = BindingLoader.builder().fieldLoaderBuilder()
+                .include("firstName")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+    }
+
+    @Test
+    public void fieldLoaderTest3() {
+        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().fieldLoaderBuilder()
+                .include("firstName")
+                .nameGenerator((Field f) -> f.getName() + "x")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstNamex").equals("Michael"));
+        Assert.assertFalse(bindings.contains("lastName"));
+        Assert.assertFalse(bindings.contains("lastNamex"));
+    }
+
+    @Test
+    public void propertyLoaderTest2() {
+        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().propertyLoaderBuilder()
+                .ignored("firstName")
+                .build();
+
+        bindings.load(loader, jordan);
+        Assert.assertFalse(bindings.contains("firstName"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+
+        bindings = Bindings.builder().standard();
+        loader = BindingLoader.builder().propertyLoaderBuilder()
+                .include("firstName")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+    }
+
+    @Test
+    public void propertyLoaderTest3() {
+        Athlete jordan = new Athlete("Michael", "Jordan", 23, new BigDecimal("100000000"));
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().propertyLoaderBuilder()
+                .include("firstName")
+                .nameGenerator((PropertyDescriptor f) -> f.getName() + "x")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstNamex").equals("Michael"));
+        Assert.assertFalse(bindings.contains("lastName"));
+        Assert.assertFalse(bindings.contains("lastNamex"));
+    }
+
+    @Test
+    public void mapLoaderTest2() {
+        Map<String, Object> jordan = new HashMap<>();
+        jordan.put("firstName", "Michael");
+        jordan.put("lastName", "Jordan");
+        jordan.put("age", 23);
+        jordan.put("salary", new BigDecimal("100000000"));
+
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().mapLoaderBuilder()
+                .ignored("firstName")
+                .build();
+
+        bindings.load(loader, jordan);
+        Assert.assertFalse(bindings.contains("firstName"));
+        Assert.assertTrue(bindings.getValue("lastName").equals("Jordan"));
+        Assert.assertTrue(bindings.getValue("age").equals(23));
+        Assert.assertTrue(bindings.getValue("salary").equals(new BigDecimal("100000000")));
+
+        bindings = Bindings.builder().standard();
+        loader = BindingLoader.builder().mapLoaderBuilder()
+                .include("firstName")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstName").equals("Michael"));
+    }
+
+    @Test
+    public void mapLoaderTest3() {
+        Map<String, Object> jordan = new HashMap<>();
+        jordan.put("firstName", "Michael");
+        jordan.put("lastName", "Jordan");
+        jordan.put("age", 23);
+        jordan.put("salary", new BigDecimal("100000000"));
+
+        Bindings bindings = Bindings.builder().standard();
+        BindingLoader loader = BindingLoader.builder().mapLoaderBuilder()
+                .include("firstName")
+                .nameGenerator((String k) -> k + "x")
+                .build();
+        bindings.load(loader, jordan);
+        Assert.assertTrue(bindings.getValue("firstNamex").equals("Michael"));
+        Assert.assertFalse(bindings.contains("lastName"));
+        Assert.assertFalse(bindings.contains("lastNamex"));
     }
 
     public static class Person {

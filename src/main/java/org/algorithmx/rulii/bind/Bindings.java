@@ -179,13 +179,45 @@ public interface Bindings extends Iterable<Binding<?>> {
      * Loads a collection of Bindings from the given value object.
      *
      * @param loader BindingLoader to use (see: PropertyBindingLoader, FieldBindingLoader, MapBindingLoader)
-     * @param value value object (Bean, Map, etc)
+     * @param container container object (Bean, Map, etc)
      * @param <T> generic type of the Value object.
      */
-    default <T> void load(BindingLoader<T> loader, T value) {
+    default <T> void load(BindingLoader<T> loader, T container) {
         Assert.notNull(loader, "loader cannot be null.");
-        Assert.notNull(value, "value cannot be null.");
-        loader.load(this, value);
+        Assert.notNull(container, "container cannot be null.");
+        loader.load(this, container);
+    }
+
+    /**
+     * Loads a collection of Bindings from the properties in the given Bean.
+     *
+     * @param container container object (Bean)
+     * @param <T> generic type of the Value object.
+     */
+    default <T> void loadProperties(T container) {
+        Assert.notNull(container, "container cannot be null.");
+        load(BindingLoader.builder().propertyLoaderBuilder().build(), container);
+    }
+
+    /**
+     * Loads a collection of Bindings from the fields in the given Object.
+     *
+     * @param container container object.
+     * @param <T> generic type of the Value object.
+     */
+    default <T> void loadFields(T container) {
+        Assert.notNull(container, "container cannot be null.");
+        load(BindingLoader.builder().fieldLoaderBuilder().build(), container);
+    }
+
+    /**
+     * Loads a collection of Bindings from the given Map.
+     *
+     * @param container container object(Map).
+     */
+    default void loadMap(Map<String, Object> container) {
+        Assert.notNull(container, "container cannot be null.");
+        load(BindingLoader.builder().mapLoaderBuilder().build(), container);
     }
 
     /**
