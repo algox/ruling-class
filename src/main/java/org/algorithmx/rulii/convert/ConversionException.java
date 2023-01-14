@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.convert;
 
 import org.algorithmx.rulii.core.UnrulyException;
@@ -23,7 +22,7 @@ import org.algorithmx.rulii.core.UnrulyException;
 import java.lang.reflect.Type;
 
 /**
- * Exception thrown during Conversion errors.
+ * Exception thrown during Conversion process.
  *
  * @author Max Arulananthan.
  * @since 1.0

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,6 +19,12 @@ package org.algorithmx.rulii.convert;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
+/**
+ * Converter registry builder.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class ConverterRegistryBuilder {
 
     private final ConverterRegistry registry;
@@ -29,19 +35,44 @@ public final class ConverterRegistryBuilder {
         this.registry = registry;
     }
 
+    /**
+     * Creates the builder with no converters added to it.
+     *
+     * @return this for fluency.
+     * @see DefaultConverterRegistry
+     */
     public static ConverterRegistryBuilder empty() {
         return new ConverterRegistryBuilder(new DefaultConverterRegistry(false));
     }
 
+    /**
+     * Creates the builder with the standard converters added to it.
+     *
+     * @return this for fluency.
+     * @see DefaultConverterRegistry
+     */
     public static ConverterRegistryBuilder standard() {
         return new ConverterRegistryBuilder(new DefaultConverterRegistry(true));
     }
 
+    /**
+     * Adds the given converter to the registry.
+     *
+     * @param converter converter to be added.
+     * @return this for fluency.
+     * @see DefaultConverterRegistry
+     */
     public ConverterRegistryBuilder converter(Converter converter) {
+        Assert.notNull(converter, "converter cannot be null.");
         registry.register(converter);
         return this;
     }
 
+    /**
+     * Builds the registry.
+     *
+     * @return registry containing all the converters that were added.
+     */
     public ConverterRegistry build() {
         return registry;
     }
