@@ -19,19 +19,17 @@
 package org.algorithmx.rulii.test.core;
 
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleBuilder;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import static org.algorithmx.rulii.core.condition.Conditions.condition;
 
 /**
@@ -82,7 +80,7 @@ public class ExecutorTest {
 
         RuleContext context = RuleContext.builder()
                 .with(bindings)
-                .matchUsing(BindingMatchingStrategyType.MATCH_BY_NAME)
+                .matchUsing(BindingMatchingStrategy.builder().matchByName())
                 .build();
 
         rule.run(context);

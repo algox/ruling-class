@@ -28,84 +28,90 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
  */
 public final class BindingMatchingStrategyBuilder {
 
-    private BindingMatchingStrategyType type;
+    private static final BindingMatchingStrategyBuilder INSTANCE = new BindingMatchingStrategyBuilder();
 
     public BindingMatchingStrategyBuilder() {
-        this(BindingMatchingStrategyType.getDefault());
-    }
-
-    public BindingMatchingStrategyBuilder(BindingMatchingStrategyType type) {
         super();
-        Assert.notNull(type, "type cannot be null.");
-        this.type = type;
+    }
+
+    public static BindingMatchingStrategyBuilder getInstance() {
+        return INSTANCE;
     }
 
     /**
-     * Desired type.
+     * Returns the matching strategy for the given type.
+     *
      * @param type matching strategy type.
-     * @return this for fluency.
+     * @return binding strategy.
      */
-    public BindingMatchingStrategyBuilder type(BindingMatchingStrategyType type) {
+    public BindingMatchingStrategy build(BindingMatchingStrategyType type) {
         Assert.notNull(type, "type cannot be null.");
-        this.type = type;
-        return this;
+        return type.getStrategy();
     }
 
     /**
-     * Use match by name strategy.
+     * Returns a composite matching strategy composing of all the given strategies.
      *
-     * @return this for fluency.
+     * @param stopWhenMatched stop when a match is found.
+     * @param strategies child matching strategies.
+     * @return composite binding strategy.
      */
-    public BindingMatchingStrategyBuilder matchByName() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_NAME;
-        return this;
+    public BindingMatchingStrategy buildComposite(boolean stopWhenMatched, BindingMatchingStrategy...strategies) {
+        return new CompositeBindingMatchingStrategy(stopWhenMatched, strategies);
     }
 
     /**
-     * Use match by type strategy.
+     * Returns the match by name strategy.
      *
-     * @return this for fluency.
+     * @return binding strategy.
      */
-    public BindingMatchingStrategyBuilder matchByType() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_TYPE;
-        return this;
+    public BindingMatchingStrategy matchByName() {
+        return BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy();
     }
 
     /**
-     * Use match by name and type strategy.
+     * Returns the match by type strategy.
      *
-     * @return this for fluency.
+     * @return binding strategy.
      */
-    public BindingMatchingStrategyBuilder matchByNameAndType() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE;
-        return this;
+
+    public BindingMatchingStrategy matchByType() {
+        return BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy();
     }
 
     /**
-     * Use match by name first if none are found then use type.
+     * Returns the match by name and type strategy.
      *
-     * @return this for fluency.
+     * @return binding strategy.
      */
-    public BindingMatchingStrategyBuilder matchByNameThenByType() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE;
-        return this;
+    public BindingMatchingStrategy matchByNameAndType() {
+        return BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy();
     }
 
     /**
-     * Use match by name and type first if none are found then use just type.
+     * Returns the match by name first if none are found then use type strategy.
      *
-     * @return this for fluency.
+     * @return binding strategy.
      */
-    public BindingMatchingStrategyBuilder matchByNameAndTypeThenByJustType() {
-        this.type = BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE;
-        return this;
+    public BindingMatchingStrategy matchByNameThenByType() {
+        return BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy();
     }
 
     /**
-     * Builds the BindingMatchingStrategy.
+     * Returns the match by name and type first if none are found then use just type strategy.
+     *
+     * @return binding strategy.
+     */
+    public BindingMatchingStrategy matchByNameAndTypeThenByJustType() {
+        return BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy();
+    }
+
+    /**
+     * Builds the default BindingMatchingStrategy.
+     *
      * @return BindingMatchingStrategy.
      */
     public BindingMatchingStrategy build() {
-        return type.getStrategy();
+        return build(BindingMatchingStrategyType.getDefault());
     }
 }

@@ -19,7 +19,6 @@ package org.algorithmx.rulii.core.context;
 
 import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategyType;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
@@ -127,14 +126,14 @@ public class RuleContextBuilder implements RuleContextOptions {
     }
 
     /**
-     * Sets the matching strategy to uss.
+     * Sets the matching strategy to use.
      *
-     * @param type matching strategy type.
+     * @param strategy matching strategy.
      * @return this for fluency.
      */
-    public RuleContextBuilder matchUsing(BindingMatchingStrategyType type) {
-        Assert.notNull(type, "type cannot be null.");
-        this.matchingStrategy = type.getStrategy();
+    public RuleContextBuilder matchUsing(BindingMatchingStrategy strategy) {
+        Assert.notNull(strategy, "strategy cannot be null.");
+        this.matchingStrategy = strategy;
         return this;
     }
 

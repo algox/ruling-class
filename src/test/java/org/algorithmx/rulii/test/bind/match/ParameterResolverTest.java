@@ -62,7 +62,7 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 4);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a") && !matches[0].getDefinition().isBindingType());
@@ -71,7 +71,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[3].getBinding().getName().equals("d") && !matches[3].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
         Assert.assertTrue(values[2].equals(bindings.getBinding("c")));
@@ -91,14 +91,14 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 2);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a") && !matches[0].getDefinition().isBindingType());
         Assert.assertTrue(matches[1].getBinding().getName().equals("values") && !matches[1].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0],
-                bindings,BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                bindings,BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("values")));
     }
@@ -115,13 +115,13 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 1);
         Assert.assertTrue(matches[0].getBinding().getName().equals("x") && matches[0].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getBinding("x")));
     }
 
@@ -137,7 +137,7 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 3);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a") && !matches[0].getDefinition().isBindingType());
@@ -145,7 +145,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[2].getBinding().getName().equals("x") && matches[2].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
         Assert.assertTrue(values[2].equals(bindings.getBinding("x")));
@@ -164,7 +164,7 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 4);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a") && !matches[0].getDefinition().isBindingType());
@@ -173,7 +173,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[3].getBinding().getName().equals("d") && !matches[3].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
         Assert.assertTrue(values[2].equals(bindings.getBinding("c")));
@@ -193,14 +193,14 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 2);
         Assert.assertTrue(matches[0].getBinding().getName().equals("key1") && !matches[0].getDefinition().isBindingType());
         Assert.assertTrue(matches[1].getBinding().getName().equals("key2") && !matches[1].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("key1")));
         Assert.assertTrue(values[1].equals(bindings.getValue("key2")));
     }
@@ -216,13 +216,13 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 1);
         Assert.assertTrue(matches[0].getBinding().getName().equals("key1") && matches[0].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("key1")));
     }
 
@@ -238,14 +238,14 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 3);
         Assert.assertTrue(matches[0].getBinding().getName().equals("key1") && !matches[0].getDefinition().isBindingType());
         Assert.assertTrue(matches[1].getBinding() == null);
         Assert.assertTrue(matches[2].getBinding().getName().equals("key3") && matches[2].getDefinition().isBindingType());
 
-        resolver.resolve(matches, definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(),
+        resolver.resolve(matches, definitions[0], bindings, BindingMatchingStrategy.builder().matchByType(),
                 ConverterRegistry.builder().build(), ObjectFactory.builder().build());
     }
 
@@ -262,7 +262,7 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameAndType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 4);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a") && !matches[0].getDefinition().isBindingType());
@@ -271,7 +271,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[3].getBinding().getName().equals("d") && !matches[3].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
         Assert.assertTrue(values[2].equals(bindings.getBinding("c")));
@@ -293,7 +293,7 @@ public class ParameterResolverTest {
 
         Assert.assertTrue(definitions.length == 1);
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameAndType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 3);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a")
@@ -302,7 +302,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[2].getBinding().getName().equals("x") && matches[2].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameAndType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[2].equals(bindings.getBinding("x")));
         bindings.removeScope();
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
@@ -324,7 +324,7 @@ public class ParameterResolverTest {
         newScopeBindings.bind("q", new TypeReference<Set<Integer>>() {}, new HashSet<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameThenByType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 3);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a")
@@ -333,7 +333,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[2].getBinding().getName().equals("c") && matches[2].getDefinition().isBindingType());
 
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameThenByType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         bindings.removeScope();
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
@@ -355,7 +355,7 @@ public class ParameterResolverTest {
         newScopeBindings.bind("x", new TypeReference<Set<Integer>>() {}, new HashSet<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameAndTypeThenByJustType(), ObjectFactory.builder().build());
 
         Assert.assertTrue(matches.length == 3);
         Assert.assertTrue(matches[0].getBinding().getName().equals("a")
@@ -363,7 +363,7 @@ public class ParameterResolverTest {
         Assert.assertTrue(matches[1].getBinding().getName().equals("b") && !matches[1].getDefinition().isBindingType());
         Assert.assertTrue(matches[2].getBinding().getName().equals("c") && matches[2].getDefinition().isBindingType());
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_AND_TYPE_THEN_BY_JUST_BY_TYPE.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByNameAndTypeThenByJustType(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
         Assert.assertTrue(values[2].equals(bindings.getBinding("c")));
         bindings.removeScope();
@@ -382,9 +382,9 @@ public class ParameterResolverTest {
         bindings.bind("d", new TypeReference<Map<String, Long>>() {}, new HashMap<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertTrue(values[0].equals(bindings.getValue("a")));
         Assert.assertTrue(values[1].equals(bindings.getValue("b")));
@@ -401,9 +401,9 @@ public class ParameterResolverTest {
         bindings.bind("c", new BigDecimal("100.00"));
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertTrue(values[0].equals(12345l));
         Assert.assertTrue(values[1].equals(0));
@@ -418,9 +418,9 @@ public class ParameterResolverTest {
         Bindings bindings = Bindings.builder().standard();
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
     }
 
     @Test
@@ -434,9 +434,9 @@ public class ParameterResolverTest {
         bindings.bind(x -> new ArrayList<>());
 
         ParameterMatch[] matches = resolver.match(definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definitions[0], bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME.getStrategy(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
+                BindingMatchingStrategy.builder().matchByName(), ConverterRegistry.builder().build(), ObjectFactory.builder().build());
         Assert.assertTrue(values[1].equals(12345));
         Assert.assertTrue(values[3].equals(321l));
     }
@@ -456,10 +456,10 @@ public class ParameterResolverTest {
         Binding<Integer> b = bindings.bind(bind -> new Integer(200));
 
         ParameterMatch[] matches = resolver.match(definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertEquals(values[0], 10);
@@ -487,10 +487,10 @@ public class ParameterResolverTest {
         Binding<TestClass> testClassBinding = bindings.bind(a -> testClass);
 
         ParameterMatch[] matches = resolver.match(definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertEquals(values[0], testClass);
@@ -524,10 +524,10 @@ public class ParameterResolverTest {
         bindings.bind(a -> "match");
 
         ParameterMatch[] matches = resolver.match(definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ObjectFactory.builder().build());
         Object[] values = resolver.resolve(matches, definition, bindings,
-                BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
+                BindingMatchingStrategy.builder().matchByNameThenByType(),
                 ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
         Assert.assertEquals(values[0], 100);
@@ -546,25 +546,25 @@ public class ParameterResolverTest {
         bindings.bind(a -> 10l);
 
         // Find the renamed parameter arg1
-        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
         Assert.assertEquals(values[0], 1000l);
 
         // Find the default value
         bindings = Bindings.builder().scoped();
         bindings.bind(a -> 10l);
-        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
         Assert.assertEquals(values[0], 12345l);
 
         // Auto Convert
         bindings = Bindings.builder().scoped();
         bindings.bind(arg1 -> "5555");
-        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
         Assert.assertEquals(values[0], 5555l);
 
         // Match by Type
         bindings = Bindings.builder().scoped();
         bindings.bind(arg1 -> "5555");
-        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
         Assert.assertEquals(values[1], "5555");
     }
 
@@ -574,7 +574,7 @@ public class ParameterResolverTest {
         ScopedBindings bindings = Bindings.builder().scoped();
 
         bindings.bind(x -> "1", y -> "2");
-        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy());
+        Object[] values = resolveMatches(definitions[0], bindings, BindingMatchingStrategy.builder().matchByNameThenByType());
     }
 
     private static Object[] resolveMatches(MethodDefinition definition, Bindings bindings, BindingMatchingStrategy strategy) {
