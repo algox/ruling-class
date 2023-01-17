@@ -19,7 +19,7 @@ package org.algorithmx.rulii.validation.rules.max;
 
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
-import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.util.NumberComparator;
 import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;

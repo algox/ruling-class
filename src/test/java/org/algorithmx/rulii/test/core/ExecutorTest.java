@@ -21,16 +21,16 @@ package org.algorithmx.rulii.test.core;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.rule.Rule;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.context.RuleContext;
+import org.algorithmx.rulii.rule.Rule;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.lang.condition.Conditions.condition;
 
 /**
  * Tests for Condition/Action execution.

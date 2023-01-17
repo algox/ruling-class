@@ -1,9 +1,8 @@
 package org.algorithmx.rulii.validation;
 
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.rule.RuleDefinition;
-import org.algorithmx.rulii.core.rule.RuleDefinitionAware;
-import org.algorithmx.rulii.validation.RuleViolationBuilder;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.rule.RuleDefinition;
+import org.algorithmx.rulii.rule.RuleDefinitionAware;
 
 public abstract class ValidationRule implements RuleDefinitionAware {
 

@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.model.UnrulyException;
 
 /**
  * Exception thrown when Bindings cannot be found in the scope.

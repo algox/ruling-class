@@ -19,9 +19,9 @@
 package org.algorithmx.rulii.test.validation;
 
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.context.RuleContext;
+import org.algorithmx.rulii.rule.Rule;
+import org.algorithmx.rulii.ruleset.RuleSet;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.rules.binding.MustBeDefinedRule;
 import org.algorithmx.rulii.validation.rules.binding.MustNotBeDefinedRule;
@@ -39,7 +39,7 @@ import org.junit.Test;
 
 import java.util.Date;
 
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.lang.condition.Conditions.condition;
 /**
  * Test cases for the various Validation Rules.
  *

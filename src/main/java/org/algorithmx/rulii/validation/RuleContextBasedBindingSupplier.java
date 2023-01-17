@@ -18,9 +18,8 @@
 
 package org.algorithmx.rulii.validation;
 
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.validation.BindingSupplier;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.context.RuleContext;
 
 public class RuleContextBasedBindingSupplier implements BindingSupplier {
 

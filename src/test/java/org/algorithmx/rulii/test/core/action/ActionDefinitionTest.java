@@ -18,8 +18,7 @@
 
 package org.algorithmx.rulii.test.core.action;
 
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
+import org.algorithmx.rulii.lang.action.Action;
 import org.junit.Test;
 
 import java.lang.reflect.InvocationTargetException;

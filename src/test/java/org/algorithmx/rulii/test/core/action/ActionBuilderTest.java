@@ -22,9 +22,9 @@ import org.algorithmx.rulii.annotation.Condition;
 import org.algorithmx.rulii.annotation.Function;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.TriAction;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.lang.action.TriAction;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
@@ -319,9 +319,9 @@ public class ActionBuilderTest {
 
     @Test
     public void testLoadFromClass() {
-        org.algorithmx.rulii.core.condition.Condition[] conditions = org.algorithmx.rulii.core.condition.Condition.builder().build(TestClass.class);
-        org.algorithmx.rulii.core.action.Action[] actions = Action.builder().build(TestClass.class);
-        org.algorithmx.rulii.core.function.Function[] functions = org.algorithmx.rulii.core.function.Function.builder().build(TestClass.class);
+        org.algorithmx.rulii.lang.condition.Condition[] conditions = org.algorithmx.rulii.lang.condition.Condition.builder().build(TestClass.class);
+        org.algorithmx.rulii.lang.action.Action[] actions = Action.builder().build(TestClass.class);
+        org.algorithmx.rulii.lang.function.Function[] functions = org.algorithmx.rulii.lang.function.Function.builder().build(TestClass.class);
         Assert.assertTrue(conditions[0].run(x -> 25));
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", 25);

@@ -19,10 +19,10 @@
 package org.algorithmx.rulii.util;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.core.model.MethodDefinition;
-import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleDefinition;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.rule.Rule;
+import org.algorithmx.rulii.rule.RuleDefinition;
+import org.algorithmx.rulii.ruleset.RuleSet;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.util.Arrays;

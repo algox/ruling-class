@@ -1,6 +1,6 @@
 package org.algorithmx.rulii.validation;
 
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.model.UnrulyException;
 
 public class ValidationException extends UnrulyException {
 

@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.util;
 
-import org.algorithmx.rulii.core.Runnable;
+import org.algorithmx.rulii.model.Runnable;
 
 import java.util.Comparator;
 

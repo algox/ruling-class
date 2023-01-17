@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.model.UnrulyException;
 
 /**
  * Thrown when you attempt to declare an already existing Binding.

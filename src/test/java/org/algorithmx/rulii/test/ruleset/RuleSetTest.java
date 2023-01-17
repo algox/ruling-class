@@ -19,16 +19,16 @@ package org.algorithmx.rulii.test.ruleset;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.rule.Rule;
+import org.algorithmx.rulii.ruleset.RuleSet;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
 
-import static org.algorithmx.rulii.core.action.Actions.action;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.lang.action.Actions.action;
+import static org.algorithmx.rulii.lang.condition.Conditions.condition;
 
 /**
  * Tests for RuleSets.

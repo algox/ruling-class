@@ -18,8 +18,7 @@
 
 package org.algorithmx.rulii.test.core.function;
 
-import org.algorithmx.rulii.core.function.Function;
-import org.algorithmx.rulii.core.function.FunctionBuilder;
+import org.algorithmx.rulii.lang.function.Function;
 import org.junit.Assert;
 import org.junit.Test;
 

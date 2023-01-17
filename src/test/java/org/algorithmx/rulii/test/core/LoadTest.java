@@ -17,13 +17,13 @@
  */
 package org.algorithmx.rulii.test.core;
 
-import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.Actions;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.model.MethodDefinition;
-import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.rule.RuleDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.lang.action.Actions;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.rule.Rule;
+import org.algorithmx.rulii.rule.RuleDefinition;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

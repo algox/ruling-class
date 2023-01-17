@@ -18,12 +18,12 @@
 
 package org.algorithmx.rulii.trace;
 
-import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.function.Function;
-import org.algorithmx.rulii.core.rule.Rule;
-import org.algorithmx.rulii.core.ruleset.RuleSet;
+import org.algorithmx.rulii.model.Runnable;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.lang.function.Function;
+import org.algorithmx.rulii.rule.Rule;
+import org.algorithmx.rulii.ruleset.RuleSet;
 
 public interface ExecutionListener {
 

@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.test.condition;
 
-import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.function.TriFunction;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.lang.function.TriFunction;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
@@ -30,7 +30,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static org.algorithmx.rulii.core.condition.Conditions.condition;
+import static org.algorithmx.rulii.lang.condition.Conditions.condition;
 /**
  * Tests related to the ConditionBuilder.
  *

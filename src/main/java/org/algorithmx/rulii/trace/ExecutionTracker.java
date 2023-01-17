@@ -18,11 +18,11 @@
 
 package org.algorithmx.rulii.trace;
 
-import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.model.Definition;
-import org.algorithmx.rulii.core.model.DefinitionAware;
-import org.algorithmx.rulii.core.model.SourceDefinition;
+import org.algorithmx.rulii.model.Runnable;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.model.Definition;
+import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 

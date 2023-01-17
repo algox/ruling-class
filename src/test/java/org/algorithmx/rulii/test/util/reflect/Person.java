@@ -18,9 +18,7 @@
 
 package org.algorithmx.rulii.test.util.reflect;
 
-import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.test.util.reflect.Car;
-import org.algorithmx.rulii.test.util.reflect.Employment;
+import org.algorithmx.rulii.model.Identifiable;
 
 import java.util.List;
 import java.util.Map;

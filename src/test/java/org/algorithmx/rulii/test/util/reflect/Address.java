@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.test.util.reflect;
 
-import org.algorithmx.rulii.core.Identifiable;
+import org.algorithmx.rulii.model.Identifiable;
 
 public class Address implements Identifiable {
 

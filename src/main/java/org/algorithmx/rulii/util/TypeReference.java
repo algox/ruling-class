@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.util;
 
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.model.UnrulyException;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;

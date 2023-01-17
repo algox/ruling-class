@@ -2,7 +2,7 @@ package org.algorithmx.rulii.validation.rules.pattern;
 
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
-import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.ext.lib.apache.validation.RegexValidator;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.validation.BindingSupplier;

@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.lang.reflect.Type;

@@ -20,7 +20,7 @@ package org.algorithmx.rulii.test.context;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.InvalidBindingException;
 import org.algorithmx.rulii.bind.ReservedBindings;
-import org.algorithmx.rulii.core.context.RuleContext;
+import org.algorithmx.rulii.context.RuleContext;
 import org.junit.Test;
 
 public class RuleContextTest {

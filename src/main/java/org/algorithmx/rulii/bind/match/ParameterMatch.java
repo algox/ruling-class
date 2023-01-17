@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.core.model.ParameterDefinition;
+import org.algorithmx.rulii.model.ParameterDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
 /**

@@ -18,10 +18,10 @@
 
 package org.algorithmx.rulii.validation;
 
-import org.algorithmx.rulii.core.Runnable;
-import org.algorithmx.rulii.core.action.Action;
-import org.algorithmx.rulii.core.action.ActionBuilder;
-import org.algorithmx.rulii.core.rule.Rule;
+import org.algorithmx.rulii.model.Runnable;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.lang.action.ActionBuilder;
+import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.lang.annotation.Annotation;

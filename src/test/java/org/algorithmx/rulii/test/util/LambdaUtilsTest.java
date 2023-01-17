@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.test.util;
 
-import org.algorithmx.rulii.core.function.TriFunction;
-import org.algorithmx.rulii.core.function.UnaryFunction;
+import org.algorithmx.rulii.lang.function.TriFunction;
+import org.algorithmx.rulii.lang.function.UnaryFunction;
 import org.algorithmx.ext.lib.spring.core.ParameterNameDiscoverer;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.junit.Assert;

@@ -63,7 +63,7 @@ import java.lang.annotation.*;
  *
  * @author Max Arulananthan
  * @since 1.0
- * @see org.algorithmx.rulii.core.rule.Rule
+ * @see org.algorithmx.rulii.rule.Rule
  *
  * Please note that Rules created under a non-managed environment(like Spring) will require a default constructor.
  */
