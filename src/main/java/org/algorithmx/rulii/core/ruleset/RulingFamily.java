@@ -17,10 +17,10 @@
  */
 package org.algorithmx.rulii.core.ruleset;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.PromiscuousBinder;
-import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.PromiscuousBinder;
+import org.algorithmx.bind.ReservedBindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;

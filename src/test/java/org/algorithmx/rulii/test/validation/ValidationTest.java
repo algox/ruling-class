@@ -18,11 +18,10 @@
 
 package org.algorithmx.rulii.test.validation;
 
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.rules.binding.MustBeDefinedRule;
 import org.algorithmx.rulii.validation.rules.binding.MustNotBeDefinedRule;

@@ -17,8 +17,7 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.rulii.bind.*;
-import org.algorithmx.rulii.core.UnrulyException;
+import org.algorithmx.bind.*;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

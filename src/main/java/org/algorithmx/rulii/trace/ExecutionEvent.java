@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.trace;
 
-import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.bind.match.ParameterMatch;
 import org.algorithmx.rulii.core.Runnable;
 
 import java.util.Collections;

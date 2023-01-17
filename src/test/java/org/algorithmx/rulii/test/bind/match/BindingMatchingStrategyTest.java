@@ -17,11 +17,11 @@
  */
 package org.algorithmx.rulii.test.bind.match;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.ScopedBindings;
-import org.algorithmx.rulii.bind.match.BindingMatch;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.ScopedBindings;
+import org.algorithmx.bind.match.BindingMatch;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

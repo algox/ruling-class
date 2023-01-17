@@ -17,12 +17,11 @@
  */
 package org.algorithmx.rulii.test.ruleset;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.core.ruleset.RuleSetBuilder;
 import org.junit.Assert;
 import org.junit.Test;
 

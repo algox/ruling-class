@@ -18,10 +18,10 @@
 
 package org.algorithmx.rulii.core.context;
 
-import org.algorithmx.rulii.bind.ScopedBindings;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
-import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.bind.match.ParameterResolver;
+import org.algorithmx.bind.ScopedBindings;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
+import org.algorithmx.bind.match.ParameterMatch;
+import org.algorithmx.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.registry.RuleRegistry;

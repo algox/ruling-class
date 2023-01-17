@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.core.condition;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.BindingDeclaration;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;

@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.config;
 
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
-import org.algorithmx.rulii.bind.match.ParameterResolver;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
+import org.algorithmx.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.context.RuleContextOptions;
 import org.algorithmx.rulii.core.registry.RuleRegistry;

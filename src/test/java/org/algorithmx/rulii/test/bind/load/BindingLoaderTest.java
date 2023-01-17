@@ -18,11 +18,11 @@
 
 package org.algorithmx.rulii.test.bind.load;
 
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.load.BindingLoader;
-import org.algorithmx.rulii.bind.load.FieldBindingLoader;
-import org.algorithmx.rulii.bind.load.MapBindingLoader;
-import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.load.BindingLoader;
+import org.algorithmx.bind.load.FieldBindingLoader;
+import org.algorithmx.bind.load.MapBindingLoader;
+import org.algorithmx.bind.load.PropertyBindingLoader;
 import org.junit.Assert;
 import org.junit.Test;
 

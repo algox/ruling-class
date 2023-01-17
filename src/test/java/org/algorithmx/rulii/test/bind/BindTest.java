@@ -17,13 +17,14 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.rulii.bind.*;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.BindingBuilder;
+import org.algorithmx.bind.InvalidBindingException;
 import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
 
-import java.lang.reflect.Type;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;

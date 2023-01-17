@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.core.model;
 
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 

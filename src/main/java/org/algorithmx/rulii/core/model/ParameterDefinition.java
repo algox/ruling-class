@@ -19,11 +19,10 @@ package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Param;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.lib.spring.util.StringUtils;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 

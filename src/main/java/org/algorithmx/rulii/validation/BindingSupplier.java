@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.validation;
 
-import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.bind.Binding;
 import org.algorithmx.rulii.core.context.RuleContext;
 
 public interface BindingSupplier {

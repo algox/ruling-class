@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.core.action;
 
-import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.bind.match.ParameterMatch;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.UnrulyException;

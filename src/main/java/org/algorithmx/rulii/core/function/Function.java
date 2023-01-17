@@ -17,13 +17,12 @@
  */
 package org.algorithmx.rulii.core.function;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.BindingDeclaration;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.algorithmx.rulii.core.model.DefinitionAware;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 

@@ -20,8 +20,8 @@ package org.algorithmx.rulii.test.core.action;
 
 import org.algorithmx.rulii.annotation.Condition;
 import org.algorithmx.rulii.annotation.Function;
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.TriAction;

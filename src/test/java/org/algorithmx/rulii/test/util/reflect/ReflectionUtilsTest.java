@@ -20,23 +20,19 @@ package org.algorithmx.rulii.test.util.reflect;
 
 import org.algorithmx.rulii.annotation.Action;
 import org.algorithmx.rulii.annotation.Then;
-import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.bind.Binding;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.TriFunction;
-import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 import org.junit.Assert;
 import org.junit.Test;
 
 import javax.annotation.PostConstruct;
-import javax.swing.text.html.Option;
 import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
-import java.lang.reflect.Type;
-import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;

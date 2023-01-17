@@ -17,12 +17,12 @@
  */
 package org.algorithmx.rulii.test.bind.match;
 
+import org.algorithmx.bind.match.*;
 import org.algorithmx.rulii.annotation.Param;
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingException;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.ScopedBindings;
-import org.algorithmx.rulii.bind.match.*;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.BindingException;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.ScopedBindings;
 import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;

@@ -17,11 +17,10 @@
  */
 package org.algorithmx.rulii.test.context;
 
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.InvalidBindingException;
-import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.InvalidBindingException;
+import org.algorithmx.bind.ReservedBindings;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.core.context.RuleContextBuilder;
 import org.junit.Test;
 
 public class RuleContextTest {

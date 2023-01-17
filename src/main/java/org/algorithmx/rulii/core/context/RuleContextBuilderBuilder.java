@@ -1,7 +1,7 @@
 package org.algorithmx.rulii.core.context;
 
-import org.algorithmx.rulii.bind.BindingDeclaration;
-import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.bind.BindingDeclaration;
+import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.config.RuliiConfiguration;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.lib.spring.util.Assert;

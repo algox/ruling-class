@@ -17,11 +17,10 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingBuilder;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.NoSuchBindingException;
-import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
+import org.algorithmx.bind.Binding;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.NoSuchBindingException;
+import org.algorithmx.bind.load.PropertyBindingLoader;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

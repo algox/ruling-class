@@ -17,13 +17,9 @@
  */
 package org.algorithmx.rulii.annotation;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.match.BindingMatch;
-import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
-import org.algorithmx.rulii.convert.ConversionException;
-import org.algorithmx.rulii.convert.Converter;
-import org.algorithmx.rulii.util.TypeReference;
+import org.algorithmx.bind.Bindings;
+import org.algorithmx.bind.match.BindingMatch;
+import org.algorithmx.bind.match.BindingMatchingStrategy;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
