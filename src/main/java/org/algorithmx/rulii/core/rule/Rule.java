@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.core.Ordered;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;

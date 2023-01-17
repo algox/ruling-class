@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.core.function;
 
-import org.algorithmx.bind.BindingDeclaration;
-import org.algorithmx.bind.Bindings;
+import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.Identifiable;
 import org.algorithmx.rulii.core.Runnable;
 import org.algorithmx.rulii.core.UnrulyException;

@@ -20,7 +20,7 @@ package org.algorithmx.rulii.test.util.reflect;
 
 import org.algorithmx.rulii.annotation.Action;
 import org.algorithmx.rulii.annotation.Then;
-import org.algorithmx.bind.Binding;
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.TriFunction;

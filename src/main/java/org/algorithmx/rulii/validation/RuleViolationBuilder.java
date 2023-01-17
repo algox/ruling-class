@@ -2,9 +2,9 @@ package org.algorithmx.rulii.validation;
 
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.ext.lib.spring.util.Assert;
-import org.algorithmx.text.MessageFormatter;
-import org.algorithmx.text.MessageResolver;
-import org.algorithmx.text.ParameterInfo;
+import org.algorithmx.rulii.text.MessageFormatter;
+import org.algorithmx.rulii.text.MessageResolver;
+import org.algorithmx.rulii.text.ParameterInfo;
 
 import java.util.ArrayList;
 import java.util.List;

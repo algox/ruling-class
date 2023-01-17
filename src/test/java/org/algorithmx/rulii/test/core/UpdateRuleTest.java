@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.test.core;
 
-import org.algorithmx.bind.Bindings;
+import org.algorithmx.rulii.bind.Bindings;
 import org.junit.Test;
 
 /**

@@ -23,7 +23,7 @@ import org.algorithmx.rulii.annotation.Given;
 import org.algorithmx.rulii.annotation.PreCondition;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.annotation.Then;
-import org.algorithmx.bind.Binding;
+import org.algorithmx.rulii.bind.Binding;
 
 @Rule(name = "TestRule") @Description("Test Rule")
 public class TestRule5 {

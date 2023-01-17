@@ -18,7 +18,6 @@
 
 package org.algorithmx.rulii.util;
 
-import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.Runnable;
 
 import java.util.Comparator;

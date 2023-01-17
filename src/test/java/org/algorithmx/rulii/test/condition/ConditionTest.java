@@ -19,7 +19,6 @@
 package org.algorithmx.rulii.test.condition;
 
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.core.condition.ConditionBuilder;
 import org.algorithmx.rulii.core.function.TriFunction;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;

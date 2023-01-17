@@ -17,9 +17,9 @@
  */
 package org.algorithmx.rulii.annotation;
 
-import org.algorithmx.bind.Bindings;
-import org.algorithmx.bind.match.BindingMatch;
-import org.algorithmx.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.BindingMatch;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;

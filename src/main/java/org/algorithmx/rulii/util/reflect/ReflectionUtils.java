@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.util.reflect;
 
-import org.algorithmx.bind.Binding;
+import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.ext.lib.apache.ClassUtils;
 import org.algorithmx.ext.lib.spring.core.ParameterNameDiscoverer;

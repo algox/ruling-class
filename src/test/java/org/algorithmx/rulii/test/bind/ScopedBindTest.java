@@ -17,19 +17,13 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.bind.*;
+import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Vector;
+import java.util.*;
 
 /**
  * Tests for Scoped Bindings.

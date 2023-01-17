@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.validation.rules.binding;
 
 import org.algorithmx.rulii.annotation.*;
-import org.algorithmx.bind.match.MatchByTypeMatchingStrategy;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;

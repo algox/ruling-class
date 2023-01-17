@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.test.text;
 
-import org.algorithmx.text.MessageFormatter;
-import org.algorithmx.text.ParameterInfo;
+import org.algorithmx.rulii.text.MessageFormatter;
+import org.algorithmx.rulii.text.ParameterInfo;
 import org.junit.Assert;
 import org.junit.Test;
 

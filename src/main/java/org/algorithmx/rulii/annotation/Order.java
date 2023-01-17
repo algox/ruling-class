@@ -15,7 +15,7 @@
  */
 package org.algorithmx.rulii.annotation;
 
-import org.algorithmx.rulii.core.Ordered;
+import org.algorithmx.rulii.util.Ordered;
 
 import java.lang.annotation.*;
 

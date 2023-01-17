@@ -18,7 +18,8 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.annotation.*;
-import org.algorithmx.rulii.core.Ordered;
+import org.algorithmx.rulii.annotation.Rule;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
@@ -43,10 +44,10 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
 
     public static <T> String getRuleName(Class<T> ruleClass) {
         // Try and locate the Rule annotation on the class
-        org.algorithmx.rulii.annotation.Rule rule = ruleClass.getAnnotation(org.algorithmx.rulii.annotation.Rule.class);
+        Rule rule = ruleClass.getAnnotation(Rule.class);
 
         String ruleName = rule == null ? ruleClass.getSimpleName() :
-                org.algorithmx.rulii.annotation.Rule.NOT_APPLICABLE.equals(rule.name())
+                Rule.NOT_APPLICABLE.equals(rule.name())
                         ? ruleClass.getSimpleName()
                         : rule.name();
 

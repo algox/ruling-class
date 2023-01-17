@@ -17,13 +17,13 @@
  */
 package org.algorithmx.rulii.config;
 
-import org.algorithmx.bind.match.BindingMatchingStrategy;
-import org.algorithmx.bind.match.ParameterResolver;
-import org.algorithmx.convert.ConverterRegistry;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.bind.match.ParameterResolver;
+import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.registry.RuleRegistry;
 import org.algorithmx.ext.lib.spring.util.Assert;
-import org.algorithmx.text.MessageFormatter;
-import org.algorithmx.text.MessageResolver;
+import org.algorithmx.rulii.text.MessageFormatter;
+import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.util.reflect.MethodResolver;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 

@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.core.condition;
 
+import org.algorithmx.rulii.annotation.Function;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.function.*;
@@ -38,7 +39,7 @@ import java.util.function.Predicate;
 public final class ConditionBuilderBuilder {
 
     private static final Predicate<Method> FILTER = m -> ReflectionUtils
-            .isAnnotated(m, org.algorithmx.rulii.annotation.Function.class)
+            .isAnnotated(m, Function.class)
             && Modifier.isPublic(m.getModifiers()) && !m.isBridge();
 
     private static final ConditionBuilderBuilder instance = new ConditionBuilderBuilder();

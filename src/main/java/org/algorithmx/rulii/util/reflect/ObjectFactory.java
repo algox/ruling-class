@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.util.reflect;
 
-import org.algorithmx.bind.match.BindingMatchingStrategy;
-import org.algorithmx.convert.Converter;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.core.UnrulyException;
 
 /**

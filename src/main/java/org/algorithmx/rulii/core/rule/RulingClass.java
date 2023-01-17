@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.core.rule;
 
-import org.algorithmx.bind.Bindings;
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;

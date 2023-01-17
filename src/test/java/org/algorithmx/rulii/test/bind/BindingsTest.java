@@ -17,13 +17,13 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.bind.Binding;
-import org.algorithmx.bind.BindingAlreadyExistsException;
-import org.algorithmx.bind.Bindings;
-import org.algorithmx.bind.DefaultBindings;
-import org.algorithmx.bind.DefaultScopedBindings;
-import org.algorithmx.bind.InvalidBindingException;
-import org.algorithmx.bind.NoSuchBindingException;
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.BindingAlreadyExistsException;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.DefaultBindings;
+import org.algorithmx.rulii.bind.DefaultScopedBindings;
+import org.algorithmx.rulii.bind.InvalidBindingException;
+import org.algorithmx.rulii.bind.NoSuchBindingException;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

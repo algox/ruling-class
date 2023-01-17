@@ -4,7 +4,7 @@ import org.algorithmx.rulii.annotation.Given;
 import org.algorithmx.rulii.annotation.Otherwise;
 import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.annotation.PreCondition;
-import org.algorithmx.bind.match.MatchByTypeMatchingStrategy;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.ext.lib.spring.util.Assert;
 

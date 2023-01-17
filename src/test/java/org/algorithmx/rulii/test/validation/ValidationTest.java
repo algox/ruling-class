@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.test.validation;
 
-import org.algorithmx.bind.Bindings;
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.ruleset.RuleSet;

@@ -17,6 +17,9 @@
  */
 package org.algorithmx.rulii.annotation;
 
+import org.algorithmx.rulii.annotation.Otherwise;
+import org.algorithmx.rulii.annotation.Then;
+
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Inherited;

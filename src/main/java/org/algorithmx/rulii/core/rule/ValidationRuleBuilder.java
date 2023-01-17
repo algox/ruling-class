@@ -1,7 +1,7 @@
 package org.algorithmx.rulii.core.rule;
 
-import org.algorithmx.bind.match.MatchByTypeMatchingStrategy;
-import org.algorithmx.bind.match.ParameterMatch;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
+import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.ext.lib.spring.util.Assert;

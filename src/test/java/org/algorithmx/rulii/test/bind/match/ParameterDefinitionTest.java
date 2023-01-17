@@ -19,10 +19,10 @@ package org.algorithmx.rulii.test.bind.match;
 
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Param;
-import org.algorithmx.bind.Binding;
-import org.algorithmx.bind.match.MatchByNameAndTypeMatchingStrategy;
-import org.algorithmx.bind.match.MatchByNameMatchingStrategy;
-import org.algorithmx.bind.match.MatchByTypeMatchingStrategy;
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.match.MatchByNameAndTypeMatchingStrategy;
+import org.algorithmx.rulii.bind.match.MatchByNameMatchingStrategy;
+import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.Function;

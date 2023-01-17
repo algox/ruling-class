@@ -18,9 +18,9 @@
 
 package org.algorithmx.rulii.test.core;
 
-import org.algorithmx.bind.Bindings;
-import org.algorithmx.bind.match.BindingMatchingStrategy;
-import org.algorithmx.bind.match.ParameterResolver;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.Rule;

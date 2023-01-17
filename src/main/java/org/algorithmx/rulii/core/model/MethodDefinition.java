@@ -20,7 +20,7 @@ package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Order;
-import org.algorithmx.rulii.core.Ordered;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
