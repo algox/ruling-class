@@ -20,7 +20,7 @@ package org.algorithmx.rulii.core.ruleset;
 
 import org.algorithmx.rulii.core.rule.RuleExecutionStatus;
 import org.algorithmx.rulii.core.rule.RuleResult;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.util.*;
 import java.util.function.Predicate;

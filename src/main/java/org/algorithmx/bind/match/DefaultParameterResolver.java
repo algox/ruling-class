@@ -19,14 +19,14 @@ package org.algorithmx.bind.match;
 
 import org.algorithmx.bind.BindingException;
 import org.algorithmx.bind.Bindings;
-import org.algorithmx.rulii.convert.ConversionException;
-import org.algorithmx.rulii.convert.Converter;
-import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.convert.ConversionException;
+import org.algorithmx.convert.Converter;
+import org.algorithmx.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
-import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 

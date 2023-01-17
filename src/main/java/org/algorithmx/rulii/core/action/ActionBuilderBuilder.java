@@ -23,9 +23,9 @@ import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.function.ExecutableBuilder;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.SourceDefinition;
-import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
-import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.core.BridgeMethodResolver;
+import org.algorithmx.ext.lib.spring.core.annotation.AnnotationUtils;
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 

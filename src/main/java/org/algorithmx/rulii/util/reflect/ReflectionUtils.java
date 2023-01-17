@@ -20,12 +20,12 @@ package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.bind.Binding;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.apache.ClassUtils;
-import org.algorithmx.rulii.lib.spring.core.ParameterNameDiscoverer;
-import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationAttributes;
-import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
-import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.lib.spring.util.StringUtils;
+import org.algorithmx.ext.lib.apache.ClassUtils;
+import org.algorithmx.ext.lib.spring.core.ParameterNameDiscoverer;
+import org.algorithmx.ext.lib.spring.core.annotation.AnnotationAttributes;
+import org.algorithmx.ext.lib.spring.core.annotation.AnnotationUtils;
+import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.StringUtils;
 
 import javax.annotation.PostConstruct;
 import java.beans.BeanInfo;
@@ -219,7 +219,7 @@ public final class ReflectionUtils {
 
         List<Method> result = new ArrayList<>();
 
-        org.algorithmx.rulii.lib.spring.util.ReflectionUtils.doWithMethods(clazz, m -> {
+        org.algorithmx.ext.lib.spring.util.ReflectionUtils.doWithMethods(clazz, m -> {
             if (filter.test(m)) result.add(m);
         });
 

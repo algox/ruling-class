@@ -23,7 +23,7 @@ import org.algorithmx.bind.Binding;
 import org.algorithmx.bind.BindingException;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.bind.ScopedBindings;
-import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.convert.ConverterRegistry;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.condition.Condition;
 import org.algorithmx.rulii.core.function.Function;

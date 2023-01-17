@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.core.model;
 
 import org.algorithmx.rulii.annotation.Description;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedType;

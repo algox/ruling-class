@@ -20,7 +20,7 @@ package org.algorithmx.bind.load;
 import org.algorithmx.bind.Binding;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.beans.BeanInfo;
 import java.beans.IntrospectionException;

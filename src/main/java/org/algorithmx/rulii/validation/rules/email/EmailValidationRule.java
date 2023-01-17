@@ -3,7 +3,7 @@ package org.algorithmx.rulii.validation.rules.email;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.lib.apache.validation.EmailValidator;
+import org.algorithmx.ext.lib.apache.validation.EmailValidator;
 import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;

@@ -22,7 +22,7 @@ import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.action.Action;
 import org.algorithmx.rulii.core.action.ActionBuilder;
 import org.algorithmx.rulii.core.condition.Condition;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 /**
  * Builder class for all Class based Rule(s).

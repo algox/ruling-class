@@ -6,7 +6,7 @@ import org.algorithmx.rulii.annotation.Param;
 import org.algorithmx.rulii.annotation.PreCondition;
 import org.algorithmx.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 public abstract class BindingValidationRule extends ValidationRule {
 

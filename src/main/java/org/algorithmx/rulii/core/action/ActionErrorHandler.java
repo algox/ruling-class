@@ -21,7 +21,7 @@ package org.algorithmx.rulii.core.action;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
 import org.algorithmx.rulii.core.context.RuleContext;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 public class ActionErrorHandler implements Action {
 

@@ -18,9 +18,9 @@
 
 package org.algorithmx.rulii.test.convert;
 
-import org.algorithmx.rulii.convert.ConversionException;
-import org.algorithmx.rulii.convert.Converter;
-import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.convert.ConversionException;
+import org.algorithmx.convert.Converter;
+import org.algorithmx.convert.ConverterRegistry;
 import org.junit.Assert;
 import org.junit.Test;
 

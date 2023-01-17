@@ -19,8 +19,8 @@
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.lib.spring.util.ClassUtils;
+import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.ClassUtils;
 
 import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;

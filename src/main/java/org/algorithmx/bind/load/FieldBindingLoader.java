@@ -20,8 +20,8 @@ package org.algorithmx.bind.load;
 import org.algorithmx.bind.Binding;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
+import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.ReflectionUtils;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;

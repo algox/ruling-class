@@ -18,8 +18,8 @@
 
 package org.algorithmx.rulii.test.text;
 
-import org.algorithmx.rulii.text.FormattedText;
-import org.algorithmx.rulii.text.FormattedTextParser;
+import org.algorithmx.text.FormattedText;
+import org.algorithmx.text.FormattedTextParser;
 import org.junit.Assert;
 import org.junit.Test;
 

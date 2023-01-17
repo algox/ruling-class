@@ -18,9 +18,9 @@
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.bind.match.BindingMatchingStrategy;
-import org.algorithmx.rulii.convert.Converter;
+import org.algorithmx.convert.Converter;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.lang.reflect.Method;
 import java.util.Map;

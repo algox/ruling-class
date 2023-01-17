@@ -21,7 +21,7 @@ package org.algorithmx.rulii.core.rule;
 import org.algorithmx.rulii.core.model.Definition;
 import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.model.SourceDefinition;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.util.Arrays;

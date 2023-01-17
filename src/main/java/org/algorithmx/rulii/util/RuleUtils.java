@@ -23,7 +23,7 @@ import org.algorithmx.rulii.core.model.MethodDefinition;
 import org.algorithmx.rulii.core.rule.Rule;
 import org.algorithmx.rulii.core.rule.RuleDefinition;
 import org.algorithmx.rulii.core.ruleset.RuleSet;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.util.Arrays;
 import java.util.HashSet;

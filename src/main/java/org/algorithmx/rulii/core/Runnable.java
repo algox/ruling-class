@@ -22,7 +22,7 @@ import org.algorithmx.bind.BindingDeclaration;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.core.context.RuleContext;
 import org.algorithmx.rulii.core.rule.RuleExecutionException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 public interface Runnable<T> extends Identifiable {
 

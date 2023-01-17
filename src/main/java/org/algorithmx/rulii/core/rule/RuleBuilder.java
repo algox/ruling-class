@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.core.rule;
 
 import org.algorithmx.rulii.config.RuliiSystem;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 
 /**

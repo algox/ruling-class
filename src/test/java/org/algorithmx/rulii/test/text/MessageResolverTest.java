@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.test.text;
 
-import org.algorithmx.rulii.text.MessageResolver;
+import org.algorithmx.text.MessageResolver;
 import org.junit.Assert;
 import org.junit.Test;
 

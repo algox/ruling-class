@@ -19,7 +19,7 @@ package org.algorithmx.bind.match;
 
 import org.algorithmx.bind.Binding;
 import org.algorithmx.rulii.core.model.ParameterDefinition;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 /**
  * Stores the parameter with its corresponding matched binding(if one is found) for a given match.

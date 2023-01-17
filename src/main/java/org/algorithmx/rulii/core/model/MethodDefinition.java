@@ -22,7 +22,7 @@ import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Order;
 import org.algorithmx.rulii.core.Ordered;
 import org.algorithmx.rulii.core.UnrulyException;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.lang.reflect.Method;

@@ -18,7 +18,7 @@
 package org.algorithmx.bind;
 
 import org.algorithmx.rulii.core.Identifiable;
-import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
 
 import java.lang.reflect.Type;
 

@@ -4,7 +4,7 @@ import org.algorithmx.bind.BindingDeclaration;
 import org.algorithmx.bind.Bindings;
 import org.algorithmx.rulii.config.RuliiConfiguration;
 import org.algorithmx.rulii.config.RuliiSystem;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 public class RuleContextBuilderBuilder {
 

@@ -17,7 +17,7 @@
  */
 package org.algorithmx.bind.load;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.util.function.Function;
 import java.util.function.Predicate;

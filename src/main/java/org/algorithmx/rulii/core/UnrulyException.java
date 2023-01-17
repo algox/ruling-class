@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.core;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 /**
  * Parent class of all Rule Runtime exceptions.

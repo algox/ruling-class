@@ -19,7 +19,7 @@ package org.algorithmx.bind.load;
 
 import org.algorithmx.bind.Binding;
 import org.algorithmx.bind.Bindings;
-import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.ext.lib.spring.util.Assert;
 
 import java.util.Map;
 import java.util.function.Consumer;

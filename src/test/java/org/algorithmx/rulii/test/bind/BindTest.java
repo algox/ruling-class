@@ -20,7 +20,7 @@ package org.algorithmx.rulii.test.bind;
 import org.algorithmx.bind.Binding;
 import org.algorithmx.bind.BindingBuilder;
 import org.algorithmx.bind.InvalidBindingException;
-import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
