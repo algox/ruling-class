@@ -23,7 +23,7 @@ import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.rule.Rule;
 
 /**
@@ -32,7 +32,7 @@ import org.algorithmx.rulii.rule.Rule;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, DefinitionAware<RuleSetDefinition> {
+public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, Definable<RuleSetDefinition> {
 
     static RuleSetBuilderBuilder builder() {
         return RuleSetBuilderBuilder.getInstance();

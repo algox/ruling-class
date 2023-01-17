@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,7 +17,19 @@
  */
 package org.algorithmx.rulii.model;
 
+/**
+ * Details of a "definable" object. A definable object can be anything from a method/method parameter/rule/rulset etc
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see Definable
+ */
 public interface Definition extends Identifiable {
 
+    /**
+     * Source details of the definable object.
+     *
+     * @return source details.
+     */
     SourceDefinition getSource();
 }

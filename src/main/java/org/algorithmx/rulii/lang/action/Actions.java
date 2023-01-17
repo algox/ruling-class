@@ -1,5 +1,30 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2023, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.algorithmx.rulii.lang.action;
 
+/**
+ * Static Action builder. Convenient way to build actions using static methods.
+ * Make sure to use a static import
+ * example: import static org.algorithmx.rulii.lang.action.Actions.*;
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class Actions {
 
     private Actions() {
@@ -7,7 +32,7 @@ public final class Actions {
     }
 
     /**
-     * As the name suggestion, this create an Action that does nothing.
+     * As the name suggestion, this creates an Action that does nothing.
      *
      * @return do nothing action.
      */
@@ -22,7 +47,7 @@ public final class Actions {
      * @return new action with no arguments.
      */
     public static Action action(NoArgAction action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -33,7 +58,7 @@ public final class Actions {
      * @return new Action with one argument.
      */
     public static <A> Action action(UnaryAction<A> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -45,7 +70,7 @@ public final class Actions {
      * @return new Action with two arguments.
      */
     public static <A, B> Action action(BiAction<A, B> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -58,7 +83,7 @@ public final class Actions {
      * @return new action with three arguments.
      */
     public static <A, B, C> Action action(TriAction<A, B, C> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -72,7 +97,7 @@ public final class Actions {
      * @return new action with four arguments.
      */
     public static <A, B, C, D> Action action(QuadAction<A, B, C, D> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -87,7 +112,7 @@ public final class Actions {
      * @return new action with five arguments.
      */
     public static <A, B, C, D, E> Action action(QuinAction<A, B, C, D, E> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -103,7 +128,7 @@ public final class Actions {
      * @return new action with six arguments.
      */
     public static <A, B, C, D, E, F> Action action(SexAction<A, B, C, D, E, F> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -120,7 +145,7 @@ public final class Actions {
      * @return new action with seven arguments.
      */
     public static <A, B, C, D, E, F, G> Action action(SeptAction<A, B, C, D, E, F, G> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -138,7 +163,7 @@ public final class Actions {
      * @return new action with eight arguments.
      */
     public static <A, B, C, D, E, F, G, H> Action action(OctAction<A, B, C, D, E, F, G, H> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -157,7 +182,7 @@ public final class Actions {
      * @return new action with nine arguments.
      */
     public static <A, B, C, D, E, F, G, H, I> Action action(NovAction<A, B, C, D, E, F, G, H, I> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 
     /**
@@ -177,6 +202,6 @@ public final class Actions {
      * @return new action with ten arguments.
      */
     public static <A, B, C, D, E, F, G, H, I, J> Action action(DecAction<A, B, C, D, E, F, G, H, I, J> action) {
-        return Action.builder().withAction(action).build();
+        return Action.builder().with(action).build();
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,21 +17,17 @@
  */
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.lang.function.ExecutableBuilder;
-import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.ParameterDefinition;
-import org.algorithmx.rulii.model.ParameterDefinitionEditor;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lang.RunnableBuilder;
+import org.algorithmx.rulii.model.MethodDefinition;
 
 /**
  * Builder class for Actions.
  *
  * @author Max Arulananthan
  * @since 1.0
- *
  */
-public final class ActionBuilder extends ExecutableBuilder {
+public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
 
     public static ActionBuilderBuilder builder() {
         return ActionBuilderBuilder.getInstance();
@@ -55,6 +51,12 @@ public final class ActionBuilder extends ExecutableBuilder {
         return this;
     }
 
+    /**
+     * Provide a display name for the action.
+     *
+     * @param displayName display name.
+     * @return ActionBuilder for fluency.
+     */
     public ActionBuilder displayName(String displayName) {
         this.displayName = displayName;
         return this;
@@ -69,20 +71,6 @@ public final class ActionBuilder extends ExecutableBuilder {
     public ActionBuilder description(String description) {
         getDefinition().setDescription(description);
         return this;
-    }
-
-    public ParameterDefinitionEditor<ActionBuilder> param(int index) {
-        return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
-    }
-
-    public ParameterDefinitionEditor<ActionBuilder> param(String name) {
-        ParameterDefinition definition = getDefinition().getParameterDefinition(name);
-
-        if (definition == null) {
-            throw new UnrulyException("No such parameter found [" + name + "] in method [" + getDefinition().getMethod() + "]");
-        }
-
-        return new ParameterDefinitionEditor(definition, this);
     }
 
     public String getDisplayName() {

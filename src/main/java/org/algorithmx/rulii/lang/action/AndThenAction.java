@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,13 +15,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.context.RuleContext;
+import org.algorithmx.rulii.model.UnrulyException;
 
+/**
+ * Chained Actions. The second action will be executed if the first one succeeds.
+ *
+ * @author Max Arulananthan.
+ * @since 1.0
+ * @see Action
+ */
 public class AndThenAction implements Action {
 
     private final Action firstAction;
@@ -63,5 +69,10 @@ public class AndThenAction implements Action {
     @Override
     public String getDescription() {
         return firstAction.getDescription() + ".andThen(" + secondAction.getDescription() + ")";
+    }
+
+    @Override
+    public String toString() {
+        return getDescription();
     }
 }

@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,24 +15,38 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.model;
 
+import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.rule.RuleExecutionException;
-import org.algorithmx.ext.lib.spring.util.Assert;
 
+/**
+ * Anything that can be executed given a RuleContext.
+ *
+ * @param <T> return type.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface Runnable<T> extends Identifiable {
 
+    /**
+     * Executes the runnable within the given context.
+     *
+     * @param context non-null rule context.
+     * @return result.
+     * @throws UnrulyException errors during execution.
+     */
     T run(RuleContext context) throws UnrulyException;
 
     /**
-     * Derives all the arguments and executes this Rule.
+     * Derives all the arguments, creates a default RuleContext and executes this Rule.
      *
-     * @param bindings Rule Bindings.
-     * @return execution status of the rule.
+     * @param bindings Bindings.
+     * @return result.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     default T run(Bindings bindings) throws RuleExecutionException {
@@ -41,10 +55,10 @@ public interface Runnable<T> extends Identifiable {
     }
 
     /**
-     * Derives all the arguments and executes this Rule.
+     * Derives all the arguments, creates a default RuleContext and executes this Rule.
      *
-     * @param params Rule Parameters.
-     * @return execution status of the rule.
+     * @param params Parameters.
+     * @return result.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
     default T run(BindingDeclaration...params) throws RuleExecutionException {

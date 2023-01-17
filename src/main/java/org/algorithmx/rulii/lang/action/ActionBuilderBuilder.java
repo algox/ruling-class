@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,18 +15,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.rulii.config.RuliiSystem;
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.lang.function.ExecutableBuilder;
-import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.ext.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.ext.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.ext.lib.spring.util.Assert;
-import org.algorithmx.rulii.util.reflect.ObjectFactory;
+import org.algorithmx.rulii.lang.RunnableBuilder;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.SourceDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.lang.annotation.Annotation;
@@ -35,10 +32,18 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.function.Predicate;
 
+/**
+ * Convenient Builder class to creating new class based or lambda based Actions.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see Action
+ */
 public final class ActionBuilderBuilder {
 
     private static final ActionBuilderBuilder instance = new ActionBuilderBuilder();
 
+    // Default Filter
     private static final Predicate<Method> FILTER =
             m -> ReflectionUtils.isAnnotated(m, org.algorithmx.rulii.annotation.Action.class)
                     && Modifier.isPublic(m.getModifiers()) && !m.isBridge();
@@ -55,42 +60,29 @@ public final class ActionBuilderBuilder {
         return new ActionBuilder(target, definition);
     }
 
-    public Action[] build(Class<?> clazz) {
-        Assert.notNull(clazz, "clazz cannot be null.");
-        ObjectFactory objectFactory = RuliiSystem.getInstance().getObjectFactory();
-        return build(clazz, objectFactory);
-    }
-
-    public Action[] build(Class<?> clazz, ObjectFactory factory) {
-        return build(factory.createAction(clazz));
-    }
-
+    /**
+     * Introspect the given object for methods that are annotated with @Action Annotation and build corresponding actions for them.
+     *
+     * @param target target object.
+     * @return array of actions inside the input class.
+     */
     public Action[] build(Object target) {
-        return build(target, org.algorithmx.rulii.annotation.Action.class, null, null);
+        return build(target, org.algorithmx.rulii.annotation.Action.class);
     }
 
-    public Action[] build(Object target, Class<? extends Annotation> annotationClass, Integer min, Integer max) {
+    /**
+     * Introspect the given object for methods that are annotated with the required Annotation and build corresponding actions for them.
+     *
+     * @param target target object
+     * @param annotationClass desired Action marker.            .
+     * @return array of actions inside the input class.
+     */
+    public Action[] build(Object target, Class<? extends Annotation> annotationClass) {
         Assert.notNull(target, "target cannot be null.");
         Assert.notNull(annotationClass, "annotationClass cannot be null.");
 
         Class<?> clazz = target.getClass();
         Method[] candidates = ReflectionUtils.getMethodsWithAnnotation(clazz, annotationClass);
-
-        if (min != null && candidates.length < min) {
-            throw new UnrulyException("Not enough Action method(s) on class [" + target.getClass()
-                    + "]. There must be at least " + min + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
-
-        if (max != null && candidates.length > max) {
-            // Too many matches
-            throw new UnrulyException(clazz.getSimpleName() + " class has too many "
-                    + annotationClass.getSimpleName() + " action methods. " + "There can be at most " + max
-                    + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
 
         for (Method candidate : candidates) {
             if (!(candidate.getReturnType().equals(void.class))) {
@@ -105,39 +97,12 @@ public final class ActionBuilderBuilder {
 
         for (int i = 0; i < candidates.length; i++) {
             String name = extractName(candidates[0]);
+            // See if its bridged method
             Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
             ActionBuilder builder = with(target, MethodDefinition.load(candidate, true, SourceDefinition.build()));
             if (name != null) builder.name(name);
             result[i] = builder.build();
         }
-
-        return result;
-    }
-
-    public ActionBuilder withAction(Object target) {
-        Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
-
-        if (candidates == null || candidates.length == 0) {
-            throw new UnrulyException("Action method not found on class [" + target.getClass() + "]");
-        }
-
-        // Too many Actions declared
-        if (candidates.length > 1) {
-            throw new UnrulyException("Too many action methods found on class [" + target.getClass() + "]. Candidates ["
-                    + Arrays.toString(candidates) + "]");
-        }
-
-        String name = extractName(candidates[0]);
-        Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
-        ExecutableBuilder.MethodInfo methodInfo = ExecutableBuilder.load(target, candidate);
-
-        if (!void.class.equals(methodInfo.getDefinition().getReturnType())) {
-            throw new UnrulyException("Actions must return a void [" + methodInfo.getDefinition().getMethod() + "]");
-        }
-
-        ActionBuilder result = new ActionBuilder(methodInfo.getTarget(), methodInfo.getDefinition());
-
-        if (name != null) result.name(name);
 
         return result;
     }
@@ -305,6 +270,34 @@ public final class ActionBuilderBuilder {
      */
     public <A, B, C, D, E, F, G, H, I, J> ActionBuilder with(DecAction<A, B, C, D, E, F, G, H, I, J> action) {
         return withAction(action);
+    }
+
+    private ActionBuilder withAction(Object target) {
+        Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
+
+        if (candidates == null || candidates.length == 0) {
+            throw new UnrulyException("Action method not found on class [" + target.getClass() + "]");
+        }
+
+        // Too many Actions declared
+        if (candidates.length > 1) {
+            throw new UnrulyException("Too many action methods found on class [" + target.getClass() + "]. Candidates ["
+                    + Arrays.toString(candidates) + "]");
+        }
+
+        String name = extractName(candidates[0]);
+        Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
+        RunnableBuilder.MethodInfo methodInfo = RunnableBuilder.load(target, candidate);
+
+        if (!void.class.equals(methodInfo.getDefinition().getReturnType())) {
+            throw new UnrulyException("Actions must return a void [" + methodInfo.getDefinition().getMethod() + "]");
+        }
+
+        ActionBuilder result = new ActionBuilder(methodInfo.getTarget(), methodInfo.getDefinition());
+
+        if (name != null) result.name(name);
+
+        return result;
     }
 
     private static String extractName(Method method) {

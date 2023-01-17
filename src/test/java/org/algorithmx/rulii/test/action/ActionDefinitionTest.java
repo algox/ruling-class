@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.test.core.action;
+package org.algorithmx.rulii.test.action;
 
 import org.algorithmx.rulii.lang.action.Action;
 import org.junit.Test;

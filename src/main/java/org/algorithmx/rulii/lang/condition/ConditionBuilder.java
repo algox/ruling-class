@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.lang.condition;
 
 import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.lang.function.ExecutableBuilder;
+import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.ParameterDefinition;
 import org.algorithmx.rulii.model.ParameterDefinitionEditor;
@@ -29,7 +29,7 @@ import org.algorithmx.rulii.model.ParameterDefinitionEditor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class ConditionBuilder extends ExecutableBuilder {
+public class ConditionBuilder extends RunnableBuilder {
 
     public static ConditionBuilderBuilder builder() {
         return ConditionBuilderBuilder.getInstance();

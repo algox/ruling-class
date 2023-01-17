@@ -24,7 +24,7 @@ import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 
 /**
  * Rule class encapsulates all the properties/methods of a Rule within the framework. A Rule consists of two parts
@@ -41,7 +41,7 @@ import org.algorithmx.rulii.model.DefinitionAware;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, DefinitionAware<RuleDefinition> {
+public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, Definable<RuleDefinition> {
 
     static RuleBuilder builder() {
         return RuleBuilder.getInstance();

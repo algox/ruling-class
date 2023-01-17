@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.lang.function;
 
 import org.algorithmx.rulii.config.RuliiSystem;
+import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.SourceDefinition;
@@ -121,7 +122,7 @@ public final class FunctionBuilderBuilder {
 
         String name = extractName(candidates[0]);
         Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
-        ExecutableBuilder.MethodInfo methodInfo = ExecutableBuilder.load(target, candidate);
+        RunnableBuilder.MethodInfo methodInfo = RunnableBuilder.load(target, candidate);
 
         FunctionBuilder result = (FunctionBuilder<T>) new FunctionBuilder(methodInfo.getTarget(), methodInfo.getDefinition());
 

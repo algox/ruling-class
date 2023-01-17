@@ -21,7 +21,7 @@ package org.algorithmx.rulii.trace;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.model.Definition;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
@@ -44,8 +44,8 @@ public class ExecutionTracker implements ExecutionListener {
 
         SourceDefinition source = null;
 
-        if (event.getData() instanceof DefinitionAware) {
-            Definition definition = ((DefinitionAware) event.getData()).getDefinition();
+        if (event.getData() instanceof Definable) {
+            Definition definition = ((Definable) event.getData()).getDefinition();
             source = definition.getSource();
         }
 

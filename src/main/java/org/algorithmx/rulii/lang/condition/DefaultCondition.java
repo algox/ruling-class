@@ -21,7 +21,7 @@ import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.model.Identifiable;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
@@ -32,7 +32,7 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultCondition implements Condition, Identifiable, DefinitionAware<MethodDefinition> {
+public class DefaultCondition implements Condition, Identifiable, Definable<MethodDefinition> {
 
     private final MethodDefinition methodDefinition;
     private final MethodExecutor methodExecutor;

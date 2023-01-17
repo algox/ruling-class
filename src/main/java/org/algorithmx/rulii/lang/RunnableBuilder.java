@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,25 +15,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.algorithmx.rulii.lang.function;
+package org.algorithmx.rulii.lang;
 
-import org.algorithmx.rulii.config.RuliiSystem;
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.ParameterDefinition;
-import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.config.RuliiSystem;
+import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
 
-public abstract class ExecutableBuilder {
+/**
+ * Parent builder class for Lambda based Runnable(s).
+ *
+ * @author Max Arulananthan.
+ * @since 1.0
+ */
+public abstract class RunnableBuilder<T extends RunnableBuilder> {
 
-    private Object target;
-    private MethodDefinition definition;
+    private final Object target;
+    private final MethodDefinition definition;
 
-    protected ExecutableBuilder(Object target, MethodDefinition definition) {
+    protected RunnableBuilder(Object target, MethodDefinition definition) {
         super();
         Assert.notNull(definition, "actionMethod cannot be null.");
         this.target = target;
@@ -64,6 +67,32 @@ public abstract class ExecutableBuilder {
         if (implementationMethod == null) throw new UnrulyException("Unable to find implementation method for [" + targetMethod + "]");
 
         return new MethodInfo(target, MethodDefinition.load(implementationMethod, true, SourceDefinition.build()));
+    }
+
+    /**
+     * Edit parameter with the given index.
+     *
+     * @param index parameter index.
+     * @return new parameter editor.
+     */
+    public ParameterDefinitionEditor<T> param(int index) {
+        return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
+    }
+
+    /**
+     * Edit parameter with the given name.
+     *
+     * @param name parameter name.
+     * @return new parameter editor.
+     */
+    public ParameterDefinitionEditor<T> param(String name) {
+        ParameterDefinition definition = getDefinition().getParameterDefinition(name);
+
+        if (definition == null) {
+            throw new UnrulyException("No such parameter found [" + name + "] in method [" + getDefinition().getMethod() + "]");
+        }
+
+        return new ParameterDefinitionEditor(definition, this);
     }
 
     /**

@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.lang.function;
 
+import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.ParameterDefinition;
@@ -29,7 +30,7 @@ import org.algorithmx.rulii.model.ParameterDefinitionEditor;
  * @since 1.0
  *
  */
-public class FunctionBuilder<T> extends ExecutableBuilder {
+public class FunctionBuilder<T> extends RunnableBuilder {
 
     private String displayName;
 

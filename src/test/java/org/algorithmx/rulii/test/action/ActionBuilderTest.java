@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.algorithmx.rulii.test.core.action;
+package org.algorithmx.rulii.test.action;
 
 import org.algorithmx.rulii.annotation.Condition;
 import org.algorithmx.rulii.annotation.Function;
@@ -320,7 +320,7 @@ public class ActionBuilderTest {
     @Test
     public void testLoadFromClass() {
         org.algorithmx.rulii.lang.condition.Condition[] conditions = org.algorithmx.rulii.lang.condition.Condition.builder().build(TestClass.class);
-        org.algorithmx.rulii.lang.action.Action[] actions = Action.builder().build(TestClass.class);
+        org.algorithmx.rulii.lang.action.Action[] actions = Action.builder().build(new TestClass());
         org.algorithmx.rulii.lang.function.Function[] functions = org.algorithmx.rulii.lang.function.Function.builder().build(TestClass.class);
         Assert.assertTrue(conditions[0].run(x -> 25));
         Bindings bindings = Bindings.builder().standard();

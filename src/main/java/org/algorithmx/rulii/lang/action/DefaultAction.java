@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import org.algorithmx.rulii.model.Identifiable;
 import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
@@ -33,7 +33,7 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultAction implements Action, Identifiable, DefinitionAware<MethodDefinition>, Ordered {
+public class DefaultAction implements Action, Identifiable, Definable<MethodDefinition>, Ordered {
 
     private final MethodDefinition methodDefinition;
     private final MethodExecutor methodExecutor;

@@ -23,7 +23,7 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.MethodDefinition;
 
 /**
@@ -94,7 +94,7 @@ public interface Condition extends Runnable<Boolean> {
      * @return Function meta information.
      */
     default MethodDefinition getDefinition() {
-        return this instanceof DefinitionAware ? ((DefinitionAware<MethodDefinition>) this).getDefinition() : null;
+        return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
     }
 
     /**

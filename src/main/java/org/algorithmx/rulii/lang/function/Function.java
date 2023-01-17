@@ -23,7 +23,7 @@ import org.algorithmx.rulii.model.Identifiable;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.DefinitionAware;
+import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.MethodDefinition;
 
 /**
@@ -32,7 +32,7 @@ import org.algorithmx.rulii.model.MethodDefinition;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Function<T> extends Runnable<T>, Identifiable, DefinitionAware<MethodDefinition> {
+public interface Function<T> extends Runnable<T>, Identifiable, Definable<MethodDefinition> {
 
     static FunctionBuilderBuilder builder() {
         return FunctionBuilderBuilder.getInstance();

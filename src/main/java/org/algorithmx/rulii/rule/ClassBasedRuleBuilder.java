@@ -17,13 +17,15 @@
  */
 package org.algorithmx.rulii.rule;
 
-import org.algorithmx.rulii.annotation.*;
-import org.algorithmx.rulii.annotation.Rule;
-import org.algorithmx.rulii.util.Ordered;
-import org.algorithmx.rulii.lang.action.Action;
-import org.algorithmx.rulii.lang.action.ActionBuilder;
-import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.annotation.Rule;
+import org.algorithmx.rulii.annotation.*;
+import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.util.Ordered;
+
+import java.util.Arrays;
 
 /**
  * Builder class for all Class based Rule(s).
@@ -112,7 +114,10 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadThenActions(Object target) {
-        Action[] thenActions = Action.builder().build(target, Then.class, null, null);
+        Action[] thenActions = Action.builder().build(target, Then.class);
+
+        if (thenActions == null) return;
+
         // Load Then-Actions
         for (Action thenAction : thenActions) {
             then(thenAction);
@@ -126,8 +131,15 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadOtherwiseAction(Object target) {
-        ActionBuilder x;
-        Action[] otherwiseActions = Action.builder().build(target, Otherwise.class, null, 1);
+        Action[] otherwiseActions = Action.builder().build(target, Otherwise.class);
+
+        if (otherwiseActions == null) return;
+        if (otherwiseActions.length > 1) throw new UnrulyException(getRuleDefinition().getRuleClass() + " has too many "
+                + "@Otherwise action methods. " + "There can be at most 1."
+                + " methods (Annotated with @Otherwise"
+                + "). Currently there are [" + otherwiseActions.length
+                + "] candidates [" + Arrays.toString(otherwiseActions) + "]");
+
         // Load Otherwise-Action
         if (otherwiseActions.length == 1) {
             otherwise(otherwiseActions[0]);
