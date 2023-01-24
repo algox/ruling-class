@@ -96,9 +96,9 @@ public final class ActionBuilderBuilder {
         Action[] result = new Action[candidates.length];
 
         for (int i = 0; i < candidates.length; i++) {
-            String name = extractName(candidates[0]);
+            String name = extractName(candidates[i]);
             // See if its bridged method
-            Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[0]);
+            Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[i]);
             ActionBuilder builder = with(target, MethodDefinition.load(candidate, true, SourceDefinition.build()));
             if (name != null) builder.name(name);
             result[i] = builder.build();

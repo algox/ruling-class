@@ -20,10 +20,7 @@ package org.algorithmx.rulii.trace;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.model.Runnable;
 
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class ExecutionEvent<T extends Runnable> implements Comparable<ExecutionEvent> {
 
@@ -71,9 +68,9 @@ public class ExecutionEvent<T extends Runnable> implements Comparable<ExecutionE
     }
 
     private static Map<String, Object> convert(ParameterMatch[] matches, Object[] values) {
-        if (matches == null) return new HashMap<>();
+        if (matches == null) return new LinkedHashMap<>();
 
-        Map<String, Object> result = new HashMap<>();
+        Map<String, Object> result = new LinkedHashMap<>();
 
         for (int i = 0; i < matches.length; i++) {
             result.put(matches[i].getDefinition().getName(), i < values.length ? values[i] : null);

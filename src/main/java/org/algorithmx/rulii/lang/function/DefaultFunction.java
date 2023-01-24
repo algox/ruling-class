@@ -54,7 +54,7 @@ public class DefaultFunction<T> implements Function<T> {
         this.description = methodDefinition.getDescription() != null
                 ? methodDefinition.getDescription()
                 : getDefinition().getReturnType().getTypeName() + " " + getDisplayName() + "(" + getDefinition().getMethodParameterSignature() + ")";
-        this.methodExecutor = MethodExecutor.create(methodDefinition.getMethod());
+        this.methodExecutor = MethodExecutor.build(methodDefinition.getMethod());
     }
 
     @Override
@@ -83,7 +83,14 @@ public class DefaultFunction<T> implements Function<T> {
      */
     public T apply(Object... args) throws UnrulyException {
         // Execute the Function Method
-        return methodExecutor.execute(target, args);
+        try {
+            return methodExecutor.execute(target, args);
+        } catch (UnrulyException e) {
+            throw e;
+        } catch (Throwable e) {
+            // TODO : Fix me
+            throw new UnrulyException("Looks error happened tying to run function", e);
+        }
     }
 
     @Override

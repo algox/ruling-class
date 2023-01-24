@@ -28,7 +28,7 @@ public interface MethodExecutor {
      * @param method target method.
      * @return default MethodExecutor implementation.
      */
-    static MethodExecutor create(Method method) {
+    static MethodExecutor build(Method method) {
         return new DefaultMethodExecutor(method);
     }
 
@@ -40,7 +40,7 @@ public interface MethodExecutor {
      * @param <T> generic type of the result.
      * @return the result of the execution.
      */
-    <T> T execute(Object target, Object...userArgs);
+    <T> T execute(Object target, Object...userArgs) throws Throwable;
 
     /**
      * Method to execute.

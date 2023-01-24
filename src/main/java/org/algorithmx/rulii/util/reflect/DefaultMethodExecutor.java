@@ -40,7 +40,7 @@ public class DefaultMethodExecutor implements MethodExecutor {
     }
 
     @Override
-    public <T> T execute(Object target, Object...userArgs) {
+    public <T> T execute(Object target, Object...userArgs) throws Throwable {
         return delegate.execute(target, userArgs);
     }
 

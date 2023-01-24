@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.bind.match;
 
-import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.bind.Bindings;
 
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -70,13 +70,20 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
     }
 
     @Override
+    public String getDescription() {
+        return toString();
+    }
+
+    @Override
     public String toString() {
-        StringBuilder result = new StringBuilder();
+        StringBuilder result = new StringBuilder("CompositeBindingMatchingStrategy(");
 
         for (int i = 0; i < strategies.length; i++) {
             result.append(strategies[i]);
             if (i < strategies.length - 1) result.append(",");
         }
+
+        result.append(")");
         return result.toString();
     }
 }

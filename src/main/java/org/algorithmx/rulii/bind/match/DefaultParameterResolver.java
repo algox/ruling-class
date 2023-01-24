@@ -87,7 +87,9 @@ public class DefaultParameterResolver implements ParameterResolver {
             if (matchesCount == 0) {
                 result[index] = new ParameterMatch(parameterDefinition, null);
             } else if (matchesCount == 1) {
-                result[index] = new ParameterMatch(parameterDefinition, matches.get(0));
+                ParameterMatch match = new ParameterMatch(parameterDefinition, matches.get(0));
+                match.setDescription("Matched using [" + matcher.getDescription() + "]");
+                result[index] = match;
             } else {
                 // More than one match found; let's see if there is a primary candidate
                 BindingMatch<Object> primaryBinding = null;
@@ -158,7 +160,7 @@ public class DefaultParameterResolver implements ParameterResolver {
         if (!match.isMatched()) {
             if (match.getDefinition().isOptionalType()) return Optional.empty();
             // Return the default value if one is provided
-            return getDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
+            return deriveDefaultValue(match, definition, matchingStrategy, registry, objectFactory);
         }
 
         // Looks like they want the Binding itself
@@ -191,7 +193,7 @@ public class DefaultParameterResolver implements ParameterResolver {
      * @param objectFactory object factory.
      * @return default value.
      */
-    protected Object getDefaultValue(ParameterMatch match, MethodDefinition definition,
+    protected Object deriveDefaultValue(ParameterMatch match, MethodDefinition definition,
                                              BindingMatchingStrategy matchingStrategy,
                                              ConverterRegistry registry,
                                              ObjectFactory objectFactory) {
@@ -205,7 +207,7 @@ public class DefaultParameterResolver implements ParameterResolver {
             Object defaultValue = ReflectionUtils.getDefaultValue(match.getDefinition().getType());
 
             if (defaultValue != null) {
-                match.setDescription("using primitive default");
+                match.setDescription("Using primitive default");
             }
 
             return defaultValue;
@@ -220,7 +222,7 @@ public class DefaultParameterResolver implements ParameterResolver {
                     matchingStrategy, null);
         }
 
-        match.setDescription("using default " + match.getDefinition().getDefaultValueText());
+        match.setDescription("Using default value " + match.getDefinition().getDefaultValueText());
         return match.getDefinition().getDefaultValue(converter);
     }
 
@@ -248,7 +250,7 @@ public class DefaultParameterResolver implements ParameterResolver {
             if (converter != null) {
                 try {
                     result = converter.convert(result, match.getDefinition().getType());
-                    match.setDescription("using auto-convert from " + match.getBinding().getType());
+                    match.setDescription("Using auto-convert from " + match.getBinding().getType());
                 } catch (ConversionException e) {
                     // Could not convert move on
                 }

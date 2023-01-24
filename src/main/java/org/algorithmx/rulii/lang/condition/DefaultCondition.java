@@ -49,7 +49,7 @@ public class DefaultCondition implements Condition, Identifiable, Definable<Meth
         this.description = methodDefinition.getDescription() != null
                 ? methodDefinition.getDescription()
                 : getName() + "(" + (methodDefinition.getMethodParameterSignature()) + ")";
-        this.methodExecutor = MethodExecutor.create(methodDefinition.getMethod());
+        this.methodExecutor = MethodExecutor.build(methodDefinition.getMethod());
     }
 
     @Override
@@ -71,7 +71,15 @@ public class DefaultCondition implements Condition, Identifiable, Definable<Meth
 
     public boolean isTrue(Object... args) throws UnrulyException {
         // Execute the Condition Method
-        Object result = methodExecutor.execute(target, args);
+        Object result = null;
+
+        try {
+            result = methodExecutor.execute(target, args);
+        } catch (UnrulyException e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new UnrulyException("error occured while execution condition", e);
+        }
 
         if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
         if (!(result instanceof Boolean)) throw new UnrulyException("Condition excepts a boolean return type. " +

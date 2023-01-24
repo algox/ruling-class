@@ -18,6 +18,7 @@
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.model.Identifiable;
 
 import java.lang.reflect.Type;
 import java.util.List;
@@ -28,7 +29,7 @@ import java.util.List;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface BindingMatchingStrategy {
+public interface BindingMatchingStrategy extends Identifiable {
 
     /**
      * Returns the BindingMatchingStrategy builder.
@@ -63,4 +64,14 @@ public interface BindingMatchingStrategy {
      * @return Bindings that match the criteria.
      */
     <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo);
+
+    @Override
+    default String getName() {
+        return getClass().getSimpleName();
+    }
+
+    @Override
+    default String getDescription() {
+        return getName();
+    }
 }

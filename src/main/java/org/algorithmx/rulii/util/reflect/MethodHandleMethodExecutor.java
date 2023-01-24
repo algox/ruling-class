@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.util.reflect;
 
+import org.algorithmx.ext.lib.apache.ArrayUtils;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
@@ -38,7 +39,7 @@ public class MethodHandleMethodExecutor implements MethodExecutor {
     }
 
     @Override
-    public <T> T execute(Object target, Object... userArgs) {
+    public <T> T execute(Object target, Object... userArgs) throws Throwable {
         if (method.getParameterCount() != (userArgs == null ? 0 : userArgs.length)) {
             throw new UnrulyException("Invalid number of args passed to Method call [" + getMethod()
                     + "] required [" + method.getParameterCount() + "]");
@@ -58,20 +59,27 @@ public class MethodHandleMethodExecutor implements MethodExecutor {
             args[index++] = userArgs[i];
         }
 
-        try {
+        //try {
             // Execute the method with the derived parameters
             return (T) methodHandle.invokeWithArguments(args);
-        } catch (UnrulyException e) {
+        /*} catch (UnrulyException e) {
             throw e;
-        } catch (Throwable e) {
+        }*/
+
+        /*catch (Throwable e) {
             // Something went wrong with the execution
             throw new UnrulyException("Unexpected error trying to execute [" + getMethod()
-                    + "] with arguments " + Arrays.toString(args), e);
-        }
+                    + "] with arguments " + Arrays.toString(getPrintableArgs(args)), e);
+        }*/
     }
 
     @Override
     public final Method getMethod() {
         return method;
+    }
+
+    private static Object[] getPrintableArgs(Object[] args) {
+        if (args == null || args.length == 1) return null;
+        return ArrayUtils.subarray(args, 1, args.length);
     }
 }

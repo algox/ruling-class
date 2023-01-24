@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.model;
 
+import org.algorithmx.ext.lib.apache.ArrayUtils;
 import org.algorithmx.ext.lib.spring.util.Assert;
 
 /**
@@ -36,7 +37,7 @@ public class UnrulyException extends RuntimeException {
     private boolean filled = false;
 
     protected UnrulyException() {
-        super(null, null, true, true);
+        super(null, null, false, true);
     }
 
     /**
@@ -45,7 +46,7 @@ public class UnrulyException extends RuntimeException {
      * @param message error message.
      */
     public UnrulyException(String message) {
-        super(message, null, true, true);
+        super(message, null, false, true);
     }
 
     /**
@@ -54,7 +55,7 @@ public class UnrulyException extends RuntimeException {
      * @param cause exception.
      */
     public UnrulyException(Throwable cause) {
-        super(null, cause, true, true);
+        super(null, cause, false, true);
     }
 
     /**
@@ -64,7 +65,7 @@ public class UnrulyException extends RuntimeException {
      * @param cause exception.
      */
     public UnrulyException(String message, Throwable cause) {
-        super(message, cause, true, true);
+        super(message, cause, false, true);
     }
 
     public boolean isFilled() {
@@ -74,6 +75,12 @@ public class UnrulyException extends RuntimeException {
     public void fillStack(StackTraceElement[] stack) {
         Assert.notNull(stack, "stack cannot be null.");
         super.setStackTrace(stack);
+        this.filled = true;
+    }
+
+    public void fillStack(StackTraceElement[] original, StackTraceElement[] stack) {
+        Assert.notNull(stack, "stack cannot be null.");
+        super.setStackTrace(original != null ? ArrayUtils.addAll(stack, original) : stack);
         this.filled = true;
     }
 }

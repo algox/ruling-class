@@ -17,14 +17,13 @@
  */
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.model.Identifiable;
-import org.algorithmx.rulii.util.Ordered;
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.Definable;
-import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.bind.match.ParameterMatch;
+import org.algorithmx.rulii.context.RuleContext;
+import org.algorithmx.rulii.lang.AbstractRunnable;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -33,13 +32,7 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultAction implements Action, Identifiable, Definable<MethodDefinition>, Ordered {
-
-    private final MethodDefinition methodDefinition;
-    private final MethodExecutor methodExecutor;
-    private final Object target;
-    private final String displayName;
-    private final String description;
+public class DefaultAction extends AbstractRunnable implements Action, Ordered {
 
     /**
      * Ctor taking meta information and the target object.
@@ -50,15 +43,9 @@ public class DefaultAction implements Action, Identifiable, Definable<MethodDefi
      *
      */
     public DefaultAction(Object target, String displayName, MethodDefinition methodDefinition) {
-        super();
+        super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
+                displayName != null ? displayName : "action", methodDefinition.getDescription());
         Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
-        this.methodDefinition = methodDefinition;
-        this.target = target;
-        this.displayName = displayName != null ? displayName : "action";
-        this.description = methodDefinition.getDescription() != null
-                ? methodDefinition.getDescription()
-                : getName() + "(" + (methodDefinition.getMethodParameterSignature()) + ")";
-        this.methodExecutor = MethodExecutor.create(methodDefinition.getMethod());
     }
 
     @Override
@@ -69,46 +56,17 @@ public class DefaultAction implements Action, Identifiable, Definable<MethodDefi
             ParameterMatch[] matches = ruleContext.match(getDefinition());
             Object[] values = ruleContext.resolve(matches, getDefinition());
             ruleContext.getEventProcessor().firePreEvent(this, matches, values);
-            run(values);
+            run(matches, values);
             ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return null;
         } catch (UnrulyException e) {
-            if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            if (!e.isFilled()) e.fillStack(e.getStackTrace(), ruleContext.getExecutionContext().getStackTrace());
             throw e;
         }
-    }
-
-    protected void run(Object... args) {
-        // Execute the Action Method
-        methodExecutor.execute(target, args);
-    }
-
-    @Override
-    public final MethodDefinition getDefinition() {
-        return methodDefinition;
-    }
-
-    @Override
-    public final Object getTarget() {
-        return target;
-    }
-
-    @Override
-    public String getName() {
-        return displayName;
-    }
-
-    @Override
-    public String getDescription() {
-        return description;
     }
 
     @Override
     public int getOrder() {
         return getDefinition().getOrder();
-    }
-
-    public String getDisplayName() {
-        return displayName;
     }
 }
