@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.test.util;
 
-import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;

@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.lang;
 
-import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.model.UnrulyException;
 

@@ -19,7 +19,7 @@ package org.algorithmx.rulii.convert.text;
 
 import org.algorithmx.rulii.convert.ConversionException;
 import org.algorithmx.rulii.convert.ConverterTemplate;
-import org.algorithmx.ext.lib.apache.StringUtils;
+import org.algorithmx.rulii.lib.apache.StringUtils;
 
 import java.lang.reflect.Type;
 import java.util.UUID;

@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.text;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.ArrayList;
 import java.util.List;

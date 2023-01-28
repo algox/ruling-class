@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.convert.text;
 
 import org.algorithmx.rulii.convert.ConverterTemplate;
-import org.algorithmx.ext.lib.apache.BooleanUtils;
+import org.algorithmx.rulii.lib.apache.BooleanUtils;
 
 import java.lang.reflect.Type;
 

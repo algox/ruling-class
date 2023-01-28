@@ -22,8 +22,8 @@ import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.SourceDefinition;
-import org.algorithmx.ext.lib.spring.core.Ordered;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.core.Ordered;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.RunnableComparator;
 

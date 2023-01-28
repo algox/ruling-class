@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 import org.algorithmx.rulii.util.TypeReference;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;

@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.MethodDefinition;
 

@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.rule;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.annotation.*;
 import org.algorithmx.rulii.lang.action.Action;

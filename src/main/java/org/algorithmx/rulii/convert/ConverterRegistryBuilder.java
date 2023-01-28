@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.convert;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
  * Converter registry builder.

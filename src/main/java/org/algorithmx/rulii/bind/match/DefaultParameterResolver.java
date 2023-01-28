@@ -25,8 +25,8 @@ import org.algorithmx.rulii.convert.ConverterRegistry;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.ParameterDefinition;
-import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 

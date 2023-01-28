@@ -34,7 +34,7 @@ import org.algorithmx.rulii.convert.text.TextToLongConverter;
 import org.algorithmx.rulii.convert.text.TextToShortConverter;
 import org.algorithmx.rulii.convert.text.TextToUUIDConverter;
 import org.algorithmx.rulii.convert.text.TextToUrlConverter;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;

@@ -18,7 +18,7 @@
 
 package org.algorithmx.rulii.rule;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 public class RuleResult {
 

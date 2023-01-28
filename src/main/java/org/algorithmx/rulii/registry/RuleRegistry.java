@@ -21,7 +21,7 @@ package org.algorithmx.rulii.registry;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.rulii.ruleset.RuleSet;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
 import java.util.List;

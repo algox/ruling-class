@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.model;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.BindingDeclaration;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.context.RuleContext;

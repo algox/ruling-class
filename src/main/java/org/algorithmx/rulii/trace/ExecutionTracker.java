@@ -23,7 +23,7 @@ import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.model.Definition;
 import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.model.SourceDefinition;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.util.LinkedList;

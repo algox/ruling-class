@@ -19,7 +19,7 @@
 package org.algorithmx.rulii.model;
 
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;

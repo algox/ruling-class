@@ -21,7 +21,7 @@ package org.algorithmx.rulii.model;
 import org.algorithmx.rulii.annotation.Description;
 import org.algorithmx.rulii.annotation.Order;
 import org.algorithmx.rulii.util.Ordered;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.lang.reflect.Method;

@@ -17,10 +17,10 @@
  */
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.ext.lib.spring.core.BridgeMethodResolver;
-import org.algorithmx.ext.lib.spring.core.annotation.AnnotationUtils;
-import org.algorithmx.ext.lib.spring.core.annotation.OrderUtils;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
+import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
+import org.algorithmx.rulii.lib.spring.core.annotation.OrderUtils;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.SourceDefinition;

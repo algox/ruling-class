@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;

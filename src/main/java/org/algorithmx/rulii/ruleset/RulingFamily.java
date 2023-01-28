@@ -26,7 +26,7 @@ import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.rulii.rule.RuleResult;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.util.Arrays;

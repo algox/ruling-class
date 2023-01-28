@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.bind.match;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
  * BindingMatchingStrategy Builder.

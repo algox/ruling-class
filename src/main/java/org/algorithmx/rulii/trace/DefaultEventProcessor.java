@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.trace;
 
 import org.algorithmx.rulii.model.Runnable;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.LinkedList;
 import java.util.List;

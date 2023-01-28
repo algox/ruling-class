@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.convert;
 
-import org.algorithmx.ext.lib.apache.reflect.TypeUtils;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;

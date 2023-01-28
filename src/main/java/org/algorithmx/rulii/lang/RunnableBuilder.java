@@ -17,7 +17,7 @@
  */
 package org.algorithmx.rulii.lang;
 
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;

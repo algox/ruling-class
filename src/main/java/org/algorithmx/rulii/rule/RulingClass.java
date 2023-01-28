@@ -22,7 +22,7 @@ import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Collections;
 import java.util.List;

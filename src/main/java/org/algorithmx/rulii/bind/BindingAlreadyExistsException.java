@@ -18,7 +18,7 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 
 /**
  * Thrown when you attempt to declare an already existing Binding.
