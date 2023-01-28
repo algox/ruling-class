@@ -16,13 +16,14 @@
 
 package org.algorithmx.ext.lib.spring.core.annotation;
 
-import java.lang.reflect.AnnotatedElement;
-import java.util.Map;
-
+import org.algorithmx.ext.lib.spring.core.annotation.MergedAnnotations.SearchStrategy;
 import org.algorithmx.ext.lib.spring.lang.Nullable;
 import org.algorithmx.ext.lib.spring.util.ConcurrentReferenceHashMap;
 import org.algorithmx.rulii.annotation.Order;
-import org.algorithmx.ext.lib.spring.core.annotation.MergedAnnotations.SearchStrategy;
+
+import java.lang.reflect.AnnotatedElement;
+import java.lang.reflect.Method;
+import java.util.Map;
 
 /**
  * General utility for determining the order of an object based on its type declaration.
@@ -83,6 +84,18 @@ public abstract class OrderUtils {
 	@Nullable
 	public static Integer getOrder(Class<?> type) {
 		return getOrderFromAnnotations(type, MergedAnnotations.from(type, SearchStrategy.TYPE_HIERARCHY));
+	}
+
+	/**
+	 * Return the order on the specified {@code type}.
+	 * <p>Takes care of {@link Order @Order} and {@code @javax.annotation.Priority}.
+	 * @param method the method
+	 * @return the order value, or {@code null} if none can be found
+	 * @see #getPriority(Class)
+	 */
+	@Nullable
+	public static Integer getOrder(Method method) {
+		return getOrderFromAnnotations(method, MergedAnnotations.from(method, SearchStrategy.TYPE_HIERARCHY));
 	}
 
 	/**

@@ -39,6 +39,7 @@ public interface MethodExecutor {
      * @param userArgs method arguments.
      * @param <T> generic type of the result.
      * @return the result of the execution.
+     * @throws Throwable thrown during execution.
      */
     <T> T execute(Object target, Object...userArgs) throws Throwable;
 

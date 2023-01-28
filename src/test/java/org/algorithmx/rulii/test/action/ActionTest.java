@@ -18,9 +18,13 @@
 package org.algorithmx.rulii.test.action;
 
 import org.algorithmx.rulii.annotation.Order;
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.InvalidBindingException;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lang.ParameterMismatchException;
 import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -100,8 +104,8 @@ public class ActionTest {
         Action[] actions = Action.builder().build(new ActionContainer());
 
         actions[0].run();
-        actions[1].run(arg1 -> "a", arg2 -> "b");
-        actions[2].run(RuleContext.builder().with(var3 -> new BigDecimal("10.00")).build());
+        actions[1].run(RuleContext.builder().with(var3 -> new BigDecimal("10.00")).build());
+        actions[2].run(arg1 -> "a", arg2 -> "b");
         actions[3].run();
     }
 
@@ -109,7 +113,39 @@ public class ActionTest {
     public void test7() {
         Action[] actions = Action.builder().build(new ActionContainer());
 
-        actions[0].run(arg1 -> 123, arg2 -> 12);
+        actions[3].run(arg1 -> 123, arg2 -> 12);
+    }
+
+    @Test
+    public void test8() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        // Test Order
+        Assert.assertTrue(actions[0].getName().equals("action4"));
+        Assert.assertTrue(actions[1].getName().equals("action3"));
+        Assert.assertTrue(actions[2].getName().equals("action2"));
+        Assert.assertTrue(actions[3].getName().equals("action1"));
+    }
+
+    @Test(expected = UnrulyException.class)
+    public void test9() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        actions[4].run();
+    }
+
+    @Test
+    public void test10() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard(var9 -> new BigDecimal("0.00"));
+        actions[4].run(bindings);
+        Assert.assertEquals(bindings.getValue("var9"), new BigDecimal("400.00"));
+    }
+
+    @Test(expected = InvalidBindingException.class)
+    public void test11() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().constant("arg9", new BigDecimal("0.00")));
+        actions[4].run(bindings);
     }
 
     private static class ActionContainer {
@@ -118,26 +154,26 @@ public class ActionTest {
             super();
         }
 
-        @org.algorithmx.rulii.annotation.Action @Order(1)
+        @org.algorithmx.rulii.annotation.Action @Order(4)
         public void action1(String arg1, String arg2) {
             Assert.assertNull(arg1);
             Assert.assertNull(arg2);
         }
 
-        @org.algorithmx.rulii.annotation.Action @Order(2)
+        @org.algorithmx.rulii.annotation.Action @Order(3)
         public void action2(String arg1, String arg2, Integer arg3) {
             Assert.assertEquals("a", arg1);
             Assert.assertEquals("b", arg2);
         }
 
-        @org.algorithmx.rulii.annotation.Action @Order(3)
+        @org.algorithmx.rulii.annotation.Action @Order(2)
         public void action3(int var1, Optional<String> var2, Optional<BigDecimal> var3) {
             Assert.assertEquals(var1, 0);
             Assert.assertEquals(var2, Optional.empty());
             Assert.assertEquals(var3.get(), new BigDecimal("10.00"));
         }
 
-        @org.algorithmx.rulii.annotation.Action @Order(4)
+        @org.algorithmx.rulii.annotation.Action @Order(1)
         public void action4(byte var1, boolean var2, char var3, double var4, float var5, int var6, long var7, short var8) {
             Assert.assertTrue(var1 == 0);
             Assert.assertEquals(var2, false);
@@ -146,6 +182,11 @@ public class ActionTest {
             Assert.assertTrue(var6 == 0);
             Assert.assertTrue(var7 == 0l);
             Assert.assertTrue(var8 == 0);
+        }
+
+        @org.algorithmx.rulii.annotation.Action
+        public void action5(Binding<BigDecimal> var9) {
+            var9.setValue(new BigDecimal("400.00"));
         }
     }
 }

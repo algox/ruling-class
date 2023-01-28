@@ -33,32 +33,22 @@ public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
         return ActionBuilderBuilder.getInstance();
     }
 
-    private String displayName;
+    private String name;
 
     ActionBuilder(Object target, MethodDefinition definition) {
         super(target, definition);
     }
 
     /**
-     * Provide a name for the Action.
+     * Provide a name for the action.
      *
-     * @param name name of the Action.
+     * @param name action name.
      * @return ActionBuilder for fluency.
      */
     public ActionBuilder name(String name) {
         Assert.notNull(name, "name cannot be null.");
         getDefinition().setName(name);
-        return this;
-    }
-
-    /**
-     * Provide a display name for the action.
-     *
-     * @param displayName display name.
-     * @return ActionBuilder for fluency.
-     */
-    public ActionBuilder displayName(String displayName) {
-        this.displayName = displayName;
+        this.name = name;
         return this;
     }
 
@@ -73,8 +63,8 @@ public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
         return this;
     }
 
-    public String getDisplayName() {
-        return displayName;
+    public String getName() {
+        return name;
     }
 
     /**
@@ -85,6 +75,6 @@ public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
     public Action build() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();
-        return new DefaultAction(getTarget(), getDisplayName(), getDefinition());
+        return new DefaultAction(getTarget(), name, getDefinition());
     }
 }

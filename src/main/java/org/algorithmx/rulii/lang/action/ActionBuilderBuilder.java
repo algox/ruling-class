@@ -19,17 +19,20 @@ package org.algorithmx.rulii.lang.action;
 
 import org.algorithmx.ext.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.ext.lib.spring.core.annotation.AnnotationUtils;
+import org.algorithmx.ext.lib.spring.core.annotation.OrderUtils;
 import org.algorithmx.ext.lib.spring.util.Assert;
 import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.function.Predicate;
 
 /**
@@ -93,18 +96,35 @@ public final class ActionBuilderBuilder {
 
         }
 
+        // Sort the methods by Order
+        Arrays.sort(candidates, new MethodComparator());
+
         Action[] result = new Action[candidates.length];
 
         for (int i = 0; i < candidates.length; i++) {
-            String name = extractName(candidates[i]);
             // See if its bridged method
             Method candidate = BridgeMethodResolver.findBridgedMethod(candidates[i]);
+            String name = extractName(candidate);
             ActionBuilder builder = with(target, MethodDefinition.load(candidate, true, SourceDefinition.build()));
             if (name != null) builder.name(name);
             result[i] = builder.build();
         }
 
         return result;
+    }
+
+    private static class MethodComparator implements Comparator<Method> {
+
+        @Override
+        public int compare(Method method1, Method method2) {
+            Integer order1 = OrderUtils.getOrder(method1);
+            Integer order2 = OrderUtils.getOrder(method2);
+
+            if (order1 == null) order1 = Ordered.LOWEST_PRECEDENCE;
+            if (order2 == null) order2 = Ordered.LOWEST_PRECEDENCE;
+
+            return order1.compareTo(order2);
+        }
     }
 
     /**

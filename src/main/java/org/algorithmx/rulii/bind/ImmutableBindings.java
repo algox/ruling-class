@@ -17,16 +17,12 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.ext.lib.spring.util.Assert;
+import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Immutable version of the Bindings. All functions that create Bindings will be disabled.
@@ -80,22 +76,11 @@ public class ImmutableBindings implements Bindings {
         throw new UnsupportedOperationException("Binding [" + name + "] is immutable. It cannot be edited.");
     }
 
-    /*@Override
-    public <T> Binding<T> getBinding(String name, Class<T> type) {
-        Binding<T> result = getTarget().getBinding(name, type);
-        return result != null ? result.immutableSelf() : null;
-    }*/
-
     @Override
     public <T> Binding<T> getBinding(String name, Type type) {
         Binding<T> result = getTarget().getBinding(name, type);
         return result != null ? result.immutableSelf() : null;
     }
-
-    /*@Override
-    public <T> Map<String, Binding<T>> getBindings(Class<T> type) {
-        return convertToImmutableMap(getTarget().getBindings(type));
-    }*/
 
     @Override
     public <T> Map<String, Binding<T>> getBindings(Type type) {
