@@ -51,6 +51,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public Bindings addScope(String name) {
+        Assert.hasText(name, "name cannot be null/empty.");
         Bindings result = createBindings();
         addScope(name, result);
         return result;
@@ -71,6 +72,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public Bindings getScope(String name) {
+        Assert.hasText(name, "name cannot be empty/null.");
         Bindings result = null;
 
         for (NamedScope scope : scopes) {
@@ -86,6 +88,8 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public String getScopeName(Bindings bindings) {
+        Assert.notNull(bindings, "bindings cannot be null.");
+
         String result = null;
 
         for (NamedScope scope : scopes) {
@@ -111,6 +115,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public Bindings removeScope(String name) {
+        Assert.hasText(name, "name cannot be empty/null.");
         Bindings bindings = getScope(name);
 
         // We couldn't find any such Scope.
@@ -121,6 +126,8 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public Bindings removeScope(Bindings target) {
+        Assert.notNull(target, "target cannot be null.");
+
         // Check to make sure we are not removing the root scope
         if (scopes.size() == 1) {
             throw new CannotRemoveRootScopeException();
@@ -149,6 +156,20 @@ public class DefaultScopedBindings implements ScopedBindings {
         } while (result != target);
 
         return result;
+    }
+
+    @Override
+    public <T> void bind(Binding<T> binding) {
+        Assert.notNull(binding, "binding cannot be null.");
+        List<Binding<T>> bindings = getAllBindings(binding.getName());
+
+        for (Binding<T> b : bindings) {
+            if (b.isFinal()) {
+                throw new BindingAlreadyExistsException(b, binding, true);
+            }
+        }
+
+        getCurrentScope().bind(binding);
     }
 
     @Override
@@ -224,6 +245,20 @@ public class DefaultScopedBindings implements ScopedBindings {
         // Must start at root and keep adding
         for (NamedScope scope : scopes) {
             result.addAll(scope.bindings.getBindings(type));
+        }
+
+        return result;
+    }
+
+    @Override
+    public <T> List<Binding<T>> getAllBindings(String name) {
+        List<Binding<T>> result = new LinkedList<>();
+        NamedScope[] scopes = getScopes();
+
+        // Must start at root and keep adding
+        for (NamedScope scope : scopes) {
+            Binding<T> match = scope.bindings.getBinding(name);
+            if (match != null) result.add(match);
         }
 
         return result;

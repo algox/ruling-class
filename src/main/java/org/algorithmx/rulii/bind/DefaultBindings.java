@@ -44,7 +44,6 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     @Override
     public <T> void bind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
-        checkForReservedWord(binding);
         promiscuousBind(binding);
     }
 
@@ -57,7 +56,7 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
 
         // Looks like we already have a binding
         if (existingBinding != null) {
-            throw new BindingAlreadyExistsException(existingBinding);
+            throw new BindingAlreadyExistsException(existingBinding, binding);
         }
     }
 
@@ -131,28 +130,6 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     @Override
     public Set<String> getNames() {
         return bindings.keySet();
-    }
-
-    /**
-     * Checks to see if the name is reserved.
-     *
-     * @param name name
-     * @return true if reserved; false otherwise.
-     */
-    protected boolean isReserved(String name) {
-        return ReservedBindings.isReserved(name);
-    }
-
-    /**
-     * Checks to see if the name is reserved.
-     * @param binding binding.
-     * @throws InvalidBindingException if the name is reserved.
-     */
-    protected void checkForReservedWord(Binding binding) throws InvalidBindingException {
-        if (isReserved(binding.getName())) {
-            throw new InvalidBindingException("Binding name [" + binding.getName() + "] is a reserved name. " +
-                    "Please rename and try again. Given Binding [" + binding + "]");
-        }
     }
 
     /**

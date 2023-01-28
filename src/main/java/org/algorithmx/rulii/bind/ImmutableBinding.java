@@ -88,6 +88,11 @@ public final class ImmutableBinding<T> implements Binding<T>  {
     }
 
     @Override
+    public boolean isFinal() {
+        return getTarget().isFinal();
+    }
+
+    @Override
     public String getTextValue() {
         return getTarget().getTextValue();
     }

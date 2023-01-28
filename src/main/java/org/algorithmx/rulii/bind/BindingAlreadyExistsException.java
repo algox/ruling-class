@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.UnrulyException;
 
 /**
  * Thrown when you attempt to declare an already existing Binding.
@@ -30,24 +30,42 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 public class BindingAlreadyExistsException extends UnrulyException {
 
 	private final Binding existingBinding;
+	private final Binding newBinding;
+
+	/**
+	 * Ctor with the existing binding.
+	 *
+	 * @param existingBinding existing binding.
+	 * @param newBinding new binding.
+	 */
+	public BindingAlreadyExistsException(Binding existingBinding, Binding newBinding) {
+		this(existingBinding, newBinding, false);
+	}
 
 	/**
 	 * Ctor with the existing binding.
 	 * 
 	 * @param existingBinding existing binding.
+	 * @param newBinding new binding.
+	 * @param isFinal is this being thrown because the existing binding is final.
 	 */
-	public BindingAlreadyExistsException(Binding existingBinding) {
-		super(getMessage(existingBinding));
+	public BindingAlreadyExistsException(Binding existingBinding, Binding newBinding, boolean isFinal) {
+		super(getMessage(existingBinding, isFinal));
 		this.existingBinding = existingBinding;
+		this.newBinding = newBinding;
 	}
 
 	public Binding getExistingBinding() {
 		return existingBinding;
 	}
 
-	protected static String getMessage(Binding binding) {
+	public Binding getNewBinding() {
+		return newBinding;
+	}
+
+	protected static String getMessage(Binding binding, boolean isFinal) {
 		Assert.notNull(binding, "binding cannot be null.");
-		return String.format("Binding with name [%s] type [%s] value [%s] already exists.",
+		return String.format((isFinal ? "FINAL " : "") + ("Binding with name [%s] type [%s] value [%s] already exists. You cannot re-define it."),
 				binding.getName(), binding.getType().getTypeName(), binding.getTextValue());
 	}
 }

@@ -36,8 +36,8 @@ public class BindingSupplier<T> extends DefaultBinding<T> {
     private final Supplier<T> getter;
     private final Consumer<T> setter;
 
-    public BindingSupplier(String name, Type type, Supplier<T> getter, Consumer<T> setter, boolean primary, String description) {
-        super(name, type, setter != null, primary, description);
+    public BindingSupplier(String name, Type type, Supplier<T> getter, Consumer<T> setter, boolean isFinal, boolean primary, String description) {
+        super(name, type, setter != null, isFinal, primary, description);
         Assert.notNull(getter, "getter cannot be null.");
         this.getter = getter;
         this.setter = setter;

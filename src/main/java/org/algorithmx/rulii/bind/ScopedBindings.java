@@ -143,9 +143,7 @@ public interface ScopedBindings extends Bindings {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      */
     @Override
-    default <T> void bind(Binding<T> binding) {
-        getCurrentScope().bind(binding);
-    }
+    <T> void bind(Binding<T> binding);
 
     /**
      * Retrieves the Binding identified by the given name. The search starts with working scope and goes back the Stack
@@ -189,8 +187,17 @@ public interface ScopedBindings extends Bindings {
      * @param <T> generic type of the Binding.
      * @return all matching Bindings.
      */
-
     <T> List<Binding<T>> getAllBindings(Type type);
+
+    /**
+     * Retrieves all the Bindings with the given name. The search starts with working scope and goes back the Stack
+     * until the initial scope.
+     *
+     * @param name desired name.
+     * @param <T> generic type of the Binding.
+     * @return all matching Bindings.
+     */
+    <T> List<Binding<T>> getAllBindings(String name);
 
     /**
      * Retrieves the Binding values as an Unmodifiable Map. The retrieval starts with working scope and goes back the Stack

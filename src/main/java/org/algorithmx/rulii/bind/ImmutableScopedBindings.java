@@ -98,6 +98,11 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
     }
 
     @Override
+    public <T> List<Binding<T>> getAllBindings(String name) {
+        return getTarget().getAllBindings(name);
+    }
+
+    @Override
     public String toString() {
         return getTarget().toString();
     }

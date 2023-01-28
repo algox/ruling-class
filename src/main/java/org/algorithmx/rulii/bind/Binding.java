@@ -64,13 +64,21 @@ public interface Binding<T> extends Identifiable {
 	Type getType();
 
     /**
-     * Determines whether this Binding is modifiable.
+     * Determines whether this Binding value is modifiable.
      *
      * @return true if modifiable; false otherwise.
      */
     default boolean isEditable() {
     	return true;
 	}
+
+	/**
+	 * Determines whether this Binding is re-definable in another scope. Sometimes you may not want the same
+	 * binding name used is another scope.
+	 *
+	 * @return true if re-definable; false otherwise.
+	 */
+	boolean isFinal();
 
 	/**
 	 * Value of the Binding.

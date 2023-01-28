@@ -108,10 +108,32 @@ public final class BindingBuilderBuilder {
      *
      * @param name Binding name.
      * @param value Binding value.
-     * @return new Constant Binding.
+     * @return new constant Binding.
      */
     public Binding constant(String name, Object value) {
         return with(name, value).editable(false).build();
+    }
+
+    /**
+     * Builds new final(not re-definable) Binding.
+     *
+     * @param name Binding name.
+     * @param value Binding value.
+     * @return new final Binding.
+     */
+    public Binding finalBinding(String name, Object value) {
+        return with(name, value).isFinal(true).build();
+    }
+
+    /**
+     * Builds new final(not re-definable) constant(value cannot change) Binding.
+     *
+     * @param name Binding name.
+     * @param value Binding value.
+     * @return new final constant Binding.
+     */
+    public Binding finalConstant(String name, Object value) {
+        return with(name, value).isFinal(true).editable(false).build();
     }
 
     /**

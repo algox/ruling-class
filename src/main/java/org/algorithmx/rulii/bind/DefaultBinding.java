@@ -42,6 +42,7 @@ public class DefaultBinding<T> implements Binding<T> {
     private final boolean primary;
     // Cannot be final as change it to editable = false after we set the value in the ctor
     private boolean editable = true;
+    private boolean isFinal = false;
     private String description = null;
 
     /**
@@ -50,9 +51,10 @@ public class DefaultBinding<T> implements Binding<T> {
      * @param name name of the Binding.
      * @param type Type of the Binding.
      * @param editable determines whether this Binding is editable or not.
+     * @param isFinal determines whether this Binding is re-definable in another scope.
      * @param primary determines whether this Binding is a Primary candidate or not.
      */
-    DefaultBinding(String name, Type type, boolean editable, boolean primary, String description) {
+    DefaultBinding(String name, Type type, boolean editable, boolean isFinal, boolean primary, String description) {
         super();
         Assert.notNull(name, "name cannot be null");
         Assert.notNull(type, "type cannot be null");
@@ -63,6 +65,7 @@ public class DefaultBinding<T> implements Binding<T> {
         this.name = name;
         this.type = type;
         this.editable = editable;
+        this.isFinal = isFinal;
         this.primary = primary;
         this.description = description;
     }
@@ -74,10 +77,11 @@ public class DefaultBinding<T> implements Binding<T> {
      * @param type Type of the Binding.
      * @param value initial value of the Binding.
      * @param editable determines whether this Binding is editable or not.
+     * @param isFinal determines whether this Binding is re-definable in another scope.
      * @param primary determines whether this Binding is a Primary candidate or not.
      */
-    DefaultBinding(String name, Type type, T value, boolean editable, boolean primary, String description) {
-        this(name, type, editable, primary, description);
+    DefaultBinding(String name, Type type, T value, boolean editable, boolean isFinal, boolean primary, String description) {
+        this(name, type, editable, isFinal, primary, description);
         setValue(value);
     }
 
@@ -104,6 +108,11 @@ public class DefaultBinding<T> implements Binding<T> {
     @Override
     public boolean isEditable() {
         return editable;
+    }
+
+    @Override
+    public boolean isFinal() {
+        return isFinal;
     }
 
     @Override

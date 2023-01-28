@@ -17,6 +17,7 @@
  */
 package org.algorithmx.rulii.test.context;
 
+import org.algorithmx.rulii.bind.BindingAlreadyExistsException;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.InvalidBindingException;
 import org.algorithmx.rulii.bind.ReservedBindings;
@@ -29,7 +30,7 @@ public class RuleContextTest {
         super();
     }
 
-    @Test(expected = InvalidBindingException.class)
+    @Test(expected = BindingAlreadyExistsException.class)
     public void test1() {
         RuleContext context = RuleContext.builder().build(Bindings.builder().standard());
         context.getBindings().bind(ReservedBindings.RULE_CONTEXT.getName(), 25);

@@ -38,6 +38,7 @@ public final class BindingBuilder {
     private TypeReference typeRef = null;
     private Object value = null;
     private boolean editable = true;
+    private boolean isFinal = false;
     private boolean primary = false;
     private String description = null;
 
@@ -137,6 +138,17 @@ public final class BindingBuilder {
     }
 
     /**
+     * Determines whether the Binding is re-definable(in another scope) or not.
+     *
+     * @param isFinal true if re-definable; false otherwise.
+     * @return this for fluency.
+     */
+    public BindingBuilder isFinal(boolean isFinal) {
+        this.isFinal = isFinal;
+        return this;
+    }
+
+    /**
      * Determines whether the Binding is a primary one or not.
      *
      * @param primary Primary Binding ?
@@ -172,7 +184,7 @@ public final class BindingBuilder {
         Object bindingValue = value != null ? value : ReflectionUtils.getDefaultValue(bindingType);
 
         return (getter != null)
-                ? new BindingSupplier(name, bindingType, getter, setter, primary, description)
-                : new DefaultBinding(name, bindingType, bindingValue, editable, primary, description);
+                ? new BindingSupplier(name, bindingType, getter, setter, isFinal, primary, description)
+                : new DefaultBinding(name, bindingType, bindingValue, editable, isFinal, primary, description);
     }
 }

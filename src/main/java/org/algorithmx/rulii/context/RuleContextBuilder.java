@@ -21,8 +21,8 @@ import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
-import org.algorithmx.rulii.registry.RuleRegistry;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.registry.RuleRegistry;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.trace.EventProcessor;
@@ -269,12 +269,15 @@ public class RuleContextBuilder implements RuleContextOptions {
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
+
         // Make the Context avail in the bindings.
         ((PromiscuousBinder) (scopedBindings.getRootScope())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())
                     .type(RuleContext.class)
+                    .isFinal(true)
                     .value(result)
                 .build());
+
         scopedBindings.addScope(ScopedBindings.GLOBAL_SCOPE, bindings != null ? bindings : Bindings.builder().standard());
         listeners.stream().forEach(listener -> result.getEventProcessor().addEventListener(listener));
 
