@@ -105,16 +105,16 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> Map<String, Binding<T>> getBindings(Type typeRef) {
-        Map<String, Binding<T>> result = new HashMap<>();
+    public <T> List<Binding<T>> getBindings(Type typeRef) {
+        List<Binding<T>> result = new LinkedList<>();
 
         for (Binding<?> binding : bindings.values()) {
             if (binding.isAssignable(typeRef)) {
-                result.put(binding.getName(), (Binding<T>) binding);
+                result.add((Binding<T>) binding);
             }
         }
 
-        return Collections.unmodifiableMap(result);
+        return Collections.unmodifiableList(result);
     }
 
     @Override

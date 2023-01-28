@@ -22,6 +22,7 @@ import org.algorithmx.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Binding is a mapping between a name and a value.
@@ -34,6 +35,7 @@ import java.util.Objects;
  */
 public class DefaultBinding<T> implements Binding<T> {
 
+    private final String id;
     private final String name;
     private final Type type;
     private T value;
@@ -57,6 +59,7 @@ public class DefaultBinding<T> implements Binding<T> {
         Assert.isTrue(name.trim().length() > 0, "name length must be > 0");
         Assert.isTrue(RuleUtils.isValidName(name), "Binding name [" + name + "] must match [" + RuleUtils.NAME_REGEX + "]");
         Assert.isTrue(name.trim().length() > 0, "name length must be > 0");
+        this.id = UUID.randomUUID().toString();
         this.name = name;
         this.type = type;
         this.editable = editable;
@@ -76,6 +79,11 @@ public class DefaultBinding<T> implements Binding<T> {
     DefaultBinding(String name, Type type, T value, boolean editable, boolean primary, String description) {
         this(name, type, editable, primary, description);
         setValue(value);
+    }
+
+    @Override
+    public String getId() {
+        return id;
     }
 
     @Override

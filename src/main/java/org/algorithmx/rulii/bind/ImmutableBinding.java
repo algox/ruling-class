@@ -28,7 +28,7 @@ import java.lang.reflect.Type;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class ImmutableBinding<T> implements Binding<T>  {
+public final class ImmutableBinding<T> implements Binding<T>  {
 
     private final Binding<T> target;
 
@@ -40,6 +40,11 @@ public class ImmutableBinding<T> implements Binding<T>  {
 
     private Binding<T> getTarget() {
         return target;
+    }
+
+    @Override
+    public String getId() {
+        return getTarget().getId();
     }
 
     @Override

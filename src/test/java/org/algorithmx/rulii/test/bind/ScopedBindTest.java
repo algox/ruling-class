@@ -214,19 +214,19 @@ public class ScopedBindTest {
         Binding binding5 = Binding.builder().with("a").type(new TypeReference<ArrayList<Integer>>() {}).value(new ArrayList<>()).build();
         bindings.bind(binding5);
 
-        Map<String, Binding<String>> matches1 = bindings.getBindings(String.class);
-        Assert.assertTrue(matches1.containsValue(binding1));
-        Assert.assertTrue(matches1.containsValue(binding2));
-        Assert.assertTrue(!matches1.containsValue(binding3));
+        List<Binding<String>> matches1 = bindings.getBindings(String.class);
+        Assert.assertTrue(matches1.contains(binding1));
+        Assert.assertTrue(matches1.contains(binding2));
+        Assert.assertTrue(!matches1.contains(binding3));
 
-        Map<String, Binding<Map>> matches2 = bindings.getBindings(Map.class);
-        Assert.assertTrue(matches2.containsValue(binding3));
-        Map<String, Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {}.getType());
-        Assert.assertTrue(matches3.size() == 2 && matches3.containsValue(binding3) && matches3.containsValue(binding4));
-        Map<String, Binding<Map<List<Integer>, String>>> matches4 = bindings.getBindings(new TypeReference<Map<List<Integer>, String>>() {}.getType());
-        Assert.assertTrue(matches4.size() == 1 && matches4.containsValue(binding3));
-        Map<String, Binding<List<Integer>>> matches5 = bindings.getBindings(new TypeReference<List<Integer>>() {}.getType());
-        Assert.assertTrue(matches5.size() == 1 && matches5.containsValue(binding5));
+        List<Binding<Map>> matches2 = bindings.getBindings(Map.class);
+        Assert.assertTrue(matches2.contains(binding3));
+        List<Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {}.getType());
+        Assert.assertTrue(matches3.size() == 2 && matches3.contains(binding3) && matches3.contains(binding4));
+        List<Binding<Map<List<Integer>, String>>> matches4 = bindings.getBindings(new TypeReference<Map<List<Integer>, String>>() {}.getType());
+        Assert.assertTrue(matches4.size() == 1 && matches4.contains(binding3));
+        List<Binding<List<Integer>>> matches5 = bindings.getBindings(new TypeReference<List<Integer>>() {}.getType());
+        Assert.assertTrue(matches5.size() == 1 && matches5.contains(binding5));
     }
 
     @Test
@@ -300,7 +300,7 @@ public class ScopedBindTest {
         bindings.bind("x", int.class, 250);
         bindings.bind("y", Integer.class, 100);
 
-        Map<String, Binding<Integer>> matches = bindings.getBindings(Integer.class);
+        List<Binding<Integer>> matches = bindings.getBindings(Integer.class);
         Assert.assertTrue(matches.size() == 2);
     }
 
@@ -366,13 +366,13 @@ public class ScopedBindTest {
                 .bind("b", new HashSet<>());
         bindings.addScope()
                 .bind("c", new Vector<>());
-        Map<String, Binding<List>> matches1 = bindings.getBindings(List.class);
+        List<Binding<List>> matches1 = bindings.getBindings(List.class);
         Assert.assertTrue(matches1.size() == 1);
-        Map<String, Binding<List<?>>> matches2 = bindings.getBindings(new TypeReference<List<?>>() {}.getType());
+        List<Binding<List<?>>> matches2 = bindings.getBindings(new TypeReference<List<?>>() {}.getType());
         Assert.assertTrue(matches2.size() == 1);
-        Map<String, Binding<List<?>>> matches3 = bindings.getAllBindings(new TypeReference<List<?>>() {}.getType());
+        List<Binding<List<?>>> matches3 = bindings.getAllBindings(new TypeReference<List<?>>() {}.getType());
         Assert.assertTrue(matches3.size() == 2);
-        Map<String, Binding<Collection<?>>> matches4 = bindings.getAllBindings(new TypeReference<Collection<?>>() {}.getType());
+        List<Binding<Collection<?>>> matches4 = bindings.getAllBindings(new TypeReference<Collection<?>>() {}.getType());
         Assert.assertTrue(matches4.size() == 3);
         bindings.removeScope();
         matches4 = bindings.getAllBindings(new TypeReference<Collection<?>>() {}.getType());
@@ -390,8 +390,8 @@ public class ScopedBindTest {
                 .bind("b", new HashSet<>());
         bindings.addScope()
                 .bind("c", new BigDecimal("100"));
-        Map<String, Binding<List>> matches1 = bindings.getBindings(List.class);
-        Assert.assertTrue(matches1.size() == 1 && matches1.containsKey("a"));
+        List<Binding<List>> matches1 = bindings.getBindings(List.class);
+        Assert.assertTrue(matches1.size() == 1 && matches1.stream().findFirst().get().getName().equals("a"));
     }
 
     @Test

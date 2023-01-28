@@ -18,6 +18,7 @@
 package org.algorithmx.rulii.bind;
 
 import java.lang.reflect.Type;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -178,7 +179,7 @@ public interface ScopedBindings extends Bindings {
      * @return all matching Bindings.
      */
     @Override
-    <T> Map<String, Binding<T>> getBindings(Type type);
+    <T> List<Binding<T>> getBindings(Type type);
 
     /**
      * Retrieves all the Bindings of the given type. The search starts with working scope and goes back the Stack
@@ -189,7 +190,7 @@ public interface ScopedBindings extends Bindings {
      * @return all matching Bindings.
      */
 
-    <T> Map<String, Binding<T>> getAllBindings(Type type);
+    <T> List<Binding<T>> getAllBindings(Type type);
 
     /**
      * Retrieves the Binding values as an Unmodifiable Map. The retrieval starts with working scope and goes back the Stack

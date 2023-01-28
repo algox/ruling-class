@@ -21,13 +21,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-import java.util.Stack;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Default implementation of the Scoped Bindings.
@@ -208,13 +202,13 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getBindings(Type type) {
-        Map<String, Binding<T>> result = new HashMap<>();
+    public <T> List<Binding<T>> getBindings(Type type) {
+        List<Binding<T>> result = new LinkedList<>();
         NamedScope[] scopes = getScopes();
 
         // Must start at end and come up
         for (int i = scopes.length - 1; i >=0; i--) {
-            result.putAll(scopes[i].bindings.getBindings(type));
+            result.addAll(scopes[i].bindings.getBindings(type));
             // Found something in this scope stop.
             if (result.size() > 0) break;
         }
@@ -223,13 +217,13 @@ public class DefaultScopedBindings implements ScopedBindings {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getAllBindings(Type type) {
-        Map<String, Binding<T>> result = new HashMap<>();
+    public <T> List<Binding<T>> getAllBindings(Type type) {
+        List<Binding<T>> result = new LinkedList<>();
         NamedScope[] scopes = getScopes();
 
         // Must start at root and keep adding
         for (NamedScope scope : scopes) {
-            result.putAll(scope.bindings.getBindings(type));
+            result.addAll(scope.bindings.getBindings(type));
         }
 
         return result;

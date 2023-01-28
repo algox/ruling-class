@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.model.Identifiable;
 import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.model.Identifiable;
 
 import java.lang.reflect.Type;
 
@@ -41,6 +41,13 @@ public interface Binding<T> extends Identifiable {
 	static BindingBuilderBuilder builder() {
 		return BindingBuilderBuilder.getInstance();
 	}
+
+	/**
+	 * Unique identifier of this Binding.
+	 *
+	 * @return unique id.
+	 */
+	String getId();
 
 	/**
 	 * Name of the Binding.
@@ -98,7 +105,7 @@ public interface Binding<T> extends Identifiable {
 	 *
 	 * @throws InvalidBindingException thrown if the value doesn't pass the validation check
 	 * or if there is type mismatch. The type checking simply makes sure that the value passed matches the declared type
-	 * of the Binding. It will not check any generics similar to Java. If the Binding is declared as List of Integers
+	 * of the Binding. It will not check any generics (as they are unavailable at runtime). If the Binding is declared as List of Integers
 	 * and the value that is passed is a List of Strings. InvalidBindingException will NOT be thrown in this case.
 	 */
 	void setValue(T value) throws InvalidBindingException;

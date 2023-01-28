@@ -17,24 +17,13 @@
  */
 package org.algorithmx.rulii.test.bind;
 
-import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.bind.BindingAlreadyExistsException;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.bind.DefaultBindings;
-import org.algorithmx.rulii.bind.DefaultScopedBindings;
-import org.algorithmx.rulii.bind.InvalidBindingException;
-import org.algorithmx.rulii.bind.NoSuchBindingException;
+import org.algorithmx.rulii.bind.*;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Tests for Bindings.
@@ -153,9 +142,9 @@ public class BindingsTest {
         bindings.bind("key4", new TypeReference<Map<? extends List<?>, List<Integer>>>() {});
         bindings.bind("key5", TypeReference.with(BigDecimal.class), new BigDecimal("20.00"));
 
-        Map<String, Binding<BigDecimal>> bindings1 = bindings.getBindings(BigDecimal.class);
+        List<Binding<BigDecimal>> bindings1 = bindings.getBindings(BigDecimal.class);
         Assert.assertTrue(bindings1.size() == 2);
-        Map<String, Binding<Map<? extends List<?>, List<Integer>>>> bindings2 = bindings.getBindings(
+        List<Binding<Map<? extends List<?>, List<Integer>>>> bindings2 = bindings.getBindings(
                 new TypeReference<Map<? extends List<?>, List<Integer>>>() {}.getType());
         Assert.assertTrue(bindings2.size() == 1);
     }
@@ -364,22 +353,22 @@ public class BindingsTest {
         }).value(new ArrayList<>()).build();
         bindings.bind(binding5);
 
-        Map<String, Binding<String>> matches1 = bindings.getBindings(String.class);
-        Assert.assertTrue(matches1.containsValue(binding1));
-        Assert.assertTrue(matches1.containsValue(binding2));
-        Assert.assertTrue(!matches1.containsValue(binding3));
+        List<Binding<String>> matches1 = bindings.getBindings(String.class);
+        Assert.assertTrue(matches1.contains(binding1));
+        Assert.assertTrue(matches1.contains(binding2));
+        Assert.assertTrue(!matches1.contains(binding3));
 
-        Map<String, Binding<Map>> matches2 = bindings.getBindings(Map.class);
-        Assert.assertTrue(matches2.containsValue(binding3));
-        Map<String, Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {
+        List<Binding<Map>> matches2 = bindings.getBindings(Map.class);
+        Assert.assertTrue(matches2.contains(binding3));
+        List<Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {
         }.getType());
-        Assert.assertTrue(matches3.size() == 2 && matches3.containsValue(binding3) && matches3.containsValue(binding4));
-        Map<String, Binding<Map<List<Integer>, String>>> matches4 = bindings.getBindings(new TypeReference<Map<List<Integer>, String>>() {
+        Assert.assertTrue(matches3.size() == 2 && matches3.contains(binding3) && matches3.contains(binding4));
+        List<Binding<Map<List<Integer>, String>>> matches4 = bindings.getBindings(new TypeReference<Map<List<Integer>, String>>() {
         }.getType());
-        Assert.assertTrue(matches4.size() == 1 && matches4.containsValue(binding3));
-        Map<String, Binding<List<Integer>>> matches5 = bindings.getBindings(new TypeReference<List<Integer>>() {
+        Assert.assertTrue(matches4.size() == 1 && matches4.contains(binding3));
+        List<Binding<List<Integer>>> matches5 = bindings.getBindings(new TypeReference<List<Integer>>() {
         }.getType());
-        Assert.assertTrue(matches5.size() == 1 && matches5.containsValue(binding5));
+        Assert.assertTrue(matches5.size() == 1 && matches5.contains(binding5));
     }
 
     @Test
@@ -453,7 +442,7 @@ public class BindingsTest {
         bindings.bind("x", int.class, 250);
         bindings.bind("y", Integer.class, 100);
 
-        Map<String, Binding<Integer>> matches = bindings.getBindings(Integer.class);
+        List<Binding<Integer>> matches = bindings.getBindings(Integer.class);
         Assert.assertTrue(matches.size() == 2);
     }
 
@@ -465,9 +454,9 @@ public class BindingsTest {
         bindings.bind("c", new TypeReference<List<Integer>>() {});
         bindings.bind("d", new TypeReference<Map<?, Long>>() {});
 
-        Map<String, Binding<List<?>>> matches = bindings.getBindings(new TypeReference<List<?>>() {}.getType());
+        List<Binding<List<?>>> matches = bindings.getBindings(new TypeReference<List<?>>() {}.getType());
         Assert.assertTrue(matches.size() == 1);
-        Map<String, Binding<Collection<?>>> matches1 = bindings.getBindings(new TypeReference<Collection<?>>() {}.getType());
+        List<Binding<Collection<?>>> matches1 = bindings.getBindings(new TypeReference<Collection<?>>() {}.getType());
         Assert.assertTrue(matches1.size() == 2);
     }
 

@@ -17,8 +17,8 @@
  */
 package org.algorithmx.rulii.bind;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.load.BindingLoader;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
@@ -83,16 +83,16 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getBindings(Type type) {
-        return convertToImmutableMap(getTarget().getBindings(type));
+    public <T> List<Binding<T>> getBindings(Type type) {
+        return convertToImmutableList(getTarget().getBindings(type));
     }
 
-    private <T> Map<String, Binding<T>> convertToImmutableMap(Map<String, Binding<T>> original) {
+    private <T> List<Binding<T>> convertToImmutableList(List<Binding<T>> original) {
         if (original == null) return null;
-        Map<String, Binding<T>> result = new HashMap<>();
+        List<Binding<T>> result = new LinkedList<>();
 
-        for (Map.Entry<String, Binding<T>> entry : original.entrySet()) {
-            result.put(entry.getKey(), entry.getValue() != null ? entry.getValue().immutableSelf() : null);
+        for (Binding<T> entry : original) {
+            result.add(entry.immutableSelf());
         }
 
         return result;

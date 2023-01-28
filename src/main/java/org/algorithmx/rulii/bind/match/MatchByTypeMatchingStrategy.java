@@ -26,7 +26,6 @@ import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * BindingMatchingStrategy that matches Bindings by the given Type. If the Bindings are scoped it will all the matches
@@ -47,12 +46,12 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
     public <T> List<BindingMatch<T>> match(Bindings bindings, String name, Type type, boolean containsGenericInfo) {
         Assert.notNull(bindings, "bindings cannot be bull");
         Assert.notNull(type, "type cannot be bull");
-        Map<String, Binding<T>> map = bindings instanceof ScopedBindings
+        List<Binding<T>> matches = bindings instanceof ScopedBindings
                 ? ((ScopedBindings) bindings).getAllBindings(type)
                 : bindings.getBindings(type);
         List<BindingMatch<T>> result = new LinkedList<>();
 
-        map.values().stream().forEach(i -> result.add(new BindingMatch<>(i, getClass())));
+        matches.stream().forEach(i -> result.add(new BindingMatch<>(i, getClass())));
 
         return Collections.unmodifiableList(result);
     }

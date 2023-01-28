@@ -26,10 +26,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * Tests for ImmutableBindings.
@@ -255,21 +252,21 @@ public class ImmutableBindingsTest {
         }).value(new ArrayList<>()).build();
         bindings.bind(binding5);
 
-        Map<String, Binding<String>> matches1 = bindings.asImmutableBindings().getBindings(String.class);
-        Assert.assertTrue(matches1.get("x").equals(binding1));
-        Assert.assertTrue(matches1.get("X").equals(binding2));
+        List<Binding<String>> matches1 = bindings.asImmutableBindings().getBindings(String.class);
+        Assert.assertTrue(matches1.get(0).equals(binding1));
+        Assert.assertTrue(matches1.get(1).equals(binding2));
 
-        Map<String, Binding<Map>> matches2 = bindings.asImmutableBindings().getBindings(Map.class);
-        Assert.assertTrue(matches2.get("y").equals(binding3));
-        Map<String, Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {
+        List<Binding<Map>> matches2 = bindings.asImmutableBindings().getBindings(Map.class);
+        Assert.assertTrue(matches2.get(0).equals(binding3));
+        List<Binding<Map<?, ?>>> matches3 = bindings.getBindings(new TypeReference<Map<?, ?>>() {
         }.getType());
-        Assert.assertTrue(matches3.size() == 2 && matches3.containsValue(binding3) && matches3.containsValue(binding4));
-        Map<String, Binding<Map<List<Integer>, String>>> matches4 = bindings.asImmutableBindings()
+        Assert.assertTrue(matches3.size() == 2 && matches3.contains(binding3) && matches3.contains(binding4));
+        List<Binding<Map<List<Integer>, String>>> matches4 = bindings.asImmutableBindings()
                 .getBindings(new TypeReference<Map<List<Integer>, String>>() {}.getType());
-        Assert.assertTrue(matches4.size() == 1 && matches4.get("y").equals(binding3));
-        Map<String, Binding<List<Integer>>> matches5 = bindings.asImmutableBindings().getBindings(new TypeReference<List<Integer>>() {
+        Assert.assertTrue(matches4.size() == 1 && matches4.get(0).equals(binding3));
+        List<Binding<List<Integer>>> matches5 = bindings.asImmutableBindings().getBindings(new TypeReference<List<Integer>>() {
         }.getType());
-        Assert.assertTrue(matches5.size() == 1 && matches5.get("a").equals(binding5));
+        Assert.assertTrue(matches5.size() == 1 && matches5.get(0).equals(binding5));
     }
 
     @Test
@@ -336,7 +333,7 @@ public class ImmutableBindingsTest {
         bindings.bind("x", int.class, 250);
         bindings.bind("y", Integer.class, 100);
 
-        Map<String, Binding<Integer>> matches = Bindings.builder().immutable(bindings).getBindings(Integer.class);
+        List<Binding<Integer>> matches = Bindings.builder().immutable(bindings).getBindings(Integer.class);
         Assert.assertTrue(matches.size() == 2);
     }
 }

@@ -18,7 +18,9 @@
 package org.algorithmx.rulii.bind;
 
 import java.lang.reflect.Type;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Immutable version of the ScopedBindings. All functions that create Bindings/Scopes will be disabled.
@@ -91,7 +93,7 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
     }
 
     @Override
-    public <T> Map<String, Binding<T>> getAllBindings(Type type) {
+    public <T> List<Binding<T>> getAllBindings(Type type) {
         return getTarget().getAllBindings(type);
     }
 

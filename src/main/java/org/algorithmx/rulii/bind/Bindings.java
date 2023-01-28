@@ -23,6 +23,7 @@ import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -299,18 +300,7 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @param <T> generic type of the Binding.
      * @return all matching Bindings.
      */
-    /*default <T> Map<String, Binding<T>> getBindings(Class<T> type) {
-        return getBindings(TypeReference.with(type));
-    }*/
-
-    /**
-     * Retrieves all the Bindings of the given type.
-     *
-     * @param type desired type.
-     * @param <T> generic type of the Binding.
-     * @return all matching Bindings.
-     */
-    <T> Map<String, Binding<T>> getBindings(Type type);
+    <T> List<Binding<T>> getBindings(Type type);
 
     /**
      * Retrieves the value of the Binding with the given name.
