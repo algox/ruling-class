@@ -116,7 +116,7 @@ public class DefaultCompositeAction implements CompositeAction {
 
     @Override
     public String getDescription() {
-        return mainAction.getDescription();
+        return "CompositeAction(" + mainAction.getDescription() + ")";
     }
 
     @Override
@@ -131,6 +131,6 @@ public class DefaultCompositeAction implements CompositeAction {
 
     @Override
     public String toString() {
-        return "CompositeAction(" + mainAction.toString() + ")";
+        return getDescription();
     }
 }

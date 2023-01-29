@@ -95,4 +95,8 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
         return methodExecutor;
     }
 
+    @Override
+    public String toString() {
+        return getDescription();
+    }
 }

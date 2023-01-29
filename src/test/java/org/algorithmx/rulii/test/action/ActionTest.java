@@ -29,6 +29,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.algorithmx.rulii.lang.action.Actions.action;
@@ -148,6 +149,58 @@ public class ActionTest {
         actions[4].run(bindings);
     }
 
+    @Test
+    public void test12() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().finalBinding("arg9", new BigDecimal("0.00")));
+        actions[4].run(bindings);
+    }
+
+    @Test(expected = InvalidBindingException.class)
+    public void test13() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().finalConstant("arg9", new BigDecimal("0.00")));
+        actions[4].run(bindings);
+    }
+
+    @Test
+    public void test14() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard();
+        bindings.bind(Binding.builder().with ("arg9", BigDecimal.class, new BigDecimal("0.00")).build());
+        actions[4].run(bindings);
+        Assert.assertEquals(new BigDecimal("400.00"), bindings.getValue("arg9"));
+    }
+
+    @Test
+    public void test15() {
+        Action[] actions = Action.builder().build(new ActionContainer());
+        Bindings bindings = Bindings.builder().standard();
+        Binding binding1 = bindings.bind(arg1 -> (byte) 111);
+        Binding binding2 = bindings.bind(arg2 -> false);
+        Binding binding3 = bindings.bind(arg3 -> 'c');
+        Binding binding4 = bindings.bind(arg4 -> 1200.05);
+        Binding binding5 = bindings.bind(arg5 -> 1000.05f);
+        Binding binding6 = bindings.bind(arg6 -> 12000);
+        Binding binding7 = bindings.bind(arg7 -> 120000000l);
+        Binding binding8 = bindings.bind(arg8 -> (short) 1024);
+        Binding binding9 = bindings.bind(arg9 -> new Person("Kobe", "Bryant"));
+
+        actions[5].run(bindings);
+
+        Assert.assertEquals((byte) binding1.getValue(), (byte) 100);
+        Assert.assertEquals(binding2.getValue(), true);
+        Assert.assertEquals((char) binding3.getValue(), 'z');
+        Assert.assertTrue((double) binding4.getValue() == 1500.5555);
+        Assert.assertTrue((float) binding5.getValue() == 10.11f);
+        Assert.assertEquals((int) binding6.getValue(), 34895795);
+        Assert.assertEquals((long) binding7.getValue(), 348934980395l);
+        Assert.assertEquals((short) binding8.getValue(), (short) 2398);
+        Assert.assertEquals(binding9.getValue(), new Person("Micahel", "Jordan"));
+    }
+
     private static class ActionContainer {
 
         public ActionContainer() {
@@ -184,9 +237,82 @@ public class ActionTest {
             Assert.assertTrue(var8 == 0);
         }
 
-        @org.algorithmx.rulii.annotation.Action
+        @org.algorithmx.rulii.annotation.Action @Order(5)
         public void action5(Binding<BigDecimal> var9) {
             var9.setValue(new BigDecimal("400.00"));
+        }
+
+        @org.algorithmx.rulii.annotation.Action
+        public void action6(Binding<Byte> arg1, Binding<Boolean> arg2, Binding<Character> arg3, Binding<Double> arg4,
+                            Binding<Float> arg5, Binding<Integer> arg6, Binding<Long> arg7, Binding<Short> arg8, Binding<Person> arg9) {
+            Assert.assertNotNull(arg1);
+            Assert.assertNotNull(arg2);
+            Assert.assertNotNull(arg3);
+            Assert.assertNotNull(arg4);
+            Assert.assertNotNull(arg5);
+            Assert.assertNotNull(arg6);
+            Assert.assertNotNull(arg7);
+            Assert.assertNotNull(arg8);
+            Assert.assertNotNull(arg9);
+
+            Assert.assertEquals((byte) arg1.getValue(), (byte) 111);
+            Assert.assertEquals(arg2.getValue(), false);
+            Assert.assertEquals((char) arg3.getValue(), 'c');
+            Assert.assertTrue(arg4.getValue() == 1200.05);
+            Assert.assertTrue(arg5.getValue() == 1000.05f);
+            Assert.assertEquals((int) arg6.getValue(), 12000);
+            Assert.assertEquals((long) arg7.getValue(), 120000000l);
+            Assert.assertEquals((short) arg8.getValue(), (short) 1024);
+            Assert.assertEquals(arg9.getValue(), new Person("Kobe", "Bryant"));
+
+            arg1.setValue((byte) 100);
+            arg2.setValue(true);
+            arg3.setValue('z');
+            arg4.setValue(1500.5555);
+            arg5.setValue(10.11f);
+            arg6.setValue(34895795);
+            arg7.setValue(348934980395l);
+            arg8.setValue((short) 2398);
+            arg9.setValue(new Person("Micahel", "Jordan"));
+        }
+    }
+
+    private static class Person {
+        private String firstName;
+        private String lastName;
+
+        public Person(String firstName, String lastName) {
+            this.firstName = firstName;
+            this.lastName = lastName;
+        }
+
+        public String getFirstName() {
+            return firstName;
+        }
+
+        public void setFirstName(String firstName) {
+            this.firstName = firstName;
+        }
+
+        public String getLastName() {
+            return lastName;
+        }
+
+        public void setLastName(String lastName) {
+            this.lastName = lastName;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            Person person = (Person) o;
+            return Objects.equals(firstName, person.firstName) && Objects.equals(lastName, person.lastName);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(firstName, lastName);
         }
     }
 }

@@ -95,6 +95,18 @@ public final class BindingBuilderBuilder {
      *
      * @param name Binding name.
      * @param type Binding type.
+     * @param value initial value.
+     * @return new Binding Builder.
+     */
+    public BindingBuilder with(String name, Type type, Object value) {
+        return with(name, type).value(value);
+    }
+
+    /**
+     * Creates a new builder with the Binding name and type.
+     *
+     * @param name Binding name.
+     * @param type Binding type.
      * @return new Binding Builder.
      */
     public BindingBuilder with(String name, TypeReference type) {
