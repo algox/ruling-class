@@ -17,13 +17,12 @@
  */
 package org.algorithmx.rulii.lang.action;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lang.AbstractRunnable;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -32,7 +31,7 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultAction extends AbstractRunnable implements Action, Ordered {
+public class DefaultAction extends AbstractRunnable implements Action {
 
     /**
      * Ctor taking meta information and the target object.
@@ -53,20 +52,20 @@ public class DefaultAction extends AbstractRunnable implements Action, Ordered {
         Assert.notNull(ruleContext, "context cannot be null.");
 
         try {
+            // match the parameters with bindings
             ParameterMatch[] matches = ruleContext.match(getDefinition());
+            // resolve parameter values
             Object[] values = ruleContext.resolve(matches, getDefinition());
+            // audit pre
             ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            // run the action
             run(matches, values);
+            // audit post
             ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return null;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(e.getStackTrace(), ruleContext.getExecutionContext().getStackTrace());
             throw e;
         }
-    }
-
-    @Override
-    public int getOrder() {
-        return getDefinition().getOrder();
     }
 }

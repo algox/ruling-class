@@ -1,0 +1,136 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2023, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.algorithmx.rulii.lang.action;
+
+import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.context.RuleContext;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
+
+/**
+ * Default implementation of a Composition Action.
+ *
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
+public class DefaultCompositeAction implements CompositeAction {
+
+    private final Action mainAction;
+    private final AndThenAction[] thenActions;
+    private final ActionErrorHandler[] errorHandlers;
+
+    public DefaultCompositeAction(Action mainAction, AndThenAction[] thenActions, ActionErrorHandler...errorHandlers) {
+        super();
+        Assert.notNull(mainAction, "mainAction cannot be null.");
+        Assert.isTrue(thenActions.length > 0 || errorHandlers.length > 0, "must either have thenActions or errorHandlers");
+        this.mainAction = mainAction;
+        this.thenActions = thenActions != null ? thenActions : new AndThenAction[0];
+        this.errorHandlers = errorHandlers != null ? errorHandlers : new ActionErrorHandler[0];
+    }
+
+    @Override
+    public Void run(RuleContext context) throws UnrulyException {
+
+        try {
+            mainAction.run(context);
+
+            for (AndThenAction thenAction : thenActions) {
+                if (thenAction == null) continue;
+                handleThenAction(thenAction, context);
+            }
+        } catch (Throwable e) {
+            for (ActionErrorHandler errorHandler : errorHandlers) {
+                if (errorHandler == null) continue;
+                boolean handled = handleError(e, errorHandler, context);
+                if (handled) break;
+            }
+        }
+
+        return null;
+    }
+
+    private void handleThenAction(AndThenAction action, RuleContext context) {
+        Assert.notNull(action, "action cannot be null.");
+        Boolean shouldRun = true;
+
+        if (action.getCondition() != null) {
+            shouldRun = action.getCondition().run(context);
+        }
+
+        if (shouldRun == true) {
+            action.getAction().run(context);
+        }
+    }
+
+    private boolean handleError(Throwable e, ActionErrorHandler errorHandler, RuleContext context) {
+        if (!e.getClass().isAssignableFrom(errorHandler.getType())) return false;
+
+        Bindings bindings = context.getBindings().addScope();
+        bindings.bind(errorHandler.getErrorBindingName(), e);
+
+        try {
+            errorHandler.getErrorHandler().run(context);
+        } finally {
+            context.getBindings().removeScope(bindings);
+        }
+
+        return true;
+    }
+
+    @Override
+    public Action getMainAction() {
+        return mainAction;
+    }
+
+    @Override
+    public Object getTarget() {
+        return mainAction.getTarget();
+    }
+
+    @Override
+    public String getName() {
+        return mainAction.getName();
+    }
+
+    @Override
+    public MethodDefinition getDefinition() {
+        return mainAction.getDefinition();
+    }
+
+    @Override
+    public String getDescription() {
+        return mainAction.getDescription();
+    }
+
+    @Override
+    public AndThenAction[] getAndThenActions() {
+        return thenActions;
+    }
+
+    @Override
+    public ActionErrorHandler[] getErrorHandlers() {
+        return errorHandlers;
+    }
+
+    @Override
+    public String toString() {
+        return "CompositeAction(" + mainAction.toString() + ")";
+    }
+}

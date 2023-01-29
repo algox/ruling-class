@@ -17,62 +17,41 @@
  */
 package org.algorithmx.rulii.lang.action;
 
+import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.UnrulyException;
 
 /**
- * Chained Actions. The second action will be executed if the first one succeeds.
+ * Chained Actions. Action is to be fired if the condition is met.
  *
- * @author Max Arulananthan.
+ * @author Max Arulananthan
  * @since 1.0
  * @see Action
  */
-public class AndThenAction implements Action {
+public class AndThenAction {
 
-    private final Action firstAction;
-    private final Action secondAction;
+    private final Condition condition;
+    private final Action action;
 
-    public AndThenAction(Action firstAction, Action secondAction) {
+    public AndThenAction(Condition condition, Action action) {
         super();
-        Assert.notNull(firstAction, "firstAction cannot be null.");
-        Assert.notNull(secondAction, "secondAction cannot be null.");
-        this.firstAction = firstAction;
-        this.secondAction = secondAction;
+        Assert.notNull(action, "action cannot be null.");
+        this.condition = condition;
+        this.action = action;
     }
 
-    @Override
-    public Void run(RuleContext context) throws UnrulyException {
-        firstAction.run(context);
-        secondAction.run(context);
-        return null;
+    public Condition getCondition() {
+        return condition;
     }
 
-    @Override
-    public Object getTarget() {
-        return this;
-    }
-
-    public Action getFirstAction() {
-        return firstAction;
-    }
-
-    public Action getSecondAction() {
-        return secondAction;
-    }
-
-    @Override
-    public String getName() {
-        return "andThen";
-    }
-
-    @Override
-    public String getDescription() {
-        return firstAction.getDescription() + ".andThen(" + secondAction.getDescription() + ")";
+    public Action getAction() {
+        return action;
     }
 
     @Override
     public String toString() {
-        return getDescription();
+        return "AndThenAction{" +
+                "condition=" + condition +
+                ", action=" + action +
+                '}';
     }
 }

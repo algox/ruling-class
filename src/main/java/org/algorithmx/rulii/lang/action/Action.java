@@ -51,26 +51,4 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
     default MethodDefinition getDefinition() {
         return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
     }
-
-    /**
-     * Chaining Actions together. The given actions will be run if this actions runs completes without any errors.
-     *
-     * @param nextAction next action.
-     * @return newly chained action.
-     */
-    default AndThenAction andThen(Action nextAction) {
-        return new AndThenAction(this, nextAction);
-    }
-
-    /**
-     * Chaining Actions together. The given actions will be run if this action encounters an error. A new scope will be
-     * defined and the exception will be available via the given errorBindingName.
-     *
-     * @param errorHandler error handling action.
-     * @param errorBindingName name os the binding name for the exception that occurred.
-     * @return newly chained action.
-     */
-    default ActionErrorHandler onError(Action errorHandler, String errorBindingName) {
-        return new ActionErrorHandler(this, errorHandler, errorBindingName);
-    }
 }

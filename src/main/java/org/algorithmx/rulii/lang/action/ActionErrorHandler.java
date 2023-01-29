@@ -18,69 +18,39 @@
 package org.algorithmx.rulii.lang.action;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
-import org.algorithmx.rulii.bind.Bindings;
-import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.UnrulyException;
 
 /**
- * Chained Actions. The second action will be executed if the first one fails.
+ * Error handler for an Action.
  *
- * @author Max Arulananthan.
+ * @author Max Arulananthan
  * @since 1.0
  * @see Action
  */
-public class ActionErrorHandler implements Action {
+public class ActionErrorHandler {
 
-    private final Action action;
+    private final Class<? extends Throwable> type;
     private final Action errorHandler;
     private final String errorBindingName;
 
-    public ActionErrorHandler(Action action, Action errorHandler, String errorBindingName) {
+    public ActionErrorHandler(Class<? extends Throwable> type, Action errorHandler, String errorBindingName) {
         super();
-        Assert.notNull(action, "action cannot be null.");
+        Assert.notNull(type, "type cannot be null.");
         Assert.notNull(errorHandler, "errorHandler cannot be null.");
-        Assert.hasText(errorBindingName, "errorBindingName cannot be null/empty.");
-        this.action = action;
+        Assert.hasText(errorBindingName, "errorBindingName cannot be null.");
+        this.type = type;
         this.errorHandler = errorHandler;
         this.errorBindingName = errorBindingName;
     }
 
-    public Void run(RuleContext context) throws UnrulyException {
-        try {
-            action.run(context);
-        } catch (Exception ex) {
-            Bindings bindings = context.getBindings().addScope();
-            bindings.bind(errorBindingName, ex);
-
-            try {
-                errorHandler.run(context);
-            } finally {
-                context.getBindings().removeScope(bindings);
-            }
-        }
-
-        return null;
+    public Class<? extends Throwable> getType() {
+        return type;
     }
 
-    public Object getTarget() {
-        return null;
-    }
-
-    public Action getAction() {
-        return action;
+    public String getErrorBindingName() {
+        return errorBindingName;
     }
 
     public Action getErrorHandler() {
         return errorHandler;
-    }
-
-    @Override
-    public String getName() {
-        return "onError";
-    }
-
-    @Override
-    public String getDescription() {
-        return action.getDescription() + ".onError(" + errorHandler.getDescription() + ")";
     }
 }
