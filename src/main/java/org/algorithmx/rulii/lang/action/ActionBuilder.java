@@ -18,12 +18,8 @@
 package org.algorithmx.rulii.lang.action;
 
 import org.algorithmx.rulii.lang.RunnableBuilder;
-import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.model.MethodDefinition;
-
-import java.util.LinkedList;
-import java.util.List;
 
 /**
  * Builder class for Actions.
@@ -31,16 +27,12 @@ import java.util.List;
  * @author Max Arulananthan
  * @since 1.0
  */
-public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
-
-    private static final String DEFAULT_ERROR_BINDING_NAME = "ex";
+public final class ActionBuilder extends RunnableBuilder<ActionBuilder, Action> {
 
     public static ActionBuilderBuilder builder() {
         return ActionBuilderBuilder.getInstance();
     }
 
-    private List<AndThenAction> thenActions = new LinkedList<>();
-    private List<ActionErrorHandler> errorHandlers = new LinkedList<>();
     private String name;
 
     ActionBuilder(Object target, MethodDefinition definition) {
@@ -72,77 +64,15 @@ public final class ActionBuilder extends RunnableBuilder<ActionBuilder> {
     }
 
     /**
-     * Chaining Actions together. The given action will be run if this actions runs completes without any errors.
-     *
-     * @param nextAction next action.
-     * @return ActionBuilder for fluency.
-     */
-    public ActionBuilder andThen(Action nextAction) {
-        andThen(null, nextAction);
-        return this;
-    }
-
-    /**
-     * Chaining Actions together. The given actions will be run if this actions runs completes without any errors and the given condition is met.
-     *
-     * @param condition pre-condition.
-     * @param nextAction next action.
-     * @return ActionBuilder for fluency.
-     */
-    public ActionBuilder andThen(Condition condition, Action nextAction) {
-        thenActions.add(new AndThenAction(condition, nextAction));
-        return this;
-    }
-
-    /**
-     * Chaining Actions together. The given actions will be run if this action encounters an error. A new scope will be
-     * defined and the exception will be available via BindingName "ex".
-     *
-     * @param type exception type.
-     * @param errorHandler error handling action.
-     * @return newly chained action.
-     */
-    public ActionBuilder onError(Class<? extends Throwable> type, Action errorHandler) {
-        this.errorHandlers.add(new ActionErrorHandler(type, errorHandler, DEFAULT_ERROR_BINDING_NAME));
-        return this;
-    }
-
-    /**
-     * Chaining Actions together. The given actions will be run if this action encounters an error. A new scope will be
-     * defined and the exception will be available via the given errorBindingName.
-     *
-     * @param type exception type.
-     * @param errorHandler error handling action.
-     * @param errorBindingName name os the binding name for the exception that occurred.
-     * @return newly chained action.
-     */
-    public ActionBuilder onError(Class<? extends Throwable> type, Action errorHandler, String errorBindingName) {
-        this.errorHandlers.add(new ActionErrorHandler(type, errorHandler, errorBindingName));
-        return this;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    /**
      * Builds the Action based on the set properties.
      *
      * @return a new Action.
      */
+    @Override
     public Action build() {
-        return (!thenActions.isEmpty() || !errorHandlers.isEmpty()) ? buildCompositeAction() : buildAction();
-    }
-
-    private Action buildAction() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();
         return new DefaultAction(getTarget(), name, getDefinition());
     }
 
-    private CompositeAction buildCompositeAction() {
-        Action mainAction = buildAction();
-        return new DefaultCompositeAction(mainAction, thenActions.toArray(new AndThenAction[thenActions.size()]),
-                errorHandlers.toArray(new ActionErrorHandler[errorHandlers.size()]));
-    }
 }

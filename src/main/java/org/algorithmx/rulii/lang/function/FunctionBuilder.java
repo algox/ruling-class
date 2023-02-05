@@ -30,7 +30,7 @@ import org.algorithmx.rulii.model.ParameterDefinitionEditor;
  * @since 1.0
  *
  */
-public class FunctionBuilder<T> extends RunnableBuilder {
+public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Function> {
 
     private String displayName;
 
@@ -88,6 +88,7 @@ public class FunctionBuilder<T> extends RunnableBuilder {
      *
      * @return a new Action.
      */
+    @Override
     public Function<T> build() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();

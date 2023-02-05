@@ -29,7 +29,7 @@ import org.algorithmx.rulii.model.ParameterDefinitionEditor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class ConditionBuilder extends RunnableBuilder {
+public class ConditionBuilder extends RunnableBuilder<ConditionBuilder, Condition> {
 
     public static ConditionBuilderBuilder builder() {
         return ConditionBuilderBuilder.getInstance();
@@ -91,6 +91,7 @@ public class ConditionBuilder extends RunnableBuilder {
      *
      * @return a new Action.
      */
+    @Override
     public Condition build() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();

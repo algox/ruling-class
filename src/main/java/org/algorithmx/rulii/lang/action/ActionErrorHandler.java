@@ -29,17 +29,17 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 public class ActionErrorHandler {
 
     private final Class<? extends Throwable> type;
-    private final Action errorHandler;
     private final String errorBindingName;
+    private final Action errorHandler;
 
-    public ActionErrorHandler(Class<? extends Throwable> type, Action errorHandler, String errorBindingName) {
+    public ActionErrorHandler(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
         super();
         Assert.notNull(type, "type cannot be null.");
-        Assert.notNull(errorHandler, "errorHandler cannot be null.");
         Assert.hasText(errorBindingName, "errorBindingName cannot be null.");
+        Assert.notNull(errorHandler, "errorHandler cannot be null.");
         this.type = type;
-        this.errorHandler = errorHandler;
         this.errorBindingName = errorBindingName;
+        this.errorHandler = errorHandler;
     }
 
     public Class<? extends Throwable> getType() {
@@ -52,5 +52,18 @@ public class ActionErrorHandler {
 
     public Action getErrorHandler() {
         return errorHandler;
+    }
+
+    public boolean canProcess(Class<?> c) {
+        return type.isAssignableFrom(c);
+    }
+
+    @Override
+    public String toString() {
+        return "ActionErrorHandler{" +
+                "type=" + type +
+                ", errorHandler=" + errorHandler +
+                ", errorBindingName='" + errorBindingName + '\'' +
+                '}';
     }
 }

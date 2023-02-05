@@ -56,11 +56,16 @@ public class DefaultCompositeAction implements CompositeAction {
                 handleThenAction(thenAction, context);
             }
         } catch (Throwable e) {
+            boolean handled = false;
+
             for (ActionErrorHandler errorHandler : errorHandlers) {
-                if (errorHandler == null) continue;
-                boolean handled = handleError(e, errorHandler, context);
-                if (handled) break;
+                if (errorHandler == null || !errorHandler.canProcess(e.getClass())) continue;
+                handleError(e, errorHandler, context);
+                handled = true;
+                break;
             }
+
+            if (!handled) throw e;
         }
 
         return null;
@@ -79,8 +84,11 @@ public class DefaultCompositeAction implements CompositeAction {
         }
     }
 
-    private boolean handleError(Throwable e, ActionErrorHandler errorHandler, RuleContext context) {
-        if (!e.getClass().isAssignableFrom(errorHandler.getType())) return false;
+    private void handleError(Throwable e, ActionErrorHandler errorHandler, RuleContext context) {
+
+        if (!e.getClass().isAssignableFrom(errorHandler.getType())) {
+            throw new UnrulyException(new IllegalArgumentException("Cannot process [" + e.getClass() + "]"));
+        }
 
         Bindings bindings = context.getBindings().addScope();
         bindings.bind(errorHandler.getErrorBindingName(), e);
@@ -90,8 +98,6 @@ public class DefaultCompositeAction implements CompositeAction {
         } finally {
             context.getBindings().removeScope(bindings);
         }
-
-        return true;
     }
 
     @Override

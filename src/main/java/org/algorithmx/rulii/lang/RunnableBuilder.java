@@ -17,8 +17,9 @@
  */
 package org.algorithmx.rulii.lang;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.config.RuliiSystem;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.util.reflect.LambdaUtils;
 
@@ -31,7 +32,7 @@ import java.lang.reflect.Method;
  * @author Max Arulananthan.
  * @since 1.0
  */
-public abstract class RunnableBuilder<T extends RunnableBuilder> {
+public abstract class RunnableBuilder<T extends RunnableBuilder, R extends Runnable> {
 
     private final Object target;
     private final MethodDefinition definition;
@@ -42,6 +43,13 @@ public abstract class RunnableBuilder<T extends RunnableBuilder> {
         this.target = target;
         this.definition = definition;
     }
+
+    /**
+     * Builds a new instance of the desired runnable.
+     *
+     * @return new runnable.
+     */
+    public abstract R build();
 
     /**
      * Loads the given target.
