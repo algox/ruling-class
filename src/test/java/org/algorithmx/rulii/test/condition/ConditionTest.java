@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,22 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.test.condition;
 
+import org.algorithmx.rulii.bind.Binding;
+import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.lang.function.TriFunction;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.TypeReference;
 import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+
 import static org.algorithmx.rulii.lang.condition.Conditions.condition;
+
 /**
  * Tests related to the ConditionBuilder.
  *
@@ -172,8 +172,48 @@ public class ConditionTest {
         Map<String, String> mapValues = new HashMap<>();
         mapValues.put("abcde", "xxx");
 
-        Assert.assertTrue(condition.isTrue(a -> 36, datge -> new Date(), x -> "x", values -> new ArrayList(),
+        Assert.assertTrue(condition.isTrue(a -> 36, date -> new Date(), x -> "x", values -> new ArrayList(),
                 longValue -> 0l, b -> "b", big -> new BigDecimal("100"), numbers -> numberValues, map -> mapValues, z -> 10));
+    }
+
+    @Test(expected = UnrulyException.class)
+    public void testCondition11() {
+        Condition condition = condition((Binding<Integer> arg1) -> {
+            arg1.setValue(200);
+            return true;
+        });
+
+        condition.run(arg1 -> 100);
+    }
+
+    @Test(expected = UnrulyException.class)
+    public void testCondition12() {
+        Condition condition = condition((RuleContext ctx) -> {
+            ctx.getBindings().addScope();
+            return true;
+        });
+
+        condition.run(arg1 -> 100);
+    }
+
+    @Test(expected = UnrulyException.class)
+    public void testCondition13() {
+        Condition condition = condition((Binding<RuleContext> ruleContext) -> {
+            ruleContext.getValue().getBindings().addScope();
+            return true;
+        });
+
+        condition.run();
+    }
+
+    @Test(expected = UnrulyException.class)
+    public void testCondition14() {
+        Condition condition = condition((Optional<RuleContext> ruleContext) -> {
+            ruleContext.get().getBindings().addScope();
+            return true;
+        });
+
+        condition.run();
     }
 
     @Test

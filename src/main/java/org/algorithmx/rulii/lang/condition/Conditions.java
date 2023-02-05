@@ -1,11 +1,57 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2023, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.algorithmx.rulii.lang.condition;
 
 import org.algorithmx.rulii.lang.function.*;
 
+/**
+ * Static Condition builder. Convenient way to build conditions using static methods.
+ * Make sure to use a static import
+ * example: import static org.algorithmx.rulii.lang.condition.Conditions.*;
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class Conditions {
+
+    private static final Condition TRUE = Condition.builder().with(() -> true).build();
+    private static final Condition FALSE = Condition.builder().with(() -> false).build();
 
     private Conditions() {
         super();
+    }
+
+    /**
+     * Always true condition.
+     *
+     * @return always true condition.
+     */
+    public static Condition TRUE() {
+        return TRUE;
+    }
+
+    /**
+     * Always false condition.
+     *
+     * @return always false condition.
+     */
+    public static Condition FALSE() {
+        return FALSE;
     }
 
     /**
@@ -15,7 +61,7 @@ public final class Conditions {
      * @return new condition with no arguments.
      */
     public static Condition condition(NoArgFunction<Boolean> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -26,7 +72,7 @@ public final class Conditions {
      * @return new Condition representing the passed in function.
      */
     public static <A> Condition condition(UnaryFunction<Boolean, A> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -38,7 +84,7 @@ public final class Conditions {
      * @return new condition with two arguments.
      */
     public static <A, B> Condition condition(BiFunction<Boolean, A, B> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -51,7 +97,7 @@ public final class Conditions {
      * @return new condition with three arguments.
      */
     public static <A, B, C> Condition condition(TriFunction<Boolean, A, B, C> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -65,7 +111,7 @@ public final class Conditions {
      * @return new condition with four arguments.
      */
     public static <A, B, C, D> Condition condition(QuadFunction<Boolean, A, B, C, D> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -80,7 +126,7 @@ public final class Conditions {
      * @return new condition with five arguments.
      */
     public static <A, B, C, D, E> Condition condition(QuinFunction<Boolean, A, B, C, D, E> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -96,7 +142,7 @@ public final class Conditions {
      * @return new condition with six arguments.
      */
     public static <A, B, C, D, E, F> Condition condition(SexFunction<Boolean, A, B, C, D, E, F> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -113,7 +159,7 @@ public final class Conditions {
      * @return new condition with seven arguments.
      */
     public static <A, B, C, D, E, F, G> Condition condition(SeptFunction<Boolean, A, B, C, D, E, F, G> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -131,7 +177,7 @@ public final class Conditions {
      * @return new condition with eight arguments.
      */
     public static <A, B, C, D, E, F, G, H> Condition condition(OctFunction<Boolean, A, B, C, D, E, F, G, H> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -150,7 +196,7 @@ public final class Conditions {
      * @return new condition with nine arguments.
      */
     public static <A, B, C, D, E, F, G, H, I> Condition condition(NovFunction<Boolean, A, B, C, D, E, F, G, H, I> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 
     /**
@@ -170,6 +216,6 @@ public final class Conditions {
      * @return new condition with ten arguments.
      */
     public static <A, B, C, D, E, F, G, H, I, J> Condition condition(DecFunction<Boolean, A, B, C, D, E, F, G, H, I, J> function) {
-        return Condition.builder().withCondition(function).build();
+        return Condition.builder().with(function).build();
     }
 }

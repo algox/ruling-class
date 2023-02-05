@@ -23,9 +23,10 @@ import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
 import org.algorithmx.rulii.bind.match.ParameterMatch;
 import org.algorithmx.rulii.bind.match.ParameterResolver;
 import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.Immutator;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.registry.RuleRegistry;
-import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.text.MessageFormatter;
 import org.algorithmx.rulii.text.MessageResolver;
 import org.algorithmx.rulii.trace.EventProcessor;
@@ -44,7 +45,7 @@ import java.util.UUID;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class RuleContext {
+public class RuleContext implements Immutator<RuleContext> {
 
     private final String id = UUID.randomUUID().toString();
     private final Date creationTime = new Date();
@@ -197,6 +198,12 @@ public class RuleContext {
 
     public ExecutionTracker getExecutionContext() {
         return executionContext;
+    }
+
+    @Override
+    public RuleContext asImmutable() {
+        return new RuleContext(bindings.asImmutable(), locale, matchingStrategy, parameterResolver, messageResolver,
+                messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
     }
 
     @Override

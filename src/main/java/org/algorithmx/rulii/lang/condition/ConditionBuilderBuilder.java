@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,19 +15,18 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.lang.condition;
 
-import org.algorithmx.rulii.annotation.Function;
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.lang.RunnableBuilder;
-import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.function.*;
-import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.SourceDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -37,11 +36,18 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.function.Predicate;
 
+/**
+ * Convenient Builder class to creating new class based or lambda based Condition.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see Action
+ */
 public final class ConditionBuilderBuilder {
 
-    private static final Predicate<Method> FILTER = m -> ReflectionUtils
-            .isAnnotated(m, Function.class)
-            && Modifier.isPublic(m.getModifiers()) && !m.isBridge();
+    private static final Predicate<Method> FILTER =
+            m -> ReflectionUtils.isAnnotated(m, org.algorithmx.rulii.annotation.Function.class)
+                    && Modifier.isPublic(m.getModifiers()) && !m.isBridge();
 
     private static final ConditionBuilderBuilder instance = new ConditionBuilderBuilder();
 
@@ -67,33 +73,30 @@ public final class ConditionBuilderBuilder {
         return build(factory.createCondition(clazz));
     }
 
+    /**
+     * Introspect the given object for methods that are annotated with @Condition Annotation and build corresponding conditions for them.
+     *
+     * @param target target object.
+     * @return array of condition inside the input class.
+     */
     public Condition[] build(Object target) {
-        return build(target, org.algorithmx.rulii.annotation.Condition.class, null, null);
+        return build(target, org.algorithmx.rulii.annotation.Condition.class);
     }
 
-    public Condition[] build(Object target, Class<? extends Annotation> annotationClass, Integer min, Integer max) {
+    /**
+     * Introspect the given object for methods that are annotated with the required Annotation and build corresponding conditions for them.
+     *
+     * @param target target object
+     * @param annotationClass desired Condition marker.            .
+     * @return array of conditions inside the input class.
+     */
+    public Condition[] build(Object target, Class<? extends Annotation> annotationClass) {
         Assert.notNull(annotationClass, "annotationClass cannot be null.");
         Class<?> clazz = target.getClass();
         Method[] candidates = ReflectionUtils.getMethodsWithAnnotation(clazz, annotationClass);
 
-        if (min != null && candidates.length < min) {
-            throw new UnrulyException("Not enough Condition method(s) on class [" + target.getClass()
-                    + "]. There must be at least " + min + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
-
-        if (max != null && candidates.length > max) {
-            // Too many matches
-            throw new UnrulyException(clazz.getSimpleName() + " class has too many "
-                    + annotationClass.getSimpleName() + " condition methods. " + "There can be at most " + max
-                    + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
-
         for (Method candidate : candidates) {
-            if (!(candidate.getReturnType().equals(boolean.class) || candidate.getReturnType().equals(Boolean.class))) {
+            if (!(candidate.getReturnType().equals(boolean.class))) {
                 throw new UnrulyException("Condition" + annotationClass.getSimpleName() + " must return a boolean. "
                         + clazz.getSimpleName() + " method " + candidate
                         + "] returns a [" + candidate.getReturnType() + "]");
@@ -114,7 +117,7 @@ public final class ConditionBuilderBuilder {
         return result;
     }
 
-    public ConditionBuilder withCondition(Object target) {
+    private ConditionBuilder withCondition(Object target) {
         Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
 
         if (candidates == null || candidates.length == 0) {
@@ -144,69 +147,69 @@ public final class ConditionBuilderBuilder {
     }
 
     /**
-     * Creates a new action builder with no arguments.
+     * Creates a new condition builder with no arguments.
      *
-     * @param function desired action.
-     * @return new ActionBuilder with no arguments.
+     * @param condition desired condition.
+     * @return new ConditionBuilder with no arguments.
      */
-    public ConditionBuilder with(NoArgFunction<Boolean> function) {
-        return withCondition(function);
+    public ConditionBuilder with(NoArgFunction<Boolean> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with one argument.
+     * Creates a new condition builder with one argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
-     * @return new ActionBuilder with one arguments.
+     * @return new ActionBuilder with one argument.
      */
-    public <A> ConditionBuilder with(UnaryFunction<Boolean, A> function) {
-        return withCondition(function);
+    public <A> ConditionBuilder with(UnaryFunction<Boolean, A> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with two argument.
+     * Creates a new condition builder with two argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @return new ActionBuilder with two arguments.
      */
-    public <A, B> ConditionBuilder with(BiFunction<Boolean, A, B> function) {
-        return withCondition(function);
+    public <A, B> ConditionBuilder with(BiFunction<Boolean, A, B> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with three argument.
+     * Creates a new condition builder with three argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
      * @return new ActionBuilder with three arguments.
      */
-    public <A, B, C> ConditionBuilder with(TriFunction<Boolean, A, B, C> function) {
-        return withCondition(function);
+    public <A, B, C> ConditionBuilder with(TriFunction<Boolean, A, B, C> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with four argument.
+     * Creates a new condition builder with four argument.
      *
-     * @param function desired action.
+     * @param condition desired action.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
      * @param <D> generic type of the fourth parameter.
      * @return new ActionBuilder with four arguments.
      */
-    public <A, B, C, D> ConditionBuilder with(QuadFunction<Boolean, A, B, C, D> function) {
-        return withCondition(function);
+    public <A, B, C, D> ConditionBuilder with(QuadFunction<Boolean, A, B, C, D> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with five argument.
+     * Creates a new condition builder with five argument.
      *
-     * @param function desired action.
+     * @param condition desired action.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -214,14 +217,14 @@ public final class ConditionBuilderBuilder {
      * @param <E> generic type of the fifth parameter.
      * @return new ActionBuilder with five arguments.
      */
-    public <A, B, C, D, E> ConditionBuilder with(QuinFunction<Boolean, A, B, C, D, E> function) {
-        return withCondition(function);
+    public <A, B, C, D, E> ConditionBuilder with(QuinFunction<Boolean, A, B, C, D, E> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with six argument.
+     * Creates a new condition builder with six argument.
      *
-     * @param function desired action.
+     * @param condition desired action.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -230,14 +233,14 @@ public final class ConditionBuilderBuilder {
      * @param <F> generic type of the sixth parameter.
      * @return new ActionBuilder with six arguments.
      */
-    public <A, B, C, D, E, F> ConditionBuilder with(SexFunction<Boolean, A, B, C, D, E, F> function) {
-        return withCondition(function);
+    public <A, B, C, D, E, F> ConditionBuilder with(SexFunction<Boolean, A, B, C, D, E, F> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with seven argument.
+     * Creates a new condition builder with seven argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -247,14 +250,14 @@ public final class ConditionBuilderBuilder {
      * @param <G> generic type of the seventh parameter.
      * @return new ActionBuilder with seven arguments.
      */
-    public <A, B, C, D, E, F, G> ConditionBuilder with(SeptFunction<Boolean, A, B, C, D, E, F, G> function) {
-        return withCondition(function);
+    public <A, B, C, D, E, F, G> ConditionBuilder with(SeptFunction<Boolean, A, B, C, D, E, F, G> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with eight argument.
+     * Creates a new condition builder with eight argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -265,14 +268,14 @@ public final class ConditionBuilderBuilder {
      * @param <H> generic type of the eighth parameter.
      * @return new ActionBuilder with eight arguments.
      */
-    public <A, B, C, D, E, F, G, H> ConditionBuilder with(OctFunction<Boolean, A, B, C, D, E, F, G, H> function) {
-        return withCondition(function);
+    public <A, B, C, D, E, F, G, H> ConditionBuilder with(OctFunction<Boolean, A, B, C, D, E, F, G, H> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action with nine argument.
+     * Creates a new condition with nine argument.
      *
-     * @param function action action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -284,14 +287,14 @@ public final class ConditionBuilderBuilder {
      * @param <I> generic type of the ninth parameter.
      * @return new ActionBuilder with nine arguments.
      */
-    public <A, B, C, D, E, F, G, H, I> ConditionBuilder with(NovFunction<Boolean, A, B, C, D, E, F, G, H, I> function) {
-        return withCondition(function);
+    public <A, B, C, D, E, F, G, H, I> ConditionBuilder with(NovFunction<Boolean, A, B, C, D, E, F, G, H, I> condition) {
+        return withCondition(condition);
     }
 
     /**
-     * Creates a new action builder with ten argument.
+     * Creates a new condition builder with ten argument.
      *
-     * @param function desired action.
+     * @param condition desired condition.
      * @param <A> generic type of the first parameter.
      * @param <B> generic type of the second parameter.
      * @param <C> generic type of the third parameter.
@@ -304,8 +307,8 @@ public final class ConditionBuilderBuilder {
      * @param <J> generic type of the ninth parameter.
      * @return new ActionBuilder with ten arguments.
      */
-    public <A, B, C, D, E, F, G, H, I, J> ConditionBuilder with(DecFunction<Boolean, A, B, C, D, E, F, G, H, I, J> function) {
-        return withCondition(function);
+    public <A, B, C, D, E, F, G, H, I, J> ConditionBuilder with(DecFunction<Boolean, A, B, C, D, E, F, G, H, I, J> condition) {
+        return withCondition(condition);
     }
 
     private static String extractName(Method method) {

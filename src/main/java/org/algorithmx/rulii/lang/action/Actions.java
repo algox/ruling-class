@@ -27,6 +27,8 @@ package org.algorithmx.rulii.lang.action;
  */
 public final class Actions {
 
+    private static final Action EMPTY_ACTION = action(() -> {});
+
     private Actions() {
         super();
     }
@@ -37,7 +39,7 @@ public final class Actions {
      * @return do nothing action.
      */
     public static Action emptyAction() {
-        return action(() -> {});
+        return EMPTY_ACTION;
     }
 
     /**

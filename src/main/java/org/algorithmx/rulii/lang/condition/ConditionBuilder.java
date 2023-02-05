@@ -17,11 +17,8 @@
  */
 package org.algorithmx.rulii.lang.condition;
 
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.RunnableBuilder;
 import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.ParameterDefinition;
-import org.algorithmx.rulii.model.ParameterDefinitionEditor;
 
 /**
  * Builder class used to defaultObjectFactory Conditions.
@@ -35,7 +32,7 @@ public class ConditionBuilder extends RunnableBuilder<ConditionBuilder, Conditio
         return ConditionBuilderBuilder.getInstance();
     }
 
-    private String displayName;
+    private String name;
 
     ConditionBuilder(Object target, MethodDefinition definition) {
         super(target, definition);
@@ -49,6 +46,7 @@ public class ConditionBuilder extends RunnableBuilder<ConditionBuilder, Conditio
      */
     public ConditionBuilder name(String name) {
         getDefinition().setName(name);
+        this.name = name;
         return this;
     }
 
@@ -63,38 +61,19 @@ public class ConditionBuilder extends RunnableBuilder<ConditionBuilder, Conditio
         return this;
     }
 
-    public ConditionBuilder displayName(String displayName) {
-        this.displayName = displayName;
-        return this;
-    }
-
-    public ParameterDefinitionEditor<ConditionBuilder> param(int index) {
-        return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
-    }
-
-    public ParameterDefinitionEditor<ConditionBuilder> param(String name) {
-        ParameterDefinition definition = getDefinition().getParameterDefinition(name);
-
-        if (definition == null) {
-            throw new UnrulyException("No such parameter found [" + name + "] in method [" + getDefinition().getMethod() + "]");
-        }
-
-        return new ParameterDefinitionEditor(definition, this);
-    }
-
-    public String getDisplayName() {
-        return displayName;
+    public String getName() {
+        return name;
     }
 
     /**
-     * Builds the Action based on the set properties.
+     * Builds the Condition based on the set properties.
      *
-     * @return a new Action.
+     * @return a new Condition.
      */
     @Override
     public Condition build() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();
-        return new DefaultCondition(getTarget(), getDisplayName(), getDefinition());
+        return new DefaultCondition(getTarget(), getName(), getDefinition());
     }
 }

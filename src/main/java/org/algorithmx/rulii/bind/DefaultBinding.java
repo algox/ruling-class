@@ -50,11 +50,10 @@ public class DefaultBinding<T> implements Binding<T> {
      *
      * @param name name of the Binding.
      * @param type Type of the Binding.
-     * @param editable determines whether this Binding is editable or not.
      * @param isFinal determines whether this Binding is re-definable in another scope.
      * @param primary determines whether this Binding is a Primary candidate or not.
      */
-    DefaultBinding(String name, Type type, boolean editable, boolean isFinal, boolean primary, String description) {
+    DefaultBinding(String name, Type type, boolean isFinal, boolean primary, String description) {
         super();
         Assert.notNull(name, "name cannot be null");
         Assert.notNull(type, "type cannot be null");
@@ -64,10 +63,24 @@ public class DefaultBinding<T> implements Binding<T> {
         this.id = UUID.randomUUID().toString();
         this.name = name;
         this.type = type;
-        this.editable = editable;
+        this.editable = true;
         this.isFinal = isFinal;
         this.primary = primary;
         this.description = description;
+    }
+
+    /**
+     * Creates a new DefaultBinding
+     *
+     * @param name name of the Binding.
+     * @param type Type of the Binding.
+     * @param editable determines whether this Binding is editable or not.
+     * @param isFinal determines whether this Binding is re-definable in another scope.
+     * @param primary determines whether this Binding is a Primary candidate or not.
+     */
+    DefaultBinding(String name, Type type, boolean editable, boolean isFinal, boolean primary, String description) {
+        this(name, type, isFinal, primary, description);
+        this.editable = editable;
     }
 
     /**
@@ -81,8 +94,9 @@ public class DefaultBinding<T> implements Binding<T> {
      * @param primary determines whether this Binding is a Primary candidate or not.
      */
     DefaultBinding(String name, Type type, T value, boolean editable, boolean isFinal, boolean primary, String description) {
-        this(name, type, editable, isFinal, primary, description);
+        this(name, type, isFinal, primary, description);
         setValue(value);
+        this.editable = editable;
     }
 
     @Override

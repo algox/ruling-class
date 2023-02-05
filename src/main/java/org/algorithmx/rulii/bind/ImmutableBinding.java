@@ -113,7 +113,7 @@ public final class ImmutableBinding<T> implements Binding<T>  {
     }
 
     @Override
-    public Binding<T> immutableSelf() {
+    public Binding<T> asImmutable() {
         return this;
     }
 

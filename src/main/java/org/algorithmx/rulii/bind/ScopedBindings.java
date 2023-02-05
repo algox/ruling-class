@@ -234,12 +234,12 @@ public interface ScopedBindings extends Bindings {
     }
 
     /**
-     * Returns back a immutable version of this Bindings.
+     * Returns an immutable version of these Bindings.
      *
      * @return immutable version of this.
      */
     @Override
-    default ImmutableScopedBindings asImmutableBindings() {
+    default ImmutableScopedBindings asImmutable() {
         return new ImmutableScopedBindings(this);
     }
 }

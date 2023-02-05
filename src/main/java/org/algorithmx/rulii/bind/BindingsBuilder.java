@@ -139,6 +139,6 @@ public final class BindingsBuilder {
      * @return immutable bindings.
      */
     public ImmutableScopedBindings immutable(ScopedBindings bindings) {
-        return bindings.asImmutableBindings();
+        return bindings.asImmutable();
     }
 }

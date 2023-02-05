@@ -19,13 +19,14 @@
 package org.algorithmx.rulii.util.reflect;
 
 import org.algorithmx.rulii.bind.Binding;
-import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lib.apache.ClassUtils;
 import org.algorithmx.rulii.lib.spring.core.ParameterNameDiscoverer;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationAttributes;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.StringUtils;
+import org.algorithmx.rulii.model.UnrulyException;
 
 import javax.annotation.PostConstruct;
 import java.beans.BeanInfo;
@@ -34,11 +35,7 @@ import java.beans.Introspector;
 import java.lang.annotation.Annotation;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
-import java.lang.reflect.Executable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
+import java.lang.reflect.*;
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -350,6 +347,21 @@ public final class ReflectionUtils {
         }
 
         return parameterizedType.getActualTypeArguments()[0];
+    }
+
+    /**
+     * Finds the run(RuleContext ctx) method.
+     *
+     * @param c class to look for the method.
+     * @return run method if found; null otherwise.
+     */
+    public static Method findRunMethodWithRuleContext(Class<?> c) {
+        try {
+            Method m = c.getDeclaredMethod("run", RuleContext.class);
+            return m;
+        } catch (NoSuchMethodException e) {
+            return null;
+        }
     }
 
     public static boolean isJavaCoreClass(Class<?> clazz) {

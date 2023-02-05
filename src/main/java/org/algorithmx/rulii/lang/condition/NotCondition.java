@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,16 +15,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.algorithmx.rulii.lang.condition;
 
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.UnrulyException;
 
+/**
+ * Not of a given condition.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class NotCondition implements Condition {
 
-    private Condition condition;
+    private final Condition condition;
 
     public NotCondition(Condition condition) {
         super();

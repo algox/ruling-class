@@ -428,14 +428,14 @@ public class ScopedBindTest {
         bindings.addScope().bind("b", new HashSet<>());
         bindings.addScope().bind("a", new BigDecimal("100"));
 
-        ScopedBindings immutableBindings = bindings.asImmutableBindings();
+        ScopedBindings immutableBindings = bindings.asImmutable();
         Assert.assertTrue(immutableBindings.size() == 3);
         Assert.assertTrue(immutableBindings.uniqueSize() == 2);
     }
 
     @Test(expected = UnsupportedOperationException.class)
     public void bindTest31() {
-        ScopedBindings bindings = Bindings.builder().scoped().asImmutableBindings();
+        ScopedBindings bindings = Bindings.builder().scoped().asImmutable();
         bindings.bind("test", Integer.class);
     }
 

@@ -93,6 +93,15 @@ public class DefaultFunction<T> implements Function<T> {
         }
     }
 
+    /**
+     * Functions cannot change state.
+     * @return false;
+     */
+    /*@Override
+    protected final boolean couldChangeState() {
+        return true;
+    }*/
+
     @Override
     public final MethodDefinition getDefinition() {
         return methodDefinition;

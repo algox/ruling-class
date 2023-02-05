@@ -18,12 +18,11 @@
 package org.algorithmx.rulii.lang.condition;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.model.Identifiable;
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.Definable;
-import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.lang.AbstractRunnable;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -32,24 +31,11 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultCondition implements Condition, Identifiable, Definable<MethodDefinition> {
+public class DefaultCondition extends AbstractRunnable implements Condition {
 
-    private final MethodDefinition methodDefinition;
-    private final MethodExecutor methodExecutor;
-    private final Object target;
-    private final String displayName;
-    private final String description;
-
-    public DefaultCondition(Object target, String displayName, MethodDefinition methodDefinition) {
-        super();
-        Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
-        this.methodDefinition = methodDefinition;
-        this.target = target;
-        this.displayName = displayName != null ? displayName : "condition";
-        this.description = methodDefinition.getDescription() != null
-                ? methodDefinition.getDescription()
-                : getName() + "(" + (methodDefinition.getMethodParameterSignature()) + ")";
-        this.methodExecutor = MethodExecutor.build(methodDefinition.getMethod());
+    public DefaultCondition(Object target, String name, MethodDefinition methodDefinition) {
+        super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
+                name != null ? name : "condition", methodDefinition.getDescription());
     }
 
     @Override
@@ -57,67 +43,34 @@ public class DefaultCondition implements Condition, Identifiable, Definable<Meth
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
 
         try {
+            // match the parameters with bindings
             ParameterMatch[] matches = ruleContext.match(getDefinition());
+            // resolve parameter values
             Object[] values = ruleContext.resolve(matches, getDefinition());
-            ruleContext.getEventProcessor().firePreEvent(this,  matches, values);
-            boolean result = isTrue(values);
+            // audit pre
+            ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            // run the condition
+            Object result = run(matches, values);
+            // Check the result
+            if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
+            if (!(result instanceof Boolean)) throw new UnrulyException("Condition expects a boolean return type. " +
+                    "Actual [" + result.getClass().getSimpleName() + "]");
+            // audit post
             ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
-            return result;
+            // result of the condition
+            return (Boolean) result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
             throw e;
         }
     }
 
-    public boolean isTrue(Object... args) throws UnrulyException {
-        // Execute the Condition Method
-        Object result = null;
-
-        try {
-            result = methodExecutor.execute(target, args);
-        } catch (UnrulyException e) {
-            throw e;
-        } catch (Throwable e) {
-            throw new UnrulyException("error occured while execution condition", e);
-        }
-
-        if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
-        if (!(result instanceof Boolean)) throw new UnrulyException("Condition excepts a boolean return type. " +
-                "Actual [" + result.getClass().getSimpleName() + "]");
-
-        return (Boolean) result;
-    }
-
+    /**
+     * Conditions cannot change state.
+     * @return false;
+     */
     @Override
-    public final MethodDefinition getDefinition() {
-        return methodDefinition;
-    }
-
-    @Override
-    public final Object getTarget() {
-        return target;
-    }
-
-    @Override
-    public String getName() {
-        return displayName;
-    }
-
-    @Override
-    public String getDescription() {
-        return description;
-    }
-
-    public String getDisplayName() {
-        return displayName;
-    }
-
-    @Override
-    public String toString() {
-        return "DefaultCondition{" +
-                "methodDefinition=" + methodDefinition +
-                ", methodExecutor=" + methodExecutor +
-                ", target=" + target +
-                '}';
+    protected final boolean couldChangeState() {
+        return true;
     }
 }

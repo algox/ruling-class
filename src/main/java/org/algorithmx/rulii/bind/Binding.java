@@ -18,6 +18,7 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.apache.reflect.TypeUtils;
+import org.algorithmx.rulii.model.Immutator;
 import org.algorithmx.rulii.model.Identifiable;
 
 import java.lang.reflect.Type;
@@ -31,7 +32,7 @@ import java.lang.reflect.Type;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Binding<T> extends Identifiable {
+public interface Binding<T> extends Identifiable, Immutator<Binding<T>> {
 
 	/**
 	 * Creates a Binding Builder.
@@ -166,11 +167,24 @@ public interface Binding<T> extends Identifiable {
 	String getSummary();
 
 	/**
-	 * Returns a immutable version of this Binding. The value cannot be changed.
+	 * Returns an immutable version of this Binding. The value cannot be changed.
 	 *
 	 * @return immutable version of this Binding.
 	 */
-	default Binding<T> immutableSelf() {
-		return new ImmutableBinding<>(this);
+	@Override
+	default Binding<T> asImmutable() {
+		Object value = getValue();
+
+		if (value instanceof Immutator) {
+			value = ((Immutator<?>) value).asImmutable();
+		}
+
+		return new ImmutableBinding<>(Binding.builder()
+				.with(getName())
+				.type(getType())
+				.description(getDescription())
+				.primary(isPrimary())
+				.value(value)
+				.build());
 	}
 }

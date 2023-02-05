@@ -19,8 +19,6 @@ package org.algorithmx.rulii.bind;
 
 import java.lang.reflect.Type;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 
 /**
  * Immutable version of the ScopedBindings. All functions that create Bindings/Scopes will be disabled.
@@ -120,5 +118,10 @@ public class ImmutableScopedBindings extends ImmutableBindings implements Scoped
     @Override
     public String prettyPrint(String prefix) {
         return getTarget().prettyPrint(prefix);
+    }
+
+    @Override
+    public ImmutableScopedBindings asImmutable() {
+        return this;
     }
 }

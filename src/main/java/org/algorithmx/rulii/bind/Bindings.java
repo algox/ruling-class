@@ -19,6 +19,7 @@ package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.bind.load.BindingLoader;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.Immutator;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
@@ -35,7 +36,7 @@ import java.util.Set;
  * @see Binding
  * @see BindingBuilder
  */
-public interface Bindings extends Iterable<Binding<?>> {
+public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
 
     /**
      * Bindings builder.
@@ -390,6 +391,11 @@ public interface Bindings extends Iterable<Binding<?>> {
      * @return immutable version of this.
      */
     default ImmutableBindings asImmutableBindings() {
+        return new ImmutableBindings(this);
+    }
+
+    @Override
+    default Bindings asImmutable() {
         return new ImmutableBindings(this);
     }
 

@@ -37,13 +37,13 @@ public class DefaultAction extends AbstractRunnable implements Action {
      * Ctor taking meta information and the target object.
      *
      * @param target action target.
-     * @param displayName name of the action.
+     * @param name name of the action.
      * @param methodDefinition meta info.
      *
      */
-    public DefaultAction(Object target, String displayName, MethodDefinition methodDefinition) {
+    public DefaultAction(Object target, String name, MethodDefinition methodDefinition) {
         super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
-                displayName != null ? displayName : "action", methodDefinition.getDescription());
+                name != null ? name : "action", methodDefinition.getDescription());
         Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
     }
 
@@ -67,5 +67,13 @@ public class DefaultAction extends AbstractRunnable implements Action {
             if (!e.isFilled()) e.fillStack(e.getStackTrace(), ruleContext.getExecutionContext().getStackTrace());
             throw e;
         }
+    }
+
+    /**
+     * Actions could change state.
+     * @return true;
+     */
+    protected final boolean couldChangeState() {
+        return false;
     }
 }

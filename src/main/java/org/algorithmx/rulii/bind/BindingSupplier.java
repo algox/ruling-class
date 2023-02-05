@@ -52,4 +52,9 @@ public class BindingSupplier<T> extends DefaultBinding<T> {
     protected void setValueInternal(T value) {
         if (setter != null) setter.accept(value);
     }
+
+    @Override
+    public final BindingSupplier<T> asImmutable() {
+        return new BindingSupplier<>(getName(), getType(), getter, null, isFinal(), isPrimary(), getDescription());
+    }
 }

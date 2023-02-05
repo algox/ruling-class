@@ -63,7 +63,7 @@ public class ImmutableBindings implements Bindings {
     @Override
     public <T> Binding<T> getBinding(String name) {
         Binding<T> result = getTarget().getBinding(name);
-        return result != null ? result.immutableSelf() : null;
+        return result != null ? result.asImmutable() : null;
     }
 
     @Override
@@ -79,7 +79,7 @@ public class ImmutableBindings implements Bindings {
     @Override
     public <T> Binding<T> getBinding(String name, Type type) {
         Binding<T> result = getTarget().getBinding(name, type);
-        return result != null ? result.immutableSelf() : null;
+        return result != null ? result.asImmutable() : null;
     }
 
     @Override
@@ -92,7 +92,7 @@ public class ImmutableBindings implements Bindings {
         List<Binding<T>> result = new LinkedList<>();
 
         for (Binding<T> entry : original) {
-            result.add(entry.immutableSelf());
+            result.add(entry.asImmutable());
         }
 
         return result;
@@ -160,6 +160,11 @@ public class ImmutableBindings implements Bindings {
     @Override
     public final <T> void load(BindingLoader<T> loader, T value) {
         throw new UnsupportedOperationException("Bindings are immutable.");
+    }
+
+    @Override
+    public ImmutableBindings asImmutable() {
+        return this;
     }
 
     @Override

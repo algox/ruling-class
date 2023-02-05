@@ -20,6 +20,7 @@ package org.algorithmx.rulii.test.ruleset;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.lang.condition.Conditions;
 import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.rulii.ruleset.RuleSet;
 import org.junit.Assert;
@@ -53,7 +54,7 @@ public class RuleSetTest {
 
         Rule rule6 = Rule.builder()
                 .name("Rule6")
-                .given(Condition.TRUE())
+                .given(Conditions.TRUE())
                 .then(action((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                 .build();
 
@@ -114,7 +115,7 @@ public class RuleSetTest {
                         .build())
                 .rule(Rule.builder()
                         .name("Rule6")
-                            .given(Condition.TRUE())
+                            .given(Conditions.TRUE())
                             .then(action((Binding<Integer> c) -> c.setValue(c.getValue() + 1)))
                         .build())
                 .build();

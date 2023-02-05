@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2023, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,12 +17,33 @@
  */
 package org.algorithmx.rulii.lang.condition;
 
+/**
+ * Composite Condition provides the ability to chain conditions. Such as AND, OR, XOR etc.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface CompositeCondition extends Condition {
 
+    /**
+     * Textual representation of the composite condition.
+     *
+     * @return composite action symbol.
+     */
     String getSymbol();
 
+    /**
+     * Left side of the composite condition.
+     *
+     * @return left side condition.
+     */
     Condition getLeftOperand();
 
+    /**
+     * Right side of the composite condition.
+     *
+     * @return right side condition.
+     */
     Condition getRightOperand();
 
 }

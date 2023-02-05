@@ -20,6 +20,7 @@ package org.algorithmx.rulii.rule;
 
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.lang.condition.Conditions;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.core.Ordered;
@@ -39,7 +40,7 @@ public abstract class AbstractRuleBuilder<T> {
     private String description;
     private int order = Ordered.LOWEST_PRECEDENCE;
     private Condition preCondition = null;
-    private Condition condition;
+    private Condition condition = Conditions.TRUE();
     private Action otherwiseAction;
     private T target;
     private final List<Action> thenActions = new ArrayList<>();

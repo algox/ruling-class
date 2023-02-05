@@ -21,16 +21,21 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.util.reflect.ReflectionUtils;
+
+import java.lang.reflect.Method;
 
 /**
  * Default implementation of a Composition Action.
- *
  *
  * @author Max Arulananthan
  * @since 1.0
  */
 public class DefaultCompositeAction implements CompositeAction {
+
+    private static final MethodDefinition definition = loadDefinition();
 
     private final Action mainAction;
     private final AndThenAction[] thenActions;
@@ -71,6 +76,12 @@ public class DefaultCompositeAction implements CompositeAction {
         return null;
     }
 
+    private static MethodDefinition loadDefinition() {
+        Method m = ReflectionUtils.findRunMethodWithRuleContext(DefaultCompositeAction.class);
+        if (m == null) throw new UnrulyException("Could not find run method");
+        return MethodDefinition.load(m, false, SourceDefinition.build());
+    }
+
     private void handleThenAction(AndThenAction action, RuleContext context) {
         Assert.notNull(action, "action cannot be null.");
         Boolean shouldRun = true;
@@ -107,17 +118,17 @@ public class DefaultCompositeAction implements CompositeAction {
 
     @Override
     public Object getTarget() {
-        return mainAction.getTarget();
+        return this;
     }
 
     @Override
     public String getName() {
-        return mainAction.getName();
+        return "CompositeAction(" + mainAction.getName() + ")";
     }
 
     @Override
     public MethodDefinition getDefinition() {
-        return mainAction.getDefinition();
+        return definition;
     }
 
     @Override

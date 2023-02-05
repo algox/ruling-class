@@ -17,11 +17,11 @@
  */
 package org.algorithmx.rulii.rule;
 
-import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.annotation.Rule;
 import org.algorithmx.rulii.annotation.*;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
+import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.Ordered;
 
@@ -90,20 +90,38 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     }
 
     protected void loadPreCondition(Class<T> ruleClass, Object target) {
-        Condition[] preConditions = Condition.builder().build(target, PreCondition.class, null,1);
+        Condition[] preConditions = Condition.builder().build(target, PreCondition.class);
+
+        if (preConditions == null || preConditions.length == 0) return;
+
+        if (preConditions.length > 1) {
+            // Too many matches
+            throw new UnrulyException(ruleClass.getSimpleName() + " class has too many " +
+                    " PreCondition methods. " + "There can be at most one method (Annotated with @PreCondition)."
+                    + "Currently there are [" + preConditions.length
+                    + "] candidates [" + Arrays.toString(preConditions) + "]");
+        }
+
         // Load Pre-Condition
-        if (preConditions.length == 1) {
+        if (preConditions.length == 1 && preConditions[0] != null) {
             pre(preConditions[0]);
         }
     }
 
     protected void loadCondition(Class<T> ruleClass, Object target) {
-        Condition[] givenConditions = Condition.builder().build(target, Given.class, null, 1);
-        // Load Given-Condition
-        if (givenConditions.length == 1) {
+        Condition[] givenConditions = Condition.builder().build(target, Given.class);
+
+        if (givenConditions.length > 1) {
+            // Too many matches
+            throw new UnrulyException(ruleClass.getSimpleName() + " class has too many " +
+                    " Given methods. " + "There can be at most one method (Annotated with @Given)."
+                    + "Currently there are [" + givenConditions.length
+                    + "] candidates [" + Arrays.toString(givenConditions) + "]");
+        }
+
+        // Set Given-Condition
+        if (givenConditions.length == 1 && givenConditions[0] != null) {
             given(givenConditions[0]);
-        } else {
-            given(Condition.TRUE());
         }
     }
 

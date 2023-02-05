@@ -142,7 +142,7 @@ public final class ActionBuilderBuilder {
      *
      * @param action desired action.
      * @param <A> generic type of the first parameter.
-     * @return new ActionBuilder with one arguments.
+     * @return new ActionBuilder with one argument.
      */
     public <A> ActionBuilder with(UnaryAction<A> action) {
         return withAction(action);
