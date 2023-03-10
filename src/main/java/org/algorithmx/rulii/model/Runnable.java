@@ -36,11 +36,11 @@ public interface Runnable<T> extends Identifiable {
     /**
      * Executes the runnable within the given context.
      *
-     * @param context non-null rule context.
+     * @param ruleContext non-null rule context.
      * @return result.
      * @throws UnrulyException errors during execution.
      */
-    T run(RuleContext context) throws UnrulyException;
+    T run(RuleContext ruleContext) throws UnrulyException;
 
     /**
      * Derives all the arguments, creates a default RuleContext and executes this Rule.

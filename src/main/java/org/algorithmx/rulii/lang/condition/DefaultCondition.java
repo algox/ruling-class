@@ -71,6 +71,6 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
      */
     @Override
     protected final boolean couldChangeState() {
-        return true;
+        return false;
     }
 }

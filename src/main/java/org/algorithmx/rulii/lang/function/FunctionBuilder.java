@@ -18,10 +18,10 @@
 package org.algorithmx.rulii.lang.function;
 
 import org.algorithmx.rulii.lang.RunnableBuilder;
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.ParameterDefinition;
 import org.algorithmx.rulii.model.ParameterDefinitionEditor;
+import org.algorithmx.rulii.model.UnrulyException;
 
 /**
  * Builder class for Functions.
@@ -32,7 +32,7 @@ import org.algorithmx.rulii.model.ParameterDefinitionEditor;
  */
 public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Function> {
 
-    private String displayName;
+    private String name;
 
     FunctionBuilder(Object function, MethodDefinition definition) {
         super(function, definition);
@@ -46,11 +46,7 @@ public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Func
      */
     public FunctionBuilder<T> name(String name) {
         getDefinition().setName(name);
-        return this;
-    }
-
-    public FunctionBuilder<T> displayName(String displayName) {
-        this.displayName = displayName;
+        this.name = name;
         return this;
     }
 
@@ -79,8 +75,8 @@ public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Func
         return new ParameterDefinitionEditor(definition, this);
     }
 
-    public String getDisplayName() {
-        return displayName;
+    public String getName() {
+        return name;
     }
 
     /**
@@ -92,6 +88,6 @@ public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Func
     public Function<T> build() {
         getDefinition().createParameterNameIndex();
         getDefinition().validate();
-        return new DefaultFunction(getTarget(), getDisplayName(), getDefinition());
+        return new DefaultFunction(getTarget(), getName(), getDefinition());
     }
 }

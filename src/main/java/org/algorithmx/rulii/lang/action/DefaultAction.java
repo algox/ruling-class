@@ -44,7 +44,6 @@ public class DefaultAction extends AbstractRunnable implements Action {
     public DefaultAction(Object target, String name, MethodDefinition methodDefinition) {
         super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
                 name != null ? name : "action", methodDefinition.getDescription());
-        Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
     }
 
     @Override
@@ -74,6 +73,6 @@ public class DefaultAction extends AbstractRunnable implements Action {
      * @return true;
      */
     protected final boolean couldChangeState() {
-        return false;
+        return true;
     }
 }

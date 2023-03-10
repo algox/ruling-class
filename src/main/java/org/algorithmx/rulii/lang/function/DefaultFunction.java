@@ -18,10 +18,11 @@
 package org.algorithmx.rulii.lang.function;
 
 import org.algorithmx.rulii.bind.match.ParameterMatch;
-import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.lang.AbstractRunnable;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 /**
@@ -30,31 +31,23 @@ import org.algorithmx.rulii.util.reflect.MethodExecutor;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultFunction<T> implements Function<T> {
-
-    private final MethodDefinition methodDefinition;
-    private final MethodExecutor methodExecutor;
-    private final Object target;
-    private final String displayName;
-    private final String description;
+public class DefaultFunction<T> extends AbstractRunnable implements Function<T> {
 
     /**
      * Ctor taking meta information and the target object.
      *
-     * @param methodDefinition meta info.
      * @param target action target.
-     * @param displayName name of the function.
+     * @param name name of the function.
+     * @param methodDefinition meta info.
      */
-    public DefaultFunction(Object target, String displayName, MethodDefinition methodDefinition) {
-        super();
-        Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
-        this.methodDefinition = methodDefinition;
-        this.target = target;
-        this.displayName = displayName != null ? displayName : "function";
-        this.description = methodDefinition.getDescription() != null
-                ? methodDefinition.getDescription()
-                : getDefinition().getReturnType().getTypeName() + " " + getDisplayName() + "(" + getDefinition().getMethodParameterSignature() + ")";
-        this.methodExecutor = MethodExecutor.build(methodDefinition.getMethod());
+    public DefaultFunction(Object target, String name, MethodDefinition methodDefinition) {
+        super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
+                name != null ? name : "function", methodDefinition.getDescription());
+    }
+
+    @Override
+    public T run(RuleContext ruleContext) throws UnrulyException {
+        return apply(ruleContext);
     }
 
     @Override
@@ -62,11 +55,15 @@ public class DefaultFunction<T> implements Function<T> {
         Assert.notNull(ruleContext, "context cannot be null.");
 
         try {
+            // match the parameters with bindings
             ParameterMatch[] matches = ruleContext.match(getDefinition());
+            // resolve parameter values
             Object[] values = ruleContext.resolve(matches, getDefinition());
+            // audit pre
             ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             T result = apply(values);
-            ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
+            // audit post
+            ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
@@ -84,7 +81,7 @@ public class DefaultFunction<T> implements Function<T> {
     public T apply(Object... args) throws UnrulyException {
         // Execute the Function Method
         try {
-            return methodExecutor.execute(target, args);
+            return getMethodExecutor().execute(getTarget(), args);
         } catch (UnrulyException e) {
             throw e;
         } catch (Throwable e) {
@@ -97,41 +94,8 @@ public class DefaultFunction<T> implements Function<T> {
      * Functions cannot change state.
      * @return false;
      */
-    /*@Override
+    @Override
     protected final boolean couldChangeState() {
-        return true;
-    }*/
-
-    @Override
-    public final MethodDefinition getDefinition() {
-        return methodDefinition;
-    }
-
-    @Override
-    public final Object getTarget() {
-        return target;
-    }
-
-    public String getDisplayName() {
-        return displayName;
-    }
-
-    @Override
-    public String getName() {
-        return displayName;
-    }
-
-    @Override
-    public String getDescription() {
-        return description;
-    }
-
-    @Override
-    public String toString() {
-        return "DefaultFunction{" +
-                "methodDefinition=" + getDefinition() +
-                ", methodExecutor=" + methodExecutor +
-                ", target=" + target +
-                '}';
+        return false;
     }
 }

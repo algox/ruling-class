@@ -39,7 +39,8 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
     private final String name;
     private final String description;
 
-    protected AbstractRunnable(MethodDefinition methodDefinition, MethodExecutor methodExecutor, Object target, String name, String description) {
+    protected AbstractRunnable(MethodDefinition methodDefinition, MethodExecutor methodExecutor,
+                               Object target, String name, String description) {
         super();
         Assert.notNull(methodDefinition, "methodDefinition cannot be null.");
         Assert.notNull(methodExecutor, "methodExecutor cannot be null.");
@@ -63,7 +64,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
     protected Object run(ParameterMatch[] matches, Object... args) {
         // Execute the Action Method
         try {
-            return methodExecutor.execute(target, couldChangeState() ? immutable(args) : args);
+            return methodExecutor.execute(target, !couldChangeState() ? immutable(args) : args);
         } catch (ClassCastException e) {
             throw new ParameterMismatchException(getDefinition().getMethod(), matches, args, e);
         } catch (UnrulyException e) {
@@ -86,7 +87,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
      * @param args supplied args.
      * @return converted args.
      */
-    private Object[] immutable(Object[] args) {
+    protected Object[] immutable(Object[] args) {
         if (args == null || args.length == 0) return args;
 
         Object[] result = new Object[args.length];
@@ -111,44 +112,6 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
 
         return result;
     }
-
-    /*private Object[] immutableOld(Object[] args) {
-        if (args == null || args.length == 0) return args;
-
-        Object[] result = new Object[args.length];
-
-        for (int  i = 0; i < args.length; i++) {
-            // It's a Binding; make it immutable
-            if (args[i] instanceof Binding) {
-                Binding binding = (Binding) args[i];
-
-                if (binding.getValue() instanceof RuleContext) {
-                    Binding newRuleContextBinding = Binding.builder().finalConstant(binding.getName(),
-                            ((RuleContext) binding.getValue()).asImmutable());
-                    result[i] = newRuleContextBinding;
-                } else {
-                    result[i] = ((Binding) args[i]).asImmutable();
-                }
-
-            // It's a RuleContext; make it immutable
-            } else if (args[i] instanceof RuleContext) {
-                result[i] = ((RuleContext) args[i]).asImmutable();
-            } else if (args[i] instanceof Optional) {
-                Optional optional = (Optional) args[i];
-                // It's a RuleContext; make it immutable
-                if (optional.get() instanceof RuleContext) {
-                    result[i] = Optional.of(((RuleContext) optional.get()).asImmutable());
-                } else {
-                    result[i] = args[i];
-                }
-            } else {
-                // None of the above just pass the arg as is.
-                result[i] = args[i];
-            }
-        }
-
-        return result;
-    }*/
 
     public MethodDefinition getDefinition() {
         return methodDefinition;

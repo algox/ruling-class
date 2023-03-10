@@ -14,7 +14,7 @@ public final class Functions {
      * @return new FunctionBuilder with no arguments.
      */
     public static <T> Function<T> function(NoArgFunction<T> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -27,7 +27,7 @@ public final class Functions {
      * @return new function with one argument.
      */
     public static <T, A> Function<T> function(UnaryFunction<T, A> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -41,7 +41,7 @@ public final class Functions {
      * @return new function with two arguments.
      */
     public static <T, A, B> Function<T> function(BiFunction<T, A, B> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -56,7 +56,7 @@ public final class Functions {
      * @return new function with three arguments.
      */
     public static <T, A, B, C> Function function(TriFunction<T, A, B, C> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -72,7 +72,7 @@ public final class Functions {
      * @return new function with four arguments.
      */
     public static <T, A, B, C, D> Function<T> function(QuadFunction<T, A, B, C, D> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -89,7 +89,7 @@ public final class Functions {
      * @return new Function with five arguments.
      */
     public static <T, A, B, C, D, E> Function<T> function(QuinFunction<T, A, B, C, D, E> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -107,7 +107,7 @@ public final class Functions {
      * @return new Function with six arguments.
      */
     public static <T, A, B, C, D, E, F> Function<T> function(SexFunction<T, A, B, C, D, E, F> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -126,7 +126,7 @@ public final class Functions {
      * @return new Function with seven arguments.
      */
     public static <T, A, B, C, D, E, F, G> Function<T> function(SeptFunction<T, A, B, C, D, E, F, G> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -146,7 +146,7 @@ public final class Functions {
      * @return new Function with eight arguments.
      */
     public static <T, A, B, C, D, E, F, G, H> Function<T> function(OctFunction<T, A, B, C, D, E, F, G, H> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -167,7 +167,7 @@ public final class Functions {
      * @return new Function with nine arguments.
      */
     public static <T, A, B, C, D, E, F, G, H, I> Function<T> function(NovFunction<T, A, B, C, D, E, F, G, H, I> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 
@@ -189,7 +189,7 @@ public final class Functions {
      * @return new FunctionBuilder with ten arguments.
      */
     public static <T, A, B, C, D, E, F, G, H, I, J> Function<T> function(DecFunction<T, A, B, C, D, E, F, G, H, I, J> function) {
-        FunctionBuilder<T> builder = Function.builder().withFunction(function);
+        FunctionBuilder<T> builder = Function.builder().with(function);
         return builder.build();
     }
 

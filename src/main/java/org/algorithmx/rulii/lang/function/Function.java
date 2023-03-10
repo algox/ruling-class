@@ -39,18 +39,18 @@ public interface Function<T> extends Runnable<T>, Identifiable, Definable<Method
     }
 
     @Override
-    default T run(RuleContext context) throws UnrulyException {
-        return apply(context);
+    default T run(RuleContext ruleContext) throws UnrulyException {
+        return apply(ruleContext);
     }
 
     /**
      * Derives all the arguments and executes this Function.
      *
-     * @param context Rule Context.
+     * @param ruleContext Rule Context.
      * @return result of the function.
      * @throws UnrulyException thrown if there are any errors during the Function execution.
      */
-    T apply(RuleContext context) throws UnrulyException;
+    T apply(RuleContext ruleContext) throws UnrulyException;
 
     /**
      * Derives all the arguments and executes this Function.

@@ -20,12 +20,12 @@ package org.algorithmx.rulii.lang.function;
 
 import org.algorithmx.rulii.config.RuliiSystem;
 import org.algorithmx.rulii.lang.RunnableBuilder;
-import org.algorithmx.rulii.model.UnrulyException;
-import org.algorithmx.rulii.model.MethodDefinition;
-import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.lib.spring.core.BridgeMethodResolver;
 import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.model.MethodDefinition;
+import org.algorithmx.rulii.model.SourceDefinition;
+import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
@@ -35,6 +35,13 @@ import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.function.Predicate;
 
+/**
+ * Convenient Builder class to creating new class based or lambda based Function.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see Function
+ */
 public final class FunctionBuilderBuilder {
 
     private static final FunctionBuilderBuilder instance = new FunctionBuilderBuilder();
@@ -65,34 +72,31 @@ public final class FunctionBuilderBuilder {
         return build(factory.createFunction(clazz));
     }
 
+    /**
+     * Introspect the given object for methods that are annotated with @Function Annotation and build corresponding functions for them.
+     *
+     * @param target target object.
+     * @return array of function inside the input class.
+     */
     public Function[] build(Object target) {
-        return build(target, org.algorithmx.rulii.annotation.Function.class, null, null);
+        return build(target, org.algorithmx.rulii.annotation.Function.class);
     }
 
     private <T> FunctionBuilder<T> with(Object target, MethodDefinition definition) {
         return new FunctionBuilder(target, definition);
     }
 
-    public Function[] build(Object target, Class<? extends Annotation> annotationClass, Integer min, Integer max) {
+    /**
+     * Introspect the given object for methods that are annotated with the required Annotation and build corresponding functions for them.
+     *
+     * @param target target object
+     * @param annotationClass desired Function marker.            .
+     * @return array of functions inside the input class.
+     */
+    public Function[] build(Object target, Class<? extends Annotation> annotationClass) {
         Assert.notNull(annotationClass, "annotationClass cannot be null.");
         Class<?> clazz = target.getClass();
         Method[] candidates = ReflectionUtils.getMethodsWithAnnotation(clazz, annotationClass);
-
-        if (min != null && candidates.length < min) {
-            throw new UnrulyException("Not enough Function method(s) on class [" + target.getClass()
-                    + "]. There must be at least " + min + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
-
-        if (max != null && candidates.length > max) {
-            // Too many matches
-            throw new UnrulyException(clazz.getSimpleName() + " class has too many "
-                    + annotationClass.getSimpleName() + " function methods. " + "There can be at most " + max
-                    + " methods (Annotated with @" + annotationClass.getSimpleName()
-                    + "). Currently there are [" + candidates.length
-                    + "] candidates [" + Arrays.toString(candidates) + "]");
-        }
 
         Function[] result = new Function[candidates.length];
 
@@ -107,7 +111,7 @@ public final class FunctionBuilderBuilder {
         return result;
     }
 
-    public static <T> FunctionBuilder<T> withFunction(Object target) {
+    private static <T> FunctionBuilder<T> withFunction(Object target) {
         Method[] candidates = ReflectionUtils.getMethods(target.getClass(), FILTER);
 
         if (candidates == null || candidates.length == 0) {
