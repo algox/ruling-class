@@ -62,7 +62,7 @@ public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Func
     }
 
     public ParameterDefinitionEditor<FunctionBuilder<T>> param(int index) {
-        return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
+        return ParameterDefinitionEditor.with(getDefinition().getParameterDefinition(index), this);
     }
 
     public ParameterDefinitionEditor<FunctionBuilder<T>> param(String name) {
@@ -72,7 +72,7 @@ public class FunctionBuilder<T> extends RunnableBuilder<FunctionBuilder<T>, Func
             throw new UnrulyException("No such parameter found [" + name + "] in method [" + getDefinition().getMethod() + "]");
         }
 
-        return new ParameterDefinitionEditor(definition, this);
+        return ParameterDefinitionEditor.with(definition, this);
     }
 
     public String getName() {

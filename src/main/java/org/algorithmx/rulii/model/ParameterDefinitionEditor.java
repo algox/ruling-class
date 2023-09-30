@@ -18,11 +18,16 @@
 
 package org.algorithmx.rulii.model;
 
+import org.algorithmx.rulii.bind.BindingDeclaration;
+import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.match.BindingMatchingStrategy;
+import org.algorithmx.rulii.lib.spring.core.annotation.AnnotationUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.TypeReference;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
+import java.util.Map;
 
 /**
  * Editor for updating parameter values.
@@ -37,7 +42,7 @@ public class ParameterDefinitionEditor<T> {
     private final ParameterDefinition target;
     private final T returnType;
 
-    public ParameterDefinitionEditor(ParameterDefinition target, T returnType) {
+    private ParameterDefinitionEditor(ParameterDefinition target, T returnType) {
         super();
         Assert.notNull(target, "target cannot be null.");
         Assert.notNull(returnType, "returnType cannot be null.");
@@ -111,6 +116,12 @@ public class ParameterDefinitionEditor<T> {
      */
     public ParameterDefinitionEditor<T> matchUsing(Class<? extends BindingMatchingStrategy> matchUsing) {
         target.setMatchUsing(matchUsing);
+        return this;
+    }
+
+    public ParameterDefinitionEditor<T> annotate(Class<? extends Annotation> annotationType, BindingDeclaration...bindings) {
+        Bindings attributes = bindings != null ? Bindings.builder().standard(bindings) : Bindings.builder().standard();
+        AnnotationUtils.synthesizeAnnotation((Map<String, Object>) attributes.asMap(), annotationType, null);
         return this;
     }
 

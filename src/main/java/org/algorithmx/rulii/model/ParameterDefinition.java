@@ -66,7 +66,8 @@ public final class ParameterDefinition implements Definition {
 
     private Object defaultValue = null;
 
-    private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType, boolean containsGenericInfo,
+    private ParameterDefinition(int index, String name, Type type, AnnotatedType annotatedType,
+                                boolean containsGenericInfo,
                                 String description, String defaultValueText,
                                 Class<? extends BindingMatchingStrategy> matchUsing,
                                 SourceDefinition sourceDefinition, Annotation...annotations) {

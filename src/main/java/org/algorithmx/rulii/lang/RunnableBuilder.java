@@ -84,7 +84,7 @@ public abstract class RunnableBuilder<T extends RunnableBuilder, R extends Runna
      * @return new parameter editor.
      */
     public ParameterDefinitionEditor<T> param(int index) {
-        return new ParameterDefinitionEditor(getDefinition().getParameterDefinition(index), this);
+        return ParameterDefinitionEditor.with(getDefinition().getParameterDefinition(index), this);
     }
 
     /**
@@ -100,7 +100,7 @@ public abstract class RunnableBuilder<T extends RunnableBuilder, R extends Runna
             throw new UnrulyException("No such parameter found [" + name + "] in method [" + getDefinition().getMethod() + "]");
         }
 
-        return new ParameterDefinitionEditor(definition, this);
+        return ParameterDefinitionEditor.with(definition, this);
     }
 
     /**
