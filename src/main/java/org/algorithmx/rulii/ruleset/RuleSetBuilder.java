@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.ruleset;
 
+import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.model.SourceDefinition;
@@ -31,11 +32,12 @@ import java.util.*;
 public class RuleSetBuilder {
 
     private String name;
-    private String description;
+    private String description = null;
+    private Condition preCondition = null;
+    private Condition stopCondition = null;
+    private Action preAction = null;
+    private Action postAction = null;
     private final LinkedList<Rule> ruleSetItems = new LinkedList<>();
-
-    private Condition preCondition;
-    private Condition stopCondition;
 
     RuleSetBuilder(String name) {
         super();
@@ -48,10 +50,16 @@ public class RuleSetBuilder {
         description(description);
     }
 
-    RuleSetBuilder(String name, Condition preCondition) {
+    RuleSetBuilder(RuleSet rules) {
         super();
-        name(name);
-        pre(preCondition);
+        Assert.notNull(rules, "rules cannot be null.");
+        name(rules.getName());
+        description(rules.getDescription());
+        if (rules.getPreCondition() != null) preCondition(rules.getPreCondition());
+        if (rules.getStopCondition() != null) stopCondition(rules.getStopCondition());
+        if (rules.getPreAction() != null) preAction(rules.getPreAction());
+        if (rules.getPostAction() != null) postAction(rules.getPostAction());
+        this.rules(rules.getRules());
     }
 
     public RuleSetBuilder name(String name) {
@@ -72,9 +80,45 @@ public class RuleSetBuilder {
      * @param preCondition pre-check before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder pre(Condition preCondition) {
+    public RuleSetBuilder preCondition(Condition preCondition) {
         Assert.notNull(preCondition, "preCondition cannot be null.");
-        this.preCondition = this.preCondition == null ? preCondition : preCondition.and(this.preCondition);
+        this.preCondition = preCondition;
+        return this;
+    }
+
+    /**
+     * Condition that determines when execution should stop.
+     *
+     * @param condition stopping condition.
+     * @return this for fluency.
+     */
+    public RuleSetBuilder stopCondition(Condition condition) {
+        Assert.notNull(condition, "stopCondition cannot be null.");
+        this.stopCondition = condition;
+        return this;
+    }
+
+    /**
+     * PreAction(Optional) Action to be executed before the execution of the RuleSet.
+     *
+     * @param preAction pre-action before execution of the RuleSet.
+     * @return this for fluency.
+     */
+    public RuleSetBuilder preAction(Action preAction) {
+        Assert.notNull(preAction, "preAction cannot be null.");
+        this.preAction = preAction;
+        return this;
+    }
+
+    /**
+     * PostAction(Optional) Action to be executed after the execution of the RuleSet.
+     *
+     * @param postAction post-action before execution of the RuleSet.
+     * @return this for fluency.
+     */
+    public RuleSetBuilder postAction(Action postAction) {
+        Assert.notNull(postAction, "postAction cannot be null.");
+        this.postAction = postAction;
         return this;
     }
 
@@ -91,15 +135,21 @@ public class RuleSetBuilder {
         return this;
     }
 
-    public RuleSetBuilder rules(Rule[] rules) {
+    public RuleSetBuilder rules(Rule...rules) {
         Assert.notNullArray(rules, "rules cannot be null.");
-        Arrays.stream(rules).forEach(this::rule);
+        Arrays
+                .stream(rules)
+                .filter(r -> r != null)
+                .forEach(this::rule);
         return this;
     }
 
     public RuleSetBuilder rules(Collection<Rule> rules) {
         Assert.notNull(rules, "rules cannot be null.");
-        rules.stream().forEach(this::rule);
+        rules
+                .stream()
+                .filter(r -> r != null)
+                .forEach(this::rule);
         return this;
     }
 
@@ -121,24 +171,13 @@ public class RuleSetBuilder {
         return ruleSetItems;
     }
 
-    /**
-     * Condition that determines when execution should stop.
-     *
-     * @param condition stopping condition.
-     * @return this for fluency.
-     */
-    public RuleSetBuilder stop(Condition condition) {
-        this.stopCondition = condition;
-        return this;
-    }
-
     public RuleSetBuilder remove(int index) {
         this.ruleSetItems.remove(index);
         return this;
     }
 
-    public RuleSetBuilder remove(Runnable runnable) {
-        this.ruleSetItems.remove(runnable);
+    public RuleSetBuilder remove(Rule rule) {
+        this.ruleSetItems.remove(rule);
         return this;
     }
 
@@ -159,7 +198,7 @@ public class RuleSetBuilder {
 
     public RuleSet build() {
         return new RulingFamily(buildRuleSetDefinition(),
-                getPreCondition(), getStopCondition(),
+                getPreCondition(), getStopCondition(), getPreAction(), getPostAction(),
                 getRules().toArray(new Rule[getRules().size()]));
     }
 
@@ -177,6 +216,14 @@ public class RuleSetBuilder {
 
     public Condition getStopCondition() {
         return stopCondition;
+    }
+
+    public Action getPreAction() {
+        return preAction;
+    }
+
+    public Action getPostAction() {
+        return postAction;
     }
 
     @Override

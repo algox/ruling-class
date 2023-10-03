@@ -21,6 +21,7 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
+import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
@@ -39,9 +40,10 @@ import java.util.Iterator;
  * @since 1.0
  */
 public class RulingFamily implements RuleSet {
-
     private final RuleSetDefinition ruleSetDefinition;
     private final Condition preCondition;
+    private final Action preAction;
+    private final Action postAction;
     private final Rule[] rules;
     private final Condition stopCondition;
     private final String description;
@@ -49,6 +51,8 @@ public class RulingFamily implements RuleSet {
     public RulingFamily(RuleSetDefinition ruleSetDefinition,
                         Condition preCondition,
                         Condition stopCondition,
+                        Action preAction,
+                        Action postAction,
                         Rule...rules) {
         super();
         Assert.notNull(ruleSetDefinition, "ruleSetDefinition cannot be null");
@@ -56,6 +60,8 @@ public class RulingFamily implements RuleSet {
         this.rules = rules != null ? rules : new Rule[0];
         this.preCondition = preCondition;
         this.stopCondition = stopCondition;
+        this.preAction = preAction;
+        this.postAction = postAction;
         this.description = ruleSetDefinition.getDescription() != null ? ruleSetDefinition.getDescription() :
                 "ruleSet(name = " + getName() + ", size = " + size() + ")";
     }
@@ -80,6 +86,8 @@ public class RulingFamily implements RuleSet {
 
             // RuleSet did not pass the precondition; Do not execute the rules.
             if (!preConditionCheck) return result;
+            // Run the PreAction before executing the Rules
+            if (preAction != null) preAction.run(ruleContext);
 
             // Execute the rules/actions in order; STOP if the stopCondition is met.
             for (Rule rule : getRules()) {
@@ -94,6 +102,8 @@ public class RulingFamily implements RuleSet {
                 }
             }
 
+            // Run the PostAction after executing the Rules
+            if (postAction != null) postAction.run(ruleContext);
             // RuleSet Start Event
             ruleContext.getEventProcessor().firePostEvent(this, result);
         } catch (UnrulyException e) {
@@ -164,6 +174,21 @@ public class RulingFamily implements RuleSet {
     @Override
     public Condition getStopCondition() {
         return stopCondition;
+    }
+
+    @Override
+    public Action getPreAction() {
+        return preAction;
+    }
+
+    @Override
+    public Action getPostAction() {
+        return postAction;
+    }
+
+    @Override
+    public Rule get(int index) {
+        return rules[index];
     }
 
     @Override

@@ -243,7 +243,7 @@ public class ValidationTest {
 
         RuleSet rules = RuleSet.builder()
                 .with("RuleSet", "Test Rule Set")
-                    .pre(condition(() -> true))
+                    .preCondition(condition(() -> true))
                     .rule(Rule.builder().build(new MustBeDefinedRule("c")))
                     .rule(Rule.builder().build(new MustBeDefinedRule("a")))
                 .build();

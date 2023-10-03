@@ -18,6 +18,7 @@
 
 package org.algorithmx.rulii.ruleset;
 
+import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.model.Identifiable;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.model.UnrulyException;
@@ -57,9 +58,13 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
     /**
      * Returns the Condition (if one exists) to be met before the execution of the Rules.
      *
-     * @return pre check before execution of the Rules.
+     * @return pre-check before execution of the Rules.
      */
     Condition getPreCondition();
+
+    Action getPreAction();
+
+    Action getPostAction();
 
     /**
      * Returns the Condition that determines when execution should stop.
@@ -79,6 +84,8 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
     int size();
 
     Rule get(String name);
+
+    Rule get(int index);
 
     Rule[] getRules();
 
