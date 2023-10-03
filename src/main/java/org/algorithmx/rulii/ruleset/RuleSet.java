@@ -27,6 +27,8 @@ import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.model.Definable;
 import org.algorithmx.rulii.rule.Rule;
 
+import java.util.Collection;
+
 /**
  * RuleSet is a logical grouping of Rules.
  *
@@ -54,6 +56,8 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      * @return description.
      */
     String getDescription();
+
+    RuleSetExecutionOrderStrategy getExecutionOrderStrategy();
 
     /**
      * Returns the Condition (if one exists) to be met before the execution of the Rules.
@@ -87,10 +91,10 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
 
     Rule get(int index);
 
-    Rule[] getRules();
+    Collection<Rule> getRules();
 
     default boolean isEmpty() {
-        return getRules() == null || getRules().length == 0;
+        return getRules() == null || getRules().size() == 0;
     }
 
 }

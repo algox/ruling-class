@@ -30,8 +30,7 @@ import org.algorithmx.rulii.rule.RuleResult;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
-import java.util.Arrays;
-import java.util.Iterator;
+import java.util.*;
 
 /**
  * Default implementation of the RuleSet.
@@ -41,23 +40,26 @@ import java.util.Iterator;
  */
 public class RulingFamily implements RuleSet {
     private final RuleSetDefinition ruleSetDefinition;
+    private RuleSetExecutionOrderStrategy executionOrderStrategy;
     private final Condition preCondition;
     private final Action preAction;
     private final Action postAction;
-    private final Rule[] rules;
+    private final List<Rule> rules = new LinkedList<>();
     private final Condition stopCondition;
     private final String description;
 
     public RulingFamily(RuleSetDefinition ruleSetDefinition,
+                        RuleSetExecutionOrderStrategy executionOrderStrategy,
                         Condition preCondition,
                         Condition stopCondition,
                         Action preAction,
                         Action postAction,
-                        Rule...rules) {
+                        Collection<Rule> rules) {
         super();
         Assert.notNull(ruleSetDefinition, "ruleSetDefinition cannot be null");
         this.ruleSetDefinition = ruleSetDefinition;
-        this.rules = rules != null ? rules : new Rule[0];
+        this.executionOrderStrategy = executionOrderStrategy != null ? executionOrderStrategy : RuleSetExecutionOrderStrategy.ADD_ORDER;
+        this.rules.addAll(rules);
         this.preCondition = preCondition;
         this.stopCondition = stopCondition;
         this.preAction = preAction;
@@ -142,6 +144,11 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
+    public RuleSetExecutionOrderStrategy getExecutionOrderStrategy() {
+        return executionOrderStrategy;
+    }
+
+    @Override
     public Rule get(String name) {
         Assert.notNull(name, "name cannot be null.");
         Rule result = null;
@@ -188,22 +195,24 @@ public class RulingFamily implements RuleSet {
 
     @Override
     public Rule get(int index) {
-        return rules[index];
+        return rules.get(index);
     }
 
     @Override
     public int size() {
-        return getRules().length;
+        return getRules().size();
     }
 
     @Override
     public Iterator<Rule> iterator() {
-        return Arrays.stream(getRules()).iterator();
+        return getRules().iterator();
     }
 
     @Override
-    public Rule[] getRules() {
-        return rules;
+    public Collection<Rule> getRules() {
+        List<Rule> result = new LinkedList<>(rules);
+        getExecutionOrderStrategy().order(result);
+        return result;
     }
 
     public String prettyPrint() {

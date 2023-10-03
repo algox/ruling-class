@@ -19,7 +19,6 @@
 package org.algorithmx.rulii.ruleset;
 
 import org.algorithmx.rulii.lang.action.Action;
-import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.model.SourceDefinition;
 import org.algorithmx.rulii.rule.Rule;
@@ -33,6 +32,7 @@ public class RuleSetBuilder {
 
     private String name;
     private String description = null;
+    private RuleSetExecutionOrderStrategy executionOrderStrategy = RuleSetExecutionOrderStrategy.ADD_ORDER;
     private Condition preCondition = null;
     private Condition stopCondition = null;
     private Action preAction = null;
@@ -74,6 +74,11 @@ public class RuleSetBuilder {
         return this;
     }
 
+    public RuleSetBuilder executionOrderStrategy(RuleSetExecutionOrderStrategy executionOrderStrategy) {
+        Assert.notNull(executionOrderStrategy, "executionOrderStrategy cannot be null.");
+        this.executionOrderStrategy = executionOrderStrategy;
+        return this;
+    }
     /**
      * PreCondition(Optional) Condition to be met before the execution of the RuleSet.
      *
@@ -197,9 +202,9 @@ public class RuleSetBuilder {
     }
 
     public RuleSet build() {
-        return new RulingFamily(buildRuleSetDefinition(),
+        return new RulingFamily(buildRuleSetDefinition(), getExecutionOrderStrategy(),
                 getPreCondition(), getStopCondition(), getPreAction(), getPostAction(),
-                getRules().toArray(new Rule[getRules().size()]));
+                getRules());
     }
 
     public String getName() {
@@ -208,6 +213,10 @@ public class RuleSetBuilder {
 
     public String getDescription() {
         return description;
+    }
+
+    public RuleSetExecutionOrderStrategy getExecutionOrderStrategy() {
+        return executionOrderStrategy;
     }
 
     public Condition getPreCondition() {
