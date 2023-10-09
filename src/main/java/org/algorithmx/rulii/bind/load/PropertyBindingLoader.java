@@ -19,6 +19,9 @@ package org.algorithmx.rulii.bind.load;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.DefaultBinding;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
@@ -43,6 +46,8 @@ import java.util.function.Supplier;
  */
 public class PropertyBindingLoader<T> extends AbstractBindingLoader<PropertyDescriptor, T> {
 
+    private static final Logger logger = LoggerFactory.getLogger(PropertyBindingLoader.class);
+
     public PropertyBindingLoader() {
         super();
         setFilter(property -> true);
@@ -54,6 +59,8 @@ public class PropertyBindingLoader<T> extends AbstractBindingLoader<PropertyDesc
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(bean, "bean cannot be null.");
         Assert.notNull(getNameGenerator(), "name generator cannot be null.");
+
+        logger.info("Loading Bean [" + bean.getClass().getName() + "] Properties into Bindings.");
 
         try {
             BeanInfo beanInfo = Introspector.getBeanInfo(bean.getClass());

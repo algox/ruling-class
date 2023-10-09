@@ -19,6 +19,9 @@ package org.algorithmx.rulii.bind.load;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.DefaultBinding;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.lib.spring.util.ReflectionUtils;
@@ -43,6 +46,8 @@ import java.util.function.Supplier;
  */
 public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
 
+    private static final Logger logger = LoggerFactory.getLogger(FieldBindingLoader.class);
+
     public FieldBindingLoader() {
         super();
         setFilter(field -> !field.isSynthetic() && !Modifier.isStatic(field.getModifiers()));
@@ -52,6 +57,8 @@ public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
     @Override
     public void load(Bindings bindings, T bean) {
         Assert.notNull(bean, "bean cannot be null.");
+
+        logger.info("Loading Class [" + bean.getClass().getName() + "] Field(s) into Bindings.");
 
         Class<?> type = bean.getClass();
         Set<String> names = new HashSet<>();

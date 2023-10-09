@@ -17,14 +17,12 @@
  */
 package org.algorithmx.rulii.rule;
 
-import org.algorithmx.rulii.model.Identifiable;
-import org.algorithmx.rulii.util.Ordered;
+import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.model.Runnable;
-import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.util.Ordered;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.Definable;
 
 /**
  * Rule class encapsulates all the properties/methods of a Rule within the framework. A Rule consists of two parts
@@ -41,7 +39,7 @@ import org.algorithmx.rulii.model.Definable;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, Definable<RuleDefinition> {
+public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, Definable<RuleDefinition>, ScopeDefining {
 
     static RuleBuilder builder() {
         return RuleBuilder.getInstance();

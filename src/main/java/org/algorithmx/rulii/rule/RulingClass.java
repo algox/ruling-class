@@ -18,11 +18,14 @@
 package org.algorithmx.rulii.rule;
 
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.registry.DefaultRuleRegistry;
 
 import java.util.Collections;
 import java.util.List;
@@ -34,6 +37,8 @@ import java.util.List;
  * @since 1.0
  */
 public class RulingClass<T> implements Rule<T> {
+
+    private static final Logger logger = LoggerFactory.getLogger(RulingClass.class);
 
     private final RuleDefinition ruleDefinition;
     private final Condition preCondition;
@@ -75,6 +80,7 @@ public class RulingClass<T> implements Rule<T> {
         // Rule Start Event
         ruleContext.getEventProcessor().firePreEvent(this);
         Bindings ruleScope = ruleContext.getBindings().addScope(getName() + "-scope");
+        logger.debug("Rule [" + getName() + "] Execution. Scope created.");
 
         try {
             boolean preConditionCheck = true;
@@ -82,20 +88,30 @@ public class RulingClass<T> implements Rule<T> {
             // Check the Pre-Condition
             if (getPreCondition() != null) preConditionCheck = getPreCondition().run(ruleContext);
             // We did not pass the Pre-Condition
-            if (!preConditionCheck) return new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
+            if (!preConditionCheck) {
+                logger.debug("Rule [" + getName() + "] pre-condition check failed. Rule is skipped.");
+                return new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
+            }
 
             // Check the given condition
             boolean conditionCheck = getCondition() != null ? getCondition().run(ruleContext) : true;
 
             // The Condition passed
             if (conditionCheck) {
+                logger.debug("Rule [" + getName() + "] given condition passed. Actions to be executed.");
                 // Execute associated Actions.
                 for (Action action : getActions()) {
                     action.run(ruleContext);
+                    logger.debug("Rule [" + getName() + "] Action [" + action.getName() + "] executed.");
                 }
             } else {
+                logger.debug("Rule [" + getName() + "] given condition has failed.");
                 // Execute otherwise Action.
-                if (getOtherwiseAction() != null) getOtherwiseAction().run(ruleContext);
+                if (getOtherwiseAction() != null) {
+                    getOtherwiseAction().run(ruleContext);
+                    logger.debug("Rule [" + getName()
+                            + "] Otherwise Action [" + getOtherwiseAction().getName() + "] executed.");
+                }
             }
 
             RuleResult result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
@@ -104,9 +120,11 @@ public class RulingClass<T> implements Rule<T> {
             return result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            logger.error("Rule [" + getName() + "] execution caused an error.", e);
             throw e;
         } finally {
             ruleContext.getBindings().removeScope(ruleScope);
+            logger.debug("Rule [" + getName() + "] Executed. Scope cleared.");
         }
 
     }

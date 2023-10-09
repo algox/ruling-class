@@ -18,6 +18,8 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
@@ -30,6 +32,8 @@ import java.util.*;
  * @since 1.0
  */
 public class DefaultScopedBindings implements ScopedBindings {
+
+    private static final Logger logger = LoggerFactory.getLogger(DefaultScopedBindings.class);
 
     private final Stack<NamedScope> scopes = new Stack<>();
 
@@ -68,6 +72,10 @@ public class DefaultScopedBindings implements ScopedBindings {
         }
 
         scopes.push(new NamedScope(name, bindings));
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("New Scope added [" + name + "]");
+        }
     }
 
     @Override
@@ -108,6 +116,10 @@ public class DefaultScopedBindings implements ScopedBindings {
         // Check to make sure we are not removing the root scope
         if (scopes.size() == 1) {
             throw new CannotRemoveRootScopeException();
+        }
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Scope removed [" + scopes.peek().getName() + "]");
         }
 
         return scopes.pop().bindings;

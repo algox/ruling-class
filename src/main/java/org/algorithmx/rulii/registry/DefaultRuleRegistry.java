@@ -17,6 +17,9 @@
  */
 package org.algorithmx.rulii.registry;
 
+import org.algorithmx.rulii.bind.DefaultBinding;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.rulii.ruleset.RuleSet;
@@ -28,6 +31,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class DefaultRuleRegistry implements RuleRegistry {
+
+    private static final Logger logger = LoggerFactory.getLogger(DefaultRuleRegistry.class);
 
     private final Map<String, Runnable> registry = new ConcurrentHashMap<>();
 
@@ -71,6 +76,10 @@ public class DefaultRuleRegistry implements RuleRegistry {
         }
 
         registry.putIfAbsent(rule.getName(), rule);
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Rule Registration [" + rule.getName() + "]");
+        }
     }
 
     private <T extends Runnable> T[] filter(Class<T> type) {

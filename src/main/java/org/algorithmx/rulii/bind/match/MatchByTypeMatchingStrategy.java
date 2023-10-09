@@ -21,6 +21,8 @@ import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.ScopedBindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -37,6 +39,8 @@ import java.util.List;
  */
 public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
+    private static final Logger logger = LoggerFactory.getLogger(MatchByTypeMatchingStrategy.class);
+
     public MatchByTypeMatchingStrategy() {
         super();
     }
@@ -52,6 +56,10 @@ public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
         List<BindingMatch<T>> result = new LinkedList<>();
 
         matches.stream().forEach(i -> result.add(new BindingMatch<>(i, getClass())));
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Name [" + name + "] Type [" + type + "] Matches [" + result + "]");
+        }
 
         return Collections.unmodifiableList(result);
     }

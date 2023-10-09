@@ -18,6 +18,8 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
@@ -34,6 +36,8 @@ import java.util.UUID;
  * @see Binding
  */
 public class DefaultBinding<T> implements Binding<T> {
+
+    private static final Logger logger = LoggerFactory.getLogger(DefaultBinding.class);
 
     private final String id;
     private final String name;
@@ -152,6 +156,10 @@ public class DefaultBinding<T> implements Binding<T> {
     }
 
     protected void setValueInternal(T value) {
+        if (logger.isDebugEnabled()) {
+            logger.debug("Binding change. Old Value [" + this.value +"] new Value [" + value + "]");
+        }
+
         this.value = value;
     }
 

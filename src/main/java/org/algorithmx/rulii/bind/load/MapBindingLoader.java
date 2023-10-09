@@ -19,7 +19,10 @@ package org.algorithmx.rulii.bind.load;
 
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.DefaultBinding;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.util.Map;
 import java.util.function.Consumer;
@@ -36,6 +39,8 @@ import java.util.function.Supplier;
  */
 public class MapBindingLoader extends AbstractBindingLoader<String, Map<String, Object>> {
 
+    private static final Logger logger = LoggerFactory.getLogger(MapBindingLoader.class);
+
     public MapBindingLoader() {
         super();
         setFilter(key -> true);
@@ -45,6 +50,8 @@ public class MapBindingLoader extends AbstractBindingLoader<String, Map<String, 
     @Override
     public void load(Bindings bindings, Map<String, Object> map) {
         Assert.notNull(map, "map cannot be null.");
+
+        logger.info("Loading Map into Bindings.");
 
         for (Map.Entry<String, Object> entry : map.entrySet()) {
             if (getFilter() != null && !getFilter().test(entry.getKey())) continue;

@@ -19,6 +19,8 @@ package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -34,6 +36,8 @@ import java.util.List;
  * @see BindingMatchingStrategy
  */
 public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy {
+
+    private static final Logger logger = LoggerFactory.getLogger(CompositeBindingMatchingStrategy.class);
 
     private final boolean stopWhenMatched;
     private final BindingMatchingStrategy[] strategies;
@@ -64,6 +68,10 @@ public class CompositeBindingMatchingStrategy implements BindingMatchingStrategy
             result.addAll(strategy.match(bindings, name, type, containsGenericInfo));
             // Check to see if we should stop
             if (stopWhenMatched && result.size() > 0) break;
+        }
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Name [" + name + "] Type [" + type + "] Matches [" + result + "]");
         }
 
         return Collections.unmodifiableList(result);

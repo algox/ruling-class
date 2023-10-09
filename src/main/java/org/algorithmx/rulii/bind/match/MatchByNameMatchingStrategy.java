@@ -20,6 +20,8 @@ package org.algorithmx.rulii.bind.match;
 import org.algorithmx.rulii.bind.Binding;
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -34,6 +36,8 @@ import java.util.List;
  * @see BindingMatchingStrategy
  */
 public class MatchByNameMatchingStrategy implements BindingMatchingStrategy {
+
+    private static final Logger logger = LoggerFactory.getLogger(MatchByNameMatchingStrategy.class);
 
     public MatchByNameMatchingStrategy() {
         super();
@@ -50,6 +54,10 @@ public class MatchByNameMatchingStrategy implements BindingMatchingStrategy {
         Binding<T> binding = bindings.getBinding(name);
         // Add the Binding (if we found one)
         if (binding != null) result.add(new BindingMatch<T>(binding, getClass()));
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Name [" + name + "] Type [" + type + "] Matches [" + result + "]");
+        }
 
         return Collections.unmodifiableList(result);
     }

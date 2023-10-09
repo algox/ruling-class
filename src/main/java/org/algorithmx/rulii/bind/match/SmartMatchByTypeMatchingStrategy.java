@@ -19,6 +19,8 @@ package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -33,6 +35,8 @@ import java.util.*;
  * @see BindingMatchingStrategy
  */
 public class SmartMatchByTypeMatchingStrategy implements BindingMatchingStrategy {
+
+    private static final Logger logger = LoggerFactory.getLogger(SmartMatchByTypeMatchingStrategy.class);
 
     private final MatchByTypeMatchingStrategy typeMatchingStrategy = new MatchByTypeMatchingStrategy();
 
@@ -49,7 +53,13 @@ public class SmartMatchByTypeMatchingStrategy implements BindingMatchingStrategy
         // We don't have any generic info and are trying to match a parameterized type
         if (!containsGenericInfo && (type instanceof  ParameterizedType || Object.class.equals(type))) return new ArrayList<>();
 
-        return typeMatchingStrategy.match(bindings, name, type, containsGenericInfo);
+        List<BindingMatch<T>> result = typeMatchingStrategy.match(bindings, name, type, containsGenericInfo);
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Name [" + name + "] Type [" + type + "] Matches [" + result + "]");
+        }
+
+        return result;
     }
 
     @Override

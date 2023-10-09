@@ -18,6 +18,8 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -30,6 +32,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0
  */
 public class DefaultBindings implements Bindings, PromiscuousBinder {
+
+    private static final Logger logger = LoggerFactory.getLogger(DefaultBindings.class);
 
     // Stores all the Bindings
     private final Map<String, Binding<?>> bindings = createBindings();
@@ -57,6 +61,11 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
         // Looks like we already have a binding
         if (existingBinding != null) {
             throw new BindingAlreadyExistsException(existingBinding, binding);
+        }
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("New Binding created. Name [" + binding.getName() + "] Type [" + binding.getTypeName()
+                    + "] Value [" + binding.getTextValue() + "]");
         }
     }
 

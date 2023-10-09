@@ -18,6 +18,8 @@
 package org.algorithmx.rulii.bind;
 
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.function.Consumer;
@@ -32,6 +34,8 @@ import java.util.function.Supplier;
  * @since 1.0
  */
 public class BindingSupplier<T> extends DefaultBinding<T> {
+
+    private static final Logger logger = LoggerFactory.getLogger(BindingSupplier.class);
 
     private final Supplier<T> getter;
     private final Consumer<T> setter;
@@ -50,7 +54,14 @@ public class BindingSupplier<T> extends DefaultBinding<T> {
 
     @Override
     protected void setValueInternal(T value) {
-        if (setter != null) setter.accept(value);
+        if (setter != null) {
+
+            if (logger.isDebugEnabled()) {
+                logger.debug("Binding change. New Value [" + value + "]");
+            }
+
+            setter.accept(value);
+        }
     }
 
     @Override

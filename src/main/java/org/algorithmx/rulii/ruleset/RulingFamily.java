@@ -22,12 +22,15 @@ import org.algorithmx.rulii.bind.Bindings;
 import org.algorithmx.rulii.bind.PromiscuousBinder;
 import org.algorithmx.rulii.bind.ReservedBindings;
 import org.algorithmx.rulii.lang.action.Action;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.rule.Rule;
 import org.algorithmx.rulii.rule.RuleResult;
 import org.algorithmx.rulii.lib.spring.util.Assert;
+import org.algorithmx.rulii.rule.RulingClass;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.util.*;
@@ -39,6 +42,9 @@ import java.util.*;
  * @since 1.0
  */
 public class RulingFamily implements RuleSet {
+
+    private static final Logger logger = LoggerFactory.getLogger(RulingFamily.class);
+
     private final RuleSetDefinition ruleSetDefinition;
     private RuleSetExecutionOrderStrategy executionOrderStrategy;
     private final Condition preCondition;
@@ -78,6 +84,7 @@ public class RulingFamily implements RuleSet {
         RuleSetResult result = new RuleSetResult();
         // Create a new Scope for the RuleSet to use
         Bindings ruleSetScope = createRuleSetScope(ruleContext, result);
+        logger.debug("RuleSet [" + getName() + "] Execution. Scope created.");
 
         try {
             // Run the PreCondition if there is one.
@@ -87,9 +94,15 @@ public class RulingFamily implements RuleSet {
             result.setPreConditionCheck(preConditionCheck);
 
             // RuleSet did not pass the precondition; Do not execute the rules.
-            if (!preConditionCheck) return result;
+            if (!preConditionCheck) {
+                logger.debug("RuleSet [" + getName() + "] pre-condition check failed. RuleSet is skipped.");
+                return result;
+            }
             // Run the PreAction before executing the Rules
-            if (preAction != null) preAction.run(ruleContext);
+            if (preAction != null) {
+                preAction.run(ruleContext);
+                logger.debug("RuleSet [" + getName() + "] pre-action [" + preAction.getName() + "] is executed.");
+            }
 
             // Execute the rules/actions in order; STOP if the stopCondition is met.
             for (Rule rule : getRules()) {
@@ -105,14 +118,19 @@ public class RulingFamily implements RuleSet {
             }
 
             // Run the PostAction after executing the Rules
-            if (postAction != null) postAction.run(ruleContext);
+            if (postAction != null) {
+                postAction.run(ruleContext);
+                logger.debug("RuleSet [" + getName() + "] post-action [" + preAction.getName() + "] is executed.");
+            }
             // RuleSet Start Event
             ruleContext.getEventProcessor().firePostEvent(this, result);
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
+            logger.error("RuleSet [" + getName() + "] execution caused an error.", e);
             throw e;
         } finally {
             removeRuleSetScope(ruleContext, ruleSetScope);
+            logger.debug("RuleSet [" + getName() + "] Executed. Scope cleared.");
         }
 
         return result;

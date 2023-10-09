@@ -19,9 +19,12 @@ package org.algorithmx.rulii.bind.match;
 
 import org.algorithmx.rulii.bind.BindingException;
 import org.algorithmx.rulii.bind.Bindings;
+import org.algorithmx.rulii.bind.load.PropertyBindingLoader;
 import org.algorithmx.rulii.convert.ConversionException;
 import org.algorithmx.rulii.convert.Converter;
 import org.algorithmx.rulii.convert.ConverterRegistry;
+import org.algorithmx.rulii.log.Logger;
+import org.algorithmx.rulii.log.LoggerFactory;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.ParameterDefinition;
@@ -48,6 +51,8 @@ import java.util.Optional;
  * @see ParameterResolver
  */
 public class DefaultParameterResolver implements ParameterResolver {
+
+        private static final Logger logger = LoggerFactory.getLogger(DefaultParameterResolver.class);
 
     private final boolean autoConvert;
 
@@ -115,6 +120,10 @@ public class DefaultParameterResolver implements ParameterResolver {
             index++;
         }
 
+        if (logger.isDebugEnabled()) {
+            logger.debug("Parameter Matches [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
+        }
+
         return result;
     }
 
@@ -131,6 +140,10 @@ public class DefaultParameterResolver implements ParameterResolver {
             if (matches[i] == null) throw new UnrulyException("Invalid state. You cannot have a null match");
             // Strict checks that the binding exists; non-strict lets the consumer deal with the consequences.
             result[i] = getValue(matches[i], definition, matchingStrategy, registry, objectFactory);
+        }
+
+        if (logger.isDebugEnabled()) {
+            logger.debug("Parameter Resolved Values [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
         }
 
         return result;

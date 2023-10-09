@@ -19,12 +19,10 @@
 package org.algorithmx.rulii.ruleset;
 
 import org.algorithmx.rulii.lang.action.Action;
-import org.algorithmx.rulii.model.Identifiable;
-import org.algorithmx.rulii.model.Runnable;
-import org.algorithmx.rulii.model.UnrulyException;
+import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
-import org.algorithmx.rulii.model.Definable;
+import org.algorithmx.rulii.model.Runnable;
 import org.algorithmx.rulii.rule.Rule;
 
 import java.util.Collection;
@@ -35,7 +33,7 @@ import java.util.Collection;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, Definable<RuleSetDefinition> {
+public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, Definable<RuleSetDefinition>, ScopeDefining {
 
     static RuleSetBuilderBuilder builder() {
         return RuleSetBuilderBuilder.getInstance();
