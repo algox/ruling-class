@@ -47,10 +47,10 @@ public class FormattedTextTest {
         Assert.assertTrue(formattedText.getPlaceholderSize() == 2);
         Assert.assertTrue(formattedText.getFirstPlaceholder("a").getStartPosition() == 15);
         Assert.assertTrue(formattedText.getFirstPlaceholder("a").getEndPosition() == 19);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("a").getOptions().length == 0);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("a").getOptions().size() == 0);
         Assert.assertTrue(formattedText.getFirstPlaceholder("b").getStartPosition() == 20);
         Assert.assertTrue(formattedText.getFirstPlaceholder("b").getEndPosition() == 24);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("b").getOptions().length == 0);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("b").getOptions().size() == 0);
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -89,10 +89,10 @@ public class FormattedTextTest {
     public void testMessageFormattedText8() {
         FormattedText formattedText = FormattedTextParser.parse("This is a test ${a, number, integer}    ${b,date, long} ${c} ${value, number}");
         Assert.assertTrue(formattedText.getPlaceholderSize() == 4);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("a").getOptions().length == 2);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("b").getOptions().length == 2);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("c").getOptions().length == 0);
-        Assert.assertTrue(formattedText.getFirstPlaceholder("value").getOptions().length == 1);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("a").getOptions().size() == 2);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("b").getOptions().size() == 2);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("c").getOptions().size() == 0);
+        Assert.assertTrue(formattedText.getFirstPlaceholder("value").getOptions().size() == 1);
     }
 
     @Test

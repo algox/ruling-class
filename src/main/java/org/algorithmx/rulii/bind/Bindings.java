@@ -23,10 +23,7 @@ import org.algorithmx.rulii.model.Immutator;
 import org.algorithmx.rulii.util.TypeReference;
 
 import java.lang.reflect.Type;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * The Bindings Container.
@@ -157,7 +154,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @throws InvalidBindingException thrown if we cannot set initial value.
      */
-    default Binding[] bind(BindingDeclaration...declarations) throws BindingAlreadyExistsException, InvalidBindingException {
+    default List<Binding> bind(BindingDeclaration...declarations) throws BindingAlreadyExistsException, InvalidBindingException {
         Assert.notNullArray(declarations, "declarations cannot be null");
         Binding[] result = new Binding[declarations.length];
 
@@ -165,7 +162,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
             result[i] = bind(declarations[i]);
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     /**

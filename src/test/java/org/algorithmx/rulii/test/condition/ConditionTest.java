@@ -232,9 +232,9 @@ public class ConditionTest {
                     }
                 })
                 .build();
-        Assert.assertTrue(condition.getDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2].getName().equals("map"));
-        Assert.assertTrue(condition.getDefinition().getParameterDefinitions()[2]
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions().size() == 3);
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions().get(2).getName().equals("map"));
+        Assert.assertTrue(condition.getDefinition().getParameterDefinitions().get(2)
                 .getType().equals(new TypeReference<Map<String, Integer>>(){}.getType()));
         Assert.assertTrue(condition.isTrue(a -> "aa", b -> 12, map -> new HashMap()));
     }

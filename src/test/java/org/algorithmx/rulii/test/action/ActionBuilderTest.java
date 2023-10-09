@@ -57,7 +57,7 @@ public class ActionBuilderTest {
                 .build();
 
         Assert.assertTrue(action.getDefinition().getName().equals("action0"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 0);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 0);
     }
 
     @Test
@@ -70,9 +70,9 @@ public class ActionBuilderTest {
                 .build();
 
         Assert.assertTrue(action.getDefinition().getDescription().equals("Action with one arg"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 1);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getName().equals("x"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getType().equals(String.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 1);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getName().equals("x"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getType().equals(String.class));
     }
 
     @Test
@@ -83,9 +83,9 @@ public class ActionBuilderTest {
                 })
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 2);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getName().equals("value"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 2);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getName().equals("value"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getType().equals(BigDecimal.class));
     }
 
     @Test
@@ -96,9 +96,9 @@ public class ActionBuilderTest {
                 })
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getName().equals("c"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getType().equals(Integer.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 3);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getName().equals("c"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getType().equals(Integer.class));
     }
 
     @Test
@@ -112,9 +112,9 @@ public class ActionBuilderTest {
                     .build()
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 4);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[3].getName().equals("d"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[3].getType().equals(Float.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 4);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(3).getName().equals("d"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(3).getType().equals(Float.class));
     }
 
     @Test
@@ -130,10 +130,10 @@ public class ActionBuilderTest {
                     .build()
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 5);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[4].getName().equals("flag"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[4].getType().equals(Boolean.class));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[4].getDefaultValueText().equals("yes"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 5);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(4).getName().equals("flag"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(4).getType().equals(Boolean.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(4).getDefaultValueText().equals("yes"));
     }
 
     @Test
@@ -145,10 +145,10 @@ public class ActionBuilderTest {
                 })
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 6);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[5].getName().equals("bindingValue"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[5].getType().equals(Binding.class));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[5].isBindingType());
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 6);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(5).getName().equals("bindingValue"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(5).getType().equals(Binding.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(5).isBindingType());
     }
 
     @Test
@@ -160,10 +160,10 @@ public class ActionBuilderTest {
                 })
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 7);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[6].getName().equals("listArg"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 7);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(6).getName().equals("listArg"));
         // Lambda does not store generic info
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[6].getType().equals(List.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(6).getType().equals(List.class));
     }
 
     @Test
@@ -179,9 +179,9 @@ public class ActionBuilderTest {
                     .build()
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 8);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[7].getName().equals("mapArg"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[7]
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 8);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(7).getName().equals("mapArg"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(7)
                 .getType().equals(new TypeReference<Map<String, Object>>(){}.getType()));
     }
 
@@ -198,9 +198,9 @@ public class ActionBuilderTest {
                     .build()
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 9);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[8].getName().equals("someList"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[8]
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 9);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(8).getName().equals("someList"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(8)
                 .getType().equals(new TypeReference<List<String>>(){}.getType()));
     }
 
@@ -217,9 +217,9 @@ public class ActionBuilderTest {
                     .build()
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 10);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[9].getName().equals("tenthArg"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[9].getType().equals(String.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 10);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(9).getName().equals("tenthArg"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(9).getType().equals(String.class));
     }
 
     @Test(expected = UnrulyException.class)
@@ -258,9 +258,9 @@ public class ActionBuilderTest {
                     }
                 })
                 .build();
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getName().equals("map"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2]
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 3);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getName().equals("map"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2)
                 .getType().equals(new TypeReference<Map<String, Integer>>(){}.getType()));
         action.run(a -> "aa", b -> 12, map ->  new HashMap<>());
     }
@@ -282,9 +282,9 @@ public class ActionBuilderTest {
                 })
                 .build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getName().equals("c"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getType().equals(Integer.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 3);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getName().equals("c"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getType().equals(Integer.class));
     }
 
     public static void testActionMethod1(Integer a, List<Integer> values, BigDecimal c) {}
@@ -294,13 +294,13 @@ public class ActionBuilderTest {
         Action action = Action.builder()
                 .with(ActionBuilderTest::testActionMethod1).build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 3);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getName().equals("a"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getType().equals(Integer.class));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getName().equals("values"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getName().equals("c"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[2].getType().equals(BigDecimal.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 3);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getName().equals("a"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getType().equals(Integer.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getName().equals("values"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getType().equals(new TypeReference<List<Integer>>(){}.getType()));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getName().equals("c"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(2).getType().equals(BigDecimal.class));
     }
 
     public void testActionMethod2(List<Integer> values, BigDecimal c) {}
@@ -310,11 +310,11 @@ public class ActionBuilderTest {
         Action action = Action.builder()
                 .with(this::testActionMethod2).build();
 
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions().length == 2);
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getName().equals("values"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[0].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getName().equals("c"));
-        Assert.assertTrue(action.getDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().size() == 2);
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getName().equals("values"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(0).getType().equals(new TypeReference<List<Integer>>(){}.getType()));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getName().equals("c"));
+        Assert.assertTrue(action.getDefinition().getParameterDefinitions().get(1).getType().equals(BigDecimal.class));
     }
 
     @Test

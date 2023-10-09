@@ -22,13 +22,16 @@ import org.algorithmx.rulii.lib.apache.StringUtils;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 
 public class Placeholder implements Comparable<Placeholder> {
 
     private String name;
     private final Integer startPosition;
     private final int endPosition;
-    private final String[] options;
+    private final List<String> options;
 
     Placeholder(String name, int startPosition, int endPosition, String...options) {
         super();
@@ -41,14 +44,14 @@ public class Placeholder implements Comparable<Placeholder> {
         this.name = name;
         this.startPosition = startPosition;
         this.endPosition = endPosition;
-        this.options =  options;
+        this.options =  options != null ? Collections.unmodifiableList(Arrays.asList(options)) : null;
     }
 
     public String getName() {
         return name;
     }
 
-    public String[] getOptions() {
+    public List<String> getOptions() {
         return options;
     }
 
@@ -61,11 +64,11 @@ public class Placeholder implements Comparable<Placeholder> {
     }
 
     public boolean hasOptions() {
-        return options.length > 0;
+        return options.size() > 0;
     }
 
     public String getMessageFormatText(int index) {
-        return "{" + index + (options.length > 0 ? "," + String.join(",", options) : "") + "}";
+        return "{" + index + (options.size() > 0 ? "," + String.join(",", options) : "") + "}";
     }
 
     @Override
@@ -79,7 +82,7 @@ public class Placeholder implements Comparable<Placeholder> {
                 ", name='" + name + '\'' +
                 ", startPosition=" + startPosition +
                 ", endPosition=" + endPosition +
-                ", options=" + Arrays.toString(options) +
+                ", options=" + options +
                 '}';
     }
 }

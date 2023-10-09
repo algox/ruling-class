@@ -66,21 +66,21 @@ public class LoadTest {
     public void loadTest3() {
         RuleDefinition def = Rule.builder().with(TestRule1.class).build().getDefinition();
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().length == 3);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().size() == 3);
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getIndex() == 0);
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getName().equals("id"));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getType().equals(int.class));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getIndex() == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getName().equals("id"));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getType().equals(int.class));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().length == 0);
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getIndex() == 1);
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getName().equals("birthDate"));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getType().equals(Date.class));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getIndex() == 1);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getName().equals("birthDate"));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getType().equals(Date.class));
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[2].getIndex() == 2);
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[2].getName().equals("values"));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[2].getType().equals(new TypeReference<List<String>>(){}.getType()));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[2].getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getIndex() == 2);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getName().equals("values"));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getType().equals(new TypeReference<List<String>>(){}.getType()));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getAnnotations().length == 0);
     }
 
     @Test
@@ -99,17 +99,17 @@ public class LoadTest {
 
         Assert.assertTrue(def.size() == 1);
         Assert.assertTrue(def.get(0).getDescription().equals("calculate"));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getName().equals("id"));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getType().equals(int.class));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getName().equals("id"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getType().equals(int.class));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getAnnotations().length == 0);
 
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getName().equals("birthDate"));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getType().equals(Date.class));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getName().equals("birthDate"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getType().equals(Date.class));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getAnnotations().length == 0);
 
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getName().equals("values"));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getName().equals("values"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getType().equals(new TypeReference<List<Integer>>(){}.getType()));
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getAnnotations().length == 0);
     }
 
     @Test
@@ -122,16 +122,16 @@ public class LoadTest {
                 .build();
         RuleDefinition def = rule.getDefinition();
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().length == 2);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().size() == 2);
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getIndex() == 0);
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getName().equals("i"));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getType().equals(Integer.class));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[0].getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getIndex() == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getName().equals("i"));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getType().equals(Integer.class));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().length == 0);
 
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getIndex() == 1);
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getName().equals("text"));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions()[1].getType().equals(String.class));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getIndex() == 1);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getName().equals("text"));
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getType().equals(String.class));
     }
 
     @Test
@@ -161,8 +161,8 @@ public class LoadTest {
         RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() != null);
-        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getName().equals("x"));
-        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getType().equals(Integer.class));
+        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions().get(0).getName().equals("x"));
+        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions().get(0).getType().equals(Integer.class));
     }
 
     @Test
@@ -173,8 +173,8 @@ public class LoadTest {
         RuleDefinition def = rule.getDefinition();
 
         Assert.assertTrue(def.getPreConditionDefinition() != null);
-        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getName().equals("x"));
-        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions()[0].getType().equals(int.class));
+        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions().get(0).getName().equals("x"));
+        Assert.assertTrue(def.getPreConditionDefinition().getParameterDefinitions().get(0).getType().equals(int.class));
     }
 
     @Test

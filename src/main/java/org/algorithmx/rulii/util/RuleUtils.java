@@ -130,7 +130,7 @@ public final class RuleUtils {
         StringBuilder result = new StringBuilder();
         result.append(prefix + "Method : " + methodDefinition.getSignature() + System.lineSeparator());
 
-        if (methodDefinition.getParameterDefinitions().length > 0) {
+        if (methodDefinition.getParameterDefinitions().size() > 0) {
             result.append(prefix + "Parameter Matches :");
             result.append(System.lineSeparator());
             result.append(getArgumentDescriptions(methodDefinition, matches, values, (prefix + TAB)));
@@ -145,7 +145,7 @@ public final class RuleUtils {
 
         StringBuilder result = new StringBuilder();
 
-        for (int i = 0; i < methodDefinition.getParameterDefinitions().length; i++) {
+        for (int i = 0; i < methodDefinition.getParameterDefinitions().size(); i++) {
             result.append(prefix + "Parameter(index = " + i + ") :");
 
             result.append(" (" + methodDefinition.getParameterDefinition(i).getTypeName()
@@ -172,7 +172,7 @@ public final class RuleUtils {
                 }
             }
 
-            if (i < methodDefinition.getParameterDefinitions().length - 1) result.append(System.lineSeparator());
+            if (i < methodDefinition.getParameterDefinitions().size() - 1) result.append(System.lineSeparator());
         }
 
         return result.toString();

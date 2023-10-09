@@ -206,14 +206,15 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public <T> Binding<T> getBinding(String name) {
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
 
-        if (scopes.length == 0) return null;
+        if (scopes.size() == 0) return null;
 
         Binding<T> result = null;
+        int size = scopes.size();
         // Must start at end and come up
-        for (int i = scopes.length - 1; i >=0; i--) {
-            result = scopes[i].bindings.getBinding(name);
+        for (int i = size - 1; i >=0; i--) {
+            result = scopes.get(i).bindings.getBinding(name);
             if (result != null) break;
         }
 
@@ -222,12 +223,13 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public <T> Binding<T> getBinding(String name, Type type) {
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
 
         Binding<T> result = null;
+        int size = scopes.size();
         // Must start at end and come up
-        for (int i = scopes.length - 1; i >=0; i--) {
-            result = scopes[i].bindings.getBinding(name, type);
+        for (int i = size - 1; i >=0; i--) {
+            result = scopes.get(i).bindings.getBinding(name, type);
             if (result != null) break;
         }
 
@@ -237,11 +239,12 @@ public class DefaultScopedBindings implements ScopedBindings {
     @Override
     public <T> List<Binding<T>> getBindings(Type type) {
         List<Binding<T>> result = new LinkedList<>();
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
 
+        int size = scopes.size();
         // Must start at end and come up
-        for (int i = scopes.length - 1; i >=0; i--) {
-            result.addAll(scopes[i].bindings.getBindings(type));
+        for (int i = size - 1; i >=0; i--) {
+            result.addAll(scopes.get(i).bindings.getBindings(type));
             // Found something in this scope stop.
             if (result.size() > 0) break;
         }
@@ -252,7 +255,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     @Override
     public <T> List<Binding<T>> getAllBindings(Type type) {
         List<Binding<T>> result = new LinkedList<>();
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
 
         // Must start at root and keep adding
         for (NamedScope scope : scopes) {
@@ -265,7 +268,7 @@ public class DefaultScopedBindings implements ScopedBindings {
     @Override
     public <T> List<Binding<T>> getAllBindings(String name) {
         List<Binding<T>> result = new LinkedList<>();
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
 
         // Must start at root and keep adding
         for (NamedScope scope : scopes) {
@@ -283,7 +286,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public int size() {
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
         int result = 0;
 
         for (NamedScope scope : scopes) {
@@ -295,7 +298,7 @@ public class DefaultScopedBindings implements ScopedBindings {
 
     @Override
     public Map<String, ?> asMap() {
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
         Map<String, Object> result = new HashMap<>();
 
         for (NamedScope scope : scopes) {
@@ -317,7 +320,7 @@ public class DefaultScopedBindings implements ScopedBindings {
      */
     @Override
     public Iterator<Binding<?>> iterator() {
-        NamedScope[] scopes = getScopes();
+        List<NamedScope> scopes = getScopes();
         Set<Binding<?>> result = new HashSet<>();
 
         // Must start at root and keep adding
@@ -339,8 +342,8 @@ public class DefaultScopedBindings implements ScopedBindings {
         return Bindings.builder().standard();
     }
 
-    private NamedScope[] getScopes() {
-        return scopes.toArray(new NamedScope[scopes.size()]);
+    private List<NamedScope> getScopes() {
+        return scopes;
     }
 
     @Override

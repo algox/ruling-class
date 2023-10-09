@@ -48,7 +48,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     // Determines whether this method parameters contain generic info
     private final boolean containsGenericInfo;
     private final SourceDefinition sourceDefinition;
-    private final ParameterDefinition[] parameterDefinitions;
+    private final List<ParameterDefinition> parameterDefinitions;
     private final ReturnTypeDefinition returnTypeDefinition;
     private final Map<String, ParameterDefinition> paramNameMap = new HashMap<>();
 
@@ -75,13 +75,15 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         this.returnType = method.getGenericReturnType();
         this.sourceDefinition = sourceDefinition;
         this.returnTypeDefinition = returnTypeDefinition;
-        this.parameterDefinitions = parameterDefinitions != null ? parameterDefinitions : new ParameterDefinition[0];
+        this.parameterDefinitions = parameterDefinitions != null
+                ? Collections.unmodifiableList(Arrays.asList(parameterDefinitions))
+                : Collections.emptyList();
         createParameterNameIndex();
         validate();
     }
 
     public void validate() {
-        HashSet<Integer> indexRange = IntStream.range(0, parameterDefinitions.length).collect(HashSet::new, Set::add, Set::addAll);
+        HashSet<Integer> indexRange = IntStream.range(0, parameterDefinitions.size()).collect(HashSet::new, Set::add, Set::addAll);
 
         for (ParameterDefinition definition : parameterDefinitions) {
             if (!paramNameMap.containsKey(definition.getName())) {
@@ -145,12 +147,12 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      *
      * @return parameter meta information.
      */
-    public ParameterDefinition[] getParameterDefinitions() {
+    public List<ParameterDefinition> getParameterDefinitions() {
         return parameterDefinitions;
     }
 
     public int getParameterCount() {
-        return parameterDefinitions.length;
+        return parameterDefinitions.size();
     }
 
     /**
@@ -161,16 +163,16 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      */
     public ParameterDefinition getParameterDefinition(int index) {
 
-        if (getParameterDefinitions().length == 0) {
+        if (getParameterDefinitions().size() == 0) {
             throw new UnrulyException("There are no args found in this function. [" + method + "]");
         }
 
-        if (index < 0 || index >= getParameterDefinitions().length) {
+        if (index < 0 || index >= getParameterDefinitions().size()) {
             throw new UnrulyException("Invalid parameter index [" + index + "] it must be between [0, "
-                    + getParameterDefinitions().length + "] method [" + method + "]");
+                    + getParameterDefinitions().size() + "] method [" + method + "]");
         }
 
-        return getParameterDefinitions()[index];
+        return getParameterDefinitions().get(index);
     }
 
     /**
@@ -288,7 +290,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     public String getSignature() {
         StringBuilder result = new StringBuilder(getMethod().getDeclaringClass().getSimpleName() + "."
                 + getName() + "(");
-        result.append(Arrays.stream(parameterDefinitions)
+        result.append(parameterDefinitions.stream()
                 .map(p -> p.getTypeName() + " " + p.getName())
                 .collect(Collectors.joining(", ")));
         result.append(")");
@@ -297,7 +299,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
 
     public String getMethodParameterSignature() {
         StringBuilder result = new StringBuilder();
-        result.append(Arrays.stream(parameterDefinitions)
+        result.append(parameterDefinitions.stream()
                 .map(p -> p.getTypeName() + " " + p.getName())
                 .collect(Collectors.joining(", ")));
         return result.toString();
@@ -307,10 +309,10 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      * Creates a lookup between the parameter and it's name.
      */
     public void createParameterNameIndex() {
-        if (parameterDefinitions == null || parameterDefinitions.length == 0) return;
+        if (parameterDefinitions == null || parameterDefinitions.size() == 0) return;
         paramNameMap.clear();
         // Create the param name map
-        Arrays.stream(parameterDefinitions).forEach(param -> {
+        parameterDefinitions.stream().forEach(param -> {
             if (paramNameMap.containsKey(param.getName())) throw new UnrulyException("Parameter [" + param.getName() + "] already exists.");
             paramNameMap.put(param.getName(), param);
         });
@@ -326,7 +328,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         return "MethodDefinition{" +
                 "method=" + method +
                 ", source=" + sourceDefinition +
-                ", parameterDefinitions=" + Arrays.toString(parameterDefinitions) +
+                ", parameterDefinitions=" + parameterDefinitions +
                 ", returnTypeDefinition=" + returnTypeDefinition +
                 ", paramNameMap=" + paramNameMap +
                 ", name='" + name + '\'' +

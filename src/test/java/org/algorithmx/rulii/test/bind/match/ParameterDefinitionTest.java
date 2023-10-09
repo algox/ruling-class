@@ -172,11 +172,11 @@ public class ParameterDefinitionTest {
                     .type(new TypeReference<Binding<List<Integer>>>() {}.getType())
                     .build()
                 .build();
-        ParameterDefinition[] parameters = condition.getDefinition().getParameterDefinitions();
-        Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(Integer.class));
-        Assert.assertTrue(parameters[1].isBindingType() && parameters[1].getUnderlyingType().equals(new TypeReference<List<Integer>>() {}.getType()));
-        Assert.assertFalse(parameters[0].containsGenericInfo());
-        Assert.assertTrue(parameters[1].containsGenericInfo());
+        List<ParameterDefinition> parameters = condition.getDefinition().getParameterDefinitions();
+        Assert.assertTrue(!parameters.get(0).isBindingType() && parameters.get(0).getType().equals(Integer.class));
+        Assert.assertTrue(parameters.get(1).isBindingType() && parameters.get(1).getUnderlyingType().equals(new TypeReference<List<Integer>>() {}.getType()));
+        Assert.assertFalse(parameters.get(0).containsGenericInfo());
+        Assert.assertTrue(parameters.get(1).containsGenericInfo());
     }
 
     @Test

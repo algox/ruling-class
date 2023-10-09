@@ -70,7 +70,7 @@ public class DefaultParameterResolver implements ParameterResolver {
                                               ObjectFactory objectFactory) throws BindingException {
         if (definition == null) return Collections.emptyList();
 
-        ParameterMatch[] result = new ParameterMatch[definition.getParameterDefinitions().length];
+        ParameterMatch[] result = new ParameterMatch[definition.getParameterDefinitions().size()];
         int index = 0;
 
         for (ParameterDefinition parameterDefinition : definition.getParameterDefinitions()) {

@@ -38,7 +38,7 @@ public class FunctionBuilderTest {
                 .build();
 
         Assert.assertTrue(function.getDefinition().getName().equals("function0"));
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().length == 0);
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().size() == 0);
     }
 
     @Test
@@ -47,9 +47,9 @@ public class FunctionBuilderTest {
                 .with((String x, BigDecimal value) -> value)
                 .build();
 
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().length == 2);
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getName().equals("value"));
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions()[1].getType().equals(BigDecimal.class));
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().size() == 2);
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().get(1).getName().equals("value"));
+        Assert.assertTrue(function.getDefinition().getParameterDefinitions().get(1).getType().equals(BigDecimal.class));
 
         function.apply(x -> "123", value -> new BigDecimal("10.00"));
     }
