@@ -24,6 +24,8 @@ import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 
+import java.util.List;
+
 /**
  * Resolves a method's parameters from the given Bindings using a MatchingStrategy.
  *
@@ -51,9 +53,9 @@ public interface ParameterResolver {
      * @return arrays of matches.
      * @throws UnrulyException if the Binding Strategy failed.
      */
-    ParameterMatch[] match(MethodDefinition definition, Bindings bindings,
-                           BindingMatchingStrategy matchingStrategy,
-                           ObjectFactory objectFactory) throws BindingException;
+    List<ParameterMatch> match(MethodDefinition definition, Bindings bindings,
+                               BindingMatchingStrategy matchingStrategy,
+                               ObjectFactory objectFactory) throws BindingException;
 
     /**
      * Resolves the parameter matches to actual values.
@@ -66,7 +68,7 @@ public interface ParameterResolver {
      * @param objectFactory factory that to be used to create custom BindingStrategies.
      * @return resulting values.
      */
-    Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
+    List<Object> resolve(List<ParameterMatch> matches, MethodDefinition definition, Bindings bindings,
                      BindingMatchingStrategy matchingStrategy, ConverterRegistry registry,
                      ObjectFactory objectFactory) throws BindingException;
 

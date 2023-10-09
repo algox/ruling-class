@@ -25,6 +25,8 @@ import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
+import java.util.List;
+
 /**
  * Default Condition implementation.
  *
@@ -44,19 +46,19 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
 
         try {
             // match the parameters with bindings
-            ParameterMatch[] matches = ruleContext.match(getDefinition());
+            List<ParameterMatch> matches = ruleContext.match(getDefinition());
             // resolve parameter values
-            Object[] values = ruleContext.resolve(matches, getDefinition());
+            List<Object> values = ruleContext.resolve(matches, getDefinition());
             // audit pre
-            ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the condition
-            Object result = run(matches, values);
+            Object result = run(matches.toArray(new ParameterMatch[matches.size()]), values.toArray());
             // Check the result
             if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
             if (!(result instanceof Boolean)) throw new UnrulyException("Condition expects a boolean return type. " +
                     "Actual [" + result.getClass().getSimpleName() + "]");
             // audit post
-            ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
+            //ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
             // result of the condition
             return (Boolean) result;
         } catch (UnrulyException e) {

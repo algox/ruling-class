@@ -33,8 +33,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.reflect.ObjectFactory;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Default Parameter Resolver implementation.
@@ -66,10 +65,10 @@ public class DefaultParameterResolver implements ParameterResolver {
     }
 
     @Override
-    public ParameterMatch[] match(MethodDefinition definition, Bindings bindings,
+    public List<ParameterMatch> match(MethodDefinition definition, Bindings bindings,
                                               BindingMatchingStrategy matchingStrategy,
                                               ObjectFactory objectFactory) throws BindingException {
-        if (definition == null) return new ParameterMatch[0];
+        if (definition == null) return Collections.emptyList();
 
         ParameterMatch[] result = new ParameterMatch[definition.getParameterDefinitions().length];
         int index = 0;
@@ -124,29 +123,29 @@ public class DefaultParameterResolver implements ParameterResolver {
             logger.debug("Parameter Matches [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     @Override
-    public Object[] resolve(ParameterMatch[] matches, MethodDefinition definition, Bindings bindings,
+    public List<Object> resolve(List<ParameterMatch> matches, MethodDefinition definition, Bindings bindings,
                             BindingMatchingStrategy matchingStrategy, ConverterRegistry registry,
                             ObjectFactory objectFactory) throws BindingException {
-        if (matches == null) return new Object[0];
+        if (matches == null) return Collections.emptyList();
 
-        Object[] result = new Object[matches.length];
+        Object[] result = new Object[matches.size()];
 
         for (int i = 0; i < result.length; i++) {
             // Make sure matches are passed
-            if (matches[i] == null) throw new UnrulyException("Invalid state. You cannot have a null match");
+            if (matches.get(i) == null) throw new UnrulyException("Invalid state. You cannot have a null match");
             // Strict checks that the binding exists; non-strict lets the consumer deal with the consequences.
-            result[i] = getValue(matches[i], definition, matchingStrategy, registry, objectFactory);
+            result[i] = getValue(matches.get(i), definition, matchingStrategy, registry, objectFactory);
         }
 
         if (logger.isDebugEnabled()) {
             logger.debug("Parameter Resolved Values [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     /**

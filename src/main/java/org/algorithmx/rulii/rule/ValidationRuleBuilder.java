@@ -10,6 +10,8 @@ import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.RuleViolations;
 import org.algorithmx.rulii.validation.Severity;
 
+import java.util.List;
+
 public class ValidationRuleBuilder<T> extends LambdaBasedRuleBuilder<T> {
 
     private String errorCode;
@@ -50,8 +52,8 @@ public class ValidationRuleBuilder<T> extends LambdaBasedRuleBuilder<T> {
         super.otherwise(Action.builder().with((RuleContext ruleContext, RuleViolations ruleViolations) -> {
             if (getCondition() == null) return;
 
-            ParameterMatch[] matches = ruleContext.match(getCondition().getDefinition());
-            Object[] values = ruleContext.resolve(matches, getCondition().getDefinition());
+            List<ParameterMatch> matches = ruleContext.match(getCondition().getDefinition());
+            List<Object> values = ruleContext.resolve(matches, getCondition().getDefinition());
 
             RuleViolationBuilder builder = RuleViolation.builder()
                     .with(getName())
@@ -61,8 +63,10 @@ public class ValidationRuleBuilder<T> extends LambdaBasedRuleBuilder<T> {
                     .defaultMessage(defaultMessage);
 
             if (matches != null) {
-                for (int i = 0; i < matches.length; i++) {
-                    builder.param(matches[i].getDefinition().getName(), i < values.length ? values[i] : null);
+                int size = matches.size();
+                int valuesSize = values.size();
+                for (int i = 0; i < size; i++) {
+                    builder.param(matches.get(i).getDefinition().getName(), i < valuesSize ? values.get(i) : null);
                 }
             }
 

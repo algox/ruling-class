@@ -14,6 +14,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class GenericParameterResolverTest<T extends CharSequence> {
 
@@ -35,14 +36,14 @@ public class GenericParameterResolverTest<T extends CharSequence> {
         bindings.addScope();
         bindings.bind(a -> "genericMatch");
 
-        ParameterMatch[] matches = resolver.match(definition, bindings,
+        List<ParameterMatch> matches = resolver.match(definition, bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
                 ObjectFactory.builder().build());
-        Object[] values = resolver.resolve(matches, definition, bindings,
+        List<Object> values = resolver.resolve(matches, definition, bindings,
                 BindingMatchingStrategyType.MATCH_BY_NAME_THEN_BY_TYPE.getStrategy(),
                 ConverterRegistry.builder().build(), ObjectFactory.builder().build());
 
-        Assert.assertEquals(var2, values[0]);
-        Assert.assertEquals("genericMatch", values[1]);
+        Assert.assertEquals(var2, values.get(0));
+        Assert.assertEquals("genericMatch", values.get(1));
     }
 }

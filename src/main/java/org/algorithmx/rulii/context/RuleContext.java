@@ -35,6 +35,7 @@ import org.algorithmx.rulii.util.reflect.ObjectFactory;
 
 import java.time.Clock;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -98,11 +99,11 @@ public class RuleContext implements Immutator<RuleContext> {
         return RuleContextBuilderBuilder.getInstance();
     }
 
-    public ParameterMatch[] match(MethodDefinition definition) {
+    public List<ParameterMatch> match(MethodDefinition definition) {
         return getParameterResolver().match(definition, getBindings(), getMatchingStrategy(), getObjectFactory());
     }
 
-    public Object[] resolve(ParameterMatch[] matches, MethodDefinition definition) {
+    public List<Object> resolve(List<ParameterMatch> matches, MethodDefinition definition) {
         return getParameterResolver().resolve(matches, definition, getBindings(), matchingStrategy, getConverterRegistry(), getObjectFactory());
     }
 

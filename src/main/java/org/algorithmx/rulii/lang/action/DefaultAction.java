@@ -25,6 +25,8 @@ import org.algorithmx.rulii.model.MethodDefinition;
 import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
+import java.util.List;
+
 /**
  * Default Action implementation.
  *
@@ -52,15 +54,15 @@ public class DefaultAction extends AbstractRunnable implements Action {
 
         try {
             // match the parameters with bindings
-            ParameterMatch[] matches = ruleContext.match(getDefinition());
+            List<ParameterMatch> matches = ruleContext.match(getDefinition());
             // resolve parameter values
-            Object[] values = ruleContext.resolve(matches, getDefinition());
+            List<Object> values = ruleContext.resolve(matches, getDefinition());
             // audit pre
-            ruleContext.getEventProcessor().firePreEvent(this, matches, values);
+            //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the action
-            run(matches, values);
+            run(matches.toArray(new ParameterMatch[matches.size()]), values.toArray());
             // audit post
-            ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
+            //ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return null;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(e.getStackTrace(), ruleContext.getExecutionContext().getStackTrace());
