@@ -114,41 +114,41 @@ public class ParameterDefinitionTest {
     @Test
     public void testParameterTypes() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod0", String.class, List.class, Binding.class, Map.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
 
-        Assert.assertTrue(parameters[0].getType().equals(String.class));
-        Assert.assertTrue(parameters[0].containsGenericInfo());
-        Assert.assertTrue(parameters[1].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(parameters[1].containsGenericInfo());
-        Assert.assertTrue(parameters[2].getType().equals(new TypeReference<Binding<List<Integer>>>(){}.getType()));
-        Assert.assertTrue(parameters[2].isBindingType());
-        Assert.assertTrue(parameters[2].containsGenericInfo());
-        Assert.assertTrue(parameters[3].getType().equals(new TypeReference<Map<?, Long>>(){}.getType()));
-        Assert.assertTrue(parameters[3].containsGenericInfo());
+        Assert.assertTrue(parameters.get(0).getType().equals(String.class));
+        Assert.assertTrue(parameters.get(0).containsGenericInfo());
+        Assert.assertTrue(parameters.get(1).getType().equals(new TypeReference<List<Integer>>(){}.getType()));
+        Assert.assertTrue(parameters.get(1).containsGenericInfo());
+        Assert.assertTrue(parameters.get(2).getType().equals(new TypeReference<Binding<List<Integer>>>(){}.getType()));
+        Assert.assertTrue(parameters.get(2).isBindingType());
+        Assert.assertTrue(parameters.get(2).containsGenericInfo());
+        Assert.assertTrue(parameters.get(3).getType().equals(new TypeReference<Map<?, Long>>(){}.getType()));
+        Assert.assertTrue(parameters.get(3).containsGenericInfo());
     }
 
     @Test
     public void testBindableParameter1() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod1", int.class, Map.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(int.class));
-        Assert.assertTrue(!parameters[1].isBindingType());
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(!parameters.get(0).isBindingType() && parameters.get(0).getType().equals(int.class));
+        Assert.assertTrue(!parameters.get(1).isBindingType());
     }
 
     @Test
     public void testBindableParameter2() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod2", Binding.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[0].isBindingType() && parameters[0].getUnderlyingType().equals(Integer.class));
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(0).isBindingType() && parameters.get(0).getUnderlyingType().equals(Integer.class));
     }
 
     @Test
     public void testBindableParameter3() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod3", String.class, Integer.class, Binding.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(String.class));
-        Assert.assertTrue(!parameters[1].isBindingType() && parameters[1].getType().equals(Integer.class));
-        Assert.assertTrue(parameters[2].isBindingType() && parameters[2].getUnderlyingType().equals(
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(!parameters.get(0).isBindingType() && parameters.get(0).getType().equals(String.class));
+        Assert.assertTrue(!parameters.get(1).isBindingType() && parameters.get(1).getType().equals(Integer.class));
+        Assert.assertTrue(parameters.get(2).isBindingType() && parameters.get(2).getUnderlyingType().equals(
                 new TypeReference<List<Integer>>() {}.getType()));
     }
 
@@ -158,11 +158,11 @@ public class ParameterDefinitionTest {
         SerializedLambda lambda = LambdaUtils.getSerializedLambda(condition);
         Class c = LambdaUtils.getImplementationClass(lambda);
         Method m = LambdaUtils.getImplementationMethod(lambda, c);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, false, SourceDefinition.build());
-        Assert.assertTrue(!parameters[0].isBindingType() && parameters[0].getType().equals(Integer.class));
-        Assert.assertTrue(parameters[1].isBindingType() && parameters[1].getUnderlyingType().equals(Object.class));
-        Assert.assertFalse(parameters[0].containsGenericInfo());
-        Assert.assertFalse(parameters[1].containsGenericInfo());
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, false, SourceDefinition.build());
+        Assert.assertTrue(!parameters.get(0).isBindingType() && parameters.get(0).getType().equals(Integer.class));
+        Assert.assertTrue(parameters.get(1).isBindingType() && parameters.get(1).getUnderlyingType().equals(Object.class));
+        Assert.assertFalse(parameters.get(0).containsGenericInfo());
+        Assert.assertFalse(parameters.get(1).containsGenericInfo());
     }
 
     @Test
@@ -182,80 +182,79 @@ public class ParameterDefinitionTest {
     @Test
     public void testMethodParamDefinition1() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[0].getName().equals("arg1"));
-        Assert.assertTrue(parameters[0].getType().equals(Integer.class));
-        Assert.assertTrue(parameters[0].getDefaultValueText().equals("123"));
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(0).getName().equals("arg1"));
+        Assert.assertTrue(parameters.get(0).getType().equals(Integer.class));
+        Assert.assertTrue(parameters.get(0).getDefaultValueText().equals("123"));
     }
 
     @Test
     public void testMethodParamDefinition2() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[1].getName().equals("arg2"));
-        Assert.assertTrue(parameters[1].getType().equals(new TypeReference<Binding<Integer>>(){}.getType()));
-        Assert.assertTrue(parameters[1].getDefaultValueText() == null);
-        Assert.assertTrue(parameters[1].isBindingType());
-        Assert.assertTrue(parameters[1].getUnderlyingType().equals(Integer.class));
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(1).getName().equals("arg2"));
+        Assert.assertTrue(parameters.get(1).getType().equals(new TypeReference<Binding<Integer>>(){}.getType()));
+        Assert.assertTrue(parameters.get(1).getDefaultValueText() == null);
+        Assert.assertTrue(parameters.get(1).isBindingType());
+        Assert.assertTrue(parameters.get(1).getUnderlyingType().equals(Integer.class));
     }
 
     @Test
     public void testMethodParamDefinition3() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[2].getName().equals("arg3"));
-        Assert.assertTrue(parameters[2].getType().equals(new TypeReference<Optional<String>>(){}.getType()));
-        Assert.assertTrue(parameters[2].getDefaultValueText() == null);
-        Assert.assertTrue(!parameters[2].isBindingType());
-        Assert.assertTrue(parameters[2].isOptionalType());
-        Assert.assertTrue(parameters[2].getUnderlyingType().equals(String.class));
-        Assert.assertTrue(parameters[2].getMatchUsing() == null);
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(2).getName().equals("arg3"));
+        Assert.assertTrue(parameters.get(2).getType().equals(new TypeReference<Optional<String>>(){}.getType()));
+        Assert.assertTrue(parameters.get(2).getDefaultValueText() == null);
+        Assert.assertTrue(!parameters.get(2).isBindingType());
+        Assert.assertTrue(parameters.get(2).isOptionalType());
+        Assert.assertTrue(parameters.get(2).getUnderlyingType().equals(String.class));
+        Assert.assertTrue(parameters.get(2).getMatchUsing() == null);
     }
 
     @Test
     public void testMethodParamDefinition4() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod4", Integer.class, Binding.class, Optional.class, String.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[3].getName().equals("arg4"));
-        Assert.assertTrue(parameters[3].getType().equals(String.class));
-        Assert.assertTrue(parameters[3].getDefaultValueText() == null);
-        Assert.assertTrue(!parameters[3].isBindingType());
-        Assert.assertTrue(!parameters[3].isOptionalType());
-        Assert.assertTrue(parameters[3].getMatchUsing().equals(MatchByNameAndTypeMatchingStrategy.class));
-        Assert.assertTrue(parameters[3].getUnderlyingType().equals(String.class));
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(3).getName().equals("arg4"));
+        Assert.assertTrue(parameters.get(3).getType().equals(String.class));
+        Assert.assertTrue(parameters.get(3).getDefaultValueText() == null);
+        Assert.assertTrue(!parameters.get(3).isBindingType());
+        Assert.assertTrue(!parameters.get(3).isOptionalType());
+        Assert.assertTrue(parameters.get(3).getMatchUsing().equals(MatchByNameAndTypeMatchingStrategy.class));
+        Assert.assertTrue(parameters.get(3).getUnderlyingType().equals(String.class));
     }
 
     @Test
     public void testMethodParamDefinition5() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod5", BigDecimal.class, BigDecimal.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[0].getName().equals("salary1"));
-        Assert.assertTrue(parameters[0].getDescription() == null);
-        Assert.assertTrue(parameters[1].getName().equals("salary2"));
-        Assert.assertTrue(parameters[1].getDescription().equals("salary 2"));
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(0).getName().equals("salary1"));
+        Assert.assertTrue(parameters.get(0).getDescription() == null);
+        Assert.assertTrue(parameters.get(1).getName().equals("salary2"));
+        Assert.assertTrue(parameters.get(1).getDescription().equals("salary 2"));
     }
 
     @Test
     public void testMethodParamDefinition6() throws NoSuchMethodException {
         Method m = TestClass.class.getDeclaredMethod("testMethod6", BigDecimal.class, Binding.class, Optional.class);
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
-        Assert.assertTrue(parameters[0].getName().equals("salary1"));
-        Assert.assertTrue(parameters[0].getDefaultValueText().equals("0.00"));
-        Assert.assertFalse(parameters[0].isMatchSpecified());
-        Assert.assertFalse(parameters[0].isBindingType());
-        Assert.assertFalse(parameters[0].isOptionalType());
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, true, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(0).getName().equals("salary1"));
+        Assert.assertTrue(parameters.get(0).getDefaultValueText().equals("0.00"));
+        Assert.assertFalse(parameters.get(0).isMatchSpecified());
+        Assert.assertFalse(parameters.get(0).isBindingType());
+        Assert.assertFalse(parameters.get(0).isOptionalType());
 
-        Assert.assertTrue(parameters[1].getName().equals("salary2"));
-        Assert.assertTrue(parameters[1].getDefaultValueText() == null);
-        Assert.assertTrue(parameters[1].isMatchSpecified());
-        Assert.assertTrue(parameters[1].isBindingType());
-        Assert.assertFalse(parameters[1].isOptionalType());
+        Assert.assertTrue(parameters.get(1).getDefaultValueText() == null);
+        Assert.assertTrue(parameters.get(1).isMatchSpecified());
+        Assert.assertTrue(parameters.get(1).isBindingType());
+        Assert.assertFalse(parameters.get(1).isOptionalType());
 
-        Assert.assertTrue(parameters[2].getName().equals("firstName"));
-        Assert.assertTrue(parameters[2].getDefaultValueText() == null);
-        Assert.assertFalse(parameters[2].isMatchSpecified());
-        Assert.assertFalse(parameters[2].isBindingType());
-        Assert.assertTrue(parameters[2].isOptionalType());
+        Assert.assertTrue(parameters.get(2).getName().equals("firstName"));
+        Assert.assertTrue(parameters.get(2).getDefaultValueText() == null);
+        Assert.assertFalse(parameters.get(2).isMatchSpecified());
+        Assert.assertFalse(parameters.get(2).isBindingType());
+        Assert.assertTrue(parameters.get(2).isOptionalType());
     }
 
     @Test
@@ -272,21 +271,21 @@ public class ParameterDefinitionTest {
         Method m = LambdaUtils.getImplementationMethod(lambda, implClass);
         Assert.assertNotNull(m);
 
-        ParameterDefinition[] parameters = ParameterDefinition.load(m, false, SourceDefinition.build());
-        Assert.assertTrue(parameters[0].getName().equals("num"));
-        Assert.assertTrue(parameters[1].getName().equals("bind"));
-        Assert.assertTrue(parameters[2].getName().equals("opt"));
-        Assert.assertTrue(parameters[3].getName().equals("match"));
-        Assert.assertTrue(parameters[1].isBindingType());
-        Assert.assertFalse(parameters[0].isOptionalType());
-        Assert.assertTrue(parameters[2].isOptionalType());
+        List<ParameterDefinition> parameters = ParameterDefinition.load(m, false, SourceDefinition.build());
+        Assert.assertTrue(parameters.get(0).getName().equals("num"));
+        Assert.assertTrue(parameters.get(1).getName().equals("bind"));
+        Assert.assertTrue(parameters.get(2).getName().equals("opt"));
+        Assert.assertTrue(parameters.get(3).getName().equals("match"));
+        Assert.assertTrue(parameters.get(1).isBindingType());
+        Assert.assertFalse(parameters.get(0).isOptionalType());
+        Assert.assertTrue(parameters.get(2).isOptionalType());
 
-        Assert.assertFalse(parameters[0].containsGenericInfo());
-        Assert.assertFalse(parameters[1].containsGenericInfo());
-        Assert.assertFalse(parameters[2].containsGenericInfo());
-        Assert.assertFalse(parameters[3].containsGenericInfo());
+        Assert.assertFalse(parameters.get(0).containsGenericInfo());
+        Assert.assertFalse(parameters.get(1).containsGenericInfo());
+        Assert.assertFalse(parameters.get(2).containsGenericInfo());
+        Assert.assertFalse(parameters.get(3).containsGenericInfo());
 
-        Assert.assertNull(parameters[3].getMatchUsing());
+        Assert.assertNull(parameters.get(3).getMatchUsing());
     }
 
     @Test

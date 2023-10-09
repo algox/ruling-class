@@ -25,6 +25,7 @@ import org.algorithmx.rulii.util.reflect.LambdaUtils;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 
 /**
  * Parent builder class for Lambda based Runnable(s).
@@ -132,7 +133,7 @@ public abstract class RunnableBuilder<T extends RunnableBuilder, R extends Runna
             methodDefinition = new MethodDefinition(functionMethod, false, implementationMethodDefinition.getOrder(),
                     implementationMethodDefinition.getDescription(), SourceDefinition.build(),
                     implementationMethodDefinition.getReturnTypeDefinition(),
-                    parameterDefinitions);
+                    Arrays.asList(parameterDefinitions));
             methodDefinition.setReturnType(implementationMethod.getGenericReturnType());
 
         } catch (Exception e) {

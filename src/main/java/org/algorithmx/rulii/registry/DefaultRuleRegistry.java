@@ -26,6 +26,7 @@ import org.algorithmx.rulii.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -53,12 +54,12 @@ public class DefaultRuleRegistry implements RuleRegistry {
     }
 
     @Override
-    public Rule[] getRules() {
+    public List<Rule> getRules() {
         return filter(Rule.class);
     }
 
     @Override
-    public RuleSet[] getRuleSets() {
+    public List<RuleSet> getRuleSets() {
         return filter(RuleSet.class);
     }
 
@@ -82,7 +83,7 @@ public class DefaultRuleRegistry implements RuleRegistry {
         }
     }
 
-    private <T extends Runnable> T[] filter(Class<T> type) {
+    private <T extends Runnable> List<T> filter(Class<T> type) {
         List<T> result = new ArrayList<>();
 
         registry.values()
@@ -90,7 +91,7 @@ public class DefaultRuleRegistry implements RuleRegistry {
                 .filter(r -> type.isAssignableFrom(r.getClass()))
                 .forEach(r -> result.add((T) r));
 
-        return (T[]) result.toArray(new Runnable[result.size()]);
+        return Collections.unmodifiableList(result);
     }
 }
 

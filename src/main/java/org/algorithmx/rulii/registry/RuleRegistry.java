@@ -24,6 +24,7 @@ import org.algorithmx.rulii.ruleset.RuleSet;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -51,9 +52,9 @@ public interface RuleRegistry {
     }
 
     default Rule getRule(Class<?> ruleClass) {
-        Rule[] rules = getRules();
+        List<Rule> rules = getRules();
 
-        if (rules == null || rules.length == 0) return null;
+        if (rules == null || rules.size() == 0) return null;
 
         Rule result = null;
 
@@ -67,19 +68,19 @@ public interface RuleRegistry {
         return result;
     }
 
-    Rule[] getRules();
+    List<Rule> getRules();
 
-    default Rule[] getRules(Predicate<Rule> filter) {
+    default List<Rule> getRules(Predicate<Rule> filter) {
         Assert.notNull(filter, "filter cannot be null.");
-        Rule[] rules = getRules();
-        if (rules == null || rules.length == 0) return rules;
-        List<Rule> result = Arrays.stream(rules)
+        List<Rule> rules = getRules();
+        if (rules == null || rules.size() == 0) return rules;
+        List<Rule> result = rules.stream()
                 .filter(filter)
                 .collect(Collectors.toList());
-        return result.toArray(new Rule[result.size()]);
+        return Collections.unmodifiableList(result);
     }
 
-    default Rule[] getRules(String packageName) {
+    default List<Rule> getRules(String packageName) {
         return getRules(r -> r.getTarget() != null && r.getTarget().getClass().getPackage().getName().equals(packageName));
     }
 
@@ -87,7 +88,7 @@ public interface RuleRegistry {
         return get(name, RuleSet.class);
     }
 
-    RuleSet[] getRuleSets();
+    List<RuleSet> getRuleSets();
 
     void register(Runnable rule);
 }

@@ -64,7 +64,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
     public MethodDefinition(Method method, boolean containsGenericInfo, int order, String description,
                             SourceDefinition sourceDefinition,
                             ReturnTypeDefinition returnTypeDefinition,
-                            ParameterDefinition...parameterDefinitions) {
+                            List<ParameterDefinition> parameterDefinitions) {
         super();
         Assert.notNull(method, "method cannot be null");
         this.method = method;
@@ -76,7 +76,7 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
         this.sourceDefinition = sourceDefinition;
         this.returnTypeDefinition = returnTypeDefinition;
         this.parameterDefinitions = parameterDefinitions != null
-                ? Collections.unmodifiableList(Arrays.asList(parameterDefinitions))
+                ? Collections.unmodifiableList(parameterDefinitions)
                 : Collections.emptyList();
         createParameterNameIndex();
         validate();

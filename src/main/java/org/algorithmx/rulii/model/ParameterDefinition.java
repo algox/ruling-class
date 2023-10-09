@@ -30,10 +30,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedType;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.IdentityHashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Defines a parameter within a method that is to be isPass dynamically (such as "when" and "then")
@@ -48,7 +45,7 @@ import java.util.Map;
  */
 public final class ParameterDefinition implements Definition {
 
-    private static final Map<Method, ParameterDefinition[]> CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
+    private static final Map<Method, List<ParameterDefinition>> CACHE = Collections.synchronizedMap(new IdentityHashMap<>());
 
     private int index;
     private String name;
@@ -58,7 +55,7 @@ public final class ParameterDefinition implements Definition {
     private final AnnotatedType annotatedType;
     private String defaultValueText;
     private Class<? extends BindingMatchingStrategy> matchUsing;
-    private final Annotation[] annotations;
+    private final List<Annotation> annotations;
     private boolean bindingType;
     private boolean optionalType;
     private Type underlyingType;
@@ -70,7 +67,7 @@ public final class ParameterDefinition implements Definition {
                                 boolean containsGenericInfo,
                                 String description, String defaultValueText,
                                 Class<? extends BindingMatchingStrategy> matchUsing,
-                                SourceDefinition sourceDefinition, Annotation...annotations) {
+                                SourceDefinition sourceDefinition, List<Annotation> annotations) {
         super();
         Assert.isTrue(index >= 0, "Parameter index must be >= 0");
         setName(name);
@@ -105,7 +102,7 @@ public final class ParameterDefinition implements Definition {
         }
     }
 
-    public static ParameterDefinition[] load(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
+    public static List<ParameterDefinition> load(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         Assert.notNull(method, "method cannot be null.");
         return CACHE.computeIfAbsent(method, m -> loadInternal(m, containsGenericInfo, sourceDefinition));
     }
@@ -117,7 +114,7 @@ public final class ParameterDefinition implements Definition {
      * @param sourceDefinition source details.
      * @return all the parameter definitions for the given method.
      */
-    private static ParameterDefinition[] loadInternal(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
+    private static List<ParameterDefinition> loadInternal(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {
         String[] parameterNames = ReflectionUtils.getParameterNames(method);
         Assert.isTrue(parameterNames.length == method.getParameterTypes().length,
                 "parameterNames length does not match parameter types length");
@@ -126,13 +123,14 @@ public final class ParameterDefinition implements Definition {
         for (int i = 0; i < method.getGenericParameterTypes().length; i++) {
             Description descriptionAnnotation = method.getParameters()[i].getAnnotation(Description.class);
             Param param = AnnotationUtils.getAnnotation(method.getParameters()[i], Param.class);
+            Annotation[] parameterAnnotations = method.getParameterAnnotations()[i];
             result[i] = new ParameterDefinition(i, parameterNames[i], method.getGenericParameterTypes()[i],
                     method.getAnnotatedParameterTypes()[i], containsGenericInfo,
                     descriptionAnnotation != null ? descriptionAnnotation.value() : null, getDefaultValueText(param),
-                    getMatchUsing(param), sourceDefinition, method.getParameterAnnotations()[i]);
+                    getMatchUsing(param), sourceDefinition, parameterAnnotations  != null ? Arrays.asList(parameterAnnotations) : null);
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     private static String getDefaultValueText(Param param) {
@@ -358,7 +356,7 @@ public final class ParameterDefinition implements Definition {
      *
      * @return all annotations for this parameter.
      */
-    public Annotation[] getAnnotations() {
+    public List<Annotation> getAnnotations() {
         return annotations;
     }
 
@@ -377,7 +375,7 @@ public final class ParameterDefinition implements Definition {
                 ", annotatedType=" + annotatedType +
                 ", defaultValueText='" + defaultValueText + '\'' +
                 ", matchUsing=" + matchUsing +
-                ", annotations=" + Arrays.toString(annotations) +
+                ", annotations=" + annotations +
                 ", bindingType=" + bindingType +
                 ", optionalType=" + optionalType +
                 ", underlyingType=" + underlyingType +

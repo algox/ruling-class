@@ -71,7 +71,7 @@ public class LoadTest {
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getIndex() == 0);
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getName().equals("id"));
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getType().equals(int.class));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().size() == 0);
 
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getIndex() == 1);
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getName().equals("birthDate"));
@@ -80,7 +80,7 @@ public class LoadTest {
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getIndex() == 2);
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getName().equals("values"));
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getType().equals(new TypeReference<List<String>>(){}.getType()));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(2).getAnnotations().size() == 0);
     }
 
     @Test
@@ -101,15 +101,15 @@ public class LoadTest {
         Assert.assertTrue(def.get(0).getDescription().equals("calculate"));
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getName().equals("id"));
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getType().equals(int.class));
-        Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(0).getAnnotations().size() == 0);
 
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getName().equals("birthDate"));
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getType().equals(Date.class));
-        Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(1).getAnnotations().size() == 0);
 
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getName().equals("values"));
         Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions().get(2).getAnnotations().size() == 0);
     }
 
     @Test
@@ -127,7 +127,7 @@ public class LoadTest {
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getIndex() == 0);
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getName().equals("i"));
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getType().equals(Integer.class));
-        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().length == 0);
+        Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(0).getAnnotations().size() == 0);
 
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getIndex() == 1);
         Assert.assertTrue(def.getConditionDefinition().getParameterDefinitions().get(1).getName().equals("text"));
