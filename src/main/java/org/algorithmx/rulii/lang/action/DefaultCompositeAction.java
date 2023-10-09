@@ -26,6 +26,8 @@ import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.reflect.ReflectionUtils;
 
 import java.lang.reflect.Method;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * Default implementation of a Composition Action.
@@ -38,16 +40,17 @@ public class DefaultCompositeAction implements CompositeAction {
     private static final MethodDefinition definition = loadDefinition();
 
     private final Action mainAction;
-    private final AndThenAction[] thenActions;
-    private final ActionErrorHandler[] errorHandlers;
+    private final List<AndThenAction> thenActions;
+    private final List<ActionErrorHandler> errorHandlers;
 
-    public DefaultCompositeAction(Action mainAction, AndThenAction[] thenActions, ActionErrorHandler...errorHandlers) {
+    public DefaultCompositeAction(Action mainAction, List<AndThenAction> thenActions,
+                                  List<ActionErrorHandler> errorHandlers) {
         super();
         Assert.notNull(mainAction, "mainAction cannot be null.");
-        Assert.isTrue(thenActions.length > 0 || errorHandlers.length > 0, "must either have thenActions or errorHandlers");
+        Assert.isTrue(thenActions.size() > 0 || errorHandlers.size() > 0, "must either have thenActions or errorHandlers");
         this.mainAction = mainAction;
-        this.thenActions = thenActions != null ? thenActions : new AndThenAction[0];
-        this.errorHandlers = errorHandlers != null ? errorHandlers : new ActionErrorHandler[0];
+        this.thenActions = thenActions != null ? thenActions : Collections.emptyList();
+        this.errorHandlers = errorHandlers != null ? errorHandlers : Collections.emptyList();
     }
 
     @Override
@@ -137,12 +140,12 @@ public class DefaultCompositeAction implements CompositeAction {
     }
 
     @Override
-    public AndThenAction[] getAndThenActions() {
+    public List<AndThenAction> getAndThenActions() {
         return thenActions;
     }
 
     @Override
-    public ActionErrorHandler[] getErrorHandlers() {
+    public List<ActionErrorHandler> getErrorHandlers() {
         return errorHandlers;
     }
 

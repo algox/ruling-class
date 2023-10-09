@@ -60,7 +60,7 @@ public class RulingFamily implements RuleSet {
                         Condition stopCondition,
                         Action preAction,
                         Action postAction,
-                        Collection<Rule> rules) {
+                        List<Rule> rules) {
         super();
         Assert.notNull(ruleSetDefinition, "ruleSetDefinition cannot be null");
         this.ruleSetDefinition = ruleSetDefinition;
@@ -227,7 +227,7 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
-    public Collection<Rule> getRules() {
+    public List<Rule> getRules() {
         List<Rule> result = new LinkedList<>(rules);
         getExecutionOrderStrategy().order(result);
         return result;

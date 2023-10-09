@@ -102,8 +102,7 @@ public class CompositeActionBuilder extends RunnableBuilder<CompositeActionBuild
      */
     @Override
     public CompositeAction build() {
-        return new DefaultCompositeAction(rootAction, thenActions.toArray(new AndThenAction[thenActions.size()]),
-                errorHandlers.toArray(new ActionErrorHandler[errorHandlers.size()]));
+        return new DefaultCompositeAction(rootAction, thenActions, errorHandlers);
     }
 
 }

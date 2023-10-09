@@ -95,21 +95,21 @@ public class LoadTest {
 
     @Test()
     public void loadTest6() {
-        MethodDefinition[] def = Rule.builder().with(TestRule4.class).build().getDefinition().getThenActionDefinitions();
+        List<MethodDefinition> def = Rule.builder().with(TestRule4.class).build().getDefinition().getThenActionDefinitions();
 
-        Assert.assertTrue(def.length == 1);
-        Assert.assertTrue(def[0].getDescription().equals("calculate"));
-        Assert.assertTrue(def[0].getParameterDefinitions()[0].getName().equals("id"));
-        Assert.assertTrue(def[0].getParameterDefinitions()[0].getType().equals(int.class));
-        Assert.assertTrue(def[0].getParameterDefinitions()[0].getAnnotations().length == 0);
+        Assert.assertTrue(def.size() == 1);
+        Assert.assertTrue(def.get(0).getDescription().equals("calculate"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getName().equals("id"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getType().equals(int.class));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[0].getAnnotations().length == 0);
 
-        Assert.assertTrue(def[0].getParameterDefinitions()[1].getName().equals("birthDate"));
-        Assert.assertTrue(def[0].getParameterDefinitions()[1].getType().equals(Date.class));
-        Assert.assertTrue(def[0].getParameterDefinitions()[1].getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getName().equals("birthDate"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getType().equals(Date.class));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[1].getAnnotations().length == 0);
 
-        Assert.assertTrue(def[0].getParameterDefinitions()[2].getName().equals("values"));
-        Assert.assertTrue(def[0].getParameterDefinitions()[2].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
-        Assert.assertTrue(def[0].getParameterDefinitions()[2].getAnnotations().length == 0);
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getName().equals("values"));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getType().equals(new TypeReference<List<Integer>>(){}.getType()));
+        Assert.assertTrue(def.get(0).getParameterDefinitions()[2].getAnnotations().length == 0);
     }
 
     @Test

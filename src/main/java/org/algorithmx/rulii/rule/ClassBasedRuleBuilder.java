@@ -26,6 +26,7 @@ import org.algorithmx.rulii.model.UnrulyException;
 import org.algorithmx.rulii.util.Ordered;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Builder class for all Class based Rule(s).
@@ -90,38 +91,38 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
     }
 
     protected void loadPreCondition(Class<T> ruleClass, Object target) {
-        Condition[] preConditions = Condition.builder().build(target, PreCondition.class);
+        List<Condition> preConditions = Condition.builder().build(target, PreCondition.class);
 
-        if (preConditions == null || preConditions.length == 0) return;
+        if (preConditions == null || preConditions.size() == 0) return;
 
-        if (preConditions.length > 1) {
+        if (preConditions.size() > 1) {
             // Too many matches
             throw new UnrulyException(ruleClass.getSimpleName() + " class has too many " +
                     " PreCondition methods. " + "There can be at most one method (Annotated with @PreCondition)."
-                    + "Currently there are [" + preConditions.length
-                    + "] candidates [" + Arrays.toString(preConditions) + "]");
+                    + "Currently there are [" + preConditions.size()
+                    + "] candidates [" + preConditions + "]");
         }
 
         // Load Pre-Condition
-        if (preConditions.length == 1 && preConditions[0] != null) {
-            pre(preConditions[0]);
+        if (preConditions.size() == 1 && preConditions.get(0) != null) {
+            pre(preConditions.get(0));
         }
     }
 
     protected void loadCondition(Class<T> ruleClass, Object target) {
-        Condition[] givenConditions = Condition.builder().build(target, Given.class);
+        List<Condition> givenConditions = Condition.builder().build(target, Given.class);
 
-        if (givenConditions.length > 1) {
+        if (givenConditions.size() > 1) {
             // Too many matches
             throw new UnrulyException(ruleClass.getSimpleName() + " class has too many " +
                     " Given methods. " + "There can be at most one method (Annotated with @Given)."
-                    + "Currently there are [" + givenConditions.length
-                    + "] candidates [" + Arrays.toString(givenConditions) + "]");
+                    + "Currently there are [" + givenConditions.size()
+                    + "] candidates [" + givenConditions + "]");
         }
 
         // Set Given-Condition
-        if (givenConditions.length == 1 && givenConditions[0] != null) {
-            given(givenConditions[0]);
+        if (givenConditions.size() == 1 && givenConditions.get(0) != null) {
+            given(givenConditions.get(0));
         }
     }
 
@@ -132,7 +133,7 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadThenActions(Object target) {
-        Action[] thenActions = Action.builder().build(target, Then.class);
+        List<Action> thenActions = Action.builder().build(target, Then.class);
 
         if (thenActions == null) return;
 
@@ -149,18 +150,18 @@ public class ClassBasedRuleBuilder<T> extends AbstractRuleBuilder<T> {
      * @param target rule target.
      */
     protected void loadOtherwiseAction(Object target) {
-        Action[] otherwiseActions = Action.builder().build(target, Otherwise.class);
+        List<Action> otherwiseActions = Action.builder().build(target, Otherwise.class);
 
         if (otherwiseActions == null) return;
-        if (otherwiseActions.length > 1) throw new UnrulyException(getRuleDefinition().getRuleClass() + " has too many "
+        if (otherwiseActions.size() > 1) throw new UnrulyException(getRuleDefinition().getRuleClass() + " has too many "
                 + "@Otherwise action methods. " + "There can be at most 1."
                 + " methods (Annotated with @Otherwise"
-                + "). Currently there are [" + otherwiseActions.length
-                + "] candidates [" + Arrays.toString(otherwiseActions) + "]");
+                + "). Currently there are [" + otherwiseActions.size()
+                + "] candidates [" + otherwiseActions + "]");
 
         // Load Otherwise-Action
-        if (otherwiseActions.length == 1) {
-            otherwise(otherwiseActions[0]);
+        if (otherwiseActions.size() == 1) {
+            otherwise(otherwiseActions.get(0));
         }
     }
 }

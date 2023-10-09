@@ -17,6 +17,8 @@
  */
 package org.algorithmx.rulii.lang.action;
 
+import java.util.List;
+
 /**
  * Composite Action provides the ability to chain actions.
  *
@@ -44,12 +46,12 @@ public interface CompositeAction extends Action {
      *
      * @return then actions.
      */
-    AndThenAction[] getAndThenActions();
+    List<AndThenAction> getAndThenActions();
 
     /**
      * Post error actions. Error handler is run if the exception type is matched.
      *
      * @return error handlers.
      */
-    ActionErrorHandler[] getErrorHandlers();
+    List<ActionErrorHandler> getErrorHandlers();
 }

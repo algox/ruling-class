@@ -32,7 +32,9 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 import java.util.function.Predicate;
 
 /**
@@ -69,7 +71,7 @@ public final class ActionBuilderBuilder {
      * @param target target object.
      * @return array of actions inside the input class.
      */
-    public Action[] build(Object target) {
+    public List<Action> build(Object target) {
         return build(target, org.algorithmx.rulii.annotation.Action.class);
     }
 
@@ -78,9 +80,9 @@ public final class ActionBuilderBuilder {
      *
      * @param target target object
      * @param annotationClass desired Action marker.            .
-     * @return array of actions inside the input class.
+     * @return list of actions inside the input class.
      */
-    public Action[] build(Object target, Class<? extends Annotation> annotationClass) {
+    public List<Action> build(Object target, Class<? extends Annotation> annotationClass) {
         Assert.notNull(target, "target cannot be null.");
         Assert.notNull(annotationClass, "annotationClass cannot be null.");
 
@@ -110,7 +112,7 @@ public final class ActionBuilderBuilder {
             result[i] = builder.build();
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     private static class MethodComparator implements Comparator<Method> {

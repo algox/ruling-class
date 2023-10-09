@@ -319,13 +319,13 @@ public class ActionBuilderTest {
 
     @Test
     public void testLoadFromClass() {
-        org.algorithmx.rulii.lang.condition.Condition[] conditions = org.algorithmx.rulii.lang.condition.Condition.builder().build(TestClass.class);
-        org.algorithmx.rulii.lang.action.Action[] actions = Action.builder().build(new TestClass());
+        List<org.algorithmx.rulii.lang.condition.Condition> conditions = org.algorithmx.rulii.lang.condition.Condition.builder().build(TestClass.class);
+        List<org.algorithmx.rulii.lang.action.Action> actions = Action.builder().build(new TestClass());
         org.algorithmx.rulii.lang.function.Function[] functions = org.algorithmx.rulii.lang.function.Function.builder().build(TestClass.class);
-        Assert.assertTrue(conditions[0].run(x -> 25));
+        Assert.assertTrue(conditions.get(0).run(x -> 25));
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", 25);
-        actions[0].run(bindings);
+        actions.get(0).run(bindings);
         Assert.assertTrue(bindings.getValue("x", Integer.class) == 0);
         Assert.assertTrue(functions[0].run(x -> 25).equals(50));
     }

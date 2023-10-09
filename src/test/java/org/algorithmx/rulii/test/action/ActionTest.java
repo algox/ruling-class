@@ -29,6 +29,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -102,81 +103,81 @@ public class ActionTest {
 
     @Test
     public void test6() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
 
-        actions[0].run();
-        actions[1].run(RuleContext.builder().with(var3 -> new BigDecimal("10.00")).build());
-        actions[2].run(arg1 -> "a", arg2 -> "b");
-        actions[3].run();
+        actions.get(0).run();
+        actions.get(1).run(RuleContext.builder().with(var3 -> new BigDecimal("10.00")).build());
+        actions.get(2).run(arg1 -> "a", arg2 -> "b");
+        actions.get(3).run();
     }
 
     @Test(expected = ParameterMismatchException.class)
     public void test7() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
 
-        actions[3].run(arg1 -> 123, arg2 -> 12);
+        actions.get(3).run(arg1 -> 123, arg2 -> 12);
     }
 
     @Test
     public void test8() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         // Test Order
-        Assert.assertTrue(actions[0].getName().equals("action4"));
-        Assert.assertTrue(actions[1].getName().equals("action3"));
-        Assert.assertTrue(actions[2].getName().equals("action2"));
-        Assert.assertTrue(actions[3].getName().equals("action1"));
+        Assert.assertTrue(actions.get(0).getName().equals("action4"));
+        Assert.assertTrue(actions.get(1).getName().equals("action3"));
+        Assert.assertTrue(actions.get(2).getName().equals("action2"));
+        Assert.assertTrue(actions.get(3).getName().equals("action1"));
     }
 
     @Test(expected = UnrulyException.class)
     public void test9() {
-        Action[] actions = Action.builder().build(new ActionContainer());
-        actions[4].run();
+        List<Action> actions = Action.builder().build(new ActionContainer());
+        actions.get(4).run();
     }
 
     @Test
     public void test10() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard(var9 -> new BigDecimal("0.00"));
-        actions[4].run(bindings);
+        actions.get(4).run(bindings);
         Assert.assertEquals(bindings.getValue("var9"), new BigDecimal("400.00"));
     }
 
     @Test(expected = InvalidBindingException.class)
     public void test11() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard();
         bindings.bind(Binding.builder().constant("arg9", new BigDecimal("0.00")));
-        actions[4].run(bindings);
+        actions.get(4).run(bindings);
     }
 
     @Test
     public void test12() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard();
         bindings.bind(Binding.builder().finalBinding("arg9", new BigDecimal("0.00")));
-        actions[4].run(bindings);
+        actions.get(4).run(bindings);
     }
 
     @Test(expected = InvalidBindingException.class)
     public void test13() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard();
         bindings.bind(Binding.builder().finalConstant("arg9", new BigDecimal("0.00")));
-        actions[4].run(bindings);
+        actions.get(4).run(bindings);
     }
 
     @Test
     public void test14() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard();
         bindings.bind(Binding.builder().with ("arg9", BigDecimal.class, new BigDecimal("0.00")).build());
-        actions[4].run(bindings);
+        actions.get(4).run(bindings);
         Assert.assertEquals(new BigDecimal("400.00"), bindings.getValue("arg9"));
     }
 
     @Test
     public void test15() {
-        Action[] actions = Action.builder().build(new ActionContainer());
+        List<Action> actions = Action.builder().build(new ActionContainer());
         Bindings bindings = Bindings.builder().standard();
         Binding binding1 = bindings.bind(arg1 -> (byte) 111);
         Binding binding2 = bindings.bind(arg2 -> false);
@@ -188,7 +189,7 @@ public class ActionTest {
         Binding binding8 = bindings.bind(arg8 -> (short) 1024);
         Binding binding9 = bindings.bind(arg9 -> new Person("Kobe", "Bryant"));
 
-        actions[5].run(bindings);
+        actions.get(5).run(bindings);
 
         Assert.assertEquals((byte) binding1.getValue(), (byte) 100);
         Assert.assertEquals(binding2.getValue(), true);

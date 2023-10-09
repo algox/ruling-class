@@ -25,6 +25,8 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import org.algorithmx.rulii.util.RuleUtils;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -55,7 +57,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
     // Given method details
     private final MethodDefinition conditionDefinition;
     // Associated Then actions
-    private MethodDefinition[] thenActionDefinitions;
+    private List<MethodDefinition> thenActionDefinitions;
     // Otherwise action
     private MethodDefinition otherwiseActionDefinition;
 
@@ -77,7 +79,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
                           SourceDefinition sourceDefinition,
                           MethodDefinition preConditionDefinition,
                           MethodDefinition conditionDefinition,
-                          MethodDefinition[] thenActionDefinitions,
+                          List<MethodDefinition> thenActionDefinitions,
                           MethodDefinition otherwiseActionDefinition) {
         super();
         Assert.notNull(ruleClass, "Rule class cannot be null.");
@@ -89,7 +91,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
         this.sourceDefinition = sourceDefinition;
         this.preConditionDefinition = preConditionDefinition;
         this.conditionDefinition = conditionDefinition;
-        this.thenActionDefinitions = thenActionDefinitions;
+        this.thenActionDefinitions = thenActionDefinitions != null ? Collections.unmodifiableList(thenActionDefinitions) : null;
         this.otherwiseActionDefinition = otherwiseActionDefinition;
     }
 
@@ -158,7 +160,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
      *
      * @return meta information about the associated actions.
      */
-    public MethodDefinition[] getThenActionDefinitions() {
+    public List<MethodDefinition> getThenActionDefinitions() {
         return thenActionDefinitions;
     }
 
@@ -215,7 +217,7 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
                 ", ruleClass=" + ruleClass +
                 ", preConditionDefinition=" + preConditionDefinition +
                 ", conditionDefinition=" + conditionDefinition +
-                ", thenActionDefinitions=" + Arrays.toString(thenActionDefinitions) +
+                ", thenActionDefinitions=" + thenActionDefinitions +
                 ", otherwiseActionDefinition=" + otherwiseActionDefinition +
                 '}';
     }

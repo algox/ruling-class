@@ -24,6 +24,8 @@ import org.algorithmx.rulii.lang.action.Action;
 import org.algorithmx.rulii.lang.condition.Condition;
 import org.algorithmx.rulii.context.RuleContext;
 
+import java.util.List;
+
 /**
  * Rule class encapsulates all the properties/methods of a Rule within the framework. A Rule consists of two parts
  * a Condition and a list of associated Actions. You can think of it as a If (Condition).. then Action(s).
@@ -85,7 +87,7 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
      *
      * @return associated actions.
      */
-    Action[] getActions();
+    List<Action> getActions();
 
     @Override
     RuleDefinition getDefinition();

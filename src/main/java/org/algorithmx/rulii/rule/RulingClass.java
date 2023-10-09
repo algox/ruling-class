@@ -160,8 +160,8 @@ public class RulingClass<T> implements Rule<T> {
     }
 
     @Override
-    public Action[] getActions() {
-        return actions.toArray(new Action[actions.size()]);
+    public List<Action> getActions() {
+        return actions;
     }
 
     @Override

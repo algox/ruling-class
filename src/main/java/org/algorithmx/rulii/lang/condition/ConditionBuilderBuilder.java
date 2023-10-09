@@ -34,6 +34,8 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.function.Predicate;
 
 /**
@@ -63,13 +65,13 @@ public final class ConditionBuilderBuilder {
         return new ConditionBuilder(target, definition);
     }
 
-    public Condition[] build(Class<?> clazz) {
+    public List<Condition> build(Class<?> clazz) {
         Assert.notNull(clazz, "clazz cannot be null.");
         ObjectFactory objectFactory = RuliiSystem.getInstance().getObjectFactory();
         return build(clazz, objectFactory);
     }
 
-    public Condition[] build(Class<?> clazz, ObjectFactory factory) {
+    public List<Condition> build(Class<?> clazz, ObjectFactory factory) {
         return build(factory.createCondition(clazz));
     }
 
@@ -79,7 +81,7 @@ public final class ConditionBuilderBuilder {
      * @param target target object.
      * @return array of condition inside the input class.
      */
-    public Condition[] build(Object target) {
+    public List<Condition> build(Object target) {
         return build(target, org.algorithmx.rulii.annotation.Condition.class);
     }
 
@@ -90,7 +92,7 @@ public final class ConditionBuilderBuilder {
      * @param annotationClass desired Condition marker.            .
      * @return array of conditions inside the input class.
      */
-    public Condition[] build(Object target, Class<? extends Annotation> annotationClass) {
+    public List<Condition> build(Object target, Class<? extends Annotation> annotationClass) {
         Assert.notNull(annotationClass, "annotationClass cannot be null.");
         Class<?> clazz = target.getClass();
         Method[] candidates = ReflectionUtils.getMethodsWithAnnotation(clazz, annotationClass);
@@ -114,7 +116,7 @@ public final class ConditionBuilderBuilder {
             result[i] = builder.build();
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     private ConditionBuilder withCondition(Object target) {

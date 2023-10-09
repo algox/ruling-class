@@ -169,7 +169,7 @@ public abstract class AbstractRuleBuilder<T> {
                 SourceDefinition.build(),
                 getConditionDefinition(getPreCondition()),
                 getConditionDefinition(getCondition()),
-                thenActionDefinitions.toArray(new MethodDefinition[thenActionDefinitions.size()]),
+                thenActionDefinitions,
                 getOtherwiseAction() != null ? getOtherwiseAction().getDefinition() : null);
     }
 
