@@ -9,6 +9,8 @@ import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -21,7 +23,7 @@ import java.util.Set;
 @Description("Value must be in the given set.")
 public class InValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Object.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(Object.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.InValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be in one of the given values {1}. Given {0}.";
@@ -55,7 +57,7 @@ public class InValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

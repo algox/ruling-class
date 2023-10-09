@@ -11,6 +11,9 @@ import org.algorithmx.rulii.validation.RuleViolationBuilder;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Validation Rule to make sure the the value must match one of the given regex patterns.
  *
@@ -21,7 +24,7 @@ import org.algorithmx.rulii.validation.ValidationRuleException;
 @Description("Value must match the given regex pattern.")
 public class PatternValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.PatternValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must match regex pattern {1}. Given {0}.";
@@ -73,7 +76,7 @@ public class PatternValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

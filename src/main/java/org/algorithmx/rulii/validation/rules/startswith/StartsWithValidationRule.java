@@ -11,6 +11,7 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the the value must start with one of the given prefixes.
@@ -22,7 +23,7 @@ import java.util.Arrays;
 @Description("Value must start with one of the given prefixes.")
 public class StartsWithValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.StartsWithValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must start with one of the given prefixes {1}. Given {0}.";
@@ -75,7 +76,7 @@ public class StartsWithValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

@@ -27,6 +27,7 @@ import java.time.chrono.MinguoDate;
 import java.time.chrono.ThaiBuddhistDate;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the value is in the past.
@@ -38,10 +39,10 @@ import java.util.Calendar;
 @Description("Value must be in the past.")
 public class PastValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Calendar.class, Date.class, java.util.Date.class, Instant.class,
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(Calendar.class, Date.class, java.util.Date.class, Instant.class,
             LocalDate.class, LocalDateTime.class, LocalTime.class, MonthDay.class, OffsetDateTime.class,
             OffsetTime.class, Year.class, YearMonth.class, ZonedDateTime.class, HijrahDate.class, JapaneseDate.class,
-            MinguoDate.class, ThaiBuddhistDate.class};
+            MinguoDate.class, ThaiBuddhistDate.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.PastValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be in the past. Given {0}. Current clock {1}.";
@@ -67,14 +68,14 @@ public class PastValidationRule extends BindingValidationRule {
 
         if (result == null) {
             throw new ValidationRuleException("PastValidationRule only applies to Date related classes. Like ["
-                    + Arrays.toString(SUPPORTED_TYPES) + "] Supplied Class [" + value.getClass() + "] value [" + value + "]");
+                    + SUPPORTED_TYPES + "] Supplied Class [" + value.getClass() + "] value [" + value + "]");
         }
 
         return result < 0;
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

@@ -9,6 +9,9 @@ import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Validation Rule to make sure the value is blank.
  *
@@ -19,7 +22,7 @@ import org.algorithmx.rulii.validation.ValidationRuleException;
 @Description("Value must be blank.")
 public class BlankValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {CharSequence.class};
+    private static final List<Class<?>> SUPPORTED_TYPES = Arrays.asList(CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.BlankValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be blank.";
@@ -49,7 +52,7 @@ public class BlankValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

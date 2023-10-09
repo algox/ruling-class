@@ -147,9 +147,9 @@ public class RuleViolations implements Iterable<RuleViolation> {
      *
      * @return Rule Violations.
      */
-    public RuleViolation[] getViolations() {
-        if (errors.isEmpty()) return new RuleViolation[0];
-        return errors.toArray(new RuleViolation[errors.size()]);
+    public List<RuleViolation> getViolations() {
+        if (errors.isEmpty()) return Collections.emptyList();
+        return Collections.unmodifiableList(errors);
     }
 
     /**

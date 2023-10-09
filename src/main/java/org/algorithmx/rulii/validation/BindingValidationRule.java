@@ -8,6 +8,8 @@ import org.algorithmx.rulii.bind.match.MatchByTypeMatchingStrategy;
 import org.algorithmx.rulii.context.RuleContext;
 import org.algorithmx.rulii.lib.spring.util.Assert;
 
+import java.util.List;
+
 public abstract class BindingValidationRule extends ValidationRule {
 
     private final BindingSupplier bindingSupplier;
@@ -70,7 +72,7 @@ public abstract class BindingValidationRule extends ValidationRule {
         return bindingSupplier.getValue(ruleContext);
     }
 
-    public abstract Class<?>[] getSupportedTypes();
+    public abstract List<Class<?>> getSupportedTypes();
 
     public boolean isSupported(Class<?> type) {
         boolean result = false;

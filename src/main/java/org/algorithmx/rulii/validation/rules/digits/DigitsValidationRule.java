@@ -11,6 +11,8 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.math.BigDecimal;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the the value must be within in range of maximum number of integral digits and
@@ -23,7 +25,7 @@ import java.math.BigDecimal;
 @Description("Value must be within range of the maximum integral digits and maximum fraction digits.")
 public class DigitsValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Number.class, CharSequence.class};
+    private static final List<Class<?>> SUPPORTED_TYPES = Arrays.asList(Number.class, CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.DigitsValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must have at most {1} integral digits and {2} fraction digits. Given {0}.";
@@ -96,7 +98,7 @@ public class DigitsValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

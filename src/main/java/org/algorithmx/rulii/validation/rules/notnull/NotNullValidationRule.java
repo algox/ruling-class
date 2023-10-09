@@ -7,6 +7,9 @@ import org.algorithmx.rulii.validation.BindingSupplier;
 import org.algorithmx.rulii.validation.BindingValidationRule;
 import org.algorithmx.rulii.validation.Severity;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Validation Rule to make sure the value is not null.
  *
@@ -17,7 +20,7 @@ import org.algorithmx.rulii.validation.Severity;
 @Description("Value cannot be null.")
 public class NotNullValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Object.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(Object.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.NotNullValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value cannot be null.";
@@ -41,7 +44,7 @@ public class NotNullValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

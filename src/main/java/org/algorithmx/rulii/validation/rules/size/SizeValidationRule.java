@@ -11,7 +11,9 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.lang.reflect.Array;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,8 +26,8 @@ import java.util.Map;
 @Description("Size is between the given min and max values.")
 public class SizeValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {boolean[].class, byte[].class, char[].class, double[].class, float[].class,
-            int[].class, long[].class, short[].class, Object[].class, Collection.class, Map.class, CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(boolean[].class, byte[].class, char[].class, double[].class, float[].class,
+            int[].class, long[].class, short[].class, Object[].class, Collection.class, Map.class, CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.SizeValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be between {1} and {2}. Given {0}.";
@@ -109,7 +111,7 @@ public class SizeValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

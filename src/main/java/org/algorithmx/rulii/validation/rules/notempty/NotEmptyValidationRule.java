@@ -9,7 +9,9 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.lang.reflect.Array;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -22,8 +24,8 @@ import java.util.Map;
 @Description("Value must not be empty.")
 public class NotEmptyValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {boolean[].class, byte[].class, char[].class, double[].class, float[].class,
-            int[].class, long[].class, short[].class, Object[].class, Collection.class, Map.class, CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(boolean[].class, byte[].class, char[].class, double[].class, float[].class,
+            int[].class, long[].class, short[].class, Object[].class, Collection.class, Map.class, CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.NotEmptyValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value cannot be empty.";
@@ -54,7 +56,7 @@ public class NotEmptyValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

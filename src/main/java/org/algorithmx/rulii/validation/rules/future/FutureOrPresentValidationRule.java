@@ -27,6 +27,7 @@ import java.time.chrono.MinguoDate;
 import java.time.chrono.ThaiBuddhistDate;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the value is in the present or in the future.
@@ -38,10 +39,10 @@ import java.util.Calendar;
 @Description("Value must be in the present or in the future.")
 public class FutureOrPresentValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Calendar.class, Date.class, Date.class, Instant.class,
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(Calendar.class, Date.class, Date.class, Instant.class,
             LocalDate.class, LocalDateTime.class, LocalTime.class, MonthDay.class, OffsetDateTime.class,
             OffsetTime.class, Year.class, YearMonth.class, ZonedDateTime.class, HijrahDate.class, JapaneseDate.class,
-            MinguoDate.class, ThaiBuddhistDate.class};
+            MinguoDate.class, ThaiBuddhistDate.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.FutureOrPresentValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be in the present or in the future. Given {0}. Current clock {1}.";
@@ -68,7 +69,7 @@ public class FutureOrPresentValidationRule extends BindingValidationRule {
 
         if (result == null) {
             throw new ValidationRuleException("FutureOrPresentRule only applies to Date related classes. Supported Types ["
-                    + Arrays.toString(SUPPORTED_TYPES) + "] Supplied Class [" + value.getClass() + "] value [" + value + "]");
+                    + SUPPORTED_TYPES + "] Supplied Class [" + value.getClass() + "] value [" + value + "]");
         }
 
         return result >= 0;
@@ -80,7 +81,7 @@ public class FutureOrPresentValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

@@ -11,6 +11,7 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the the value must end with one of the given suffixes.
@@ -22,7 +23,7 @@ import java.util.Arrays;
 @Description("Value must end with one of the given suffixes.")
 public class EndsWithValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.EndsWithValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must end with one of the given suffixes {1}. Given {0}.";
@@ -76,7 +77,7 @@ public class EndsWithValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

@@ -11,6 +11,7 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the the value must match a Url regex format.
@@ -22,7 +23,7 @@ import java.util.Arrays;
 @Description("Value must match a Url regex pattern.")
 public class UrlValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.UrlValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value not a valid Url. Given {0}.";
@@ -72,7 +73,7 @@ public class UrlValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

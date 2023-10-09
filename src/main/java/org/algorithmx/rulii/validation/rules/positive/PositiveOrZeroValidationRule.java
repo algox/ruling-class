@@ -10,6 +10,8 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.math.BigDecimal;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the the value is greater than or equal 0.
@@ -21,7 +23,7 @@ import java.math.BigDecimal;
 @Description("Value is greater than or equal 0.")
 public class PositiveOrZeroValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {Number.class, CharSequence.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(Number.class, CharSequence.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.PositiveOrZeroValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "Value must be greater than or equal to 0. Given {0}.";
@@ -63,7 +65,7 @@ public class PositiveOrZeroValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 

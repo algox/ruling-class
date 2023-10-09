@@ -9,6 +9,8 @@ import org.algorithmx.rulii.validation.Severity;
 import org.algorithmx.rulii.validation.ValidationRuleException;
 
 import java.io.File;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * Validation Rule to make sure the file exists.
@@ -20,7 +22,7 @@ import java.io.File;
 @Description("File must exist.")
 public class ExistsValidationRule extends BindingValidationRule {
 
-    public static Class<?>[] SUPPORTED_TYPES    = {File.class};
+    public static List<Class<?>> SUPPORTED_TYPES    = Arrays.asList(File.class);
 
     public static final String ERROR_CODE       = "rulii.validation.rules.ExistsValidationRule.errorCode";
     public static final String DEFAULT_MESSAGE  = "File must exist.";
@@ -51,7 +53,7 @@ public class ExistsValidationRule extends BindingValidationRule {
     }
 
     @Override
-    public Class<?>[] getSupportedTypes() {
+    public List<Class<?>> getSupportedTypes() {
         return SUPPORTED_TYPES;
     }
 
