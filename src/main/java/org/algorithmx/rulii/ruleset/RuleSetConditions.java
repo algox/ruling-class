@@ -16,7 +16,7 @@ public final class RuleSetConditions {
 
     public static Condition stopOnPassCount(int count) {
         return Condition.builder().with((RuleSetResult ruleSetResult) ->
-                ruleSetResult.getPassed().length >= count
+                ruleSetResult.getPassed().size() >= count
         )
                 .param(0)
                     .matchUsing(MatchByTypeMatchingStrategy.class)
@@ -30,7 +30,7 @@ public final class RuleSetConditions {
 
     public static Condition stopOnFailCount(int count) {
         return Condition.builder().with((RuleSetResult ruleSetResult) ->
-                        ruleSetResult.getFailed().length >= count
+                        ruleSetResult.getFailed().size() >= count
                 )
                 .param(0)
                     .matchUsing(MatchByTypeMatchingStrategy.class)
@@ -44,7 +44,7 @@ public final class RuleSetConditions {
 
     public static Condition stopOnSkipCount(int count) {
         return Condition.builder().with((RuleSetResult ruleSetResult) ->
-                        ruleSetResult.getSkipped().length >= count
+                        ruleSetResult.getSkipped().size() >= count
                 )
                 .param(0)
                     .matchUsing(MatchByTypeMatchingStrategy.class)

@@ -44,28 +44,28 @@ public class RuleSetResult implements Iterable<RuleResult> {
         return size > 0 ? results.get(size - 1) : null;
     }
 
-    public RuleResult[] getRuleResult(String ruleName) {
+    public List<RuleResult> getRuleResult(String ruleName) {
         Assert.notNull(ruleName, "ruleName cannot be null.");
         return getRuleResults(r -> ruleName.equals(r.getRuleName()));
     }
 
-    public RuleResult[] getPassed() {
+    public List<RuleResult> getPassed() {
         return getRuleResults(RuleExecutionStatus.PASS);
     }
 
-    public RuleResult[] getPassedOrSkipped() {
+    public List<RuleResult> getPassedOrSkipped() {
         return getRuleResults(RuleExecutionStatus.PASS, RuleExecutionStatus.SKIPPED);
     }
 
-    public RuleResult[] getFailed() {
+    public List<RuleResult> getFailed() {
         return getRuleResults(RuleExecutionStatus.FAIL);
     }
 
-    public RuleResult[] getFailedOrSkipped() {
+    public List<RuleResult> getFailedOrSkipped() {
         return getRuleResults(RuleExecutionStatus.FAIL, RuleExecutionStatus.SKIPPED);
     }
 
-    public RuleResult[] getSkipped() {
+    public List<RuleResult> getSkipped() {
         return getRuleResults(RuleExecutionStatus.SKIPPED);
     }
 
@@ -123,12 +123,12 @@ public class RuleSetResult implements Iterable<RuleResult> {
         return result;
     }
 
-    public RuleResult[] getRuleResults(RuleExecutionStatus...statuses) {
+    public List<RuleResult> getRuleResults(RuleExecutionStatus...statuses) {
         Set<RuleExecutionStatus> values = statuses != null ? new HashSet<>(Arrays.asList(statuses)) : new HashSet<>();
         return getRuleResults(r -> values.contains(r));
     }
 
-    public RuleResult[] getRuleResults(Predicate<RuleResult> predicate) {
+    public List<RuleResult> getRuleResults(Predicate<RuleResult> predicate) {
         List<RuleResult> result = new ArrayList<>();
 
         for (RuleResult ruleResult : results) {
@@ -137,7 +137,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
             }
         }
 
-        return result.toArray(new RuleResult[result.size()]);
+        return Collections.unmodifiableList(result);
     }
 
     @Override
