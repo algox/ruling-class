@@ -19,6 +19,7 @@
 package org.algorithmx.rulii.util.reflect;
 
 import java.lang.reflect.Method;
+import java.util.List;
 
 public interface MethodExecutor {
 
@@ -31,6 +32,20 @@ public interface MethodExecutor {
     static MethodExecutor build(Method method) {
         return new DefaultMethodExecutor(method);
     }
+
+    /**
+     *  Executes the BindableMethod and returns its result.
+     *
+     * @param target target object.
+     * @param userArgs method arguments.
+     * @param <T> generic type of the result.
+     * @return the result of the execution.
+     * @throws Throwable thrown during execution.
+     */
+    default <T> T execute(Object target, List<Object> userArgs) throws Throwable {
+        return execute(target, userArgs != null ? userArgs.toArray() : null);
+    }
+
 
     /**
      *  Executes the BindableMethod and returns its result.

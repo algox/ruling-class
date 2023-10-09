@@ -23,6 +23,8 @@ import org.algorithmx.rulii.model.*;
 import org.algorithmx.rulii.util.reflect.MethodExecutor;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -61,7 +63,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
      * @param args actual method args.
      * @return result of the execution.
      */
-    protected Object run(ParameterMatch[] matches, Object... args) {
+    protected Object run(List<ParameterMatch> matches, List<Object> args) {
         // Execute the Action Method
         try {
             return methodExecutor.execute(target, !couldChangeState() ? immutable(args) : args);
@@ -71,7 +73,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
             throw e;
         } catch (Throwable e) {
             throw new UnrulyException("Error trying to execute Action [" + getDefinition().getMethod()
-                    + "] with arguments [" + Arrays.toString(args) + "]", e);
+                    + "] with arguments [" + args + "]", e);
         }
     }
 
@@ -87,13 +89,14 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
      * @param args supplied args.
      * @return converted args.
      */
-    protected Object[] immutable(Object[] args) {
-        if (args == null || args.length == 0) return args;
+    protected List<Object> immutable(List<Object> args) {
+        if (args == null || args.size() == 0) return args;
 
-        Object[] result = new Object[args.length];
+        int size = args.size();
+        Object[] result = new Object[size];
 
-        for (int  i = 0; i < args.length; i++) {
-            Object value = args[i];
+        for (int  i = 0; i < size; i++) {
+            Object value = args.get(i);
 
             // Check if the argument could be converted to an Immutable version.
             if (value instanceof Immutator) {
@@ -110,7 +113,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
             result[i] = value;
         }
 
-        return result;
+        return Collections.unmodifiableList(Arrays.asList(result));
     }
 
     public MethodDefinition getDefinition() {

@@ -106,11 +106,11 @@ public final class MethodDefinition implements Definition, Comparable<MethodDefi
      * @param sourceDefinition source details.
      * @return all matching MethodDefinitions
      */
-    public static MethodDefinition[] load(Class<?> c, Predicate<Method> predicate, SourceDefinition sourceDefinition) {
+    public static List<MethodDefinition> load(Class<?> c, Predicate<Method> predicate, SourceDefinition sourceDefinition) {
         Method[] matches = ReflectionUtils.getMethods(c, predicate);
         List<MethodDefinition> result = new ArrayList<>(matches.length);
         Arrays.stream(matches).forEach(m -> result.add(load(m, true, sourceDefinition)));
-        return result.toArray(new MethodDefinition[matches.length]);
+        return Collections.unmodifiableList(result);
     }
 
     public static MethodDefinition load(Method method, boolean containsGenericInfo, SourceDefinition sourceDefinition) {

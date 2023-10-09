@@ -24,6 +24,7 @@ import org.algorithmx.rulii.lib.spring.util.Assert;
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.List;
 
 public class MethodHandleMethodExecutor implements MethodExecutor {
 

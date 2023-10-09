@@ -24,6 +24,7 @@ import org.algorithmx.rulii.model.UnrulyException;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Thrown if a ClassCastException is thrown during method execution.
@@ -34,10 +35,10 @@ import java.util.Arrays;
 public class ParameterMismatchException extends UnrulyException {
 
     private final Method method;
-    private final ParameterMatch[] matches;
-    private final Object[] args;
+    private final List<ParameterMatch> matches;
+    private final List<Object> args;
 
-    public ParameterMismatchException(Method method, ParameterMatch[] matches, Object[] args, ClassCastException e) {
+    public ParameterMismatchException(Method method, List<ParameterMatch> matches, List<Object> args, ClassCastException e) {
         super(e);
         Assert.notNull(method, "method cannot be null");
         Assert.notNull(matches, "matches cannot be null");
@@ -51,33 +52,34 @@ public class ParameterMismatchException extends UnrulyException {
         return method;
     }
 
-    public ParameterMatch[] getMatches() {
+    public List<ParameterMatch> getMatches() {
         return matches;
     }
 
-    public Object[] getArgs() {
+    public List<Object> getArgs() {
         return args;
     }
 
     @Override
     public String getMessage() {
         return "Parameter mismatch trying to execute Action [" + method
-                + "] with arguments [" + Arrays.toString(args) + "]" + System.lineSeparator()
+                + "] with arguments [" + args + "]" + System.lineSeparator()
                 + findMismatches(matches, args);
     }
 
-    private static String findMismatches(ParameterMatch[] matches, Object[] args) {
+    private static String findMismatches(List<ParameterMatch> matches, List<Object> args) {
         StringBuilder result = new StringBuilder();
 
-        for (int i = 0; i < matches.length; i++) {
-            if (i > args.length-1 || args[i] == null || matches[i] == null || !matches[i].isMatched()) continue;
+        int size = matches.size();
+        for (int i = 0; i < size; i++) {
+            if (i > args.size()-1 || args.get(i) == null || matches.get(i) == null || !matches.get(i).isMatched()) continue;
 
-            if (!TypeUtils.isAssignable(args[i].getClass(), matches[i].getDefinition().getType())) {
-                result.append("\tparameter mismatch [" + matches[i].getDefinition().getTypeAndName()
-                        + "] would not accept [" + args[i].getClass().getSimpleName() + " " + args[i]
-                        + "] Matched Binding [" + matches[i].getBinding() + "] "
-                        + matches[i].getDescription());
-                if (i < matches.length - 1) result.append(System.lineSeparator());
+            if (!TypeUtils.isAssignable(args.get(i).getClass(), matches.get(i).getDefinition().getType())) {
+                result.append("\tparameter mismatch [" + matches.get(i).getDefinition().getTypeAndName()
+                        + "] would not accept [" + args.get(i).getClass().getSimpleName() + " " + args.get(i)
+                        + "] Matched Binding [" + matches.get(i).getBinding() + "] "
+                        + matches.get(i).getDescription());
+                if (i < size - 1) result.append(System.lineSeparator());
             }
         }
 

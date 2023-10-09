@@ -52,7 +52,7 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
             // audit pre
             //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the condition
-            Object result = run(matches.toArray(new ParameterMatch[matches.size()]), values.toArray());
+            Object result = run(matches, values);
             // Check the result
             if (result == null) throw new UnrulyException("Condition excepts a boolean return type. Actual [null]");
             if (!(result instanceof Boolean)) throw new UnrulyException("Condition expects a boolean return type. " +

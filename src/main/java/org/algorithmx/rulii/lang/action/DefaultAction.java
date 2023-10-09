@@ -60,7 +60,7 @@ public class DefaultAction extends AbstractRunnable implements Action {
             // audit pre
             //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the action
-            run(matches.toArray(new ParameterMatch[matches.size()]), values.toArray());
+            run(matches, values);
             // audit post
             //ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return null;
