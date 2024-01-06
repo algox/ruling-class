@@ -1,0 +1,101 @@
+/*
+ * This software is licensed under the Apache 2 license, quoted below.
+ *
+ * Copyright (c) 1999-2023, Algorithmx Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.rulii.lang.action;
+
+import org.rulii.lang.condition.Condition;
+import org.rulii.model.Definable;
+import org.rulii.model.MethodDefinition;
+import org.rulii.model.Runnable;
+
+/**
+ * Represents an operation that accepts input arguments performs an action and returns no result.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ * @see Runnable
+ * @see Definable
+ */
+public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
+
+    /**
+     * Builder class to help create a new Action.
+     *
+     * @return builder.
+     */
+    static ActionBuilderBuilder builder() {
+        return ActionBuilderBuilder.getInstance();
+    }
+
+    /**
+     * The actual target instance the Action is associated to.
+     *
+     * @return target instance.
+     */
+    Object getTarget();
+
+    @Override
+    default MethodDefinition getDefinition() {
+        return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
+    }
+
+    /**
+     * Chaining Actions together. The given action will be run if this action completes without any errors.
+     *
+     * @param nextAction next action.
+     * @return CompositeActionBuilder for fluency.
+     */
+    default ChainedActionBuilder andThen(Action nextAction) {
+        return new ChainedActionBuilder(getTarget(), getDefinition(), this).andThen(nextAction);
+    }
+
+    /**
+     * Chaining Actions together. The given action will be run if this action completes without any errors and the given condition is met.
+     *
+     * @param condition pre-condition.
+     * @param nextAction next action.
+     * @return CompositeActionBuilder for fluency.
+     */
+    default ChainedActionBuilder andThen(Condition condition, Action nextAction) {
+        return new ChainedActionBuilder(getTarget(), getDefinition(), this).andThen(condition, nextAction);
+    }
+
+    /**
+     * Chaining Actions together. The given errorHandler will be run if this action encounters an exception(matching type). A new scope will be
+     * defined and the exception will be available via the given "ex"".
+     *
+     * @param type exception type.
+     * @param errorHandler error handling action.
+     * @return newly chained action.
+     */
+    default ChainedActionBuilder onError(Class<? extends Throwable> type, Action errorHandler) {
+        return new ChainedActionBuilder(getTarget(), getDefinition(), this).onError(type, errorHandler);
+    }
+
+    /**
+     * Chaining Actions together. The given errorHandler will be run if this action encounters an exception(matching type). A new scope will be
+     * defined and the exception will be available via the given errorBindingName.
+     *
+     * @param type exception type.
+     * @param errorBindingName name os the binding name for the exception that occurred.
+     * @param errorHandler error handling action.
+     * @return newly chained action.
+     */
+    default ChainedActionBuilder onError(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
+        return new ChainedActionBuilder(getTarget(), getDefinition(), this).onError(type, errorBindingName, errorHandler);
+    }
+}
