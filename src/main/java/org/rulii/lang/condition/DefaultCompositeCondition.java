@@ -19,12 +19,8 @@ package org.rulii.lang.condition;
 
 import org.rulii.context.RuleContext;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.model.MethodDefinition;
-import org.rulii.model.SourceDefinition;
 import org.rulii.model.UnrulyException;
-import org.rulii.util.reflect.ReflectionUtils;
 
-import java.lang.reflect.Method;
 import java.util.function.BiPredicate;
 
 /**
@@ -34,8 +30,6 @@ import java.util.function.BiPredicate;
  * @since 1.0
  */
 public class DefaultCompositeCondition implements CompositeCondition {
-
-    private static final MethodDefinition definition = loadDefinition();
 
     private final Condition leftOperand;
     private final Condition rightOperand;
@@ -61,12 +55,6 @@ public class DefaultCompositeCondition implements CompositeCondition {
         return predicate.test(leftResult, rightResult);
     }
 
-    private static MethodDefinition loadDefinition() {
-        Method m = ReflectionUtils.findRunMethodWithRuleContext(DefaultCompositeCondition.class);
-        if (m == null) throw new UnrulyException("Could not find run method");
-        return MethodDefinition.load(m, false, SourceDefinition.build());
-    }
-
     @Override
     public Condition getLeftOperand() {
         return leftOperand;
@@ -90,11 +78,6 @@ public class DefaultCompositeCondition implements CompositeCondition {
     @Override
     public String getName() {
         return symbol;
-    }
-
-    @Override
-    public MethodDefinition getDefinition() {
-        return definition;
     }
 
     @Override
