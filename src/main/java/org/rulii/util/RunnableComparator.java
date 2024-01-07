@@ -18,7 +18,7 @@
 
 package org.rulii.util;
 
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 
 import java.util.Comparator;
 

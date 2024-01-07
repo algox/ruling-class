@@ -18,7 +18,7 @@
 
 package org.rulii.trace;
 
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
 import org.rulii.lang.function.Function;

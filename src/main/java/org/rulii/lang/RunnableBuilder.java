@@ -18,9 +18,8 @@
 package org.rulii.lang;
 
 import org.rulii.config.RuliiSystem;
-import org.rulii.model.*;
-import org.rulii.model.Runnable;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.*;
 import org.rulii.util.reflect.LambdaUtils;
 
 import java.lang.invoke.SerializedLambda;
@@ -34,7 +33,6 @@ import java.util.Arrays;
  * @since 1.0
  */
 public abstract class RunnableBuilder<T extends RunnableBuilder, R extends Runnable> {
-
     private final Object target;
     private final MethodDefinition definition;
 

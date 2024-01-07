@@ -18,7 +18,7 @@
 package org.rulii.rule;
 
 import org.rulii.model.*;
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.util.Ordered;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;

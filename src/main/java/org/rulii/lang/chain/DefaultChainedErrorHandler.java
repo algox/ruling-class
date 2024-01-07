@@ -15,10 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.rulii.lang.action;
+package org.rulii.lang.chain;
 
 import org.rulii.bind.NamedScope;
 import org.rulii.context.RuleContext;
+import org.rulii.lang.action.Action;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.UnrulyException;
 import org.rulii.util.RuleUtils;
@@ -30,13 +31,13 @@ import org.rulii.util.RuleUtils;
  * @since 1.0
  * @see Action
  */
-public class DefaultActionErrorHandler implements ActionErrorHandler {
+public class DefaultChainedErrorHandler implements ChainedErrorHandler {
 
     private final Class<? extends Throwable> type;
     private final String errorBindingName;
     private final Action errorHandler;
 
-    public DefaultActionErrorHandler(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
+    public DefaultChainedErrorHandler(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
         super();
         Assert.notNull(type, "type cannot be null.");
         RuleUtils.validateName(errorBindingName);
@@ -47,7 +48,7 @@ public class DefaultActionErrorHandler implements ActionErrorHandler {
     }
 
     public void handleError(Throwable e, RuleContext context) {
-        Assert.notNull(context, "context cannot be nulll.");
+        Assert.notNull(context, "context cannot be null.");
 
         if (!canProcess(e.getClass())) {
             throw new UnrulyException("Invalid mapping. Cannot process [" + e.getClass() + "] can only handle [" + type + "]");

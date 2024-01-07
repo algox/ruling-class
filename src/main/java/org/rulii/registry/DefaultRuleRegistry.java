@@ -19,7 +19,7 @@ package org.rulii.registry;
 
 import org.rulii.log.Logger;
 import org.rulii.log.LoggerFactory;
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.rule.Rule;
 import org.rulii.ruleset.RuleSet;
 import org.rulii.lib.spring.util.Assert;

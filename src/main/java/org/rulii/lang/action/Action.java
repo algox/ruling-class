@@ -17,10 +17,10 @@
  */
 package org.rulii.lang.action;
 
+import org.rulii.lang.Runnable;
 import org.rulii.lang.condition.Condition;
 import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
-import org.rulii.model.Runnable;
 
 /**
  * Represents an operation that accepts input arguments performs an action and returns no result.
@@ -30,7 +30,7 @@ import org.rulii.model.Runnable;
  * @see Runnable
  * @see Definable
  */
-public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
+public interface Action extends Runnable<Void> {
 
     /**
      * Builder class to help create a new Action.
@@ -41,14 +41,6 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
         return ActionBuilderBuilder.getInstance();
     }
 
-    /**
-     * The actual target instance the Action is associated to.
-     *
-     * @return target instance.
-     */
-    Object getTarget();
-
-    @Override
     default MethodDefinition getDefinition() {
         return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
     }
@@ -60,7 +52,7 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
      * @return CompositeActionBuilder for fluency.
      */
     default ChainedActionBuilder andThen(Action nextAction) {
-        return new ChainedActionBuilder(getTarget(), getDefinition(), this).andThen(nextAction);
+        return new ChainedActionBuilder(this).andThen(nextAction);
     }
 
     /**
@@ -71,7 +63,7 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
      * @return CompositeActionBuilder for fluency.
      */
     default ChainedActionBuilder andThen(Condition condition, Action nextAction) {
-        return new ChainedActionBuilder(getTarget(), getDefinition(), this).andThen(condition, nextAction);
+        return new ChainedActionBuilder(this).andThen(condition, nextAction);
     }
 
     /**
@@ -83,7 +75,7 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
      * @return newly chained action.
      */
     default ChainedActionBuilder onError(Class<? extends Throwable> type, Action errorHandler) {
-        return new ChainedActionBuilder(getTarget(), getDefinition(), this).onError(type, errorHandler);
+        return new ChainedActionBuilder(this).onError(type, errorHandler);
     }
 
     /**
@@ -96,6 +88,6 @@ public interface Action extends Runnable<Void>, Definable<MethodDefinition> {
      * @return newly chained action.
      */
     default ChainedActionBuilder onError(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
-        return new ChainedActionBuilder(getTarget(), getDefinition(), this).onError(type, errorBindingName, errorHandler);
+        return new ChainedActionBuilder(this).onError(type, errorBindingName, errorHandler);
     }
 }

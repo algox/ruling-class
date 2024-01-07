@@ -15,12 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.rulii.model;
+package org.rulii.lang;
 
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.bind.BindingDeclaration;
 import org.rulii.bind.Bindings;
 import org.rulii.context.RuleContext;
+import org.rulii.model.Identifiable;
+import org.rulii.model.UnrulyException;
 import org.rulii.rule.RuleExecutionException;
 
 /**
@@ -61,7 +63,7 @@ public interface Runnable<T> extends Identifiable {
      * @return result.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
-    default T run(BindingDeclaration...params) throws RuleExecutionException {
+    default T run(BindingDeclaration<?>...params) throws RuleExecutionException {
         Bindings bindings = Bindings.builder().standard(params);
         return run(RuleContext.builder().build(bindings));
     }

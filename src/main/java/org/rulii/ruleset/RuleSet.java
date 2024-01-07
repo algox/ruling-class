@@ -20,7 +20,7 @@ package org.rulii.ruleset;
 
 import org.rulii.lang.action.Action;
 import org.rulii.model.*;
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.lang.condition.Condition;
 import org.rulii.context.RuleContext;
 import org.rulii.rule.Rule;

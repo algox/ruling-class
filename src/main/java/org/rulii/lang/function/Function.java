@@ -20,7 +20,7 @@ package org.rulii.lang.function;
 import org.rulii.bind.BindingDeclaration;
 import org.rulii.bind.Bindings;
 import org.rulii.model.Identifiable;
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.model.UnrulyException;
 import org.rulii.context.RuleContext;
 import org.rulii.model.Definable;
@@ -59,7 +59,7 @@ public interface Function<T> extends Runnable<T>, Identifiable, Definable<Method
      * @return result of the function.
      * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    default T apply(BindingDeclaration...params) throws UnrulyException {
+    default T apply(BindingDeclaration<?>...params) throws UnrulyException {
         Bindings bindings = Bindings.builder().standard(params);
         return apply(RuleContext.builder().build(bindings));
     }

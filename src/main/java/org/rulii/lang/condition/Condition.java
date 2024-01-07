@@ -22,7 +22,7 @@ import org.rulii.bind.Bindings;
 import org.rulii.context.RuleContext;
 import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
-import org.rulii.model.Runnable;
+import org.rulii.lang.Runnable;
 import org.rulii.model.UnrulyException;
 
 /**
@@ -58,7 +58,7 @@ public interface Condition extends Runnable<Boolean> {
      * @return true if the Condition passed; false otherwise.
      * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    default boolean isTrue(BindingDeclaration...params) throws UnrulyException {
+    default boolean isTrue(BindingDeclaration<?>...params) throws UnrulyException {
         Bindings bindings = Bindings.builder().standard(params);
         return isTrue(RuleContext.builder().build(bindings));
     }
