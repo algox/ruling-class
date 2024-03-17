@@ -36,7 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class DefaultRuleRegistry implements RuleRegistry, MutableRegistry {
+public class DefaultRuleRegistry implements MutableRuleRegistry {
 
     private static final Logger logger = LoggerFactory.getLogger(DefaultRuleRegistry.class);
 
