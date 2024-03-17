@@ -32,7 +32,7 @@ public class AlreadyRegisteredException extends UnrulyException {
 
     private static final long serialVersionUID = 0L;
 
-    private Runnable runnable;
+    private final Runnable<?> runnable;
 
     /**
      * Ctor with the existing rule/ruleSet.
@@ -40,12 +40,12 @@ public class AlreadyRegisteredException extends UnrulyException {
      * @param name name that is registered under.
      * @param runnable existing rule/ruleSet.
      */
-    public AlreadyRegisteredException(String name, Runnable runnable) {
+    public AlreadyRegisteredException(String name, Runnable<?> runnable) {
         super("Registry already has name [" + name + "] registered. [" + runnable + "]");
         this.runnable = runnable;
     }
 
-    public Runnable getExistingValue() {
+    public Runnable<?> getExistingValue() {
         return runnable;
     }
 }

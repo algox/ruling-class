@@ -74,7 +74,12 @@ public interface Runnable<T> extends Identifiable {
         return "anonymous-runnable";
     }
 
-    default Object getTarget() {
-        return this;
+    /**
+     * Underlying Target Object.
+     * @return target object.
+     */
+    @SuppressWarnings("unchecked")
+    default <R> R getTarget() {
+        return (R) this;
     }
 }

@@ -177,7 +177,7 @@ public abstract class AbstractRuleBuilder<T> {
         Assert.notNull(getCondition(), "Rule must have a Condition.");
     }
 
-    public Rule<T> build() {
+    public Rule build() {
         validate();
         RuleDefinition ruleDefinition = buildRuleDefinition();
 

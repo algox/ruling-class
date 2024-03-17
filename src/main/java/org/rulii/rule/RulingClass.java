@@ -35,7 +35,7 @@ import java.util.List;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class RulingClass<T> implements Rule<T> {
+public class RulingClass<T> implements Rule {
 
     private static final Logger logger = LoggerFactory.getLogger(RulingClass.class);
 

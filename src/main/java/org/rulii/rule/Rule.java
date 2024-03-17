@@ -17,12 +17,15 @@
  */
 package org.rulii.rule;
 
-import org.rulii.model.*;
+import org.rulii.context.RuleContext;
 import org.rulii.lang.Runnable;
-import org.rulii.util.Ordered;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
-import org.rulii.context.RuleContext;
+import org.rulii.model.Definable;
+import org.rulii.model.Identifiable;
+import org.rulii.model.ScopeDefining;
+import org.rulii.model.UnrulyException;
+import org.rulii.util.Ordered;
 
 import java.util.List;
 
@@ -41,7 +44,7 @@ import java.util.List;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, Definable<RuleDefinition>, ScopeDefining {
+public interface Rule extends Runnable<RuleResult>, Identifiable, Ordered, Definable<RuleDefinition>, ScopeDefining {
 
     static RuleBuilder builder() {
         return RuleBuilder.getInstance();
@@ -61,12 +64,6 @@ public interface Rule<T> extends Runnable<RuleResult>, Identifiable, Ordered, De
         if (getPreCondition() != null && !getPreCondition().run(ruleContext)) return false;
         return getCondition() != null && getCondition().run(ruleContext);
     }
-    /**
-     * The actual Rule implementation instance.
-     *
-     * @return Rule instance.
-     */
-    T getTarget();
 
     /**
      * Rule Pre-Condition.

@@ -18,14 +18,14 @@
 
 package org.rulii.test.core;
 
+import org.junit.Assert;
+import org.junit.Test;
 import org.rulii.bind.Bindings;
 import org.rulii.bind.match.BindingMatchingStrategy;
 import org.rulii.bind.match.ParameterResolver;
-import org.rulii.lang.condition.Condition;
 import org.rulii.context.RuleContext;
+import org.rulii.lang.condition.Condition;
 import org.rulii.rule.Rule;
-import org.junit.Assert;
-import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -88,7 +88,7 @@ public class ExecutorTest {
 
     @Test
     public void test4() {
-        Rule<TestRule1> rule = Rule.builder().with(TestRule1.class)
+        Rule rule = Rule.builder().with(TestRule1.class)
                 .name("rule1")
                 .build();
 
@@ -101,7 +101,7 @@ public class ExecutorTest {
         Bindings bindings = Bindings.builder().standard();
         bindings.bind("x", Integer.class, 125);
 
-        Rule<TestRule5> rule = Rule.builder().with(TestRule5.class)
+        Rule rule = Rule.builder().with(TestRule5.class)
                 .name("rule1")
                 .build();
 

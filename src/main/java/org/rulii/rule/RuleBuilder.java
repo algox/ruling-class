@@ -46,7 +46,7 @@ public final class RuleBuilder {
         return with(ruleClass, objectFactory);
     }
 
-    public <T> Rule<T> build(Class<T> ruleClass) {
+    public <T> Rule build(Class<T> ruleClass) {
         return with(ruleClass).build();
     }
 
@@ -55,7 +55,7 @@ public final class RuleBuilder {
         return ClassBasedRuleBuilder.with((Class<T>) ruleTarget.getClass(), ruleTarget);
     }
 
-    public <T> Rule<T> build(T ruleTarget) {
+    public <T> Rule build(T ruleTarget) {
         return with(ruleTarget).build();
     }
 
@@ -65,7 +65,7 @@ public final class RuleBuilder {
         return ClassBasedRuleBuilder.with(ruleClass, objectFactory.createRule(ruleClass));
     }
 
-    public <T> Rule<T> build(Class<T> ruleClass, ObjectFactory objectFactory) {
+    public <T> Rule build(Class<T> ruleClass, ObjectFactory objectFactory) {
         return with(ruleClass, objectFactory).build();
     }
 

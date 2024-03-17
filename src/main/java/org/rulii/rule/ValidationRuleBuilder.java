@@ -48,7 +48,7 @@ public class ValidationRuleBuilder<T> extends LambdaBasedRuleBuilder<T> {
     }
 
     @Override
-    public Rule<T> build() {
+    public Rule build() {
         super.otherwise(Action.builder().with((RuleContext ruleContext, RuleViolations ruleViolations) -> {
             if (getCondition() == null) return;
 

@@ -17,19 +17,39 @@
  */
 package org.rulii.registry;
 
+import org.rulii.lang.Runnable;
+
+/**
+ * The RuleRegistryBuilder class is a builder for creating a RuleRegistry object.
+ * It allows registering individual Runnable instances to be included in the rule registry.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class RuleRegistryBuilder {
 
-    private final RuleRegistry registry;
+    private final DefaultRuleRegistry registry = new DefaultRuleRegistry();
 
     public RuleRegistryBuilder() {
         super();
-        this.registry = new DefaultRuleRegistry();
     }
 
-    public RuleRegistryBuilder register(Runnable runnable) {
+    /**
+     * Registers a Runnable instance into the RuleRegistryBuilder.
+     *
+     * @param runnable the Runnable instance to register
+     * @return the RuleRegistryBuilder object
+     */
+    public RuleRegistryBuilder register(Runnable<?> runnable) {
+        registry.register(runnable);
         return this;
     }
 
+    /**
+     * Builds a RuleRegistry object.
+     *
+     * @return the RuleRegistry object built by this builder.
+     */
     public RuleRegistry build() {
         return registry;
     }

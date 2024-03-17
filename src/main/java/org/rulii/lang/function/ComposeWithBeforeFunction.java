@@ -32,6 +32,13 @@ public class ComposeWithBeforeFunction<V, T> implements Function<T> {
         this.mainFunction = mainFunction;
     }
 
+    /**
+     * Executes a before function, binds the result to a named scope, and then evaluates a main function.
+     *
+     * @param ruleContext The RuleContext containing the state required for rule execution.
+     * @return The result of the main function.
+     * @throws UnrulyException If an exception occurs during rule execution.
+     */
     @Override
     public T run(RuleContext ruleContext) throws UnrulyException {
         V value = before.apply(ruleContext);

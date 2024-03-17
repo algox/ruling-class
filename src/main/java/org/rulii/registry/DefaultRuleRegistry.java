@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2024, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,12 +17,12 @@
  */
 package org.rulii.registry;
 
+import org.rulii.lang.Runnable;
+import org.rulii.lib.spring.util.Assert;
 import org.rulii.log.Logger;
 import org.rulii.log.LoggerFactory;
-import org.rulii.lang.Runnable;
 import org.rulii.rule.Rule;
 import org.rulii.ruleset.RuleSet;
-import org.rulii.lib.spring.util.Assert;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -30,11 +30,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class DefaultRuleRegistry implements RuleRegistry {
+/**
+ * Default implementation of the RuleRegistry interface that manages rules and rule sets.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
+public class DefaultRuleRegistry implements RuleRegistry, MutableRegistry {
 
     private static final Logger logger = LoggerFactory.getLogger(DefaultRuleRegistry.class);
 
-    private final Map<String, Runnable> registry = new ConcurrentHashMap<>();
+    private final Map<String, Runnable<?>> registry = new ConcurrentHashMap<>();
 
     public DefaultRuleRegistry() {
         super();
@@ -47,7 +53,8 @@ public class DefaultRuleRegistry implements RuleRegistry {
     }
 
     @Override
-    public <T extends Runnable> T get(String name) {
+    @SuppressWarnings("unchecked")
+    public <R, T extends Runnable<R>> T get(String name) {
         Assert.notNull(name, "name cannot be null.");
         return (T) registry.get(name);
     }
@@ -68,21 +75,29 @@ public class DefaultRuleRegistry implements RuleRegistry {
     }
 
     @Override
-    public void register(Runnable rule) {
-        Assert.notNull(rule, "rule cannot be null.");
+    public void register(Runnable<?> r) {
+        Assert.notNull(r, "r cannot be null.");
 
-        if (isNameInUse(rule.getName())) {
-            throw new AlreadyRegisteredException(rule.getName(), rule);
+        if (isNameInUse(r.getName())) {
+            throw new AlreadyRegisteredException(r.getName(), r);
         }
 
-        registry.putIfAbsent(rule.getName(), rule);
+        registry.putIfAbsent(r.getName(), r);
 
         if (logger.isDebugEnabled()) {
-            logger.debug("Rule Registration [" + rule.getName() + "]");
+            logger.debug("Runnable [" + r.getClass().getSimpleName() + "] Registered as [" + r.getName() + "]");
         }
     }
 
-    private <T extends Runnable> List<T> filter(Class<T> type) {
+    /**
+     * Filters the registry to retrieve a list of objects of a specific type.
+     *
+     * @param <T> the type of the objects to filter
+     * @param type the class object representing the type to filter for
+     * @return a list of objects of the specified type from the registry
+     */
+    @SuppressWarnings("unchecked")
+    private <T extends Runnable<?>> List<T> filter(Class<T> type) {
         List<T> result = new ArrayList<>();
 
         registry.values()
