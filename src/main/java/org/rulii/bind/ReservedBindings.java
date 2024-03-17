@@ -31,6 +31,7 @@ import java.util.Set;
 public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
+    BINDINGS("bindings"),
     RULE_SET("ruleSet"),
     RULE_SET_RESULT("ruleSetResult"),
     RULE_VIOLATIONS ("ruleViolations"),

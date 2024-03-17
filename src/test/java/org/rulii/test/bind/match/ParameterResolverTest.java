@@ -27,6 +27,7 @@ import org.rulii.convert.ConverterRegistry;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
 import org.rulii.lang.function.Function;
+import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
 import org.rulii.model.SourceDefinition;
 import org.rulii.util.TypeReference;
@@ -626,7 +627,7 @@ public class ParameterResolverTest {
     @Test
     public void matchTest9() {
         Function function = Function.builder().with((Binding<Integer> num, Binding<BigDecimal> bind, Optional<List> opt, Binding<String> match) -> {return true;}).build();
-        MethodDefinition definition = function.getDefinition();
+        MethodDefinition definition = ((Definable<MethodDefinition>) function).getDefinition();
         Bindings bindings = Bindings.builder().standard();
         Binding bind1 = bindings.bind("num", 100);
         Binding bind2 = bindings.bind("bind", new BigDecimal("999"));

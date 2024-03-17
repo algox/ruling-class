@@ -18,7 +18,6 @@
 package org.rulii.lang.action;
 
 import org.rulii.lang.Runnable;
-import org.rulii.lang.condition.Condition;
 import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
 
@@ -28,8 +27,8 @@ import org.rulii.model.MethodDefinition;
  * @author Max Arulananthan
  * @since 1.0
  * @see Runnable
- * @see Definable
  */
+@FunctionalInterface
 public interface Action extends Runnable<Void> {
 
     /**
@@ -41,53 +40,33 @@ public interface Action extends Runnable<Void> {
         return ActionBuilderBuilder.getInstance();
     }
 
+    @SuppressWarnings("unchecked")
     default MethodDefinition getDefinition() {
         return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
+    }
+
+    /**
+     * Chaining Actions together. The given action will be run before this action.
+     *
+     * @param action before action.
+     * @return chained action.
+     */
+    default Action andBefore(Action action) {
+        return new ChainedAction(this, action, false);
     }
 
     /**
      * Chaining Actions together. The given action will be run if this action completes without any errors.
      *
      * @param nextAction next action.
-     * @return CompositeActionBuilder for fluency.
+     * @return chained action.
      */
-    default ChainedActionBuilder andThen(Action nextAction) {
-        return new ChainedActionBuilder(this).andThen(nextAction);
+    default Action andThen(Action nextAction) {
+        return new ChainedAction(this, nextAction, true);
     }
 
-    /**
-     * Chaining Actions together. The given action will be run if this action completes without any errors and the given condition is met.
-     *
-     * @param condition pre-condition.
-     * @param nextAction next action.
-     * @return CompositeActionBuilder for fluency.
-     */
-    default ChainedActionBuilder andThen(Condition condition, Action nextAction) {
-        return new ChainedActionBuilder(this).andThen(condition, nextAction);
-    }
-
-    /**
-     * Chaining Actions together. The given errorHandler will be run if this action encounters an exception(matching type). A new scope will be
-     * defined and the exception will be available via the given "ex"".
-     *
-     * @param type exception type.
-     * @param errorHandler error handling action.
-     * @return newly chained action.
-     */
-    default ChainedActionBuilder onError(Class<? extends Throwable> type, Action errorHandler) {
-        return new ChainedActionBuilder(this).onError(type, errorHandler);
-    }
-
-    /**
-     * Chaining Actions together. The given errorHandler will be run if this action encounters an exception(matching type). A new scope will be
-     * defined and the exception will be available via the given errorBindingName.
-     *
-     * @param type exception type.
-     * @param errorBindingName name os the binding name for the exception that occurred.
-     * @param errorHandler error handling action.
-     * @return newly chained action.
-     */
-    default ChainedActionBuilder onError(Class<? extends Throwable> type, String errorBindingName, Action errorHandler) {
-        return new ChainedActionBuilder(this).onError(type, errorBindingName, errorHandler);
+    @Override
+    default String getName() {
+        return "anonymous-action";
     }
 }

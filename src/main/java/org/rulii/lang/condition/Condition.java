@@ -20,9 +20,9 @@ package org.rulii.lang.condition;
 import org.rulii.bind.BindingDeclaration;
 import org.rulii.bind.Bindings;
 import org.rulii.context.RuleContext;
+import org.rulii.lang.Runnable;
 import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
-import org.rulii.lang.Runnable;
 import org.rulii.model.UnrulyException;
 
 /**
@@ -31,15 +31,11 @@ import org.rulii.model.UnrulyException;
  * @author Max Arulananthan
  * @since 1.0
  */
+@FunctionalInterface
 public interface Condition extends Runnable<Boolean> {
 
     static ConditionBuilderBuilder builder() {
         return ConditionBuilderBuilder.getInstance();
-    }
-
-    @Override
-    default Boolean run(RuleContext context) throws UnrulyException {
-        return isTrue(context);
     }
 
     /**
@@ -49,7 +45,9 @@ public interface Condition extends Runnable<Boolean> {
      * @return result of the function.
      * @throws UnrulyException thrown if there are any errors during the Condition execution.
      */
-    boolean isTrue(RuleContext context) throws UnrulyException;
+    default boolean isTrue(RuleContext context) throws UnrulyException {
+        return run(context);
+    }
 
     /**
      * Derives all the arguments and executes this Condition.
@@ -60,7 +58,7 @@ public interface Condition extends Runnable<Boolean> {
      */
     default boolean isTrue(BindingDeclaration<?>...params) throws UnrulyException {
         Bindings bindings = Bindings.builder().standard(params);
-        return isTrue(RuleContext.builder().build(bindings));
+        return run(RuleContext.builder().build(bindings));
     }
 
     /**
@@ -111,10 +109,8 @@ public interface Condition extends Runnable<Boolean> {
         return this instanceof Definable ? ((Definable<MethodDefinition>) this).getDefinition() : null;
     }
 
-    /**
-     * The actual target instance the Function is associated to.
-     *
-     * @return target instance.
-     */
-    Object getTarget();
+    @Override
+    default String getName() {
+        return "anonymous-condition";
+    }
 }

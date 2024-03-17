@@ -270,6 +270,14 @@ public class RuleContextBuilder implements RuleContextOptions {
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
                 messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
 
+        // Make the Bindings are avail.
+        ((PromiscuousBinder) (scopedBindings.getRootScope().getBindings())).promiscuousBind(Binding.builder()
+                .with(ReservedBindings.BINDINGS.getName())
+                    .type(Bindings.class)
+                    .isFinal(true)
+                    .value(scopedBindings)
+                .build());
+
         // Make the Context avail in the bindings.
         ((PromiscuousBinder) (scopedBindings.getRootScope().getBindings())).promiscuousBind(Binding.builder()
                 .with(ReservedBindings.RULE_CONTEXT.getName())

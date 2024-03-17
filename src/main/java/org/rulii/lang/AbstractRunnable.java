@@ -18,8 +18,8 @@
 package org.rulii.lang;
 
 import org.rulii.bind.match.ParameterMatch;
-import org.rulii.model.*;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.*;
 import org.rulii.util.reflect.MethodExecutor;
 
 import java.util.Arrays;
@@ -90,7 +90,7 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
      * @return converted args.
      */
     protected List<Object> immutable(List<Object> args) {
-        if (args == null || args.size() == 0) return args;
+        if (args == null || args.isEmpty()) return args;
 
         int size = args.size();
         Object[] result = new Object[size];
@@ -103,9 +103,9 @@ public abstract class AbstractRunnable implements Identifiable, Definable<Method
                 value = ((Immutator<?>) value).asImmutable();
             } else if (value instanceof Optional) {
                 // Looks like an Optional value; convert the value if needed.
-                Optional optional = (Optional) value;
+                Optional<?> optional = (Optional<?>) value;
 
-                if (optional.get() instanceof Immutator) {
+                if (optional.isPresent() && optional.get() instanceof Immutator) {
                     value = Optional.of(((Immutator<?>) optional.get()).asImmutable());
                 }
             }

@@ -40,8 +40,7 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
                 name != null ? name : "condition", methodDefinition.getDescription());
     }
 
-    @Override
-    public boolean isTrue(RuleContext ruleContext) throws UnrulyException {
+    public Boolean run(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
 
         try {
@@ -49,8 +48,6 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
             List<ParameterMatch> matches = ruleContext.match(getDefinition());
             // resolve parameter values
             List<Object> values = ruleContext.resolve(matches, getDefinition());
-            // audit pre
-            //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the condition
             Object result = run(matches, values);
             // Check the result
@@ -58,8 +55,6 @@ public class DefaultCondition extends AbstractRunnable implements Condition {
             if (!(result instanceof Boolean)) throw new UnrulyException("Condition expects a boolean return type. " +
                     "Actual [" + result.getClass().getSimpleName() + "]");
             // audit post
-            //ruleContext.getEventProcessor().firePostEvent(this, result, matches, values);
-            // result of the condition
             return (Boolean) result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());

@@ -17,10 +17,10 @@
  */
 package org.rulii.lang;
 
-import org.rulii.lib.spring.util.Assert;
 import org.rulii.bind.BindingDeclaration;
 import org.rulii.bind.Bindings;
 import org.rulii.context.RuleContext;
+import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.Identifiable;
 import org.rulii.model.UnrulyException;
 import org.rulii.rule.RuleExecutionException;
@@ -33,6 +33,7 @@ import org.rulii.rule.RuleExecutionException;
  * @author Max Arulananthan
  * @since 1.0
  */
+@FunctionalInterface
 public interface Runnable<T> extends Identifiable {
 
     /**
@@ -66,5 +67,14 @@ public interface Runnable<T> extends Identifiable {
     default T run(BindingDeclaration<?>...params) throws RuleExecutionException {
         Bindings bindings = Bindings.builder().standard(params);
         return run(RuleContext.builder().build(bindings));
+    }
+
+    @Override
+    default String getName() {
+        return "anonymous-runnable";
+    }
+
+    default Object getTarget() {
+        return this;
     }
 }

@@ -49,7 +49,7 @@ public class DefaultCompositeCondition implements CompositeCondition {
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws UnrulyException {
+    public Boolean run(RuleContext context) throws UnrulyException {
         boolean leftResult = leftOperand.isTrue(context);
         boolean rightResult = rightOperand.isTrue(context);
         return predicate.test(leftResult, rightResult);
@@ -68,11 +68,6 @@ public class DefaultCompositeCondition implements CompositeCondition {
     @Override
     public String getSymbol() {
         return symbol;
-    }
-
-    @Override
-    public Object getTarget() {
-        return this;
     }
 
     @Override

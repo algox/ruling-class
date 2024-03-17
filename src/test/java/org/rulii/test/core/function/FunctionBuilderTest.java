@@ -21,6 +21,8 @@ package org.rulii.test.core.function;
 import org.rulii.lang.function.Function;
 import org.junit.Assert;
 import org.junit.Test;
+import org.rulii.model.Definable;
+import org.rulii.model.MethodDefinition;
 
 import java.math.BigDecimal;
 
@@ -37,8 +39,8 @@ public class FunctionBuilderTest {
                 .name("function0")
                 .build();
 
-        Assert.assertTrue(function.getDefinition().getName().equals("function0"));
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().size() == 0);
+        Assert.assertTrue(((Definable<MethodDefinition>) function).getDefinition().getName().equals("function0"));
+        Assert.assertTrue(((Definable<MethodDefinition>) function).getDefinition().getParameterDefinitions().size() == 0);
     }
 
     @Test
@@ -47,9 +49,9 @@ public class FunctionBuilderTest {
                 .with((String x, BigDecimal value) -> value)
                 .build();
 
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().size() == 2);
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().get(1).getName().equals("value"));
-        Assert.assertTrue(function.getDefinition().getParameterDefinitions().get(1).getType().equals(BigDecimal.class));
+        Assert.assertTrue(((Definable<MethodDefinition>) function).getDefinition().getParameterDefinitions().size() == 2);
+        Assert.assertTrue(((Definable<MethodDefinition>) function).getDefinition().getParameterDefinitions().get(1).getName().equals("value"));
+        Assert.assertTrue(((Definable<MethodDefinition>) function).getDefinition().getParameterDefinitions().get(1).getType().equals(BigDecimal.class));
 
         function.apply(x -> "123", value -> new BigDecimal("10.00"));
     }

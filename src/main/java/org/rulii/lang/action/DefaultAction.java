@@ -57,12 +57,8 @@ public class DefaultAction extends AbstractRunnable implements Action {
             List<ParameterMatch> matches = ruleContext.match(getDefinition());
             // resolve parameter values
             List<Object> values = ruleContext.resolve(matches, getDefinition());
-            // audit pre
-            //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
             // run the action
             run(matches, values);
-            // audit post
-            //ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
             return null;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(e.getStackTrace(), ruleContext.getExecutionContext().getStackTrace());

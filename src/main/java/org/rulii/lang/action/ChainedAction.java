@@ -1,62 +1,40 @@
 package org.rulii.lang.action;
 
 import org.rulii.context.RuleContext;
-import org.rulii.lang.Runnable;
-import org.rulii.lang.action.Action;
-import org.rulii.lang.chain.ChainedErrorMapping;
-import org.rulii.lang.chain.ChainedRunnable;
-import org.rulii.lang.chain.NextRunnableMapping;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.UnrulyException;
 
-import java.util.List;
-
 /**
- * Chained Action provides the ability to chain actions.
- *
- * Here is the order of execution.
- *
- * - Main Action is run first.
- * - If the Main Action is executed successfully then the thenAction(s) are executed one by one (in order). If there is
- *   condition on the action it is checked before execution.
- * - If the Main Action throws an error then the error handler that first matches the exception type is executed.
+ * The ChainedAction class represents an action that chains two other actions together.
  *
  * @author Max Arulananthan
  * @since 1.0
  */
-public class ChainedAction implements ChainedRunnable<Void>, Action {
+public class ChainedAction implements Action {
 
-    private final ChainedRunnable<?> target;
+    private final Action mainAction;
+    private final Action beforeAfter;
+    private final boolean after;
 
-    public ChainedAction(ChainedRunnable<?> target) {
+    public ChainedAction(Action mainAction, Action beforeAfter, boolean after) {
         super();
-        Assert.notNull(target, "target cannot be null.");
-        this.target = target;
+        Assert.notNull(mainAction, "mainAction cannot be null.");
+        Assert.notNull(beforeAfter, "beforeAfter cannot be null.");
+        this.mainAction = mainAction;
+        this.beforeAfter = beforeAfter;
+        this.after = after;
     }
 
     @Override
     public Void run(RuleContext ruleContext) throws UnrulyException {
-        target.run(ruleContext);
+        if (!after) beforeAfter.run(ruleContext);
+        mainAction.run(ruleContext);
+        if (after) beforeAfter.run(ruleContext);
         return null;
     }
 
     @Override
-    public Runnable<?> getMainRunnable() {
-        return target.getMainRunnable();
-    }
-
-    @Override
-    public List<NextRunnableMapping<?>> getNextRunnableMappings() {
-        return target.getNextRunnableMappings();
-    }
-
-    @Override
-    public List<ChainedErrorMapping> getErrorMappings() {
-        return target.getErrorMappings();
-    }
-
-    @Override
     public String getName() {
-        return target.getName();
+        return "anonymous-chained-action(" + (after ? "after" : "before");
     }
 }

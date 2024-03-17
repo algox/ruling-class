@@ -44,16 +44,11 @@ public class DefaultFunction<T> extends AbstractRunnable implements Function<T> 
      */
     public DefaultFunction(Object target, String name, MethodDefinition methodDefinition) {
         super(methodDefinition, MethodExecutor.build(methodDefinition.getMethod()), target,
-                name != null ? name : "function", methodDefinition.getDescription());
+                name != null ? name : "anonymous-function", methodDefinition.getDescription());
     }
 
     @Override
     public T run(RuleContext ruleContext) throws UnrulyException {
-        return apply(ruleContext);
-    }
-
-    @Override
-    public T apply(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "context cannot be null.");
 
         try {
@@ -61,12 +56,7 @@ public class DefaultFunction<T> extends AbstractRunnable implements Function<T> 
             List<ParameterMatch> matches = ruleContext.match(getDefinition());
             // resolve parameter values
             List<Object> values = ruleContext.resolve(matches, getDefinition());
-            // audit pre
-            //ruleContext.getEventProcessor().firePreEvent(this, matches, values);
-            T result = apply(values.toArray());
-            // audit post
-            //ruleContext.getEventProcessor().firePostEvent(this, null, matches, values);
-            return result;
+            return apply(values.toArray());
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
             throw e;
@@ -80,14 +70,13 @@ public class DefaultFunction<T> extends AbstractRunnable implements Function<T> 
      * @return result of the function.
      * @throws UnrulyException thrown if there are any runtime errors during the execution.
      */
-    public T apply(Object... args) throws UnrulyException {
+    protected T apply(Object... args) throws UnrulyException {
         // Execute the Function Method
         try {
             return getMethodExecutor().execute(getTarget(), args);
         } catch (UnrulyException e) {
             throw e;
         } catch (Throwable e) {
-            // TODO : Fix me
             throw new UnrulyException("Looks error happened tying to run function", e);
         }
     }

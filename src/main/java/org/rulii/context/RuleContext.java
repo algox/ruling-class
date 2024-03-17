@@ -50,7 +50,6 @@ public class RuleContext implements Immutator<RuleContext> {
 
     private final String id = UUID.randomUUID().toString();
     private final Date creationTime = new Date();
-
     private final ScopedBindings bindings;
     private final Locale locale;
     private final ParameterResolver parameterResolver;

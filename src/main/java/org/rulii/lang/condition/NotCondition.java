@@ -42,13 +42,8 @@ public class NotCondition implements Condition {
     }
 
     @Override
-    public boolean isTrue(RuleContext context) throws UnrulyException {
+    public Boolean run(RuleContext context) throws UnrulyException {
         return !condition.isTrue(context);
-    }
-
-    @Override
-    public Object getTarget() {
-        return this;
     }
 
     @Override

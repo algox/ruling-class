@@ -27,6 +27,7 @@ import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
 import org.rulii.lang.function.Function;
 import org.rulii.lang.function.TriFunction;
+import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
 import org.rulii.model.ParameterDefinition;
 import org.rulii.model.SourceDefinition;
@@ -349,7 +350,7 @@ public class ParameterDefinitionTest {
                 .build()
                 .build();
 
-        MethodDefinition definition = function.getDefinition();
+        MethodDefinition definition = ((Definable<MethodDefinition>) function).getDefinition();
         Assert.assertEquals(definition.getParameterDefinition(0).getName(), "arg1");
         Assert.assertEquals(definition.getParameterDefinition("arg1").getDescription(), "desc");
         Assert.assertEquals(definition.getParameterDefinition(0).getType(), BigInteger.class);
