@@ -31,8 +31,8 @@
     </licenses>
 
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
         <commons.logging.version>1.1.1</commons.logging.version>
         <logback.core.version>1.5.3</logback.core.version>
         <logback.classic.version>1.5.3</logback.classic.version>
@@ -47,7 +47,7 @@
         <version.nexus-staging-maven-plugin>1.6.7</version.nexus-staging-maven-plugin>
         <version.maven-release-plugin>2.5.3</version.maven-release-plugin>
         <version.maven-scm-provider-gitexe>1.9.5</version.maven-scm-provider-gitexe>
-        <version.jacoco-maven-plugin>0.8.5</version.jacoco-maven-plugin>
+        <version.jacoco-maven-plugin>0.8.11</version.jacoco-maven-plugin>
         <version.coveralls-maven-plugin>4.3.0</version.coveralls-maven-plugin>
         <version.maven-site-plugin>3.5.1</version.maven-site-plugin>
         <version.reflow-velocity-tools>1.1.1</version.reflow-velocity-tools>
@@ -96,6 +96,20 @@
         </dependency>
 
         <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>2.23.1</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.12</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>${junit.version}</version>
@@ -136,9 +150,10 @@
                 <version>${version.maven-compiler-plugin}</version>
                 <configuration>
                     <encoding>UTF-8</encoding>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>17</source>
+                    <target>17</target>
                     <showDeprecation>true</showDeprecation>
+                    <!--compilerArgument>-parameters</compilerArgument-->
                 </configuration>
             </plugin>
             <plugin>

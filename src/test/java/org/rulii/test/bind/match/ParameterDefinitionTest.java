@@ -17,6 +17,8 @@
  */
 package org.rulii.test.bind.match;
 
+import org.junit.Assert;
+import org.junit.Test;
 import org.rulii.annotation.Description;
 import org.rulii.annotation.Param;
 import org.rulii.bind.Binding;
@@ -31,10 +33,8 @@ import org.rulii.model.Definable;
 import org.rulii.model.MethodDefinition;
 import org.rulii.model.ParameterDefinition;
 import org.rulii.model.SourceDefinition;
-import org.rulii.util.reflect.LambdaUtils;
 import org.rulii.util.TypeReference;
-import org.junit.Assert;
-import org.junit.Test;
+import org.rulii.util.reflect.LambdaUtils;
 
 import java.lang.invoke.SerializedLambda;
 import java.lang.reflect.Method;
@@ -355,6 +355,22 @@ public class ParameterDefinitionTest {
         Assert.assertEquals(definition.getParameterDefinition("arg1").getDescription(), "desc");
         Assert.assertEquals(definition.getParameterDefinition(0).getType(), BigInteger.class);
         Assert.assertEquals(definition.getParameterDefinition(0).getDefaultValueText(), "100");
+    }
+
+    @Test
+    public void testMethodParamDefinition11() {
+        Condition condition = Condition.builder().with((@Description("hello1") Integer num, @Description("hello2") Binding<Integer> bind,
+                                                        @Description("hello3") Optional<Integer> opt, @Description("hello4") String match) -> true).build();
+        MethodDefinition definition = ((Definable<MethodDefinition>) condition).getDefinition();
+        System.err.println(definition);
+
+        Assert.assertTrue(LambdaUtils.isLambda(condition.getTarget()));
+        SerializedLambda lambda = LambdaUtils.getSafeSerializedLambda(condition.getTarget());
+        Assert.assertNotNull(lambda);
+        Class<?> implClass = LambdaUtils.getImplementationClass(lambda);
+        Assert.assertNotNull(implClass);
+        Method m = LambdaUtils.getImplementationMethod(lambda, implClass);
+        Assert.assertNotNull(m);
     }
 
     private static class TestClass {
