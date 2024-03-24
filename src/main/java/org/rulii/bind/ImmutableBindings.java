@@ -123,12 +123,12 @@ public class ImmutableBindings implements Bindings {
     }
 
     @Override
-    public final List<Binding> bind(BindingDeclaration... declarations) {
+    public final List<Binding<?>> bind(BindingDeclaration<?>...declarations) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 
     @Override
-    public final Binding bind(BindingDeclaration declaration) {
+    public final <T> Binding<T> bind(BindingDeclaration<T> declaration) {
         throw new UnsupportedOperationException("Bindings are immutable.");
     }
 

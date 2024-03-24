@@ -138,7 +138,7 @@ public interface RuleRegistry {
 
         List<Rule> result = rules.stream()
                 .filter(filter)
-                .collect(Collectors.toList());
+                .toList();
         return Collections.unmodifiableList(result);
     }
 

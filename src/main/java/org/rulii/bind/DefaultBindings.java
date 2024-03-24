@@ -17,9 +17,9 @@
  */
 package org.rulii.bind;
 
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.*;
@@ -33,7 +33,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DefaultBindings implements Bindings, PromiscuousBinder {
 
-    private static final Logger logger = LoggerFactory.getLogger(DefaultBindings.class);
+    private static final Log logger = LogFactory.getLog(DefaultBindings.class);
 
     // Stores all the Bindings
     private final Map<String, Binding<?>> bindings = createBindings();

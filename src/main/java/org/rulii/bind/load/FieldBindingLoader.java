@@ -19,11 +19,11 @@ package org.rulii.bind.load;
 
 import org.rulii.bind.Binding;
 import org.rulii.bind.Bindings;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
-import org.rulii.model.UnrulyException;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.lib.spring.util.ReflectionUtils;
+import org.rulii.model.UnrulyException;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -45,7 +45,7 @@ import java.util.function.Supplier;
  */
 public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
 
-    private static final Logger logger = LoggerFactory.getLogger(FieldBindingLoader.class);
+    private static final Log logger = LogFactory.getLog(FieldBindingLoader.class);
 
     public FieldBindingLoader() {
         super();

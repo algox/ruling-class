@@ -17,9 +17,9 @@
  */
 package org.rulii.bind;
 
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.function.Consumer;
@@ -35,7 +35,7 @@ import java.util.function.Supplier;
  */
 public class BindingSupplier<T> extends DefaultBinding<T> {
 
-    private static final Logger logger = LoggerFactory.getLogger(BindingSupplier.class);
+    private static final Log logger = LogFactory.getLog(BindingSupplier.class);
 
     private final Supplier<T> getter;
     private final Consumer<T> setter;

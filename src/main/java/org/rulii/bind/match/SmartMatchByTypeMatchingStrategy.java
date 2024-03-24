@@ -18,13 +18,14 @@
 package org.rulii.bind.match;
 
 import org.rulii.bind.Bindings;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * BindingMatchingStrategy that matches Bindings by the given Type (for parameters that contain generic info).
@@ -36,7 +37,7 @@ import java.util.*;
  */
 public class SmartMatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
-    private static final Logger logger = LoggerFactory.getLogger(SmartMatchByTypeMatchingStrategy.class);
+    private static final Log logger = LogFactory.getLog(SmartMatchByTypeMatchingStrategy.class);
 
     private final MatchByTypeMatchingStrategy typeMatchingStrategy = new MatchByTypeMatchingStrategy();
 

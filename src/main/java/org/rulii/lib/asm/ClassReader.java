@@ -192,8 +192,7 @@ public class ClassReader {
         // Check the class' major_version. This field is after the magic and minor_version fields, which
         // use 4 and 2 bytes respectively.
         short version = readShort(classFileOffset + 6);
-        System.err.println("XXX Version [" + version + "] current [" + Opcodes.V14 + "]");
-        if (checkClassVersion &&  version > Opcodes.V25) {
+        if (checkClassVersion &&  version > Opcodes.V30) {
             throw new IllegalArgumentException(
                     "Unsupported class file major version " + readShort(classFileOffset + 6));
         }

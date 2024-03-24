@@ -17,9 +17,9 @@
  */
 package org.rulii.bind;
 
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 import org.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
@@ -36,7 +36,7 @@ import static org.rulii.bind.Bindings.builder;
  */
 public class DefaultScopedBindings implements ScopedBindings {
 
-    private static final Logger logger = LoggerFactory.getLogger(DefaultScopedBindings.class);
+    private static final Log logger = LogFactory.getLog(DefaultScopedBindings.class);
 
     private final Stack<NamedScope> scopes = new Stack<>();
     private final List<BindingListener> listeners = new LinkedList<>();

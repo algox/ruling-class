@@ -24,9 +24,9 @@ import org.rulii.bind.ReservedBindings;
 import org.rulii.context.RuleContext;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 import org.rulii.model.UnrulyException;
 import org.rulii.rule.Rule;
 import org.rulii.rule.RuleResult;
@@ -44,7 +44,7 @@ import java.util.List;
  */
 public class RulingFamily implements RuleSet {
 
-    private static final Logger logger = LoggerFactory.getLogger(RulingFamily.class);
+    private static final Log logger = LogFactory.getLog(RulingFamily.class);
 
     private final RuleSetDefinition ruleSetDefinition;
     private RuleSetExecutionOrderStrategy executionOrderStrategy;

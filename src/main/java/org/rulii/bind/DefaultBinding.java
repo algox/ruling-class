@@ -17,9 +17,9 @@
  */
 package org.rulii.bind;
 
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 import org.rulii.util.RuleUtils;
 
 import java.lang.reflect.Type;
@@ -39,7 +39,7 @@ import java.util.UUID;
  */
 public class DefaultBinding<T> implements Binding<T> {
 
-    private static final Logger logger = LoggerFactory.getLogger(DefaultBinding.class);
+    private static final Log logger = LogFactory.getLog(DefaultBinding.class);
 
     private final String id;
     private final String name;

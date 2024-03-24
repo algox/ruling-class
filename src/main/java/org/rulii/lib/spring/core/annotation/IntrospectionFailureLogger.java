@@ -16,9 +16,9 @@
 
 package org.rulii.lib.spring.core.annotation;
 
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.lang.Nullable;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 
 /**
  * Log facade used to handle annotation introspection failures (in particular

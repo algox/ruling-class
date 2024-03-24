@@ -19,9 +19,10 @@ package org.rulii.util.reflect;
 
 import org.rulii.bind.match.BindingMatchingStrategy;
 import org.rulii.convert.Converter;
-import org.rulii.model.UnrulyException;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.UnrulyException;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -117,8 +118,8 @@ public class DefaultObjectFactory implements ObjectFactory {
 
     protected <T> T createInternal(Class<T> type) throws UnrulyException {
         try {
-            return type.newInstance();
-        } catch (InstantiationException | IllegalAccessException e) {
+            return type.getConstructor().newInstance();
+        } catch (NoSuchMethodException | InvocationTargetException| InstantiationException | IllegalAccessException e) {
             throw new UnrulyException("Unable to instantiate type [" + type + "]. Does it have a default ctor ?", e);
         }
     }

@@ -18,13 +18,13 @@
 package org.rulii.rule;
 
 import org.rulii.bind.Bindings;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
-import org.rulii.model.UnrulyException;
+import org.rulii.context.RuleContext;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
-import org.rulii.context.RuleContext;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.UnrulyException;
 
 import java.util.Collections;
 import java.util.List;
@@ -37,7 +37,7 @@ import java.util.List;
  */
 public class RulingClass<T> implements Rule {
 
-    private static final Logger logger = LoggerFactory.getLogger(RulingClass.class);
+    private static final Log logger = LogFactory.getLog(RulingClass.class);
 
     private final RuleDefinition ruleDefinition;
     private final Condition preCondition;

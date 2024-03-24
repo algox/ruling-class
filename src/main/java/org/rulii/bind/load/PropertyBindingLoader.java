@@ -19,10 +19,10 @@ package org.rulii.bind.load;
 
 import org.rulii.bind.Binding;
 import org.rulii.bind.Bindings;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
-import org.rulii.model.UnrulyException;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.UnrulyException;
 
 import java.beans.BeanInfo;
 import java.beans.IntrospectionException;
@@ -45,7 +45,7 @@ import java.util.function.Supplier;
  */
 public class PropertyBindingLoader<T> extends AbstractBindingLoader<PropertyDescriptor, T> {
 
-    private static final Logger logger = LoggerFactory.getLogger(PropertyBindingLoader.class);
+    private static final Log logger = LogFactory.getLog(PropertyBindingLoader.class);
 
     public PropertyBindingLoader() {
         super();

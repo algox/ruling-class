@@ -22,17 +22,20 @@ import org.rulii.bind.Bindings;
 import org.rulii.convert.ConversionException;
 import org.rulii.convert.Converter;
 import org.rulii.convert.ConverterRegistry;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
-import org.rulii.model.UnrulyException;
-import org.rulii.model.MethodDefinition;
-import org.rulii.model.ParameterDefinition;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.apache.reflect.TypeUtils;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.MethodDefinition;
+import org.rulii.model.ParameterDefinition;
+import org.rulii.model.UnrulyException;
 import org.rulii.util.reflect.ObjectFactory;
 import org.rulii.util.reflect.ReflectionUtils;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * Default Parameter Resolver implementation.
@@ -50,7 +53,7 @@ import java.util.*;
  */
 public class DefaultParameterResolver implements ParameterResolver {
 
-        private static final Logger logger = LoggerFactory.getLogger(DefaultParameterResolver.class);
+    private static final Log logger = LogFactory.getLog(DefaultParameterResolver.class);
 
     private final boolean autoConvert;
 

@@ -19,9 +19,9 @@ package org.rulii.bind.load;
 
 import org.rulii.bind.Binding;
 import org.rulii.bind.Bindings;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 
 import java.util.Map;
 import java.util.function.Consumer;
@@ -38,7 +38,7 @@ import java.util.function.Supplier;
  */
 public class MapBindingLoader extends AbstractBindingLoader<String, Map<String, Object>> {
 
-    private static final Logger logger = LoggerFactory.getLogger(MapBindingLoader.class);
+    private static final Log logger = LogFactory.getLog(MapBindingLoader.class);
 
     public MapBindingLoader() {
         super();

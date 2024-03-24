@@ -18,9 +18,9 @@
 package org.rulii.registry;
 
 import org.rulii.lang.Runnable;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 import org.rulii.rule.Rule;
 import org.rulii.ruleset.RuleSet;
 
@@ -38,7 +38,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class DefaultRuleRegistry implements MutableRuleRegistry {
 
-    private static final Logger logger = LoggerFactory.getLogger(DefaultRuleRegistry.class);
+    private static final Log logger = LogFactory.getLog(DefaultRuleRegistry.class);
 
     private final Map<String, Runnable<?>> registry = new ConcurrentHashMap<>();
 

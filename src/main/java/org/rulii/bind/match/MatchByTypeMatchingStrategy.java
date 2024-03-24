@@ -20,9 +20,9 @@ package org.rulii.bind.match;
 import org.rulii.bind.Binding;
 import org.rulii.bind.Bindings;
 import org.rulii.bind.ScopedBindings;
+import org.rulii.lib.apache.commons.logging.Log;
+import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
-import org.rulii.log.Logger;
-import org.rulii.log.LoggerFactory;
 
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -39,7 +39,7 @@ import java.util.List;
  */
 public class MatchByTypeMatchingStrategy implements BindingMatchingStrategy {
 
-    private static final Logger logger = LoggerFactory.getLogger(MatchByTypeMatchingStrategy.class);
+    private static final Log logger = LogFactory.getLog(MatchByTypeMatchingStrategy.class);
 
     public MatchByTypeMatchingStrategy() {
         super();
