@@ -20,12 +20,38 @@ package org.rulii.text;
 
 import java.util.Objects;
 
+/**
+ * The {@code ParameterInfo} class represents information about a parameter.
+ * It stores the index, name, and value of a parameter.
+ *
+ * <p>
+ * {@code ParameterInfo} objects can be compared based on their index using the {@link Comparable} interface.
+ * </p>
+ *
+ * <p>
+ * The class overrides the {@code equals()} and {@code hashCode()} methods to compare objects based on their index.
+ * </p>
+ *
+ * <p>
+ * The class also overrides the {@code toString()} method to provide a string representation that includes the index, name, and value of the parameter.
+ * </p>
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class ParameterInfo implements Comparable<ParameterInfo> {
 
     private final Integer index;
     private final String name;
     private final Object value;
 
+
+    /**
+     * Represents information about a parameter.
+     * @param index index of the parameter.
+     * @param name name of the parameter.
+     * @param value value of the parameter.
+     */
     public ParameterInfo(int index, String name, Object value) {
         super();
         this.index = index;

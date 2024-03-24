@@ -25,6 +25,13 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * The `FormattedTextParser` class is a utility class designed to parse a string template and extract any placeholders enclosed in `${}`.
+ * It provides a static method `parse` that takes a template string as input and returns a `FormattedText` object.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class FormattedTextParser {
 
     public static final Pattern PATTERN = Pattern.compile("\\$\\{(.*?)}");
@@ -33,6 +40,12 @@ public final class FormattedTextParser {
         super();
     }
 
+    /**
+     * Parses a string template and extracts any placeholders enclosed in `${}`.
+     *
+     * @param template the string template to parse (cannot be null)
+     * @return a FormattedText object representing the parsed template with extracted placeholders
+     */
     public static FormattedText parse(String template) {
         Assert.notNull(template, "template cannot be null.");
         List<Placeholder> placeholders = new ArrayList<>();

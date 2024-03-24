@@ -17,6 +17,20 @@
  */
 package org.rulii.text;
 
+/**
+ * The {@code MessageFormatterBuilder} class provides a builder pattern for creating instances of {@link MessageFormatter}.
+ * It is a singleton class which can be accessed using the {@link #getInstance()} method.
+ *
+ * <p>
+ * Example usage:
+ * <pre>
+ *     MessageFormatter formatter = MessageFormatterBuilder.getInstance().build();
+ *     String formattedMessage = formatter.format(Locale.US, "Hello {0}!", "World");
+ * </pre>
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class MessageFormatterBuilder {
 
     private static final MessageFormatterBuilder instance = new MessageFormatterBuilder();
@@ -25,10 +39,20 @@ public final class MessageFormatterBuilder {
         super();
     }
 
+    /**
+     * Returns an instance of {@code MessageFormatterBuilder}.
+     *
+     * @return the instance of {@code MessageFormatterBuilder}
+     */
     public static MessageFormatterBuilder getInstance() {
         return instance;
     }
 
+    /**
+     * Builds and returns a MessageFormatter instance.
+     *
+     * @return the built MessageFormatter instance
+     */
     public MessageFormatter build() {
         return new DefaultMessageFormatter();
     }

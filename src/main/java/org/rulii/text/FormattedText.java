@@ -20,19 +20,20 @@ package org.rulii.text;
 
 import org.rulii.lib.spring.util.Assert;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Queue;
+import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 
+/**
+ * Represents a formatted text with placeholders.
+ */
 public class FormattedText {
 
     private final String template;
     private final List<Placeholder> placeholders;
 
+    /**
+     * Represents a formatted text with placeholders.
+     */
     public FormattedText(String template, List<Placeholder> placeholders) {
         super();
         Assert.notNull(template, "template cannot be null.");
@@ -45,6 +46,12 @@ public class FormattedText {
         return template;
     }
 
+    /**
+     * Retrieves the first placeholder with the given name from the list of placeholders.
+     *
+     * @param name the name of the placeholder to retrieve
+     * @return the first placeholder with the given name, or null if no placeholder with the given name exists
+     */
     public Placeholder getFirstPlaceholder(String name) {
         Placeholder result = null;
 
@@ -58,6 +65,12 @@ public class FormattedText {
         return result;
     }
 
+    /**
+     * Retrieves all placeholders with the given name from the list of placeholders.
+     *
+     * @param name the name of the placeholder to retrieve
+     * @return a list of placeholders with the given name, or an empty list if no placeholder with the given name exists
+     */
     public List<Placeholder> getPlaceholder(String name) {
         List<Placeholder> result = new ArrayList<>();
 
@@ -73,12 +86,18 @@ public class FormattedText {
     }
 
     public boolean hasPlaceholders() {
-        return placeholders.size() > 0;
+        return !placeholders.isEmpty();
     }
 
+    /**
+     * Replaces placeholders in the template with the corresponding values from the parameters.
+     *
+     * @param parameters the ParameterInfo objects containing the values to replace the placeholders
+     * @return the formatted string with replaced placeholders
+     */
     public String replaceWithIndex(ParameterInfo...parameters) {
 
-        if (placeholders == null || placeholders.size() == 0) return template;
+        if (placeholders == null || placeholders.isEmpty()) return template;
         if (parameters == null || parameters.length == 0) return template;
 
         Map<String, ParameterInfo> matchMap = new HashMap<>();
@@ -99,7 +118,7 @@ public class FormattedText {
                 if (parameter != null) {
                     result.append(match.getMessageFormatText(parameter.getIndex()));
                 } else {
-                    result.append("[" + match.getName() + " not found]");
+                    result.append("[").append(match.getName()).append(" not found]");
                 }
 
                 i = match.getEndPosition() - 1;

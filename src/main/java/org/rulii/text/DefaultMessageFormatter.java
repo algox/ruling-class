@@ -21,6 +21,13 @@ package org.rulii.text;
 import java.text.MessageFormat;
 import java.util.Locale;
 
+/**
+ * The DefaultMessageFormatter class is an implementation of the MessageFormatter interface.
+ * It provides methods to format messages with placeholders using the specified locale and parameters.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class DefaultMessageFormatter implements MessageFormatter {
 
     public DefaultMessageFormatter() {
@@ -32,6 +39,14 @@ public class DefaultMessageFormatter implements MessageFormatter {
         return format.format(args);
     }
 
+    /**
+     * Formats the given message with placeholders using the specified locale and parameters.
+     *
+     * @param locale     the locale to use for formatting the message
+     * @param message    the message string containing placeholders
+     * @param parameters optional parameters to replace the placeholders
+     * @return the formatted message string
+     */
     @Override
     public String format(Locale locale, String message, ParameterInfo...parameters) {
         FormattedText formattedText = FormattedTextParser.parse(message);
@@ -39,6 +54,13 @@ public class DefaultMessageFormatter implements MessageFormatter {
         return format(locale, template, createArguments(parameters));
     }
 
+    /**
+     * Creates an array of objects from the specified ParameterInfo array.
+     * The values of the ParameterInfo objects are used as the elements of the resulting array.
+     *
+     * @param parameters the ParameterInfo array to create arguments from
+     * @return the array of objects created from the ParameterInfo values
+     */
     private Object[] createArguments(ParameterInfo...parameters) {
         Object[] result = new Object[parameters != null ? parameters.length : 0];
 

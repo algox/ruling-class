@@ -39,6 +39,9 @@ public abstract class AbstractBindingLoader<S, T> implements BindingLoader<T> {
     private Predicate<S> filter;
     private Function<S, String> nameGenerator;
 
+    /**
+     * Constructor for the AbstractBindingLoader class.
+     */
     protected AbstractBindingLoader() {
         super();
     }

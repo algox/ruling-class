@@ -23,16 +23,37 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 
+/**
+ * Implementation of the MessageResolver interface that uses a ResourceBundle to resolve message codes to messages.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class ResourceBundleMessageResolver implements MessageResolver {
 
     private final String baseName;
 
+    /**
+     * Creates a new ResourceBundleMessageResolver instance.
+     *
+     * @param baseName the base name of the resource bundle
+     * @throws IllegalArgumentException if the baseName is null
+     */
     public ResourceBundleMessageResolver(String baseName) {
         super();
         Assert.notNull(baseName, "baseName cannot be null.");
         this.baseName = baseName;
     }
 
+    /**
+     * Resolves a message code to a message using the specified locale and code.
+     * If a defaultMessage is provided, it will be used as the default message if the code is not found.
+     *
+     * @param locale the locale used to resolve the message
+     * @param code the code of the message to resolve
+     * @param defaultMessage the default message to use if the code is not found
+     * @return the resolved message, or the defaultMessage if no message is found
+     */
     @Override
     public String resolve(Locale locale, String code, String defaultMessage) {
         if (code == null) return defaultMessage;

@@ -25,13 +25,54 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Represents a placeholder in a message format template.
+ *
+ * <p>
+ * A placeholder is used to specify a parameter or formatting information
+ * within a message format template. It is enclosed within curly braces
+ * and can have the following optional parts:
+ * <ul>
+ *    <li>Parameter name: The name of the parameter to substitute in the message format template.</li>
+ *    <li>Format type: The type of formatting to apply to the parameter value.</li>
+ *    <li>Format style: The style of formatting to apply to the parameter value.</li>
+ * </ul>
+ *
+ * <p>
+ * The placeholder has a name, start position, end position, and a list of options.
+ * The start position represents the index in the message format template where the placeholder starts,
+ * and the end position represents the index where it ends.
+ *
+ * <p>
+ * Placeholders are comparable based on their start position. This allows them to be sorted in
+ * ascending order based on their appearance in the message format template.
+ *
+ * <p>
+ * This class is immutable once constructed.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class Placeholder implements Comparable<Placeholder> {
 
-    private String name;
+    private final String name;
     private final Integer startPosition;
     private final int endPosition;
     private final List<String> options;
 
+    /**
+     * Constructs a Placeholder object with the given parameters.
+     *
+     * @param name The name of the Placeholder. Cannot be null or empty.
+     * @param startPosition The starting position of the Placeholder.
+     * @param endPosition The ending position of the Placeholder.
+     * @param options Optional options for the Placeholder.
+     *                Must follow either "${ParameterName,FormatType,FormatStyle}"
+     *                or "${ParameterName,FormatType}" or "${ParameterName}" format.
+     * @throws IllegalArgumentException If the Placeholder name is null or empty,
+     *                                  if the end position is not greater than the start position,
+     *                                  or if the options do not follow the correct format.
+     */
     Placeholder(String name, int startPosition, int endPosition, String...options) {
         super();
         Assert.isTrue(!StringUtils.isBlank(name), "PlaceHolder name cannot be null/empty. " +
@@ -67,7 +108,7 @@ public class Placeholder implements Comparable<Placeholder> {
     }
 
     public String getMessageFormatText(int index) {
-        return "{" + index + (options.size() > 0 ? "," + String.join(",", options) : "") + "}";
+        return "{" + index + (!options.isEmpty() ? "," + String.join(",", options) : "") + "}";
     }
 
     @Override

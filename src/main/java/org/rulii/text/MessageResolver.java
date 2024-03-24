@@ -19,15 +19,45 @@ package org.rulii.text;
 
 import java.util.Locale;
 
+/**
+ * Interface for resolving message codes to messages.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface MessageResolver {
 
+    /**
+     * Builds a MessageResolver instance with the specified base names.
+     * The MessageResolver is responsible for resolving message codes to messages.
+     *
+     * @param baseNames an array of base names for the resource bundles to be used for message resolution
+     * @return a new instance of MessageResolverBuilder
+     */
     static MessageResolverBuilder builder(String...baseNames) {
         return new MessageResolverBuilder(baseNames);
     }
 
+    /**
+     * Resolves a message code to a message using the specified locale and code.
+     * If a defaultMessage is provided, it will be used as the default message if the code is not found.
+     *
+     * @param locale the locale used to resolve the message
+     * @param code the code of the message to resolve
+     * @return the resolved message, or null if no message is found
+     */
     default String resolve(Locale locale, String code) {
         return resolve(locale, code, null);
     }
 
+    /**
+     * Resolves a message code to a message using the specified locale and code.
+     * If a defaultMessage is provided, it will be used as the default message if the code is not found.
+     *
+     * @param locale the locale used to resolve the message
+     * @param code the code of the message to resolve
+     * @param defaultMessage the default message to use if the code is not found
+     * @return the resolved message, or null if no message is found
+     */
     String resolve(Locale locale, String code, String defaultMessage);
 }

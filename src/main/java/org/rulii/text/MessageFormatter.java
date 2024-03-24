@@ -19,13 +19,42 @@ package org.rulii.text;
 
 import java.util.Locale;
 
+/**
+ * The {@code MessageFormatter} interface defines methods for formatting messages with placeholders.
+ * It provides methods to format messages with {@link Locale}, {@link String} and optional arguments.
+ * The interface also provides methods to format messages with {@link Locale}, {@link String} and an array of {@link ParameterInfo}.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface MessageFormatter {
 
+    /**
+     * Returns an instance of {@code MessageFormatterBuilder}.
+     *
+     * @return the instance of {@code MessageFormatterBuilder}
+     */
     static MessageFormatterBuilder builder() {
         return MessageFormatterBuilder.getInstance();
     }
 
+    /**
+     * Formats a message with placeholders using the specified locale.
+     *
+     * @param locale   the locale to be used for formatting
+     * @param message  the message to be formatted
+     * @param args     the optional arguments to be inserted into the placeholders
+     * @return the formatted message
+     */
     String format(Locale locale, String message, Object...args);
 
+    /**
+     * Formats a message with placeholders using the specified locale and parameter information.
+     *
+     * @param locale     the locale to be used for formatting
+     * @param message    the message to be formatted
+     * @param parameters the parameter information to be inserted into the placeholders
+     * @return the formatted message
+     */
     String format(Locale locale, String message, ParameterInfo...parameters);
 }

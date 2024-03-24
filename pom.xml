@@ -43,7 +43,7 @@
         <version.maven-surefire-plugin>2.19.1</version.maven-surefire-plugin>
         <version.maven-resources-plugin>3.0.1</version.maven-resources-plugin>
         <version.maven-source-plugin>3.0.1</version.maven-source-plugin>
-        <version.maven-javadoc-plugin>3.3.2</version.maven-javadoc-plugin>
+        <version.maven-javadoc-plugin>3.6.3</version.maven-javadoc-plugin>
         <version.nexus-staging-maven-plugin>1.6.7</version.nexus-staging-maven-plugin>
         <version.maven-release-plugin>2.5.3</version.maven-release-plugin>
         <version.maven-scm-provider-gitexe>1.9.5</version.maven-scm-provider-gitexe>
@@ -87,12 +87,6 @@
             <version>2.0.12</version>
             <scope>provided</scope>
         </dependency>
-
-        <!--dependency>
-            <groupId>commons-logging</groupId>
-            <artifactId>commons-logging</artifactId>
-            <version>${commons.logging.version}</version>
-        </dependency-->
 
         <dependency>
             <groupId>ch.qos.logback</groupId>
@@ -192,6 +186,7 @@
                 <configuration>
                     <encoding>UTF-8</encoding>
                     <excludePackageNames>org.rulii.lib.*</excludePackageNames>
+                    <additionalJOption>-Xdoclint:none</additionalJOption>
                 </configuration>
                 <executions>
                     <execution>
