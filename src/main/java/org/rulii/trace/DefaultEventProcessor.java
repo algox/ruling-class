@@ -48,7 +48,7 @@ public class DefaultEventProcessor implements EventProcessor {
         this.listeners.remove(listener);
     }
 
-    public synchronized <T extends Runnable> void fireListeners(ExecutionEvent<T> event) {
+    public synchronized <T extends Runnable<?>> void fireListeners(ExecutionEvent<T> event) {
         Assert.notNull(event, "event cannot be null.");
         // Events turned off
         if (!isEventsEnabled()) return;

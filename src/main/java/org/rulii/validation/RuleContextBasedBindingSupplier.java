@@ -18,9 +18,15 @@
 
 package org.rulii.validation;
 
-import org.rulii.model.UnrulyException;
 import org.rulii.context.RuleContext;
+import org.rulii.model.UnrulyException;
 
+/**
+ * A class that implements the BindingSupplier interface to provide bindings for rule evaluation.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class RuleContextBasedBindingSupplier implements BindingSupplier {
 
     public static final String BINDING_NAME         = "$bindingName";
@@ -30,12 +36,25 @@ public class RuleContextBasedBindingSupplier implements BindingSupplier {
         super();
     }
 
+    /**
+     * Retrieves the name from the provided RuleContext object.
+     *
+     * @param context The RuleContext object from which to retrieve the name.
+     * @return The name retrieved from the RuleContext object.
+     * @throws UnrulyException if the binding with the name "$bindingName" is not set in the provided RuleContext object.
+     */
     @Override
     public String getName(RuleContext context) {
         if (!context.getBindings().contains(BINDING_NAME)) throw new UnrulyException("Binding [" + BINDING_NAME + "] not set.");
         return context.getBindings().getBinding(BINDING_NAME).getTextValue();
     }
 
+    /**
+     * Retrieves the name of the parent binding from the provided RuleContext object.
+     *
+     * @param context The RuleContext object from which to retrieve the name.
+     * @return The name of the parent binding retrieved from the RuleContext object, or null if the parent binding does not exist.
+     */
     @Override
     public String getParentName(RuleContext context) {
         return context.getBindings().contains(PARENT_BINDING_NAME)

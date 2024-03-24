@@ -22,7 +22,7 @@ import org.rulii.lang.Runnable;
 
 import java.util.*;
 
-public class ExecutionEvent<T extends Runnable> implements Comparable<ExecutionEvent> {
+public class ExecutionEvent<T extends Runnable<?>> implements Comparable<ExecutionEvent<?>> {
 
     private final EventType eventType;
     private final T data;

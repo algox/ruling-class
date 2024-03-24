@@ -50,10 +50,11 @@ public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
     public FieldBindingLoader() {
         super();
         setFilter(field -> !field.isSynthetic() && !Modifier.isStatic(field.getModifiers()));
-        setNameGenerator(field -> field.getName());
+        setNameGenerator(Field::getName);
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void load(Bindings bindings, T bean) {
         Assert.notNull(bean, "bean cannot be null.");
 
@@ -72,16 +73,16 @@ public class FieldBindingLoader<T> extends AbstractBindingLoader<Field, T> {
 
             ReflectionUtils.makeAccessible(field);
 
-            Supplier getter = () -> {
+            Supplier<T> getter = () -> {
                 try {
-                    return field.get(bean);
+                    return (T) field.get(bean);
                 } catch (IllegalAccessException e) {
                     throw new UnrulyException("Unable to get field value ["
                             + field.getDeclaringClass().getSimpleName() + "." + field.getName() + "]", e);
                 }
             };
 
-            Consumer setter = (value) -> {
+            Consumer<T> setter = (value) -> {
                 try {
                     field.set(bean, value);
                 } catch (IllegalAccessException e) {

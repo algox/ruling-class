@@ -25,7 +25,7 @@ import java.lang.reflect.Type;
 import java.util.Objects;
 
 /**
- * Reference to a Generic Type. This class is to used to capture the Generic Type at runtime.
+ * Reference to a Generic Type. This class is used to capture the Generic Type at runtime.
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -54,7 +54,10 @@ public abstract class TypeReference<T> {
     }
 
     /**
-     * Find the declared generic type.
+     * Captures the generic type at runtime.
+     *
+     * @return The captured type.
+     * @throws UnrulyException if the superclass is not a parameterized type.
      */
     private Type captureType() {
         Type superclass = getClass().getGenericSuperclass();

@@ -22,20 +22,27 @@ import org.rulii.lang.Runnable;
 
 import java.util.Comparator;
 
-public class RunnableComparator implements Comparator<Runnable> {
+/**
+ * A `Comparator` implementation that compares objects of type `Runnable`.
+ * This class provides a way to sort runnable objects based on certain criteria.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
+public class RunnableComparator implements Comparator<Runnable<?>> {
 
     public RunnableComparator() {
         super();
     }
 
     @Override
-    public int compare(Runnable r1, Runnable r2) {
+    public int compare(Runnable<?> r1, Runnable<?> r2) {
         if (r1 == r2) return 0;
         if (r1 == null) return 1;
         if (r2 == null) return 1;
 
         if (r1 instanceof Ordered && r2 instanceof Ordered) {
-            ((Integer) ((Ordered) r1).getOrder()).compareTo(((Ordered) r2).getOrder());
+            return Integer.compare(((Ordered) r1).getOrder(), ((Ordered) r2).getOrder());
         }
 
         return 0;

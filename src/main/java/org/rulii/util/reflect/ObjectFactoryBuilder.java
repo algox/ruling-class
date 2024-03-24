@@ -17,10 +17,18 @@
  */
 package org.rulii.util.reflect;
 
+/**
+ * ObjectFactoryBuilder is a utility class that builds an instance of ObjectFactory.
+ * It provides methods to configure the builder and create an ObjectFactory instance.
+ */
 public final class ObjectFactoryBuilder {
 
-    private boolean useCache = true;
+    private boolean useCache;
 
+    /**
+     * ObjectFactoryBuilder is a utility class that builds an instance of ObjectFactory.
+     * It provides methods to configure the builder and create an ObjectFactory instance.
+     */
     public ObjectFactoryBuilder() {
         this(true);
     }
@@ -30,11 +38,23 @@ public final class ObjectFactoryBuilder {
         this.useCache = useCache;
     }
 
+    /**
+     * Sets whether to use caching in the ObjectFactoryBuilder.
+     * Caching allows for reusing previously created objects, improving performance.
+     *
+     * @param useCache true if caching should be used, false otherwise
+     * @return the ObjectFactoryBuilder instance
+     */
     public ObjectFactoryBuilder useCache(boolean useCache) {
         this.useCache = useCache;
         return this;
     }
 
+    /**
+     * Builds an instance of ObjectFactory using the configured settings.
+     *
+     * @return an instance of ObjectFactory
+     */
     public ObjectFactory build() {
         return new DefaultObjectFactory(useCache);
     }

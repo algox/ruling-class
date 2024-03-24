@@ -22,15 +22,33 @@ import org.rulii.context.RuleContext;
 import org.rulii.lib.apache.StringUtils;
 import org.rulii.lib.spring.util.Assert;
 
+/**
+ * A simple implementation of the {@link BindingSupplier} interface. It provides a way to retrieve
+ * the name and parent name associated with a rule context.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class SimpleBindingSupplier implements BindingSupplier {
 
     private final String bindingName;
     private final String parentBindingName;
 
+    /**
+     * Creates a new instance of SimpleBindingSupplier with the given binding name.
+     *
+     * @param bindingName The name of the binding. Cannot be null or empty.
+     */
     public SimpleBindingSupplier(String bindingName) {
         this(bindingName, null);
     }
 
+    /**
+     * A simple implementation of the {@link BindingSupplier} interface.
+     * It provides a way to retrieve the name and parent name associated with a rule context.
+     * @param bindingName The name of the binding. Cannot be null or empty.
+     * @param parentBindingName The name of the parent binding.
+     */
     public SimpleBindingSupplier(String bindingName, String parentBindingName) {
         super();
         Assert.isTrue(StringUtils.isNotEmpty(bindingName), "bindingName must have text.");

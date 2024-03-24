@@ -18,9 +18,9 @@
 
 package org.rulii.util.reflect;
 
-import org.rulii.model.UnrulyException;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.lib.spring.util.ClassUtils;
+import org.rulii.model.UnrulyException;
 
 import java.io.Serializable;
 import java.lang.invoke.SerializedLambda;
@@ -31,8 +31,6 @@ import java.util.Optional;
 
 /**
  * Lambda related utilities.
- *
- * Inspired by Benji Weber : http://benjiweber.com/blog/2015/08/04/lambda-type-references/
  *
  * @author Max Arulananthan
  * @since 1.0
@@ -142,7 +140,7 @@ public final class LambdaUtils {
                 .filter(method -> method.getName().equals(lambda.getImplMethodName()))
                 .findFirst();
 
-        if (!result.isPresent()) {
+        if (result.isEmpty()) {
             throw new UnrulyException("Unable to find implementing Lambda method on class [" + implementingClass + "]");
         }
 
@@ -173,8 +171,7 @@ public final class LambdaUtils {
     private static Method getWriteReplaceMethod(Class<?> c) {
 
         try {
-            Method writeReplaceMethod = c.getDeclaredMethod("writeReplace");
-            return writeReplaceMethod != null ? writeReplaceMethod : null;
+            return c.getDeclaredMethod("writeReplace");
         } catch (NoSuchMethodException e) {
             return null;
         }

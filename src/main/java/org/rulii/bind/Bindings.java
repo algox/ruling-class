@@ -55,6 +55,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
+    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
         Binding<T> result = Binding.builder().build(name, initialValue);
         bind(result);
@@ -71,6 +72,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
+    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, Type type) throws BindingAlreadyExistsException {
         Binding<T> result = Binding.builder().build(name, type);
         bind(result);
@@ -87,6 +89,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
+    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, TypeReference<T> type) throws BindingAlreadyExistsException {
         Binding<T> result = Binding.builder().build(name, type);
         bind(result);
@@ -284,6 +287,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @param <T> generic type of the Binding.
      * @return true if Binding exists; false otherwise.
      */
+    @SuppressWarnings("SimplifiableConditionalExpression")
     default <T> boolean contains(String name, TypeReference<T> type) {
         Binding<?> result = getBinding(name);
         return result != null
@@ -325,7 +329,7 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws NoSuchBindingException if Binding is not found.
      */
     default <T> T getValue(String name, Class<T> type) {
-        Binding<T> result = getBinding(name);
+        Binding<T> result = getBinding(name, type);
         // Could not find Binding
         if (result == null) throw new NoSuchBindingException(name);
         return result.getValue();

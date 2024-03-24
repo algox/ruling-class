@@ -173,6 +173,12 @@ public final class BindingBuilder {
         return this;
     }
 
+    /**
+     * Adds a value listener to the BindingBuilder.
+     *
+     * @param listener the value listener to be added
+     * @return the updated BindingBuilder with the value listener
+     */
     public BindingBuilder valueListener(BindingValueListener listener) {
         Assert.notNull(listener, "listener cannot be null.");
         listeners.add(listener);
@@ -188,6 +194,7 @@ public final class BindingBuilder {
      * @param <T> desired Type.
      * @return new Binding.
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public <T> Binding<T> build() {
         Type bindingType = typeRef != null ? typeRef.getType() : getDefaultType();
         Object bindingValue = value != null ? value : ReflectionUtils.getDefaultValue(bindingType);

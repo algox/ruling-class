@@ -50,36 +50,102 @@ public class DefaultObjectFactory implements ObjectFactory {
         this.useCache = useCache;
     }
 
+    /**
+     * Creates a binding matching strategy of the specified type.
+     *
+     * @param type The class of the binding matching strategy.
+     * @return An instance of the specified binding matching strategy.
+     * @throws UnrulyException If the binding matching strategy cannot be created.
+     */
     @Override
     public <T extends BindingMatchingStrategy> T createBindingMatchingStrategy(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates an instance of the specified class.
+     *
+     * @param <T>  the type of the instance to be created
+     * @param type the class of the instance to be created
+     * @return an instance of the specified class
+     * @throws UnrulyException if the instance cannot be created
+     */
     @Override
     public <T> T createAction(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates an instance of the specified class.
+     *
+     * @param <T>       the type of the instance to be created
+     * @param type      the class of the instance to be created
+     * @return an instance of the specified class
+     * @throws UnrulyException  if the instance cannot be created
+     */
     @Override
     public <T> T createCondition(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates an instance of the specified class using the default object factory.
+     * If a cached instance of the specified type exists and caching is enabled,
+     * the cached instance is returned. Otherwise, a new instance is created using
+     * the internal create method and the post constructor (if present) is invoked.
+     * If caching is enabled, the newly created instance is cached.
+     *
+     * @param <T> the type of the instance to be created
+     * @param type the class of the instance to be created
+     * @return an instance of the specified class
+     * @throws UnrulyException if the instance cannot be created
+     */
     @Override
     public <T> T createFunction(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates an instance of the specified class using the default object factory.
+     * If a cached instance of the specified type exists and caching is enabled, the cached instance is returned.
+     * Otherwise, a new instance is created using the internal create method and the post constructor (if present) is invoked.
+     * If caching is enabled, the newly created instance is cached.
+     *
+     * @param <T> the type of the instance to be created
+     * @param type the class of the instance to be created
+     * @return an instance of the specified class
+     * @throws UnrulyException if the instance cannot be created
+     */
     @Override
     public <T> T createRule(Class<T> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates a converter of the specified type.
+     *
+     * @param type The class of the converter.
+     * @param <T> The source type of the converter.
+     * @param <R> The target type of the converter.
+     * @return An instance of the specified converter class.
+     * @throws UnrulyException If the converter cannot be created.
+     */
     @Override
     public <T, R> Converter<T, R> createConverter(Class<? extends Converter<T, R>> type) throws UnrulyException {
         return create(type, isUseCache());
     }
 
+    /**
+     * Creates an instance of the specified class with an optional caching option.
+     *
+     * @param <T>       the type of the instance to be created
+     * @param type      the class of the instance to be created
+     * @param isUseCache true if caching is enabled and false otherwise
+     * @return an instance of the specified class
+     * @throws IllegalArgumentException if type is null
+     * @throws UnrulyException          if the instance cannot be created
+     */
+    @SuppressWarnings("unchecked")
     @Override
     public <T> T create(Class<T> type, boolean isUseCache) {
         Assert.notNull(type, "type cannot be null.");
@@ -116,6 +182,14 @@ public class DefaultObjectFactory implements ObjectFactory {
         return useCache;
     }
 
+    /**
+     * Creates an instance of the specified class using reflection.
+     *
+     * @param <T>  the type of the instance to be created
+     * @param type the class of the instance to be created
+     * @return an instance of the specified class
+     * @throws UnrulyException if the instance cannot be created
+     */
     protected <T> T createInternal(Class<T> type) throws UnrulyException {
         try {
             return type.getConstructor().newInstance();

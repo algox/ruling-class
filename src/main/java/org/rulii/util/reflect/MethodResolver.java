@@ -19,11 +19,29 @@ package org.rulii.util.reflect;
 
 import java.lang.reflect.Method;
 
+/**
+ * MethodResolver is an interface that provides a way to resolve the implementation method for a given class and candidate method.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface MethodResolver {
 
+    /**
+     * Returns a MethodResolverBuilder instance.
+     *
+     * @return MethodResolverBuilder instance.
+     */
     static MethodResolverBuilder builder() {
         return MethodResolverBuilder.getInstance();
     }
 
+    /**
+     * Retrieves the implementation method for the given class and candidate method.
+     *
+     * @param c The class for which the implementation method needs to be resolved. Must not be null.
+     * @param candidate The candidate method for which the implementation method needs to be resolved. Must not be null.
+     * @return The resolved implementation method, or null if no implementation method was found.
+     */
     Method getImplementationMethod(Class<?> c, Method candidate);
 }

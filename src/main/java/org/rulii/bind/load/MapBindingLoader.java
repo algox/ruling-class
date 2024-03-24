@@ -47,6 +47,7 @@ public class MapBindingLoader extends AbstractBindingLoader<String, Map<String, 
     }
 
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void load(Bindings bindings, Map<String, Object> map) {
         Assert.notNull(map, "map cannot be null.");
 

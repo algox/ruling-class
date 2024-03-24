@@ -39,10 +39,25 @@ public class RuleViolation {
     private final String errorMessage;
     private final Map<String, String> params = new LinkedHashMap<>();
 
+    /**
+     * Creates a new RuleViolation with the given rule name and error code.
+     * Uses the default severity ERROR and sets the errorMessage to null.
+     *
+     * @param ruleName the name of the rule
+     * @param errorCode the error code associated with the rule
+     */
     public RuleViolation(String ruleName, String errorCode) {
         this(ruleName, errorCode, Severity.ERROR, null);
     }
 
+    /**
+     * Creates a new RuleViolation with the given rule name, error code, severity, and error message.
+     *
+     * @param ruleName the name of the rule
+     * @param errorCode the error code associated with the rule
+     * @param severity the severity of the error (null defaults to Severity.ERROR)
+     * @param errorMessage the error message (can be null)
+     */
     public RuleViolation(String ruleName, String errorCode, Severity severity, String errorMessage) {
         super();
         Assert.notNull(ruleName, "ruleName cannot be null.");
@@ -53,6 +68,11 @@ public class RuleViolation {
         this.errorMessage = errorMessage;
     }
 
+    /**
+     * Returns a new instance of RuleViolationBuilderBuilder.
+     *
+     * @return a new instance of RuleViolationBuilderBuilder
+     */
     public static RuleViolationBuilderBuilder builder() {
         return RuleViolationBuilderBuilder.getInstance();
     }
@@ -99,7 +119,7 @@ public class RuleViolation {
      * @return rule parameters.
      */
     public Map<String, String> getParameters() {
-        if (params.size() == 0) return null;
+        if (params.isEmpty()) return null;
         return Collections.unmodifiableMap(params);
     }
 

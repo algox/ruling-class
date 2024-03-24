@@ -21,6 +21,12 @@ package org.rulii.util.reflect;
 import java.lang.reflect.Method;
 import java.util.List;
 
+/**
+ * The MethodExecutor interface defines a contract for executing methods on a target object.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface MethodExecutor {
 
     /**

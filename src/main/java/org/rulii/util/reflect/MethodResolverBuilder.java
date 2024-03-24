@@ -17,6 +17,14 @@
  */
 package org.rulii.util.reflect;
 
+/**
+ * MethodResolverBuilder is a class that provides a way to build instances of MethodResolver.
+ * It follows the Singleton design pattern, with a private constructor and a public static method getInstance() to retrieve the instance.
+ * It also has a build() method that returns a new instance of DefaultMethodResolver.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class MethodResolverBuilder {
 
     private static final MethodResolverBuilder instance = new MethodResolverBuilder();
@@ -25,10 +33,20 @@ public final class MethodResolverBuilder {
         super();
     }
 
+    /**
+     * Returns the singleton instance of MethodResolverBuilder.
+     *
+     * @return The singleton instance of MethodResolverBuilder.
+     */
     public static MethodResolverBuilder getInstance() {
         return instance;
     }
 
+    /**
+     * Builds a MethodResolver instance.
+     *
+     * @return A MethodResolver instance.
+     */
     public MethodResolver build() {
         return new DefaultMethodResolver();
     }

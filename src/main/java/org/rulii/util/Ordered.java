@@ -18,6 +18,12 @@
 
 package org.rulii.util;
 
+/**
+ * Ordered is an interface that defines the order value of an object.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public interface Ordered {
 
 	/**

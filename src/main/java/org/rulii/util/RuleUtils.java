@@ -104,6 +104,12 @@ public final class RuleUtils {
         return result;
     }
 
+    /**
+     * Creates a Predicate that filters Rules based on their package names.
+     *
+     * @param packageNames the package names to filter by
+     * @return the Predicate used to filter Rules
+     */
     public static Predicate<Rule> createPackageRuleFilter(String...packageNames) {
         return r -> {
             if (packageNames == null || packageNames.length == 0) return true;
@@ -113,37 +119,59 @@ public final class RuleUtils {
         };
     }
 
+    /**
+     * Returns the description of a RuleSet.
+     *
+     * @param ruleSet the RuleSet for which to get the description
+     * @param prefix the prefix to use for the description
+     * @return the description of the RuleSet
+     */
     public static String getRuleSetDescription(RuleSet ruleSet, String prefix) {
-        StringBuilder result = new StringBuilder();
-        result.append(prefix + "RuleSet Name    : " + ruleSet.getName() + System.lineSeparator());
-        result.append(prefix + "Description     : " + ruleSet.getDescription() + System.lineSeparator());
-        result.append(prefix + "PreCondition    : " + (ruleSet.getPreCondition() != null) + System.lineSeparator());
-        result.append(prefix + "StopCondition    : " + (ruleSet.getStopCondition() != null) + System.lineSeparator());
-        result.append(prefix + "Number of Rules : " + ruleSet.size() + System.lineSeparator());
-        return result.toString();
+        return prefix + "RuleSet Name    : " + ruleSet.getName() + System.lineSeparator() +
+                prefix + "Description     : " + ruleSet.getDescription() + System.lineSeparator() +
+                prefix + "PreCondition    : " + (ruleSet.getPreCondition() != null) + System.lineSeparator() +
+                prefix + "StopCondition    : " + (ruleSet.getStopCondition() != null) + System.lineSeparator() +
+                prefix + "Number of Rules : " + ruleSet.size() + System.lineSeparator();
     }
 
+    /**
+     * Retrieves the description of a Rule.
+     *
+     * @param ruleDefinition    The RuleDefinition object representing the rule.
+     * @param methodDefinition  The MethodDefinition object representing the method.
+     * @param prefix            The prefix to use for the description.
+     * @return The description of the Rule.
+     */
     public static String getRuleDescription(RuleDefinition ruleDefinition, MethodDefinition methodDefinition,
                                             String prefix) {
         StringBuilder result = new StringBuilder();
-        result.append(prefix + "Rule Name   : " + ruleDefinition.getName() + System.lineSeparator());
-        result.append(prefix + "Rule Class  : " + ruleDefinition.getRuleClass().getSimpleName() + System.lineSeparator());
+        result.append(prefix).append("Rule Name   : ").append(ruleDefinition.getName()).append(System.lineSeparator());
+        result.append(prefix).append("Rule Class  : ").append(ruleDefinition.getRuleClass().getSimpleName()).append(System.lineSeparator());
 
         if (ruleDefinition.getDescription() != null) {
-            result.append(prefix + "Description : " + ruleDefinition.getDescription() + System.lineSeparator());
+            result.append(prefix).append("Description : ").append(ruleDefinition.getDescription()).append(System.lineSeparator());
         }
 
-        result.append(prefix + "Method      : " + methodDefinition.getSignature() + System.lineSeparator());
+        result.append(prefix).append("Method      : ").append(methodDefinition.getSignature()).append(System.lineSeparator());
         return result.toString();
     }
 
+    /**
+     * Retrieves the description of a method.
+     *
+     * @param methodDefinition The MethodDefinition object representing the method.
+     * @param matches          The array of ParameterMatch objects representing parameter matches.
+     * @param values           The array of values representing the actual parameter values.
+     * @param prefix           The prefix to use for the description.
+     * @return The description of the method.
+     */
     public static String getMethodDescription(MethodDefinition methodDefinition, ParameterMatch[] matches,
                                               Object[] values, String prefix) {
         StringBuilder result = new StringBuilder();
-        result.append(prefix + "Method : " + methodDefinition.getSignature() + System.lineSeparator());
+        result.append(prefix).append("Method : ").append(methodDefinition.getSignature()).append(System.lineSeparator());
 
-        if (methodDefinition.getParameterDefinitions().size() > 0) {
-            result.append(prefix + "Parameter Matches :");
+        if (!methodDefinition.getParameterDefinitions().isEmpty()) {
+            result.append(prefix).append("Parameter Matches :");
             result.append(System.lineSeparator());
             result.append(getArgumentDescriptions(methodDefinition, matches, values, (prefix + TAB)));
         }
@@ -151,6 +179,15 @@ public final class RuleUtils {
         return result.toString();
     }
 
+    /**
+     * Returns the argument descriptions for a given method.
+     *
+     * @param methodDefinition The MethodDefinition object representing the method.
+     * @param matches          The array of ParameterMatch objects representing parameter matches.
+     * @param values           The array of values representing the actual parameter values.
+     * @param prefix           The prefix to use for the description.
+     * @return The argument descriptions for the method.
+     */
     public static String getArgumentDescriptions(MethodDefinition methodDefinition, ParameterMatch[] matches,
                                                  Object[] values, String prefix) {
         if (matches == null && values == null) return "";
@@ -158,14 +195,13 @@ public final class RuleUtils {
         StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < methodDefinition.getParameterDefinitions().size(); i++) {
-            result.append(prefix + "Parameter(index = " + i + ") :");
+            result.append(prefix).append("Parameter(index = ").append(i).append(") :");
 
-            result.append(" (" + methodDefinition.getParameterDefinition(i).getTypeName()
-                    + " " + methodDefinition.getParameterDefinition(i).getName()
-                    + " = ");
+            result.append(" (").append(methodDefinition.getParameterDefinition(i).getTypeName()).append(" ")
+                    .append(methodDefinition.getParameterDefinition(i).getName()).append(" = ");
 
             if (values != null && i < values.length && values[i] != null) {
-                result.append(getSummaryTextValue(values[i], 80) + ")");
+                result.append(getSummaryTextValue(values[i], 80)).append(")");
             } else {
                 result.append("null)");
             }
@@ -174,13 +210,14 @@ public final class RuleUtils {
                 if (matches[i].getBinding() != null) {
                     result.append(System.lineSeparator());
                     result.append(prefix);
-                    result.append("Matched Binding      : (" + matches[i].getBinding().getTypeAndName() + ")");
+                    result.append("Matched Binding      : (").append(matches[i].getBinding().getTypeAndName()).append(")");
 
                     boolean mismatch = matches[i].getBinding().isAssignable(methodDefinition.getParameterDefinition(i).getType());
 
-                    if (!mismatch) result.append(" ! Types Incompatible Expected ["
-                            + methodDefinition.getParameterDefinition(i).getTypeName() + "]"
-                            + " Given [" + matches[i].getBinding().getTypeName() + "]");
+                    if (!mismatch) result.append(" ! Types Incompatible Expected [")
+                            .append(methodDefinition.getParameterDefinition(i).getTypeName()).append("]")
+                            .append(" Given [")
+                            .append(matches[i].getBinding().getTypeName()).append("]");
                 }
             }
 
@@ -190,20 +227,40 @@ public final class RuleUtils {
         return result.toString();
     }
 
+    /**
+     * Returns a string consisting of indentation tabs based on the count.
+     * Each tab is represented by the TAB constant defined in the RuleUtils class.
+     *
+     * @param count the number of indentation tabs to generate
+     * @return the string of indentation tabs
+     */
     public static String getTabs(int count) {
-        StringBuilder result = new StringBuilder();
-
-        for (int i = 0; i < count; i++) {
-            result.append(TAB);
-        }
-
-        return result.toString();
+        return TAB.repeat(Math.max(0, count));
     }
 
+    /**
+     * Returns a summary text value of an object. If the object is null, it returns "null".
+     * If the string representation of the object is longer than the maximum length specified,
+     * it returns a truncated version of the string with "..." appended. Otherwise, it returns
+     * the string representation of the object.
+     *
+     * @param value the object to get the summary text value of
+     * @return the summary text value of the object
+     */
     public static String getSummaryTextValue(Object value) {
         return getSummaryTextValue(value, MAX_SUMMARY_SIZE);
     }
 
+    /**
+     * Returns a summary text value of an object. If the object is null, it returns "null".
+     * If the string representation of the object is longer than the maximum length specified,
+     * it returns a truncated version of the string with "..." appended. Otherwise, it returns
+     * the string representation of the object.
+     *
+     * @param value the object to get the summary text value of
+     * @param max the maximum length of the summary text value
+     * @return the summary text value of the object
+     */
     public static String getSummaryTextValue(Object value, int max) {
         if (value == null) return "null";
         String result = value.toString();

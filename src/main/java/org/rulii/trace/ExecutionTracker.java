@@ -20,10 +20,10 @@ package org.rulii.trace;
 
 import org.rulii.lang.Runnable;
 import org.rulii.lang.action.Action;
-import org.rulii.model.Definition;
-import org.rulii.model.Definable;
-import org.rulii.model.SourceDefinition;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.Definable;
+import org.rulii.model.Definition;
+import org.rulii.model.SourceDefinition;
 import org.rulii.util.RuleUtils;
 
 import java.util.LinkedList;
@@ -39,21 +39,17 @@ public class ExecutionTracker implements ExecutionListener {
     }
 
     @Override
-    public <T extends Runnable> void onEvent(ExecutionEvent<T> event) {
+    public <T extends Runnable<?>> void onEvent(ExecutionEvent<T> event) {
         Assert.notNull(event, "event cannot be null.");
 
         SourceDefinition source = null;
 
         if (event.getData() instanceof Definable) {
-            Definition definition = ((Definable) event.getData()).getDefinition();
+            Definition definition = ((Definable<?>) event.getData()).getDefinition();
             source = definition.getSource();
         }
 
         events.add(new ExecutionItem(createSignature(event), source));
-    }
-
-    public ExecutionItem[] getEvents() {
-        return events.toArray(new ExecutionItem[events.size()]);
     }
 
     public StackTraceElement[] getStackTrace() {
@@ -71,16 +67,16 @@ public class ExecutionTracker implements ExecutionListener {
         this.events.clear();
     }
 
-    private <T extends Runnable> String createSignature(ExecutionEvent<T> event) {
+    private <T extends Runnable<?>> String createSignature(ExecutionEvent<T> event) {
         StringBuilder result = new StringBuilder(event.getData().getDescription());
 
-        if (event.getParameters() != null && event.getParameters().size() > 0) {
+        if (event.getParameters() != null && !event.getParameters().isEmpty()) {
             int size = event.getParameters().size();
             int index = 0;
 
             result.append(" args [");
             for (Map.Entry<String, Object> entry : event.getParameters().entrySet()) {
-                result.append(entry.getKey() + " = " + RuleUtils.getSummaryTextValue(entry.getValue()));
+                result.append(entry.getKey()).append(" = ").append(RuleUtils.getSummaryTextValue(entry.getValue()));
                 if (index < size - 1) result.append(", ");
                 index++;
             }
@@ -88,18 +84,18 @@ public class ExecutionTracker implements ExecutionListener {
         }
 
         if (event.getEventType().isPost() && !Action.class.isAssignableFrom(event.getData().getClass())) {
-            result.append(" result [" + RuleUtils.getSummaryTextValue(event.getResult()) + "]");
+            result.append(" result [").append(RuleUtils.getSummaryTextValue(event.getResult())).append("]");
         }
 
         return result.toString();
     }
 
     private static class ExecutionItem {
-        private String className;
-        private String methodName;
-        private String signature;
-        private String fileName;
-        private Integer lineNumber;
+        private final String className;
+        private final String methodName;
+        private final String signature;
+        private final String fileName;
+        private final Integer lineNumber;
 
         public ExecutionItem(String signature, SourceDefinition source) {
             this(source != null ? source.getClassName() : null, signature, source != null ? source.getMethodName() : null,

@@ -21,7 +21,7 @@ import org.rulii.lib.spring.util.Assert;
 
 public final class EventProcessorBuilder {
 
-    private EventProcessor processor = new DefaultEventProcessor();
+    private final EventProcessor processor = new DefaultEventProcessor();
 
     public EventProcessorBuilder() {
         super();

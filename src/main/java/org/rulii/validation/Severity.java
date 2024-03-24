@@ -27,7 +27,7 @@ public enum Severity {
 
     // A severe error. Should not proceed any further.
     FATAL,
-    // A severe error. Action must taken to fix it.
+    // A severe error. Action must be taken to fix it.
     ERROR,
     // Action must be taken at some time to prevent this situation.
     WARNING,

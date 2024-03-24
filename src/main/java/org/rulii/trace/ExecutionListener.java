@@ -27,14 +27,15 @@ import org.rulii.ruleset.RuleSet;
 
 public interface ExecutionListener {
 
-    default <T extends Runnable> void onEvent(ExecutionEvent<T> event) {
+    @SuppressWarnings("unchecked")
+    default <T extends Runnable<?>> void onEvent(ExecutionEvent<T> event) {
         if (event.getData() == null) return;
 
         if (event.getData() instanceof Action) onAction((ExecutionEvent<Action>) event);
         else if (event.getData() instanceof Condition) onCondition((ExecutionEvent<Condition>) event);
         else if (event.getData() instanceof RuleSet) onRuleSet((ExecutionEvent<RuleSet>) event);
         else if (event.getData() instanceof Rule) onRule((ExecutionEvent<Rule>) event);
-        else if (event.getData() instanceof Function) onFunction((ExecutionEvent<Function>) event);
+        else if (event.getData() instanceof Function) onFunction((ExecutionEvent<Function<?>>) event);
     }
 
     default void onAction(ExecutionEvent<Action> event) {
@@ -53,7 +54,7 @@ public interface ExecutionListener {
 
     }
 
-    default void onFunction(ExecutionEvent<Function> event) {
+    default void onFunction(ExecutionEvent<Function<?>> event) {
 
     }
 }

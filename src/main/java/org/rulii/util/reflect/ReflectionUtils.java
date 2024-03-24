@@ -119,7 +119,7 @@ public final class ReflectionUtils {
                     + "]. Candidates [" + postConstructors + "]");
         }
 
-        return postConstructors.size() > 0 ? postConstructors.get(0) : null;
+        return !postConstructors.isEmpty() ? postConstructors.get(0) : null;
     }
 
     /**
@@ -144,10 +144,7 @@ public final class ReflectionUtils {
         postConstructMethod.setAccessible(true);
         try {
             postConstructMethod.invoke(target);
-        } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException("Error occurred trying to call @PostConstruct ["
-                    + postConstructMethod + "]", e);
-        } catch (InvocationTargetException e) {
+        } catch (IllegalAccessException | InvocationTargetException e) {
             throw new IllegalArgumentException("Error occurred trying to call @PostConstruct ["
                     + postConstructMethod + "]", e);
         }
@@ -256,6 +253,13 @@ public final class ReflectionUtils {
         return lookup.unreflect(method);
     }
 
+    /**
+     * Load the BeanInfo for a given class.
+     *
+     * @param type the class for which to load the BeanInfo
+     * @return the BeanInfo object containing the information about the class
+     * @throws UnrulyException if unable to load BeanInfo for the class
+     */
     public static BeanInfo loadBeanInfo(Class<?> type) {
         BeanInfo result;
 
@@ -325,8 +329,7 @@ public final class ReflectionUtils {
      */
     public static boolean isWrapped(Type type, Class<?> wrapperClass) {
         if (wrapperClass.equals(type)) return true;
-        if (!(type instanceof ParameterizedType)) return false;
-        ParameterizedType parameterizedType = (ParameterizedType) type;
+        if (!(type instanceof ParameterizedType parameterizedType)) return false;
         return wrapperClass.equals(parameterizedType.getRawType());
     }
 
@@ -338,9 +341,8 @@ public final class ReflectionUtils {
      */
     public static Type getUnderlyingType(Type type, Class<?> wrapperClass) {
         if (wrapperClass.equals(type)) return Object.class;
-        if (!(type instanceof ParameterizedType)) throw new UnrulyException("Not a " + wrapperClass.getSimpleName()
+        if (!(type instanceof ParameterizedType parameterizedType)) throw new UnrulyException("Not a " + wrapperClass.getSimpleName()
                 + " Type [" + type + "]");
-        ParameterizedType parameterizedType = (ParameterizedType) type;
 
         if (!wrapperClass.equals(parameterizedType.getRawType())) {
             throw new UnrulyException("Not a " + wrapperClass.getSimpleName() + " Type [" + type + "]");
@@ -357,18 +359,30 @@ public final class ReflectionUtils {
      */
     public static Method findRunMethodWithRuleContext(Class<?> c) {
         try {
-            Method m = c.getDeclaredMethod("run", RuleContext.class);
-            return m;
+            return c.getDeclaredMethod("run", RuleContext.class);
         } catch (NoSuchMethodException e) {
             return null;
         }
     }
 
+    /**
+     * Determines whether the given class is a Java core class.
+     *
+     * @param clazz the class to check
+     * @return true if the given class is a Java core class; otherwise, false.
+     */
     public static boolean isJavaCoreClass(Class<?> clazz) {
         Assert.notNull(clazz, "clazz cannot be null.");
         return JAVA_CORE_CLASSES.test(clazz);
     }
 
+    /**
+     * Retrieves the text representation of the given annotation.
+     *
+     * @param annotation the annotation object to retrieve the text representation of
+     * @return the text representation of the given annotation
+     * @throws IllegalArgumentException if the `annotation` parameter is null
+     */
     public static String getAnnotationText(Annotation annotation) {
         Assert.notNull(annotation, "annotation cannot be null.");
         StringBuilder result = new StringBuilder(annotation.annotationType().getSimpleName() + "(");
@@ -381,10 +395,10 @@ public final class ReflectionUtils {
             Object defaultValue = AnnotationUtils.getDefaultValue(annotation, entry.getKey());
 
             if (!Objects.equals(defaultValue, entry.getValue())) {
-                result.append(written ? ", " : "");
-                result.append(entry.getKey());
-                result.append('=');
-                result.append(valueToString(entry.getValue()));
+                result.append(written ? ", " : "")
+                        .append(entry.getKey())
+                        .append('=')
+                        .append(valueToString(entry.getValue()));
                 written = true;
 
             }

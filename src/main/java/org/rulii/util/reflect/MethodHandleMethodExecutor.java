@@ -17,19 +17,29 @@
  */
 package org.rulii.util.reflect;
 
-import org.rulii.lib.apache.ArrayUtils;
-import org.rulii.model.UnrulyException;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.UnrulyException;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
+/**
+ * The MethodHandleMethodExecutor class is an implementation of the MethodExecutor interface that
+ * uses MethodHandle to execute a method on a target object.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public class MethodHandleMethodExecutor implements MethodExecutor {
 
     private final Method method;
     private final MethodHandle methodHandle;
 
+    /**
+     * The MethodHandleMethodExecutor class is an implementation of the MethodExecutor interface that
+     * uses MethodHandle to execute a method on a target object.
+     */
     public MethodHandleMethodExecutor(Method method) throws IllegalAccessException {
         super();
         Assert.notNull(method, "method cannot be null.");
@@ -37,6 +47,16 @@ public class MethodHandleMethodExecutor implements MethodExecutor {
         this.method = method;
     }
 
+    /**
+     * Executes a method with the given target and arguments.
+     *
+     * @param target    the target object on which the method will be executed
+     * @param userArgs  the arguments to be passed to the method
+     * @param <T>       the generic type of the return value
+     * @return the result of the method execution
+     * @throws Throwable if an error occurs during execution
+     */
+    @SuppressWarnings("unchecked")
     @Override
     public <T> T execute(Object target, Object... userArgs) throws Throwable {
         if (method.getParameterCount() != (userArgs == null ? 0 : userArgs.length)) {
@@ -47,38 +67,23 @@ public class MethodHandleMethodExecutor implements MethodExecutor {
         boolean staticMethod = Modifier.isStatic(getMethod().getModifiers());
         int index = 0;
 
-        // Do no include target if its a static method call
+        // Do no include target if it's a static method call
         Object[] args = new Object[staticMethod
                 ? method.getParameterCount()
                 : method.getParameterCount() + 1];
 
         if (!staticMethod) args[index++] = target;
 
-        for (int i = 0; i < userArgs.length; i++) {
-            args[index++] = userArgs[i];
+        for (Object userArg : userArgs) {
+            args[index++] = userArg;
         }
 
-        //try {
-            // Execute the method with the derived parameters
-            return (T) methodHandle.invokeWithArguments(args);
-        /*} catch (UnrulyException e) {
-            throw e;
-        }*/
-
-        /*catch (Throwable e) {
-            // Something went wrong with the execution
-            throw new UnrulyException("Unexpected error trying to execute [" + getMethod()
-                    + "] with arguments " + Arrays.toString(getPrintableArgs(args)), e);
-        }*/
+        // Execute the method with the derived parameters
+        return (T) methodHandle.invokeWithArguments(args);
     }
 
     @Override
     public final Method getMethod() {
         return method;
-    }
-
-    private static Object[] getPrintableArgs(Object[] args) {
-        if (args == null || args.length == 1) return null;
-        return ArrayUtils.subarray(args, 1, args.length);
     }
 }

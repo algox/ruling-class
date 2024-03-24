@@ -1,16 +1,6 @@
 package org.rulii.util;
 
-import java.time.Clock;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.MonthDay;
-import java.time.OffsetDateTime;
-import java.time.OffsetTime;
-import java.time.Year;
-import java.time.YearMonth;
-import java.time.ZonedDateTime;
+import java.time.*;
 import java.time.chrono.HijrahDate;
 import java.time.chrono.JapaneseDate;
 import java.time.chrono.MinguoDate;
@@ -20,6 +10,12 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The TimeComparator class provides static methods for comparing temporal objects with the current time.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
 public final class TimeComparator {
 
     private static final Map<Class<?>, TemporalComparator<?>> comparators = new HashMap<>();
@@ -48,6 +44,15 @@ public final class TimeComparator {
         super();
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or {@code null} if a comparator could not be found
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
     public static Integer compare(Object value, Clock clock) {
         TemporalComparator comparator = comparators.get(value.getClass());
 
@@ -59,74 +64,216 @@ public final class TimeComparator {
         return null;
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or {@code null} if a comparator could not be found
+     */
     public static int compare(Calendar value, Clock clock) {
         return value.toInstant().compareTo(clock.instant());
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or {@code null} if a comparator could not be found
+     */
     public static int compare(Date value, Clock clock) {
         return value.toInstant().compareTo(clock.instant());
     }
 
+    /**
+     * Compares a java.sql.Date object with the current instant provided by a Clock object.
+     *
+     * @param value the java.sql.Date object to compare
+     * @param clock the Clock object used to get the current instant
+     * @return a negative integer if the value is before the current instant,
+     *         zero if the value is equal to the current instant,
+     *         or a positive integer if the value is after the current instant
+     */
     public static int compare(java.sql.Date value, Clock clock) {
         return value.toInstant().compareTo(clock.instant());
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or {@code null} if a comparator could not be found
+     */
     public static int compare(Instant value, Clock clock) {
         return value.compareTo(clock.instant());
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(LocalDate value, Clock clock) {
         return value.compareTo(LocalDate.now(clock));
     }
 
+    /**
+     * Compares the given LocalDateTime value with the current time using a specified Clock.
+     *
+     * @param value the LocalDateTime value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(LocalDateTime value, Clock clock) {
         return value.compareTo(LocalDateTime.now(clock));
     }
 
+    /**
+     * Compares the given LocalTime value with the current time using a specified Clock.
+     *
+     * @param value the LocalTime value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(LocalTime value, Clock clock) {
         return value.compareTo(LocalTime.now(clock));
     }
 
+    /**
+     * Compares the given OffsetDateTime value with the current time using the specified Clock object.
+     *
+     * @param value the OffsetDateTime value to compare
+     * @param clock the Clock object used to get the current time
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(OffsetDateTime value, Clock clock) {
         return value.compareTo(OffsetDateTime.now(clock));
     }
 
+    /**
+     * Compares the given OffsetTime value with the current time using the specified Clock.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(OffsetTime value, Clock clock) {
         return value.compareTo(OffsetTime.now(clock));
     }
 
+    /**
+     * Compares the given MonthDay value with the current time using a specified Clock.
+     *
+     * @param value the MonthDay value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(MonthDay value, Clock clock) {
         return value.compareTo(MonthDay.now(clock));
     }
 
+    /**
+     * Compares the given value with the current time using a suitable comparator.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or {@code null} if a comparator could not be found
+     */
     public static int compare(Year value, Clock clock) {
         return value.compareTo(Year.now(clock));
     }
 
+    /**
+     * Compares the given YearMonth value with the current time using the specified Clock.
+     *
+     * @param value the YearMonth value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(YearMonth value, Clock clock) {
         return value.compareTo(YearMonth.now(clock));
     }
 
+    /**
+     * Compares the given value with the current time using a specified clock.
+     *
+     * @param value the value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(ZonedDateTime value, Clock clock) {
         return value.compareTo(ZonedDateTime.now(clock));
     }
 
+    /**
+     * Compares the given HijrahDate value with the current time using a specified Clock.
+     *
+     * @param value the HijrahDate value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(HijrahDate value, Clock clock) {
         return value.compareTo(HijrahDate.now(clock));
     }
 
+    /**
+     * Compares the given JapaneseDate value with the current time using a specified Clock.
+     *
+     * @param value the JapaneseDate value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(JapaneseDate value, Clock clock) {
         return value.compareTo(JapaneseDate.now(clock));
     }
 
+    /**
+     * Compares the given MinguoDate value with the current time using the specified Clock.
+     *
+     * @param value the MinguoDate value to compare
+     * @param clock the Clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time
+     */
     public static int compare(MinguoDate value, Clock clock) {
         return value.compareTo(MinguoDate.now(clock));
     }
 
+    /**
+     * Compares the given ThaiBuddhistDate value with the current time using a suitable comparator.
+     *
+     * @param value the ThaiBuddhistDate value to compare
+     * @param clock the clock to use for comparison
+     * @return 0 if the value is equal to the current time, a negative value if the value is before the current time,
+     *         a positive value if the value is after the current time, or null if a comparator could not be found
+     */
     public static int compare(ThaiBuddhistDate value, Clock clock) {
         return value.compareTo(ThaiBuddhistDate.now(clock));
     }
 
+    /**
+     * A functional interface for comparing a value with the current time using a specified clock.
+     *
+     * @param <T> the type of value to compare
+     */
     private interface TemporalComparator<T> {
         int compare(T value, Clock clock);
     }

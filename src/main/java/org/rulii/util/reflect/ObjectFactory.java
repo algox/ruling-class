@@ -39,16 +39,65 @@ public interface ObjectFactory {
         return new ObjectFactoryBuilder();
     }
 
+    /**
+     * Creates an instance of a BindingMatchingStrategy based on the given class type.
+     *
+     * @param <T> the type of BindingMatchingStrategy
+     * @param type the class type of the BindingMatchingStrategy
+     * @return an instance of the BindingMatchingStrategy
+     * @throws UnrulyException if there is an error creating the BindingMatchingStrategy
+     */
     <T extends BindingMatchingStrategy> T createBindingMatchingStrategy(Class<T> type) throws UnrulyException;
 
+    /**
+     * Creates an instance of the specified type.
+     *
+     * @param <T> the type of object to create
+     * @param type the class type of the object to create
+     * @return an instance of the specified type
+     * @throws UnrulyException if there is an error creating the object
+     */
     <T> T createAction(Class<T> type) throws UnrulyException;
 
+    /**
+     * Creates an instance of the specified type of condition.
+     *
+     * @param <T> the type of condition to create
+     * @param type the class type of the condition to create
+     * @return an instance of the specified type
+     * @throws UnrulyException if there is an error creating the condition
+     */
     <T> T createCondition(Class<T> type) throws UnrulyException;
 
+    /**
+     * Creates an instance of the specified type.
+     *
+     * @param <T> the type of object to create
+     * @param type the class type of the object to create
+     * @return an instance of the specified type
+     * @throws UnrulyException if there is an error creating the object
+     */
     <T> T createFunction(Class<T> type) throws UnrulyException;
 
+    /**
+     * Creates an instance of a Converter based on the given class type.
+     *
+     * @param <T> the source type of the converter
+     * @param <R> the target type of the converter
+     * @param type the class type of the Converter implementation
+     * @return an instance of a Converter
+     * @throws UnrulyException if there is an error creating the Converter
+     */
     <T, R> Converter<T, R> createConverter(Class<? extends Converter<T, R>> type) throws UnrulyException;
 
+    /**
+     * Creates an instance of the specified type of rule.
+     *
+     * @param <T> the type of rule to create
+     * @param type the class type of the rule to create
+     * @return an instance of the specified type of rule
+     * @throws UnrulyException if there is an error creating the rule
+     */
     <T> T createRule(Class<T> type) throws UnrulyException;
 
     /**

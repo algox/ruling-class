@@ -122,7 +122,7 @@ public class DefaultParameterResolver implements ParameterResolver {
         }
 
         if (logger.isDebugEnabled()) {
-            logger.debug("Parameter Matches [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
+            logger.debug("Parameter Matches [" + Arrays.toString(result) + "] for method [" + definition.getMethodParameterSignature()  +"]");
         }
 
         return Collections.unmodifiableList(Arrays.asList(result));
@@ -144,7 +144,7 @@ public class DefaultParameterResolver implements ParameterResolver {
         }
 
         if (logger.isDebugEnabled()) {
-            logger.debug("Parameter Resolved Values [" + result + "] for method [" + definition.getMethodParameterSignature()  +"]");
+            logger.debug("Parameter Resolved Values [" + Arrays.toString(result) + "] for method [" + definition.getMethodParameterSignature()  +"]");
         }
 
         return Collections.unmodifiableList(Arrays.asList(result));
@@ -248,6 +248,7 @@ public class DefaultParameterResolver implements ParameterResolver {
      * @param registry converter registry.
      * @return converted value.
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     protected Object autoConvert(Object result, ParameterMatch match, ConverterRegistry registry) {
         Assert.notNull(match, "match cannot be null.");
         Assert.notNull(registry, "registry cannot be null.");

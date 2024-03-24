@@ -24,10 +24,7 @@ import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.UnrulyException;
 
-import java.beans.BeanInfo;
-import java.beans.IntrospectionException;
-import java.beans.Introspector;
-import java.beans.PropertyDescriptor;
+import java.beans.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.function.Consumer;
@@ -50,10 +47,11 @@ public class PropertyBindingLoader<T> extends AbstractBindingLoader<PropertyDesc
     public PropertyBindingLoader() {
         super();
         setFilter(property -> true);
-        setNameGenerator(property -> property.getName());
+        setNameGenerator(FeatureDescriptor::getName);
     }
 
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void load(Bindings bindings, T bean) {
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(bean, "bean cannot be null.");

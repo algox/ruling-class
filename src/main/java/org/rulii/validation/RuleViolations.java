@@ -35,6 +35,12 @@ public class RuleViolations implements Iterable<RuleViolation> {
         super();
     }
 
+    /**
+     * Creates a new instance of RuleViolations by cloning the current object.
+     *
+     * @return a new instance of RuleViolations
+     */
+    @SuppressWarnings("MethodDoesntCallSuperMethod")
     public RuleViolations clone() {
         RuleViolations result = new RuleViolations();
         result.addAll(this.errors);
@@ -51,11 +57,22 @@ public class RuleViolations implements Iterable<RuleViolation> {
         errors.add(error);
     }
 
+    /**
+     * Adds multiple RuleViolation objects to the container.
+     *
+     * @param errors the RuleViolation objects to be added to the container
+     */
     public void addAll(RuleViolation...errors) {
         Assert.notNull(errors, "error cannot be null.");
         this.errors.addAll(Arrays.asList(errors));
     }
 
+    /**
+     * Adds all the RuleViolation objects from the specified collection to this container.
+     *
+     * @param errors the collection of RuleViolation objects to be added
+     * @throws IllegalArgumentException if the collection is null
+     */
     public void addAll(Collection<RuleViolation> errors) {
         Assert.notNull(errors, "error cannot be null.");
         this.errors.addAll(errors);
@@ -90,7 +107,7 @@ public class RuleViolations implements Iterable<RuleViolation> {
     /**
      * Determines if this container has any associated errors (errors of severity FATAL or ERROR).
      *
-     * @return true if this containers has any errors (errors of severity FATAL or ERROR); false otherwise.
+     * @return true if this container has any errors (errors of severity FATAL or ERROR); false otherwise.
      */
     public boolean hasSevereErrors() {
         return errors.stream().filter(e -> e.getSeverity() == Severity.FATAL || e.getSeverity() == Severity.ERROR).count() > 0;
@@ -99,7 +116,7 @@ public class RuleViolations implements Iterable<RuleViolation> {
     /**
      * Determines if this container has any associated errors.
      *
-     * @return true if this containers has any errors; false otherwise.
+     * @return true if this container has any errors; false otherwise.
      */
     public boolean hasErrors() {
         return getErrorCount(Severity.ERROR) > 0;
@@ -169,8 +186,7 @@ public class RuleViolations implements Iterable<RuleViolation> {
     @Override
     public String toString() {
         StringBuilder result = new StringBuilder("Violations [");
-        errors.stream().forEach(error -> result.append(error.toString() + System.lineSeparator()));
-        result.append("]");
+        errors.forEach(error -> result.append(error.toString()).append(System.lineSeparator()).append("]"));
         return result.toString();
     }
 }
