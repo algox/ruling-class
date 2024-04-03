@@ -8,6 +8,7 @@ import org.rulii.text.MessageFormatter;
 import org.rulii.text.MessageResolver;
 import org.rulii.trace.EventProcessor;
 import org.rulii.trace.ExecutionListener;
+import org.rulii.trace.Tracer;
 import org.rulii.util.reflect.ObjectFactory;
 
 import java.time.Clock;
@@ -25,7 +26,7 @@ public interface RuleContextOptions {
 
     ObjectFactory getObjectFactory();
 
-    EventProcessor getEventProcessor();
+    Tracer getTracer();
 
     ConverterRegistry getConverterRegistry();
 

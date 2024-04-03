@@ -29,7 +29,7 @@ public final class EventProcessorBuilder {
 
     public EventProcessorBuilder listener(ExecutionListener listener) {
         Assert.notNull(listener, "listener cannot be null.");
-        processor.addEventListener(listener);
+        //processor.addEventListener(listener);
         return this;
     }
 

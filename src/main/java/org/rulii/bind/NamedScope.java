@@ -1,6 +1,7 @@
 package org.rulii.bind;
 
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.Immutator;
 
 /**
  * The `NamedScope` class represents a named scope along with its associated bindings.
@@ -10,7 +11,7 @@ import org.rulii.lib.spring.util.Assert;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class NamedScope {
+public class NamedScope implements Immutator<NamedScope> {
     private final String name;
     private final Bindings bindings;
 
@@ -35,6 +36,11 @@ public class NamedScope {
 
     public Bindings getBindings() {
         return bindings;
+    }
+
+    @Override
+    public NamedScope asImmutable() {
+        return new NamedScope(name, bindings.asImmutableBindings());
     }
 
     @Override

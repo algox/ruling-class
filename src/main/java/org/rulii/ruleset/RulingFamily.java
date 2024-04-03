@@ -79,9 +79,6 @@ public class RulingFamily implements RuleSet {
     public RuleSetResult run(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "context cannot be null");
 
-        // RuleSet Start Event
-        ruleContext.getEventProcessor().firePreEvent(this);
-
         RuleSetResult result = new RuleSetResult();
         // Create a new Scope for the RuleSet to use
         Bindings ruleSetScope = createRuleSetScope(ruleContext, result);
@@ -123,8 +120,7 @@ public class RulingFamily implements RuleSet {
                 postAction.run(ruleContext);
                 logger.debug("RuleSet [" + getName() + "] post-action [" + preAction.getName() + "] is executed.");
             }
-            // RuleSet Start Event
-            ruleContext.getEventProcessor().firePostEvent(this, result);
+
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
             logger.error("RuleSet [" + getName() + "] execution caused an error.", e);

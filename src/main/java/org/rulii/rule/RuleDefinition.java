@@ -56,9 +56,9 @@ public final class RuleDefinition implements Definition, Comparable<RuleDefiniti
     // Given method details
     private final MethodDefinition conditionDefinition;
     // Associated Then actions
-    private List<MethodDefinition> thenActionDefinitions;
+    private final List<MethodDefinition> thenActionDefinitions;
     // Otherwise action
-    private MethodDefinition otherwiseActionDefinition;
+    private final MethodDefinition otherwiseActionDefinition;
 
     /**
      * Creates a RuleDefinition taking in all the required parameters.

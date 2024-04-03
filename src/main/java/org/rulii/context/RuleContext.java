@@ -29,8 +29,8 @@ import org.rulii.model.MethodDefinition;
 import org.rulii.registry.RuleRegistry;
 import org.rulii.text.MessageFormatter;
 import org.rulii.text.MessageResolver;
-import org.rulii.trace.EventProcessor;
 import org.rulii.trace.ExecutionTracker;
+import org.rulii.trace.Tracer;
 import org.rulii.util.reflect.ObjectFactory;
 
 import java.time.Clock;
@@ -56,18 +56,18 @@ public class RuleContext implements Immutator<RuleContext> {
     private final MessageResolver messageResolver;
     private final MessageFormatter messageFormatter;
     private final ObjectFactory objectFactory;
+    private final Tracer tracer;
     private final ConverterRegistry converterRegistry;
     private final RuleRegistry ruleRegistry;
-    private final EventProcessor eventProcessor;
     private final Clock clock;
     private final ExecutionTracker executionContext = new ExecutionTracker();
     private BindingMatchingStrategy matchingStrategy;
 
     RuleContext(ScopedBindings bindings, Locale locale, BindingMatchingStrategy matchingStrategy,
-                       ParameterResolver parameterResolver, MessageResolver messageResolver,
-                       MessageFormatter messageFormatter, ObjectFactory objectFactory,
-                       EventProcessor eventProcessor, ConverterRegistry converterRegistry,
-                       RuleRegistry ruleRegistry, Clock clock) {
+                ParameterResolver parameterResolver, MessageResolver messageResolver,
+                MessageFormatter messageFormatter, ObjectFactory objectFactory,
+                Tracer tracer, ConverterRegistry converterRegistry,
+                RuleRegistry ruleRegistry, Clock clock) {
         super();
         Assert.notNull(bindings, "bindings cannot be null.");
         Assert.notNull(locale, "locale cannot be null.");
@@ -76,7 +76,7 @@ public class RuleContext implements Immutator<RuleContext> {
         Assert.notNull(messageFormatter, "messageFormatter cannot be null.");
         Assert.notNull(messageResolver, "messageResolver cannot be null.");
         Assert.notNull(objectFactory, "objectFactory cannot be null.");
-        Assert.notNull(eventProcessor, "eventProcessor cannot be null.");
+        Assert.notNull(tracer, "tracer cannot be null.");
         Assert.notNull(converterRegistry, "converterRegistry cannot be null.");
         Assert.notNull(ruleRegistry, "ruleRegistry cannot be null.");
         Assert.notNull(clock, "clock cannot be null.");
@@ -87,11 +87,10 @@ public class RuleContext implements Immutator<RuleContext> {
         this.messageFormatter = messageFormatter;
         this.messageResolver = messageResolver;
         this.objectFactory = objectFactory;
-        this.eventProcessor = eventProcessor;
+        this.tracer = tracer;
         this.converterRegistry = converterRegistry;
         this.ruleRegistry = ruleRegistry;
         this.clock = clock;
-        eventProcessor.addEventListener(executionContext);
     }
 
     public static RuleContextBuilderBuilder builder() {
@@ -163,6 +162,9 @@ public class RuleContext implements Immutator<RuleContext> {
         return objectFactory;
     }
 
+    public Tracer getTracer() {
+        return tracer;
+    }
     /**
      * Returns the ConverterRegistry being used.
      *
@@ -178,10 +180,6 @@ public class RuleContext implements Immutator<RuleContext> {
 
     public Locale getLocale() {
         return locale;
-    }
-
-    public EventProcessor getEventProcessor() {
-        return eventProcessor;
     }
 
     public Clock getClock() {
@@ -203,7 +201,7 @@ public class RuleContext implements Immutator<RuleContext> {
     @Override
     public RuleContext asImmutable() {
         return new RuleContext(bindings.asImmutable(), locale, matchingStrategy, parameterResolver, messageResolver,
-                messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
+                messageFormatter, objectFactory, tracer, converterRegistry, ruleRegistry, clock);
     }
 
     @Override
@@ -217,9 +215,9 @@ public class RuleContext implements Immutator<RuleContext> {
                 ", messageResolver=" + messageResolver.getClass().getSimpleName() +
                 ", messageFormatter=" + messageFormatter.getClass().getSimpleName() +
                 ", objectFactory=" + objectFactory.getClass().getSimpleName() +
+                ", tracer=" + tracer.getClass().getSimpleName() +
                 ", converterRegistry=" + converterRegistry.getClass().getSimpleName() +
                 ", ruleRegistry=" + ruleRegistry.getClass().getSimpleName() +
-                ", eventProcessor=" + eventProcessor.getClass().getSimpleName() +
                 ", clock=" + clock +
                 ", executionContext=" + executionContext.getClass().getSimpleName() +
                 ", matchingStrategy=" + matchingStrategy.getClass().getSimpleName() +

@@ -28,6 +28,7 @@ import org.rulii.text.MessageFormatter;
 import org.rulii.text.MessageResolver;
 import org.rulii.trace.EventProcessor;
 import org.rulii.trace.ExecutionListener;
+import org.rulii.trace.Tracer;
 import org.rulii.util.reflect.MethodResolver;
 import org.rulii.util.reflect.ObjectFactory;
 
@@ -126,7 +127,7 @@ public class RuliiConfiguration implements RuleContextOptions {
     }
 
     @Override
-    public EventProcessor getEventProcessor() {
+    public Tracer getTracer() {
         return null;
     }
 

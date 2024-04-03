@@ -18,6 +18,7 @@
 package org.rulii.rule;
 
 import org.rulii.bind.Bindings;
+import org.rulii.bind.NamedScope;
 import org.rulii.context.RuleContext;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
@@ -28,6 +29,7 @@ import org.rulii.model.UnrulyException;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Default Rule Implementation (implements Identifiable).
@@ -72,60 +74,123 @@ public class RulingClass<T> implements Rule {
         this.description = createDescription(ruleDefinition);
     }
 
+    /**
+     * Executes the rule and returns the result.
+     *
+     * @param ruleContext the rule context to execute the rule in
+     * @return the result of the rule execution
+     * @throws UnrulyException if an error occurs during rule execution
+     */
     @Override
-    public RuleResult run(RuleContext ruleContext) throws UnrulyException {
+    public final RuleResult run(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "context cannot be null");
 
         // Rule Start Event
-        ruleContext.getEventProcessor().firePreEvent(this);
-        Bindings ruleScope = ruleContext.getBindings().addScope(getName() + "-scope").getBindings();
+        NamedScope namedScope = ruleContext.getBindings().addScope(getName() + "-scope-" + UUID.randomUUID());
+        Bindings ruleScope = namedScope.getBindings();
+        // Notify Rule start
+        ruleContext.getTracer().fireOnRuleStart(this, namedScope);
         logger.debug("Rule [" + getName() + "] Execution. Scope created.");
+        RuleResult result = null;
 
         try {
-            boolean preConditionCheck = true;
+            boolean preConditionCheck = checkPreCondition(ruleContext);
 
-            // Check the Pre-Condition
-            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(ruleContext);
             // We did not pass the Pre-Condition
             if (!preConditionCheck) {
                 logger.debug("Rule [" + getName() + "] pre-condition check failed. Rule is skipped.");
-                return new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
+                result = new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
+                return result;
             }
 
             // Check the given condition
-            boolean conditionCheck = getCondition() != null ? getCondition().run(ruleContext) : true;
+            boolean conditionCheck = checkCondition(ruleContext);
 
             // The Condition passed
             if (conditionCheck) {
                 logger.debug("Rule [" + getName() + "] given condition passed. Actions to be executed.");
-                // Execute associated Actions.
-                for (Action action : getActions()) {
-                    action.run(ruleContext);
-                    logger.debug("Rule [" + getName() + "] Action [" + action.getName() + "] executed.");
-                }
+                runActions(ruleContext);
             } else {
                 logger.debug("Rule [" + getName() + "] given condition has failed.");
-                // Execute otherwise Action.
-                if (getOtherwiseAction() != null) {
-                    getOtherwiseAction().run(ruleContext);
-                    logger.debug("Rule [" + getName()
-                            + "] Otherwise Action [" + getOtherwiseAction().getName() + "] executed.");
-                }
+                runOtherwiseAction(ruleContext);
             }
 
-            RuleResult result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
-            // Rule End Event
-            ruleContext.getEventProcessor().firePostEvent(this, result);
+            result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
             return result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
             logger.error("Rule [" + getName() + "] execution caused an error.", e);
+            ruleContext.getTracer().fireOnRuleError(this, e);
             throw e;
         } finally {
             ruleContext.getBindings().removeScope(ruleScope);
             logger.debug("Rule [" + getName() + "] Executed. Scope cleared.");
+            // Notify Rule end
+            ruleContext.getTracer().fireOnRuleEnd(this, result, namedScope);
+        }
+    }
+
+    /**
+     * Checks the pre-condition for the rule execution.
+     *
+     * @param ruleContext the rule context to execute the pre-condition in
+     * @return {@code true} if the pre-condition is satisfied, {@code false} otherwise
+     */
+    protected boolean checkPreCondition(RuleContext ruleContext) {
+        boolean result = true;
+
+        if (getPreCondition() != null) {
+            // Check the Pre-Condition
+            result = getPreCondition().run(ruleContext);
+            // Notify the pre-condition check
+            ruleContext.getTracer().fireOnPreConditionCheck(this, getPreCondition(), result);
         }
 
+        return result;
+    }
+
+    /**
+     * Checks the given condition.
+     *
+     * @param ruleContext the rule context in which the condition is checked
+     * @return true if the condition is satisfied, false otherwise
+     */
+    protected boolean checkCondition(RuleContext ruleContext) {
+        // Check the given condition
+        boolean result = true;
+
+        if (getCondition() != null) {
+            result = getCondition().run(ruleContext);
+            // Notify the Condition check
+            ruleContext.getTracer().fireOnConditionCheck(this, getCondition(), result);
+        }
+
+        return result;
+    }
+
+    /**
+     * Executes the actions associated with the rule in the given rule context.
+     *
+     * @param ruleContext the rule context in which the actions are executed
+     */
+    protected void runActions(RuleContext ruleContext) {
+        // Execute associated Actions.
+        for (Action action : getActions()) {
+            action.run(ruleContext);
+            logger.debug("Rule [" + getName() + "] Action [" + action.getName() + "] executed.");
+            // Notify the Action
+            ruleContext.getTracer().fireOnAction(this, action);
+        }
+    }
+
+    protected void runOtherwiseAction(RuleContext ruleContext) {
+        // Execute otherwise Action.
+        if (getOtherwiseAction() != null) {
+            getOtherwiseAction().run(ruleContext);
+            logger.debug("Rule [" + getName() + "] Otherwise Action [" + getOtherwiseAction().getName() + "] executed.");
+            // Notify the Action
+            ruleContext.getTracer().fireOnAction(this, getOtherwiseAction());
+        }
     }
 
     @Override

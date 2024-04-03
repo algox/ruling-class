@@ -25,8 +25,9 @@ import org.rulii.lib.spring.util.Assert;
 import org.rulii.registry.RuleRegistry;
 import org.rulii.text.MessageFormatter;
 import org.rulii.text.MessageResolver;
-import org.rulii.trace.EventProcessor;
+import org.rulii.trace.DefaultTracer;
 import org.rulii.trace.ExecutionListener;
+import org.rulii.trace.Tracer;
 import org.rulii.util.reflect.ObjectFactory;
 
 import java.time.Clock;
@@ -49,7 +50,7 @@ public class RuleContextBuilder implements RuleContextOptions {
     private MessageResolver messageResolver;
     private MessageFormatter messageFormatter;
     private ObjectFactory objectFactory;
-    private EventProcessor eventProcessor;
+    private Tracer tracer;
     private ConverterRegistry converterRegistry;
     private RuleRegistry ruleRegistry;
     private Clock clock;
@@ -73,7 +74,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.messageResolver = context.getMessageResolver();
         this.messageFormatter = context.getMessageFormatter();
         this.objectFactory = context.getObjectFactory();
-        this.eventProcessor = context.getEventProcessor();
+        this.tracer = context.getTracer();
         this.converterRegistry = context.getConverterRegistry();
         this.ruleRegistry = context.getRuleRegistry();
         this.clock = context.getClock();
@@ -88,7 +89,6 @@ public class RuleContextBuilder implements RuleContextOptions {
         this.messageResolver = configuration.getMessageResolver();
         this.messageFormatter = configuration.getMessageFormatter();
         this.objectFactory = configuration.getObjectFactory();
-        this.eventProcessor = EventProcessor.builder().build();
         this.converterRegistry = configuration.getConverterRegistry();
         this.ruleRegistry = configuration.getRuleRegistry();
         this.clock = configuration.getClock();
@@ -102,7 +102,6 @@ public class RuleContextBuilder implements RuleContextOptions {
         if (options.getMessageResolver() != null) this.messageResolver = options.getMessageResolver();
         if (options.getMessageFormatter() != null) this.messageFormatter = options.getMessageFormatter();
         if (options.getObjectFactory() != null) this.objectFactory = options.getObjectFactory();
-        if (options.getEventProcessor() != null) this.eventProcessor = options.getEventProcessor();
         if (options.getConverterRegistry() != null) this.converterRegistry = options.getConverterRegistry();
         if (options.getRuleRegistry() != null) this.ruleRegistry = options.getRuleRegistry();
         if (options.getClock() != null) this.clock = options.getClock();
@@ -110,7 +109,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         if (options.getExecutionListeners() != null && options.getExecutionListeners().length > 0) {
             Arrays.stream(options.getExecutionListeners())
                     .filter(listener -> listener != null)
-                    .forEach(listener -> traceUsing(listener));
+                    .forEach(listener -> traceUsing(null));
         }
         return this;
     }
@@ -167,15 +166,9 @@ public class RuleContextBuilder implements RuleContextOptions {
         return this;
     }
 
-    public RuleContextBuilder eventProcessor(EventProcessor eventProcessor) {
-        Assert.notNull(eventProcessor, "eventProcessor cannot be null.");
-        this.eventProcessor = eventProcessor;
-        return this;
-    }
-
-    public RuleContextBuilder traceUsing(ExecutionListener listener) {
-        Assert.notNull(listener, "listener cannot be null.");
-        this.listeners.add(listener);
+    public RuleContextBuilder traceUsing(Tracer tracer) {
+        Assert.notNull(tracer, "tracer cannot be null.");
+        this.tracer = tracer;
         return this;
     }
 
@@ -233,8 +226,8 @@ public class RuleContextBuilder implements RuleContextOptions {
     }
 
     @Override
-    public EventProcessor getEventProcessor() {
-        return eventProcessor;
+    public Tracer getTracer() {
+        return tracer;
     }
 
     @Override
@@ -268,7 +261,7 @@ public class RuleContextBuilder implements RuleContextOptions {
         ScopedBindings scopedBindings = Bindings.builder().scoped();
 
         RuleContext result  = new RuleContext(scopedBindings, locale, matchingStrategy, parameterResolver, messageResolver,
-                messageFormatter, objectFactory, eventProcessor, converterRegistry, ruleRegistry, clock);
+                messageFormatter, objectFactory, tracer != null ? tracer : new DefaultTracer(), converterRegistry, ruleRegistry, clock);
 
         // Make the Bindings are avail.
         ((PromiscuousBinder) (scopedBindings.getRootScope().getBindings())).promiscuousBind(Binding.builder()
@@ -287,7 +280,7 @@ public class RuleContextBuilder implements RuleContextOptions {
                 .build());
 
         scopedBindings.addScope(ScopedBindings.GLOBAL_SCOPE, bindings != null ? bindings : Bindings.builder().standard());
-        listeners.stream().forEach(listener -> result.getEventProcessor().addEventListener(listener));
+        //listeners.stream().forEach(listener -> result.getEventProcessor().addEventListener(listener));
 
         return result;
     }

@@ -17,11 +17,6 @@
  */
 package org.rulii.trace;
 
-import org.rulii.bind.match.ParameterMatch;
-import org.rulii.lang.Runnable;
-
-import java.util.Date;
-
 public interface EventProcessor {
 
     static EventProcessorBuilder builder() {
@@ -32,25 +27,5 @@ public interface EventProcessor {
 
     void setEventsEnabled(boolean eventsEnabled);
 
-    void addEventListener(ExecutionListener listener);
 
-    void removeEventListener(ExecutionListener listener);
-
-    default <T extends Runnable<?>> void firePreEvent(T data) {
-        firePreEvent(data, null, null);
-    }
-
-    default <T extends Runnable<?>> void firePreEvent(T data, ParameterMatch[] matches, Object[] values) {
-        fireListeners(new ExecutionEvent<T>(EventType.PRE, data, null, new Date(), matches, values));
-    }
-
-    default <T extends Runnable<?>> void firePostEvent(T data, Object result) {
-        firePostEvent(data, result, null, null);
-    }
-
-    default <T extends Runnable<?>> void firePostEvent(T data, Object result, ParameterMatch[] matches, Object[] values) {
-        fireListeners(new ExecutionEvent<T>(EventType.POST, data, result, new Date(),matches, values));
-    }
-
-    <T extends Runnable<?>> void fireListeners(ExecutionEvent<T> event);
 }

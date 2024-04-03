@@ -53,7 +53,7 @@ public class DefaultEventProcessor implements EventProcessor {
         // Events turned off
         if (!isEventsEnabled()) return;
         // Fire all the listeners
-        listeners.forEach(l -> l.onEvent(event));
+        //listeners.forEach(l -> l.onEvent(event));
     }
 
 }
