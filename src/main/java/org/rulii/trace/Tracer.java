@@ -8,6 +8,7 @@ import org.rulii.lang.condition.Condition;
 import org.rulii.rule.Rule;
 import org.rulii.rule.RuleListener;
 import org.rulii.rule.RuleResult;
+import org.rulii.ruleset.RuleSet;
 
 public interface Tracer {
 
@@ -29,13 +30,23 @@ public interface Tracer {
 
     void fireOnRuleStart(Rule rule, NamedScope ruleScope);
 
-    void fireOnPreConditionCheck(Rule rule, Condition condition, boolean result);
+    void fireOnRulePreConditionCheck(Rule rule, Condition condition, boolean result);
 
-    void fireOnConditionCheck(Rule rule, Condition condition, boolean result);
+    void fireOnRuleConditionCheck(Rule rule, Condition condition, boolean result);
 
-    void fireOnAction(Rule rule, Action action);
+    void fireOnRuleAction(Rule rule, Action action);
+
+    void fireOnRuleOtherwiseAction(Rule rule, Action action);
 
     void fireOnRuleError(Rule rule, Exception e);
 
     void fireOnRuleEnd(Rule rule, RuleResult result, NamedScope ruleScope);
+
+    void fireOnRuleSetStart(RuleSet ruleSet, NamedScope ruleSetScope);
+
+    void fireOnRuleSetPreConditionCheck(RuleSet rule, Condition condition, boolean result);
+
+    void fireOnRuleSetPreAction(RuleSet rule, Action preAction);
+
+    void fireOnRuleSetPostAction(RuleSet rule, Action postAction);
 }

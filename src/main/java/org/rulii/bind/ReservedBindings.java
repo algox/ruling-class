@@ -32,12 +32,12 @@ public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
     BINDINGS("bindings"),
-    RULE_SET("ruleSet"),
     RULE_SET_RESULT("ruleSetResult"),
     RULE_VIOLATIONS ("ruleViolations"),
-    ROOT_BEAN("$rootBean"),
+    ROOT_BEAN("rootBean"),
     BINDING_NAME("$bindingName"),
-    METHOD_RESULT("$result");
+    METHOD_RESULT("$result"),
+    THIS("$this");
 
     private static final Set<String> names = new HashSet<>();
 

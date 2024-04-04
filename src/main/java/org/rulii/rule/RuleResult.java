@@ -20,25 +20,10 @@ package org.rulii.rule;
 
 import org.rulii.lib.spring.util.Assert;
 
-public class RuleResult {
-
-    private final String ruleName;
-    private final RuleExecutionStatus status;
-
-    public RuleResult(String ruleName, RuleExecutionStatus status) {
-        super();
+public record RuleResult(String ruleName, RuleExecutionStatus status) {
+    public RuleResult {
         Assert.notNull(ruleName, "ruleName cannot be null.");
         Assert.notNull(status, "status cannot be null.");
-        this.ruleName = ruleName;
-        this.status = status;
-    }
-
-    public String getRuleName() {
-        return ruleName;
-    }
-
-    public RuleExecutionStatus getStatus() {
-        return status;
     }
 
     @Override

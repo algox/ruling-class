@@ -46,7 +46,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
 
     public List<RuleResult> getRuleResult(String ruleName) {
         Assert.notNull(ruleName, "ruleName cannot be null.");
-        return getRuleResults(r -> ruleName.equals(r.getRuleName()));
+        return getRuleResults(r -> ruleName.equals(r.ruleName()));
     }
 
     public List<RuleResult> getPassed() {
@@ -74,35 +74,35 @@ public class RuleSetResult implements Iterable<RuleResult> {
     }
 
     public boolean isAllPass() {
-        return isTrue(r -> r.getStatus().isPass());
+        return isTrue(r -> r.status().isPass());
     }
 
     public boolean isAllPassOrSkip() {
-        return isTrue(r -> r.getStatus().isPass() || r.getStatus().isSkipped());
+        return isTrue(r -> r.status().isPass() || r.status().isSkipped());
     }
 
     public boolean isAnyPass() {
-        return isTrue(r -> !r.getStatus().isPass());
+        return isTrue(r -> !r.status().isPass());
     }
 
     public boolean isAnySkip() {
-        return isTrue(r -> !r.getStatus().isSkipped());
+        return isTrue(r -> !r.status().isSkipped());
     }
 
     public boolean isAllSkip() {
-        return isTrue(r -> r.getStatus().isSkipped());
+        return isTrue(r -> r.status().isSkipped());
     }
 
     public boolean isAllFail() {
-        return isTrue(r -> r.getStatus().isFail());
+        return isTrue(r -> r.status().isFail());
     }
 
     public boolean isAnyFail() {
-        return isTrue(r -> !r.getStatus().isFail());
+        return isTrue(r -> !r.status().isFail());
     }
 
     public boolean isAllFailOrSkip() {
-        return isTrue(r -> r.getStatus().isFail() || r.getStatus().isSkipped());
+        return isTrue(r -> r.status().isFail() || r.status().isSkipped());
     }
 
     public boolean isTrue(RuleExecutionStatus...statuses) {
@@ -163,7 +163,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
         int size = size();
 
         for (int i = 0; i < size; i++) {
-            result.append(results.get(i).getRuleName() + ":" + results.get(i).getStatus().name());
+            result.append(results.get(i).ruleName() + ":" + results.get(i).status().name());
             if (i < size - 1) result.append(",");
         }
 

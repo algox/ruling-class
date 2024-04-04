@@ -17,13 +17,15 @@
  */
 package org.rulii.bind;
 
+import java.util.EventListener;
+
 /**
  * Interface for listening to changes in the value of a Binding object.
  *
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface BindingValueListener {
+public interface BindingValueListener extends EventListener {
 
     /**
      * Callback when the value of a Binding object is changed.

@@ -55,7 +55,6 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws InvalidBindingException thrown if we cannot set initial value.
      * @see Binding
      */
-    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, T initialValue) throws BindingAlreadyExistsException, InvalidBindingException {
         Binding<T> result = Binding.builder().build(name, initialValue);
         bind(result);
@@ -72,7 +71,6 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
-    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, Type type) throws BindingAlreadyExistsException {
         Binding<T> result = Binding.builder().build(name, type);
         bind(result);
@@ -89,7 +87,6 @@ public interface Bindings extends Iterable<Binding<?>>, Immutator<Bindings> {
      * @throws BindingAlreadyExistsException thrown if the Binding already exists.
      * @see Binding
      */
-    @SuppressWarnings("unchecked")
     default <T> Binding<T> bind(String name, TypeReference<T> type) throws BindingAlreadyExistsException {
         Binding<T> result = Binding.builder().build(name, type);
         bind(result);

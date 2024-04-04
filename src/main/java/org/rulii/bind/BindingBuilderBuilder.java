@@ -47,7 +47,7 @@ public final class BindingBuilderBuilder {
      * @param declaration function with name/value.
      * @return new Binding Builder.
      */
-    public BindingBuilder with(BindingDeclaration declaration) {
+    public BindingBuilder with(BindingDeclaration<?> declaration) {
         Assert.notNull(declaration, "declaration cannot be null.");
         BindingBuilder result = new BindingBuilder(declaration.name());
         result.value(declaration.value());
@@ -109,7 +109,7 @@ public final class BindingBuilderBuilder {
      * @param type Binding type.
      * @return new Binding Builder.
      */
-    public BindingBuilder with(String name, TypeReference type) {
+    public BindingBuilder with(String name, TypeReference<?> type) {
         BindingBuilder result = new BindingBuilder(name);
         result.type(type);
         return result;
@@ -122,7 +122,7 @@ public final class BindingBuilderBuilder {
      * @param value Binding value.
      * @return new constant Binding.
      */
-    public Binding constant(String name, Object value) {
+    public <T> Binding<T> constant(String name, Object value) {
         return with(name, value).editable(false).build();
     }
 
@@ -133,7 +133,7 @@ public final class BindingBuilderBuilder {
      * @param value Binding value.
      * @return new final Binding.
      */
-    public Binding finalBinding(String name, Object value) {
+    public <T> Binding<T> finalBinding(String name, Object value) {
         return with(name, value).isFinal(true).build();
     }
 
@@ -144,7 +144,7 @@ public final class BindingBuilderBuilder {
      * @param value Binding value.
      * @return new final constant Binding.
      */
-    public Binding finalConstant(String name, Object value) {
+    public <T> Binding<T> finalConstant(String name, Object value) {
         return with(name, value).isFinal(true).editable(false).build();
     }
 
@@ -154,7 +154,7 @@ public final class BindingBuilderBuilder {
      * @param declaration function with name/value.
      * @return new Binding.
      */
-    public Binding build(BindingDeclaration declaration) {
+    public <T> Binding<T> build(BindingDeclaration<?> declaration) {
         return with(declaration).build();
     }
 
@@ -165,7 +165,7 @@ public final class BindingBuilderBuilder {
      * @param value Binding value.
      * @return new Binding.
      */
-    public Binding build(String name, Object value) {
+    public <T> Binding<T> build(String name, Object value) {
         return with(name, value).build();
     }
 
@@ -176,7 +176,7 @@ public final class BindingBuilderBuilder {
      * @param type Binding type.
      * @return new Binding.
      */
-    public Binding build(String name, Type type) {
+    public <T> Binding<T> build(String name, Type type) {
         return with(name, type).build();
     }
 
@@ -187,7 +187,7 @@ public final class BindingBuilderBuilder {
      * @param type Binding type.
      * @return new Binding.
      */
-    public Binding build(String name, TypeReference type) {
+    public <T> Binding<T> build(String name, TypeReference<?> type) {
         return with(name, type).build();
     }
 }

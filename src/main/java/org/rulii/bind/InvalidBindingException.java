@@ -17,8 +17,8 @@
  */
 package org.rulii.bind;
 
-import org.rulii.model.UnrulyException;
 import org.rulii.lib.spring.util.Assert;
+import org.rulii.model.UnrulyException;
 
 import java.lang.reflect.Type;
 
@@ -29,8 +29,6 @@ import java.lang.reflect.Type;
  * @since 1.0
  */
 public class InvalidBindingException extends UnrulyException {
-
-	static final long serialVersionUID = 0L;
 
 	/**
 	 * Ctor taking an error message.

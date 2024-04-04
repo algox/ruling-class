@@ -9,6 +9,7 @@ import org.rulii.lib.spring.util.Assert;
 import org.rulii.rule.Rule;
 import org.rulii.rule.RuleListener;
 import org.rulii.rule.RuleResult;
+import org.rulii.ruleset.RuleSet;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -78,24 +79,31 @@ public class DefaultTracer implements Tracer {
     }
 
     @Override
-    public void fireOnPreConditionCheck(Rule rule, Condition condition, boolean result) {
+    public void fireOnRulePreConditionCheck(Rule rule, Condition condition, boolean result) {
         Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(condition, "condition cannot be null.");
         ruleListeners.forEach(listener -> listener.onPreConditionCheck(rule, condition, result));
     }
 
     @Override
-    public void fireOnConditionCheck(Rule rule, Condition condition, boolean result) {
+    public void fireOnRuleConditionCheck(Rule rule, Condition condition, boolean result) {
         Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(condition, "condition cannot be null.");
         ruleListeners.forEach(listener -> listener.onConditionCheck(rule, condition, result));
     }
 
     @Override
-    public void fireOnAction(Rule rule, Action action) {
+    public void fireOnRuleAction(Rule rule, Action action) {
         Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(action, "action cannot be null.");
         ruleListeners.forEach(listener -> listener.onAction(rule, action));
+    }
+
+    @Override
+    public void fireOnRuleOtherwiseAction(Rule rule, Action action) {
+        Assert.notNull(rule, "rule cannot be null.");
+        Assert.notNull(action, "action cannot be null.");
+        ruleListeners.forEach(listener -> listener.onOtherwiseAction(rule, action));
     }
 
     @Override
@@ -110,5 +118,25 @@ public class DefaultTracer implements Tracer {
         Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(ruleScope, "scope cannot be null.");
         ruleListeners.forEach(listener -> listener.onRuleEnd(rule, result, ruleScope));
+    }
+
+    @Override
+    public void fireOnRuleSetStart(RuleSet ruleSet, NamedScope ruleSetScope) {
+
+    }
+
+    @Override
+    public void fireOnRuleSetPreConditionCheck(RuleSet rule, Condition condition, boolean result) {
+
+    }
+
+    @Override
+    public void fireOnRuleSetPreAction(RuleSet rule, Action preAction) {
+
+    }
+
+    @Override
+    public void fireOnRuleSetPostAction(RuleSet rule, Action postAction) {
+
     }
 }

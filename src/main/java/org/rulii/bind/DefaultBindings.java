@@ -49,6 +49,12 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     @Override
     public <T> void bind(Binding<T> binding) {
         Assert.notNull(binding, "binding cannot be null");
+
+        // Make sure Binding Name is not reserved.
+        if (ReservedBindings.isReserved(binding.getName())) {
+            throw new ReservedBindingNameException(binding.getName());
+        }
+
         promiscuousBind(binding);
     }
 
@@ -96,7 +102,6 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <T> T getValue(String name) {
         Binding<T> result = getBinding(name);
         // Could not find Binding
@@ -200,7 +205,9 @@ public class DefaultBindings implements Bindings, PromiscuousBinder {
         for (Binding<?> binding : bindings.values()) {
             if (binding.getValue() instanceof Bindings) continue;
 
-            result.append(prefix + binding.getSummary() + System.lineSeparator());
+            result.append(prefix)
+                    .append(binding.getSummary())
+                    .append(System.lineSeparator());
         }
 
         return result.toString();

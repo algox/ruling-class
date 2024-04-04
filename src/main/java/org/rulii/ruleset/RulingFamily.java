@@ -18,7 +18,7 @@
 package org.rulii.ruleset;
 
 import org.rulii.bind.Binding;
-import org.rulii.bind.Bindings;
+import org.rulii.bind.NamedScope;
 import org.rulii.bind.PromiscuousBinder;
 import org.rulii.bind.ReservedBindings;
 import org.rulii.context.RuleContext;
@@ -35,6 +35,7 @@ import org.rulii.util.RuleUtils;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Default implementation of the RuleSet.
@@ -81,14 +82,13 @@ public class RulingFamily implements RuleSet {
 
         RuleSetResult result = new RuleSetResult();
         // Create a new Scope for the RuleSet to use
-        Bindings ruleSetScope = createRuleSetScope(ruleContext, result);
-        logger.debug("RuleSet [" + getName() + "] Execution. Scope created.");
+        NamedScope ruleSetScope = createRuleSetScope(ruleContext, result);
+        ruleContext.getTracer().fireOnRuleSetStart(this, ruleSetScope);
+        logger.debug("RuleSet [" + getName() + "] Execution. Scope [" +  ruleSetScope.getName() + "] created.");
 
         try {
             // Run the PreCondition if there is one.
-            boolean preConditionCheck = true;
-
-            if (getPreCondition() != null) preConditionCheck = getPreCondition().run(ruleContext);
+            boolean preConditionCheck = checkPreCondition(ruleContext);
             result.setPreConditionCheck(preConditionCheck);
 
             // RuleSet did not pass the precondition; Do not execute the rules.
@@ -96,11 +96,10 @@ public class RulingFamily implements RuleSet {
                 logger.debug("RuleSet [" + getName() + "] pre-condition check failed. RuleSet is skipped.");
                 return result;
             }
-            // Run the PreAction before executing the Rules
-            if (preAction != null) {
-                preAction.run(ruleContext);
-                logger.debug("RuleSet [" + getName() + "] pre-action [" + preAction.getName() + "] is executed.");
-            }
+
+            // TODO : Try-catch ?
+            // Run any PreAction if one is available.
+            runPreAction(ruleContext);
 
             // Execute the rules/actions in order; STOP if the stopCondition is met.
             for (Rule rule : getRules()) {
@@ -116,10 +115,7 @@ public class RulingFamily implements RuleSet {
             }
 
             // Run the PostAction after executing the Rules
-            if (postAction != null) {
-                postAction.run(ruleContext);
-                logger.debug("RuleSet [" + getName() + "] post-action [" + preAction.getName() + "] is executed.");
-            }
+            runPostAction(ruleContext);
 
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
@@ -133,23 +129,95 @@ public class RulingFamily implements RuleSet {
         return result;
     }
 
-    protected Bindings createRuleSetScope(RuleContext ruleContext, RuleSetResult ruleResultSet) {
-        Bindings result = ruleContext.getBindings().addScope(getName() + "-scope").getBindings();
+    /**
+     * Creates a NamedScope for the RuleSet.
+     * The NamedScope is created based on the given RuleContext and RuleSetResult.
+     * This method adds the RuleSet scope to the bindings of the RuleContext.
+     * It also binds reserved keywords THIS and RULE_SET_RESULT to their corresponding values.
+     *
+     * @param ruleContext   the RuleContext representing the current context (must not be null)
+     * @param ruleResultSet the RuleSetResult representing the result of the RuleSet (must not be null)
+     * @return the created NamedScope
+     * @throws UnrulyException if the current scope does not allow reserved keyword binding
+     */
+    protected NamedScope createRuleSetScope(RuleContext ruleContext, RuleSetResult ruleResultSet) {
+        Assert.notNull(ruleContext, "ruleContext cannot be null.");
+        Assert.notNull(ruleResultSet, "ruleResultSet cannot be null.");
 
-        if (!(ruleContext.getBindings().getCurrentBindings() instanceof PromiscuousBinder)) {
-            throw new UnrulyException("IllegalState CurrentScope not PromiscuousBinder");
+        NamedScope result = ruleContext.getBindings().addScope(getRuleSetScopeName());
+
+        if (!(result.getBindings() instanceof PromiscuousBinder bindings)) {
+            throw new UnrulyException("IllegalState CurrentScope does not allow reserved keyword binding.");
         }
 
-        ((PromiscuousBinder) (ruleContext.getBindings().getCurrentBindings()))
-                .promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET.getName()).type(RuleSet.class).value(this).build());
-
-        ((PromiscuousBinder) (ruleContext.getBindings().getCurrentBindings()))
-                .promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_RESULT.getName()).type(RuleSetResult.class).value(ruleResultSet).build());
+        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.THIS.getName()).type(RuleSet.class).value(this).build());
+        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_RESULT.getName()).type(RuleSetResult.class).value(ruleResultSet).build());
 
         return result;
     }
 
-    protected void removeRuleSetScope(RuleContext context, Bindings target) {
+    /**
+     * Retrieves the name of the scope for the rule set.
+     *
+     * @return the scope name for the rule set
+     */
+    protected String getRuleSetScopeName() {
+        return getName() + "-scope-" + UUID.randomUUID();
+    }
+
+    /**
+     * Checks the pre-condition for the RuleSet execution.
+     *
+     * @param ruleContext the rule context to execute the pre-condition in
+     * @return {@code true} if the pre-condition is satisfied, {@code false} otherwise
+     */
+    protected boolean checkPreCondition(RuleContext ruleContext) {
+        Assert.notNull(ruleContext, "ruleContext cannot be null.");
+        boolean result = true;
+
+        if (getPreCondition() != null) {
+            // Check the Pre-Condition
+            result = getPreCondition().run(ruleContext);
+            // Notify the pre-condition check
+            ruleContext.getTracer().fireOnRuleSetPreConditionCheck(this, getPreCondition(), result);
+        }
+
+        return result;
+    }
+
+    /**
+     * Runs the PreAction before executing the Rules.
+     *
+     * @param ruleContext the RuleContext representing the current context (must not be null)
+     */
+    protected void runPreAction(RuleContext ruleContext) {
+        Assert.notNull(ruleContext, "ruleContext cannot be null.");
+
+        // Run the PreAction before executing the Rules
+        if (getPreAction() != null) {
+            getPreAction().run(ruleContext);
+            logger.debug("RuleSet [" + getName() + "] pre-action [" + getPreAction().getName() + "] is executed.");
+            ruleContext.getTracer().fireOnRuleSetPreAction(this, getPreAction());
+        }
+    }
+
+    /**
+     * Runs the PostAction after executing the Rules.
+     *
+     * @param ruleContext the RuleContext representing the current context (must not be null)
+     */
+    protected void runPostAction(RuleContext ruleContext) {
+        Assert.notNull(ruleContext, "ruleContext cannot be null.");
+
+        // Run the PostAction after executing the Rules
+        if (getPostAction() != null) {
+            getPostAction().run(ruleContext);
+            logger.debug("RuleSet [" + getName() + "] post-action [" + getPostAction().getName() + "] is executed.");
+            ruleContext.getTracer().fireOnRuleSetPreAction(this, getPostAction());
+        }
+    }
+
+    protected void removeRuleSetScope(RuleContext context, NamedScope target) {
         context.getBindings().removeScope(target);
     }
 
@@ -233,7 +301,7 @@ public class RulingFamily implements RuleSet {
     public String prettyPrint() {
         StringBuilder result = new StringBuilder();
 
-        result.append("RuleSet : " + getName());
+        result.append("RuleSet : ").append(getName());
         result.append(System.lineSeparator());
         result.append(RuleUtils.TAB);
         if (getPreCondition() != null) result.append("pre : " + getPreCondition().getDescription());
