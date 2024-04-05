@@ -131,12 +131,12 @@ public class DefaultTracer implements Tracer {
     }
 
     @Override
-    public void fireOnRuleSetPreAction(RuleSet rule, Action preAction) {
+    public void fireOnRuleSetInitializer(RuleSet rule, Action initializer) {
 
     }
 
     @Override
-    public void fireOnRuleSetPostAction(RuleSet rule, Action postAction) {
+    public void fireOnRuleSetFinalizer(RuleSet rule, Action finalizer) {
 
     }
 }

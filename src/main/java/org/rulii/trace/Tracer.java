@@ -46,7 +46,7 @@ public interface Tracer {
 
     void fireOnRuleSetPreConditionCheck(RuleSet rule, Condition condition, boolean result);
 
-    void fireOnRuleSetPreAction(RuleSet rule, Action preAction);
+    void fireOnRuleSetInitializer(RuleSet rule, Action initializer);
 
-    void fireOnRuleSetPostAction(RuleSet rule, Action postAction);
+    void fireOnRuleSetFinalizer(RuleSet rule, Action finalizer);
 }

@@ -50,8 +50,8 @@ public class RulingFamily implements RuleSet {
     private final RuleSetDefinition ruleSetDefinition;
     private RuleSetExecutionOrderStrategy executionOrderStrategy;
     private final Condition preCondition;
-    private final Action preAction;
-    private final Action postAction;
+    private final Action initializer;
+    private final Action finalizer;
     private final List<Rule> rules = new LinkedList<>();
     private final Condition stopCondition;
     private final String description;
@@ -60,8 +60,8 @@ public class RulingFamily implements RuleSet {
                         RuleSetExecutionOrderStrategy executionOrderStrategy,
                         Condition preCondition,
                         Condition stopCondition,
-                        Action preAction,
-                        Action postAction,
+                        Action initializer,
+                        Action finalizer,
                         List<Rule> rules) {
         super();
         Assert.notNull(ruleSetDefinition, "ruleSetDefinition cannot be null");
@@ -70,8 +70,8 @@ public class RulingFamily implements RuleSet {
         this.rules.addAll(rules);
         this.preCondition = preCondition;
         this.stopCondition = stopCondition;
-        this.preAction = preAction;
-        this.postAction = postAction;
+        this.initializer = initializer;
+        this.finalizer = finalizer;
         this.description = ruleSetDefinition.getDescription() != null ? ruleSetDefinition.getDescription() :
                 "ruleSet(name = " + getName() + ", size = " + size() + ")";
     }
@@ -97,25 +97,24 @@ public class RulingFamily implements RuleSet {
                 return result;
             }
 
-            // TODO : Try-catch ?
             // Run any PreAction if one is available.
-            runPreAction(ruleContext);
+            runInitializer(ruleContext);
 
-            // Execute the rules/actions in order; STOP if the stopCondition is met.
-            for (Rule rule : getRules()) {
-                // Run the rule/action
-                RuleResult executionResult = rule.run(ruleContext);
-                result.add(executionResult);
-
-                // Check to see if we need to stop the execution?
-                if (getStopCondition() != null) {
-                    boolean isStop = getStopCondition().run(ruleContext);
-                    if (isStop) break;
+            try {
+                // Execute the rules/actions in order; STOP if the stopCondition is met.
+                for (Rule rule : getRules()) {
+                    // Run the rule/action
+                    RuleResult executionResult = rule.run(ruleContext);
+                    result.add(executionResult);
+                    // Check to see if we need to stop the execution?
+                    if (getStopCondition() != null && getStopCondition().run(ruleContext)) {
+                        break;
+                    }
                 }
+            } finally {
+                // Run the Finalizer after executing the Rules
+                runFinalizer(ruleContext);
             }
-
-            // Run the PostAction after executing the Rules
-            runPostAction(ruleContext);
 
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
@@ -186,34 +185,34 @@ public class RulingFamily implements RuleSet {
     }
 
     /**
-     * Runs the PreAction before executing the Rules.
+     * Runs the Initializer before executing the Rules.
      *
      * @param ruleContext the RuleContext representing the current context (must not be null)
      */
-    protected void runPreAction(RuleContext ruleContext) {
+    protected void runInitializer(RuleContext ruleContext) {
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
 
         // Run the PreAction before executing the Rules
-        if (getPreAction() != null) {
-            getPreAction().run(ruleContext);
-            logger.debug("RuleSet [" + getName() + "] pre-action [" + getPreAction().getName() + "] is executed.");
-            ruleContext.getTracer().fireOnRuleSetPreAction(this, getPreAction());
+        if (getInitializer() != null) {
+            getInitializer().run(ruleContext);
+            logger.debug("RuleSet [" + getName() + "] pre-action [" + getInitializer().getName() + "] is executed.");
+            ruleContext.getTracer().fireOnRuleSetInitializer(this, getInitializer());
         }
     }
 
     /**
-     * Runs the PostAction after executing the Rules.
+     * Runs the Finalizer after executing the Rules.
      *
      * @param ruleContext the RuleContext representing the current context (must not be null)
      */
-    protected void runPostAction(RuleContext ruleContext) {
+    protected void runFinalizer(RuleContext ruleContext) {
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
 
-        // Run the PostAction after executing the Rules
-        if (getPostAction() != null) {
-            getPostAction().run(ruleContext);
-            logger.debug("RuleSet [" + getName() + "] post-action [" + getPostAction().getName() + "] is executed.");
-            ruleContext.getTracer().fireOnRuleSetPreAction(this, getPostAction());
+        // Run the Finalizer after executing the Rules
+        if (getFinalizer() != null) {
+            getFinalizer().run(ruleContext);
+            logger.debug("RuleSet [" + getName() + "] post-action [" + getFinalizer().getName() + "] is executed.");
+            ruleContext.getTracer().fireOnRuleSetFinalizer(this, getFinalizer());
         }
     }
 
@@ -267,13 +266,13 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
-    public Action getPreAction() {
-        return preAction;
+    public Action getInitializer() {
+        return initializer;
     }
 
     @Override
-    public Action getPostAction() {
-        return postAction;
+    public Action getFinalizer() {
+        return finalizer;
     }
 
     @Override

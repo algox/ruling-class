@@ -64,9 +64,9 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      */
     Condition getPreCondition();
 
-    Action getPreAction();
+    Action getInitializer();
 
-    Action getPostAction();
+    Action getFinalizer();
 
     /**
      * Returns the Condition that determines when execution should stop.
@@ -92,7 +92,7 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
     List<Rule> getRules();
 
     default boolean isEmpty() {
-        return getRules() == null || getRules().size() == 0;
+        return getRules() == null || getRules().isEmpty();
     }
 
 }

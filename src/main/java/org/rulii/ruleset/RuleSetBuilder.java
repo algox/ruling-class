@@ -20,10 +20,10 @@ package org.rulii.ruleset;
 
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
+import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.SourceDefinition;
 import org.rulii.rule.Rule;
 import org.rulii.rule.RuleDefinition;
-import org.rulii.lib.spring.util.Assert;
 import org.rulii.util.RuleUtils;
 
 import java.util.*;
@@ -35,8 +35,8 @@ public class RuleSetBuilder {
     private RuleSetExecutionOrderStrategy executionOrderStrategy = RuleSetExecutionOrderStrategy.ADD_ORDER;
     private Condition preCondition = null;
     private Condition stopCondition = null;
-    private Action preAction = null;
-    private Action postAction = null;
+    private Action initializer = null;
+    private Action finalizer = null;
     private final LinkedList<Rule> ruleSetItems = new LinkedList<>();
 
     RuleSetBuilder(String name) {
@@ -57,8 +57,8 @@ public class RuleSetBuilder {
         description(rules.getDescription());
         if (rules.getPreCondition() != null) preCondition(rules.getPreCondition());
         if (rules.getStopCondition() != null) stopCondition(rules.getStopCondition());
-        if (rules.getPreAction() != null) preAction(rules.getPreAction());
-        if (rules.getPostAction() != null) postAction(rules.getPostAction());
+        if (rules.getInitializer() != null) initializer(rules.getInitializer());
+        if (rules.getFinalizer() != null) finalizer(rules.getFinalizer());
         this.rules(rules.getRules());
     }
 
@@ -106,24 +106,24 @@ public class RuleSetBuilder {
     /**
      * PreAction(Optional) Action to be executed before the execution of the RuleSet.
      *
-     * @param preAction pre-action before execution of the RuleSet.
+     * @param initializer action before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder preAction(Action preAction) {
-        Assert.notNull(preAction, "preAction cannot be null.");
-        this.preAction = preAction;
+    public RuleSetBuilder initializer(Action initializer) {
+        Assert.notNull(initializer, "initializer cannot be null.");
+        this.initializer = initializer;
         return this;
     }
 
     /**
      * PostAction(Optional) Action to be executed after the execution of the RuleSet.
      *
-     * @param postAction post-action before execution of the RuleSet.
+     * @param finalizer post-action before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder postAction(Action postAction) {
-        Assert.notNull(postAction, "postAction cannot be null.");
-        this.postAction = postAction;
+    public RuleSetBuilder finalizer(Action finalizer) {
+        Assert.notNull(finalizer, "finalizer cannot be null.");
+        this.finalizer = finalizer;
         return this;
     }
 
@@ -203,7 +203,7 @@ public class RuleSetBuilder {
 
     public RuleSet build() {
         return new RulingFamily(buildRuleSetDefinition(), getExecutionOrderStrategy(),
-                getPreCondition(), getStopCondition(), getPreAction(), getPostAction(),
+                getPreCondition(), getStopCondition(), getInitializer(), getFinalizer(),
                 getRules());
     }
 
@@ -227,12 +227,12 @@ public class RuleSetBuilder {
         return stopCondition;
     }
 
-    public Action getPreAction() {
-        return preAction;
+    public Action getInitializer() {
+        return initializer;
     }
 
-    public Action getPostAction() {
-        return postAction;
+    public Action getFinalizer() {
+        return finalizer;
     }
 
     @Override
