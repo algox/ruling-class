@@ -20,9 +20,15 @@ package org.rulii.rule;
 
 import org.rulii.lib.spring.util.Assert;
 
-public record RuleResult(String ruleName, RuleExecutionStatus status) {
+/**
+ * Represents the result of executing a rule.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
+public record RuleResult(Rule rule, RuleExecutionStatus status) {
     public RuleResult {
-        Assert.notNull(ruleName, "ruleName cannot be null.");
+        Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(status, "status cannot be null.");
     }
 

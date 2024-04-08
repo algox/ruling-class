@@ -18,11 +18,15 @@
 
 package org.rulii.ruleset;
 
-import org.rulii.lang.action.Action;
-import org.rulii.model.*;
-import org.rulii.lang.Runnable;
-import org.rulii.lang.condition.Condition;
 import org.rulii.context.RuleContext;
+import org.rulii.lang.Runnable;
+import org.rulii.lang.action.Action;
+import org.rulii.lang.condition.Condition;
+import org.rulii.lang.function.Function;
+import org.rulii.model.Definable;
+import org.rulii.model.Identifiable;
+import org.rulii.model.ScopeDefining;
+import org.rulii.model.UnrulyException;
 import org.rulii.rule.Rule;
 
 import java.util.List;
@@ -33,13 +37,13 @@ import java.util.List;
  * @author Max Arulananthan
  * @since 1.0
  */
-public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable<Rule>, Definable<RuleSetDefinition>, ScopeDefining {
+public interface RuleSet<T> extends Runnable<T>, Identifiable, Iterable<Rule>, Definable<RuleSetDefinition>, ScopeDefining {
 
     static RuleSetBuilderBuilder builder() {
         return RuleSetBuilderBuilder.getInstance();
     }
 
-    RuleSetResult run(RuleContext context) throws UnrulyException;
+    T run(RuleContext context) throws UnrulyException;
 
     /**
      * Ruleset name.
@@ -55,7 +59,8 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      */
     String getDescription();
 
-    RuleSetExecutionOrderStrategy getExecutionOrderStrategy();
+    @Override
+    RuleSetDefinition getDefinition();
 
     /**
      * Returns the Condition (if one exists) to be met before the execution of the Rules.
@@ -66,8 +71,6 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
 
     Action getInitializer();
 
-    Action getFinalizer();
-
     /**
      * Returns the Condition that determines when execution should stop.
      *
@@ -75,8 +78,9 @@ public interface RuleSet extends Runnable<RuleSetResult>, Identifiable, Iterable
      */
     Condition getStopCondition();
 
-    @Override
-    RuleSetDefinition getDefinition();
+    Action getFinalizer();
+
+    Function<T> getResultExtractor();
 
     /**
      * Size of this RuleSet (ie. number of Rules in this RuleSet)

@@ -18,35 +18,35 @@
 
 package org.rulii.ruleset;
 
+import org.rulii.lib.spring.util.Assert;
 import org.rulii.rule.RuleExecutionStatus;
 import org.rulii.rule.RuleResult;
-import org.rulii.lib.spring.util.Assert;
 
 import java.util.*;
 import java.util.function.Predicate;
 
-public class RuleSetResult implements Iterable<RuleResult> {
+public class RuleSetStatus implements Iterable<RuleResult> {
 
-    private final List<RuleResult> results = new LinkedList<>();
+    private final List<RuleResult> status = new LinkedList<>();
     private boolean preConditionCheck = false;
 
-    public RuleSetResult() {
+    public RuleSetStatus() {
         super();
     }
 
     public void add(RuleResult result) {
         Assert.notNull(result, "result cannot be null.");
-        results.add(result);
+        status.add(result);
     }
 
     public RuleResult getLastResult() {
         int size = size();
-        return size > 0 ? results.get(size - 1) : null;
+        return size > 0 ? status.get(size - 1) : null;
     }
 
     public List<RuleResult> getRuleResult(String ruleName) {
         Assert.notNull(ruleName, "ruleName cannot be null.");
-        return getRuleResults(r -> ruleName.equals(r.ruleName()));
+        return getRuleResults(r -> ruleName.equals(r.rule().getName()));
     }
 
     public List<RuleResult> getPassed() {
@@ -70,7 +70,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
     }
 
     public RuleResult get(int index) {
-        return results.get(index);
+        return status.get(index);
     }
 
     public boolean isAllPass() {
@@ -113,7 +113,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
     public boolean isTrue(Predicate<RuleResult> predicate) {
         boolean result = true;
 
-        for (RuleResult ruleResult : results) {
+        for (RuleResult ruleResult : status) {
             if (!predicate.test(ruleResult)) {
                 result = false;
                 break;
@@ -131,7 +131,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
     public List<RuleResult> getRuleResults(Predicate<RuleResult> predicate) {
         List<RuleResult> result = new ArrayList<>();
 
-        for (RuleResult ruleResult : results) {
+        for (RuleResult ruleResult : status) {
             if (predicate.test(ruleResult)) {
                 result.add(ruleResult);
             }
@@ -142,11 +142,11 @@ public class RuleSetResult implements Iterable<RuleResult> {
 
     @Override
     public Iterator<RuleResult> iterator() {
-        return results.iterator();
+        return status.iterator();
     }
 
     public int size() {
-        return results.size();
+        return status.size();
     }
 
     public boolean isPreConditionCheck() {
@@ -163,7 +163,7 @@ public class RuleSetResult implements Iterable<RuleResult> {
         int size = size();
 
         for (int i = 0; i < size; i++) {
-            result.append(results.get(i).ruleName() + ":" + results.get(i).status().name());
+            result.append(status.get(i).rule().getName()).append(":").append(status.get(i).status().name());
             if (i < size - 1) result.append(",");
         }
 

@@ -5,10 +5,13 @@ import org.rulii.bind.BindingListener;
 import org.rulii.bind.NamedScope;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
+import org.rulii.lang.function.Function;
 import org.rulii.rule.Rule;
 import org.rulii.rule.RuleListener;
 import org.rulii.rule.RuleResult;
 import org.rulii.ruleset.RuleSet;
+import org.rulii.ruleset.RuleSetListener;
+import org.rulii.ruleset.RuleSetStatus;
 
 public interface Tracer {
 
@@ -19,6 +22,10 @@ public interface Tracer {
     void addRuleListener(RuleListener listener);
 
     boolean removeRuleListener(RuleListener listener);
+
+    void addRuleSetListener(RuleSetListener listener);
+
+    boolean removeRuleSetListener(RuleSetListener listener);
 
     void fireOnBind(Binding<?> binding);
 
@@ -42,11 +49,17 @@ public interface Tracer {
 
     void fireOnRuleEnd(Rule rule, RuleResult result, NamedScope ruleScope);
 
-    void fireOnRuleSetStart(RuleSet ruleSet, NamedScope ruleSetScope);
+    void fireOnRuleSetStart(RuleSet<?> ruleSet, NamedScope ruleSetScope);
 
-    void fireOnRuleSetPreConditionCheck(RuleSet rule, Condition condition, boolean result);
+    void fireOnRuleSetPreConditionCheck(RuleSet<?> ruleSet, Condition condition, boolean result);
 
-    void fireOnRuleSetInitializer(RuleSet rule, Action initializer);
+    void fireOnRuleSetInitializer(RuleSet<?> ruleSet, Action initializer);
 
-    void fireOnRuleSetFinalizer(RuleSet rule, Action finalizer);
+    void fireOnRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetStatus status);
+
+    void fireOnRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetStatus status);
+
+    void fireOnRuleSetFinalizer(RuleSet<?> ruleSet, Action finalizer);
+
+    void fireOnRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetStatus status);
 }

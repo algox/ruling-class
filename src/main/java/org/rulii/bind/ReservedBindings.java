@@ -32,7 +32,7 @@ public enum ReservedBindings {
 
     RULE_CONTEXT("ruleContext"),
     BINDINGS("bindings"),
-    RULE_SET_RESULT("ruleSetResult"),
+    RULE_SET_STATUS("ruleSetStatus"),
     RULE_VIOLATIONS ("ruleViolations"),
     ROOT_BEAN("rootBean"),
     BINDING_NAME("$bindingName"),

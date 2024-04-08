@@ -12,7 +12,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnPassCount(int count) {
-        return Condition.builder().with((RuleSetResult ruleSetResult) ->
+        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
                 ruleSetResult.getPassed().size() >= count
         )
                 .param(0)
@@ -26,7 +26,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnFailCount(int count) {
-        return Condition.builder().with((RuleSetResult ruleSetResult) ->
+        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
                         ruleSetResult.getFailed().size() >= count
                 )
                 .param(0)
@@ -40,7 +40,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnSkipCount(int count) {
-        return Condition.builder().with((RuleSetResult ruleSetResult) ->
+        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
                         ruleSetResult.getSkipped().size() >= count
                 )
                 .param(0)
@@ -54,7 +54,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition allMustPass() {
-        return Condition.builder().with((RuleContext ruleContext, RuleSet ruleSet) -> {
+        return Condition.builder().with((RuleContext ruleContext, RuleSet<?> ruleSet) -> {
                     boolean result = true;
 
                     for (Rule rule : ruleSet) {
@@ -76,7 +76,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition oneMustPass() {
-        return Condition.builder().with((RuleContext ruleContext, RuleSet ruleSet) -> {
+        return Condition.builder().with((RuleContext ruleContext, RuleSet<?> ruleSet) -> {
                     boolean result = false;
 
                     for (Rule rule : ruleSet) {
@@ -98,7 +98,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition noneCanPass() {
-        return Condition.builder().with((RuleContext ruleContext, RuleSet ruleSet) -> {
+        return Condition.builder().with((RuleContext ruleContext, RuleSet<?> ruleSet) -> {
                     int count = 0;
 
                     for (Rule rule : ruleSet) {
@@ -120,7 +120,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition onlyOneCanPass() {
-        return Condition.builder().with((RuleContext ruleContext, RuleSet ruleSet) -> {
+        return Condition.builder().with((RuleContext ruleContext, RuleSet<?> ruleSet) -> {
                     int count = 0;
 
                     for (Rule rule : ruleSet) {

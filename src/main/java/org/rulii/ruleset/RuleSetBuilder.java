@@ -18,8 +18,11 @@
 
 package org.rulii.ruleset;
 
+import org.rulii.bind.ReservedBindings;
+import org.rulii.context.RuleContext;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
+import org.rulii.lang.function.Function;
 import org.rulii.lib.spring.util.Assert;
 import org.rulii.model.SourceDefinition;
 import org.rulii.rule.Rule;
@@ -28,15 +31,15 @@ import org.rulii.util.RuleUtils;
 
 import java.util.*;
 
-public class RuleSetBuilder {
+public class RuleSetBuilder<T> {
 
     private String name;
     private String description = null;
-    private RuleSetExecutionOrderStrategy executionOrderStrategy = RuleSetExecutionOrderStrategy.ADD_ORDER;
     private Condition preCondition = null;
     private Condition stopCondition = null;
     private Action initializer = null;
     private Action finalizer = null;
+    private Function<T> resultExtractor = (RuleContext ruleContext) -> ruleContext.getBindings().getValue(ReservedBindings.RULE_SET_STATUS.getName());
     private final LinkedList<Rule> ruleSetItems = new LinkedList<>();
 
     RuleSetBuilder(String name) {
@@ -50,7 +53,7 @@ public class RuleSetBuilder {
         description(description);
     }
 
-    RuleSetBuilder(RuleSet rules) {
+    RuleSetBuilder(RuleSet<T> rules) {
         super();
         Assert.notNull(rules, "rules cannot be null.");
         name(rules.getName());
@@ -59,33 +62,29 @@ public class RuleSetBuilder {
         if (rules.getStopCondition() != null) stopCondition(rules.getStopCondition());
         if (rules.getInitializer() != null) initializer(rules.getInitializer());
         if (rules.getFinalizer() != null) finalizer(rules.getFinalizer());
+        resultExtractor(rules.getResultExtractor());
         this.rules(rules.getRules());
     }
 
-    public RuleSetBuilder name(String name) {
+    public RuleSetBuilder<T> name(String name) {
         Assert.isTrue(RuleUtils.isValidName(name), "RuleSet name [" + name + "] not valid. It must conform to ["
                 + RuleUtils.NAME_REGEX + "]");
         this.name = name;
         return this;
     }
 
-    public RuleSetBuilder description(String description) {
+    public RuleSetBuilder<T> description(String description) {
         this.description = description;
         return this;
     }
 
-    public RuleSetBuilder executionOrderStrategy(RuleSetExecutionOrderStrategy executionOrderStrategy) {
-        Assert.notNull(executionOrderStrategy, "executionOrderStrategy cannot be null.");
-        this.executionOrderStrategy = executionOrderStrategy;
-        return this;
-    }
     /**
      * PreCondition(Optional) Condition to be met before the execution of the RuleSet.
      *
      * @param preCondition pre-check before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder preCondition(Condition preCondition) {
+    public RuleSetBuilder<T> preCondition(Condition preCondition) {
         Assert.notNull(preCondition, "preCondition cannot be null.");
         this.preCondition = preCondition;
         return this;
@@ -97,7 +96,7 @@ public class RuleSetBuilder {
      * @param condition stopping condition.
      * @return this for fluency.
      */
-    public RuleSetBuilder stopCondition(Condition condition) {
+    public RuleSetBuilder<T> stopCondition(Condition condition) {
         Assert.notNull(condition, "stopCondition cannot be null.");
         this.stopCondition = condition;
         return this;
@@ -109,7 +108,7 @@ public class RuleSetBuilder {
      * @param initializer action before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder initializer(Action initializer) {
+    public RuleSetBuilder<T> initializer(Action initializer) {
         Assert.notNull(initializer, "initializer cannot be null.");
         this.initializer = initializer;
         return this;
@@ -121,44 +120,50 @@ public class RuleSetBuilder {
      * @param finalizer post-action before execution of the RuleSet.
      * @return this for fluency.
      */
-    public RuleSetBuilder finalizer(Action finalizer) {
+    public RuleSetBuilder<T> finalizer(Action finalizer) {
         Assert.notNull(finalizer, "finalizer cannot be null.");
         this.finalizer = finalizer;
         return this;
     }
 
-    public RuleSetBuilder rule(Rule rule) {
+    public RuleSetBuilder<T> resultExtractor(Function<T> resultExtractor) {
+        Assert.notNull(resultExtractor, "resultExtractor cannot be null.");
+        this.resultExtractor = resultExtractor;
+        return this;
+    }
+
+    public RuleSetBuilder<T> rule(Rule rule) {
         Assert.notNull(rule, "rule cannot be null");
         getRules().add(rule);
         return this;
     }
 
-    public RuleSetBuilder rule(int index, Rule rule) {
+    public RuleSetBuilder<T> rule(int index, Rule rule) {
         Assert.notNull(rule, "rule cannot be null");
         Assert.isTrue(index >= 0, "index must be >= 0");
         getRules().add(index, rule);
         return this;
     }
 
-    public RuleSetBuilder rules(Rule...rules) {
+    public RuleSetBuilder<T> rules(Rule...rules) {
         Assert.notNullArray(rules, "rules cannot be null.");
         Arrays
                 .stream(rules)
-                .filter(r -> r != null)
+                .filter(Objects::nonNull)
                 .forEach(this::rule);
         return this;
     }
 
-    public RuleSetBuilder rules(Collection<Rule> rules) {
+    public RuleSetBuilder<T> rules(Collection<Rule> rules) {
         Assert.notNull(rules, "rules cannot be null.");
         rules
                 .stream()
-                .filter(r -> r != null)
+                .filter(Objects::nonNull)
                 .forEach(this::rule);
         return this;
     }
 
-    public RuleSetBuilder rules(int index, Rule...rules) {
+    public RuleSetBuilder<T> rules(int index, Rule...rules) {
         Assert.notNullArray(rules, "rules cannot be null.");
 
         for (int i = rules.length - 1; i >= 0; i--) {
@@ -176,12 +181,12 @@ public class RuleSetBuilder {
         return ruleSetItems;
     }
 
-    public RuleSetBuilder remove(int index) {
+    public RuleSetBuilder<T> remove(int index) {
         this.ruleSetItems.remove(index);
         return this;
     }
 
-    public RuleSetBuilder remove(Rule rule) {
+    public RuleSetBuilder<T> remove(Rule rule) {
         this.ruleSetItems.remove(rule);
         return this;
     }
@@ -189,22 +194,19 @@ public class RuleSetBuilder {
     public RuleSetDefinition buildRuleSetDefinition() {
         List<RuleDefinition> definitions = new ArrayList<>(getRules().size());
 
-        getRules().stream().forEach(r -> {
+        getRules().forEach(r -> {
             definitions.add(r.getDefinition());
         });
 
-        RuleSetDefinition result = new RuleSetDefinition(getName(), getDescription(), SourceDefinition.build(),
+        return new RuleSetDefinition(getName(), getDescription(), SourceDefinition.build(),
                 getPreCondition() != null ? getPreCondition().getDefinition() : null,
                 getStopCondition() != null ? getStopCondition().getDefinition() : null,
                 definitions.toArray(new RuleDefinition[definitions.size()]));
-
-        return result;
     }
 
-    public RuleSet build() {
-        return new RulingFamily(buildRuleSetDefinition(), getExecutionOrderStrategy(),
-                getPreCondition(), getStopCondition(), getInitializer(), getFinalizer(),
-                getRules());
+    public RuleSet<T> build() {
+        return new RulingFamily<T>(buildRuleSetDefinition(), getPreCondition(), getStopCondition(),
+                getInitializer(), getFinalizer(), getResultExtractor(), Collections.unmodifiableList(getRules()));
     }
 
     public String getName() {
@@ -213,10 +215,6 @@ public class RuleSetBuilder {
 
     public String getDescription() {
         return description;
-    }
-
-    public RuleSetExecutionOrderStrategy getExecutionOrderStrategy() {
-        return executionOrderStrategy;
     }
 
     public Condition getPreCondition() {
@@ -233,6 +231,10 @@ public class RuleSetBuilder {
 
     public Action getFinalizer() {
         return finalizer;
+    }
+
+    public Function<T> getResultExtractor() {
+        return resultExtractor;
     }
 
     @Override

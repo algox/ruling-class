@@ -100,7 +100,7 @@ public class RulingClass<T> implements Rule {
             // We did not pass the Pre-Condition
             if (!preConditionCheck) {
                 logger.debug("Rule [" + getName() + "] pre-condition check failed. Rule is skipped.");
-                result = new RuleResult(getName(), RuleExecutionStatus.SKIPPED);
+                result = new RuleResult(this, RuleExecutionStatus.SKIPPED);
                 return result;
             }
 
@@ -116,7 +116,7 @@ public class RulingClass<T> implements Rule {
                 runOtherwiseAction(ruleContext);
             }
 
-            result = new RuleResult(getName(), conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
+            result = new RuleResult(this, conditionCheck ? RuleExecutionStatus.PASS : RuleExecutionStatus.FAIL);
             return result;
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());

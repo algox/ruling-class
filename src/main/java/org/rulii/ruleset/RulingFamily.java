@@ -24,6 +24,7 @@ import org.rulii.bind.ReservedBindings;
 import org.rulii.context.RuleContext;
 import org.rulii.lang.action.Action;
 import org.rulii.lang.condition.Condition;
+import org.rulii.lang.function.Function;
 import org.rulii.lib.apache.commons.logging.Log;
 import org.rulii.lib.apache.commons.logging.LogFactory;
 import org.rulii.lib.spring.util.Assert;
@@ -43,79 +44,65 @@ import java.util.UUID;
  * @author Max Arulananthan
  * @since 1.0
  */
-public class RulingFamily implements RuleSet {
+public class RulingFamily<T> implements RuleSet<T> {
 
     private static final Log logger = LogFactory.getLog(RulingFamily.class);
 
     private final RuleSetDefinition ruleSetDefinition;
-    private RuleSetExecutionOrderStrategy executionOrderStrategy;
     private final Condition preCondition;
     private final Action initializer;
     private final Action finalizer;
+    private final Function<T> resultExtractor;
     private final List<Rule> rules = new LinkedList<>();
     private final Condition stopCondition;
     private final String description;
 
     public RulingFamily(RuleSetDefinition ruleSetDefinition,
-                        RuleSetExecutionOrderStrategy executionOrderStrategy,
                         Condition preCondition,
                         Condition stopCondition,
                         Action initializer,
                         Action finalizer,
+                        Function<T> resultExtractor,
                         List<Rule> rules) {
         super();
         Assert.notNull(ruleSetDefinition, "ruleSetDefinition cannot be null");
+        Assert.notNull(resultExtractor, "resultExtractor cannot be null");
         this.ruleSetDefinition = ruleSetDefinition;
-        this.executionOrderStrategy = executionOrderStrategy != null ? executionOrderStrategy : RuleSetExecutionOrderStrategy.ADD_ORDER;
         this.rules.addAll(rules);
         this.preCondition = preCondition;
         this.stopCondition = stopCondition;
         this.initializer = initializer;
         this.finalizer = finalizer;
+        this.resultExtractor = resultExtractor;
         this.description = ruleSetDefinition.getDescription() != null ? ruleSetDefinition.getDescription() :
                 "ruleSet(name = " + getName() + ", size = " + size() + ")";
     }
 
     @Override
-    public RuleSetResult run(RuleContext ruleContext) throws UnrulyException {
+    public T run(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "context cannot be null");
 
-        RuleSetResult result = new RuleSetResult();
+        RuleSetStatus ruleSetStatus = new RuleSetStatus();
         // Create a new Scope for the RuleSet to use
-        NamedScope ruleSetScope = createRuleSetScope(ruleContext, result);
+        NamedScope ruleSetScope = createRuleSetScope(ruleContext, ruleSetStatus);
         ruleContext.getTracer().fireOnRuleSetStart(this, ruleSetScope);
         logger.debug("RuleSet [" + getName() + "] Execution. Scope [" +  ruleSetScope.getName() + "] created.");
 
         try {
             // Run the PreCondition if there is one.
             boolean preConditionCheck = checkPreCondition(ruleContext);
-            result.setPreConditionCheck(preConditionCheck);
+            ruleSetStatus.setPreConditionCheck(preConditionCheck);
 
             // RuleSet did not pass the precondition; Do not execute the rules.
             if (!preConditionCheck) {
                 logger.debug("RuleSet [" + getName() + "] pre-condition check failed. RuleSet is skipped.");
-                return result;
+                return null;
             }
 
-            // Run any PreAction if one is available.
-            runInitializer(ruleContext);
+            // Run the rules
+            runRules(ruleContext, ruleSetStatus);
 
-            try {
-                // Execute the rules/actions in order; STOP if the stopCondition is met.
-                for (Rule rule : getRules()) {
-                    // Run the rule/action
-                    RuleResult executionResult = rule.run(ruleContext);
-                    result.add(executionResult);
-                    // Check to see if we need to stop the execution?
-                    if (getStopCondition() != null && getStopCondition().run(ruleContext)) {
-                        break;
-                    }
-                }
-            } finally {
-                // Run the Finalizer after executing the Rules
-                runFinalizer(ruleContext);
-            }
-
+            return extractResult(ruleContext, ruleSetStatus);
         } catch (UnrulyException e) {
             if (!e.isFilled()) e.fillStack(ruleContext.getExecutionContext().getStackTrace());
             logger.error("RuleSet [" + getName() + "] execution caused an error.", e);
@@ -124,8 +111,40 @@ public class RulingFamily implements RuleSet {
             removeRuleSetScope(ruleContext, ruleSetScope);
             logger.debug("RuleSet [" + getName() + "] Executed. Scope cleared.");
         }
+    }
 
-        return result;
+    /**
+     * Executes the rules in the RuleSet.
+     *
+     * @param ruleContext the RuleContext representing the current context (must not be null)
+     * @param status      the RuleSetStatus to keep track of rule execution results (must not be null)
+     */
+    protected void runRules(RuleContext ruleContext, RuleSetStatus status) {
+        try {
+            // Run any PreAction if one is available.
+            runInitializer(ruleContext);
+
+            // Execute the rules/actions in order; STOP if the stopCondition is met.
+            for (Rule rule : getRules()) {
+                // Run the rule/action
+                logger.debug("RuleSet [" + getName() + "] running rule [" + rule.getName() + "]");
+                RuleResult executionResult = rule.run(ruleContext);
+                status.add(executionResult);
+                // Fire Rule event
+                ruleContext.getTracer().fireOnRuleSetRuleRun(this, rule, executionResult, status);
+
+                // Check to see if we need to stop the execution?
+                if (getStopCondition() != null && getStopCondition().run(ruleContext)) {
+                    logger.debug("Stopping RuleSet [" + getName() + "]. Stop condition met.");
+                    // Fire Stop event
+                    ruleContext.getTracer().fireOnRuleSetStop(this, getStopCondition(), status);
+                    break;
+                }
+            }
+        } finally {
+            // Run the Finalizer after executing the Rules
+            runFinalizer(ruleContext);
+        }
     }
 
     /**
@@ -139,7 +158,7 @@ public class RulingFamily implements RuleSet {
      * @return the created NamedScope
      * @throws UnrulyException if the current scope does not allow reserved keyword binding
      */
-    protected NamedScope createRuleSetScope(RuleContext ruleContext, RuleSetResult ruleResultSet) {
+    protected NamedScope createRuleSetScope(RuleContext ruleContext, RuleSetStatus ruleResultSet) {
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
         Assert.notNull(ruleResultSet, "ruleResultSet cannot be null.");
 
@@ -149,8 +168,14 @@ public class RulingFamily implements RuleSet {
             throw new UnrulyException("IllegalState CurrentScope does not allow reserved keyword binding.");
         }
 
-        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.THIS.getName()).type(RuleSet.class).value(this).build());
-        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_RESULT.getName()).type(RuleSetResult.class).value(ruleResultSet).build());
+        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.THIS.getName())
+                .type(RuleSet.class)
+                .value(this)
+                .build());
+        bindings.promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_STATUS.getName())
+                .type(RuleSetStatus.class)
+                .value(ruleResultSet)
+                .build());
 
         return result;
     }
@@ -176,6 +201,7 @@ public class RulingFamily implements RuleSet {
 
         if (getPreCondition() != null) {
             // Check the Pre-Condition
+            logger.debug("RuleSet [" + getName() + "] executing pre-condition check.");
             result = getPreCondition().run(ruleContext);
             // Notify the pre-condition check
             ruleContext.getTracer().fireOnRuleSetPreConditionCheck(this, getPreCondition(), result);
@@ -195,7 +221,7 @@ public class RulingFamily implements RuleSet {
         // Run the PreAction before executing the Rules
         if (getInitializer() != null) {
             getInitializer().run(ruleContext);
-            logger.debug("RuleSet [" + getName() + "] pre-action [" + getInitializer().getName() + "] is executed.");
+            logger.debug("RuleSet [" + getName() + "] initializer [" + getInitializer().getName() + "] is executed.");
             ruleContext.getTracer().fireOnRuleSetInitializer(this, getInitializer());
         }
     }
@@ -211,11 +237,36 @@ public class RulingFamily implements RuleSet {
         // Run the Finalizer after executing the Rules
         if (getFinalizer() != null) {
             getFinalizer().run(ruleContext);
-            logger.debug("RuleSet [" + getName() + "] post-action [" + getFinalizer().getName() + "] is executed.");
+            logger.debug("RuleSet [" + getName() + "] finalizer [" + getFinalizer().getName() + "] is executed.");
             ruleContext.getTracer().fireOnRuleSetFinalizer(this, getFinalizer());
         }
     }
 
+    /**
+     * Extracts the result of executing the rules in the RuleSet.
+     *
+     * @param ruleContext   the RuleContext representing the current context (must not be null)
+     * @param ruleSetStatus the RuleSetStatus to keep track of rule execution results (must not be null)
+     * @return the result of executing the rules, or null if no result extractor is set
+     */
+    protected T extractResult(RuleContext ruleContext, RuleSetStatus ruleSetStatus) {
+        T result = null;
+
+        if (getResultExtractor() != null) {
+            result = getResultExtractor().apply(ruleContext.getBindings());
+            logger.debug("RuleSet [" + getName() + "] result [" + result + "]");
+            ruleContext.getTracer().fireOnRuleSetResult(this, getResultExtractor(), ruleSetStatus);
+        }
+
+        return result;
+    }
+
+    /**
+     * Removes the specified NamedScope from the RuleContext's bindings.
+     *
+     * @param context the RuleContext representing the current context (must not be null)
+     * @param target  the NamedScope to be removed (must not be null)
+     */
     protected void removeRuleSetScope(RuleContext context, NamedScope target) {
         context.getBindings().removeScope(target);
     }
@@ -223,11 +274,6 @@ public class RulingFamily implements RuleSet {
     @Override
     public RuleSetDefinition getDefinition() {
         return ruleSetDefinition;
-    }
-
-    @Override
-    public RuleSetExecutionOrderStrategy getExecutionOrderStrategy() {
-        return executionOrderStrategy;
     }
 
     @Override
@@ -276,6 +322,11 @@ public class RulingFamily implements RuleSet {
     }
 
     @Override
+    public Function<T> getResultExtractor() {
+        return resultExtractor;
+    }
+
+    @Override
     public Rule get(int index) {
         return rules.get(index);
     }
@@ -292,9 +343,7 @@ public class RulingFamily implements RuleSet {
 
     @Override
     public List<Rule> getRules() {
-        List<Rule> result = new LinkedList<>(rules);
-        getExecutionOrderStrategy().order(result);
-        return result;
+        return rules;
     }
 
     public String prettyPrint() {
