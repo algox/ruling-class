@@ -33,10 +33,7 @@ import org.rulii.rule.Rule;
 import org.rulii.rule.RuleResult;
 import org.rulii.util.RuleUtils;
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 /**
  * Default implementation of the RuleSet.
@@ -343,7 +340,7 @@ public class RulingFamily<T> implements RuleSet<T> {
 
     @Override
     public List<Rule> getRules() {
-        return rules;
+        return Collections.unmodifiableList(rules);
     }
 
     public String prettyPrint() {
