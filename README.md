@@ -1,4 +1,4 @@
-# Ruling-Class : Simple yet powerful Java Rule Engine.
+# Rule Engine.
 
 <a>What is Ruling-Class ?</a>
 
