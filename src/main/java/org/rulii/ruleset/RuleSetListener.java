@@ -15,11 +15,11 @@ public interface RuleSetListener {
 
     void onRuleSetInitializer(RuleSet<?> ruleSet, Action initializer);
 
-    void onRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetStatus status);
+    void onRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetExecutionStatus status);
 
-    void onRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetStatus status);
+    void onRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetExecutionStatus status);
 
     void onRuleSetFinalizer(RuleSet<?> ruleSet, Action finalizer);
 
-    void onRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetStatus status);
+    void onRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetExecutionStatus status);
 }

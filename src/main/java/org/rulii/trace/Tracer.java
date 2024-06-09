@@ -11,7 +11,7 @@ import org.rulii.rule.RuleListener;
 import org.rulii.rule.RuleResult;
 import org.rulii.ruleset.RuleSet;
 import org.rulii.ruleset.RuleSetListener;
-import org.rulii.ruleset.RuleSetStatus;
+import org.rulii.ruleset.RuleSetExecutionStatus;
 
 public interface Tracer {
 
@@ -55,11 +55,11 @@ public interface Tracer {
 
     void fireOnRuleSetInitializer(RuleSet<?> ruleSet, Action initializer);
 
-    void fireOnRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetStatus status);
+    void fireOnRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetExecutionStatus status);
 
-    void fireOnRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetStatus status);
+    void fireOnRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetExecutionStatus status);
 
     void fireOnRuleSetFinalizer(RuleSet<?> ruleSet, Action finalizer);
 
-    void fireOnRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetStatus status);
+    void fireOnRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetExecutionStatus status);
 }

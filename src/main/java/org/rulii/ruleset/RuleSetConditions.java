@@ -12,7 +12,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnPassCount(int count) {
-        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
+        return Condition.builder().with((RuleSetExecutionStatus ruleSetResult) ->
                 ruleSetResult.getPassed().size() >= count
         )
                 .param(0)
@@ -26,7 +26,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnFailCount(int count) {
-        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
+        return Condition.builder().with((RuleSetExecutionStatus ruleSetResult) ->
                         ruleSetResult.getFailed().size() >= count
                 )
                 .param(0)
@@ -40,7 +40,7 @@ public final class RuleSetConditions {
     }
 
     public static Condition stopOnSkipCount(int count) {
-        return Condition.builder().with((RuleSetStatus ruleSetResult) ->
+        return Condition.builder().with((RuleSetExecutionStatus ruleSetResult) ->
                         ruleSetResult.getSkipped().size() >= count
                 )
                 .param(0)

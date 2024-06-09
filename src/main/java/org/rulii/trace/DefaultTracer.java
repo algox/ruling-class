@@ -12,7 +12,7 @@ import org.rulii.rule.RuleListener;
 import org.rulii.rule.RuleResult;
 import org.rulii.ruleset.RuleSet;
 import org.rulii.ruleset.RuleSetListener;
-import org.rulii.ruleset.RuleSetStatus;
+import org.rulii.ruleset.RuleSetExecutionStatus;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -137,17 +137,17 @@ public class DefaultTracer implements Tracer {
     }
 
     @Override
-    public void fireOnRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetStatus status) {
+    public void fireOnRuleSetRuleRun(RuleSet<?> ruleSet, Rule rule, RuleResult executionResult, RuleSetExecutionStatus status) {
         ruleSetListeners.forEach(listener -> listener.onRuleSetRuleRun(ruleSet, rule, executionResult, status));
     }
 
     @Override
-    public void fireOnRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetStatus status) {
+    public void fireOnRuleSetStop(RuleSet<?> ruleSet, Condition stopCondition, RuleSetExecutionStatus status) {
         ruleSetListeners.forEach(listener -> listener.onRuleSetStop(ruleSet, stopCondition, status));
     }
 
     @Override
-    public void fireOnRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetStatus status) {
+    public void fireOnRuleSetResult(RuleSet<?> ruleSet, Function<?> resultExtractor, RuleSetExecutionStatus status) {
         ruleSetListeners.forEach(listener -> listener.onRuleSetResult(ruleSet, resultExtractor, status));
     }
 }

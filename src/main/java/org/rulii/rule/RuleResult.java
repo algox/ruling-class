@@ -27,6 +27,7 @@ import org.rulii.lib.spring.util.Assert;
  * @since 1.0
  */
 public record RuleResult(Rule rule, RuleExecutionStatus status) {
+
     public RuleResult {
         Assert.notNull(rule, "rule cannot be null.");
         Assert.notNull(status, "status cannot be null.");
@@ -34,6 +35,6 @@ public record RuleResult(Rule rule, RuleExecutionStatus status) {
 
     @Override
     public String toString() {
-        return status.name();
+        return rule.getName() + " : " + status.name();
     }
 }

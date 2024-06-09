@@ -1,7 +1,7 @@
 /*
  * This software is licensed under the Apache 2 license, quoted below.
  *
- * Copyright (c) 1999-2021, Algorithmx Inc.
+ * Copyright (c) 1999-2024, Algorithmx Inc.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,23 +25,29 @@ import org.rulii.rule.RuleResult;
 import java.util.*;
 import java.util.function.Predicate;
 
-public class RuleSetStatus implements Iterable<RuleResult> {
+/**
+ * Represents the execution status of a rule set.
+ *
+ * @author Max Arulananthan
+ * @since 1.0
+ */
+public class RuleSetExecutionStatus implements Iterable<RuleResult> {
 
-    private final List<RuleResult> status = new LinkedList<>();
+    private final List<RuleResult> statuses = Collections.synchronizedList(new LinkedList<>());
     private boolean preConditionCheck = false;
 
-    public RuleSetStatus() {
+    public RuleSetExecutionStatus() {
         super();
     }
 
     public void add(RuleResult result) {
         Assert.notNull(result, "result cannot be null.");
-        status.add(result);
+        statuses.add(result);
     }
 
     public RuleResult getLastResult() {
         int size = size();
-        return size > 0 ? status.get(size - 1) : null;
+        return size > 0 ? statuses.get(size - 1) : null;
     }
 
     public List<RuleResult> getRuleResult(String ruleName) {
@@ -70,7 +76,7 @@ public class RuleSetStatus implements Iterable<RuleResult> {
     }
 
     public RuleResult get(int index) {
-        return status.get(index);
+        return statuses.get(index);
     }
 
     public boolean isAllPass() {
@@ -107,13 +113,13 @@ public class RuleSetStatus implements Iterable<RuleResult> {
 
     public boolean isTrue(RuleExecutionStatus...statuses) {
         Set<RuleExecutionStatus> values = statuses != null ? new HashSet<>(Arrays.asList(statuses)) : new HashSet<>();
-        return isTrue(r -> values.contains(r));
+        return isTrue(r -> values.contains(r.status()));
     }
 
     public boolean isTrue(Predicate<RuleResult> predicate) {
         boolean result = true;
 
-        for (RuleResult ruleResult : status) {
+        for (RuleResult ruleResult : statuses) {
             if (!predicate.test(ruleResult)) {
                 result = false;
                 break;
@@ -125,13 +131,13 @@ public class RuleSetStatus implements Iterable<RuleResult> {
 
     public List<RuleResult> getRuleResults(RuleExecutionStatus...statuses) {
         Set<RuleExecutionStatus> values = statuses != null ? new HashSet<>(Arrays.asList(statuses)) : new HashSet<>();
-        return getRuleResults(r -> values.contains(r));
+        return getRuleResults(r -> values.contains(r.status()));
     }
 
     public List<RuleResult> getRuleResults(Predicate<RuleResult> predicate) {
         List<RuleResult> result = new ArrayList<>();
 
-        for (RuleResult ruleResult : status) {
+        for (RuleResult ruleResult : statuses) {
             if (predicate.test(ruleResult)) {
                 result.add(ruleResult);
             }
@@ -142,11 +148,11 @@ public class RuleSetStatus implements Iterable<RuleResult> {
 
     @Override
     public Iterator<RuleResult> iterator() {
-        return status.iterator();
+        return statuses.iterator();
     }
 
     public int size() {
-        return status.size();
+        return statuses.size();
     }
 
     public boolean isPreConditionCheck() {
@@ -159,14 +165,6 @@ public class RuleSetStatus implements Iterable<RuleResult> {
 
     @Override
     public String toString() {
-        StringBuilder result = new StringBuilder("pre = " + preConditionCheck + "; ");
-        int size = size();
-
-        for (int i = 0; i < size; i++) {
-            result.append(status.get(i).rule().getName()).append(":").append(status.get(i).status().name());
-            if (i < size - 1) result.append(",");
-        }
-
-        return result.toString();
+        return "pre = " + preConditionCheck + "; " + statuses;
     }
 }

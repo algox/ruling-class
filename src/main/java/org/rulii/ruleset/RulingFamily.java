@@ -79,7 +79,7 @@ public class RulingFamily<T> implements RuleSet<T> {
     public T run(RuleContext ruleContext) throws UnrulyException {
         Assert.notNull(ruleContext, "context cannot be null");
 
-        RuleSetStatus ruleSetStatus = new RuleSetStatus();
+        RuleSetExecutionStatus ruleSetStatus = new RuleSetExecutionStatus();
         // Create a new Scope for the RuleSet to use
         NamedScope ruleSetScope = createRuleSetScope(ruleContext, ruleSetStatus);
         ruleContext.getTracer().fireOnRuleSetStart(this, ruleSetScope);
@@ -116,7 +116,7 @@ public class RulingFamily<T> implements RuleSet<T> {
      * @param ruleContext the RuleContext representing the current context (must not be null)
      * @param status      the RuleSetStatus to keep track of rule execution results (must not be null)
      */
-    protected void runRules(RuleContext ruleContext, RuleSetStatus status) {
+    protected void runRules(RuleContext ruleContext, RuleSetExecutionStatus status) {
         try {
             // Run any PreAction if one is available.
             runInitializer(ruleContext);
@@ -155,7 +155,7 @@ public class RulingFamily<T> implements RuleSet<T> {
      * @return the created NamedScope
      * @throws UnrulyException if the current scope does not allow reserved keyword binding
      */
-    protected NamedScope createRuleSetScope(RuleContext ruleContext, RuleSetStatus ruleResultSet) {
+    protected NamedScope createRuleSetScope(RuleContext ruleContext, RuleSetExecutionStatus ruleResultSet) {
         Assert.notNull(ruleContext, "ruleContext cannot be null.");
         Assert.notNull(ruleResultSet, "ruleResultSet cannot be null.");
 
@@ -170,7 +170,7 @@ public class RulingFamily<T> implements RuleSet<T> {
                 .value(this)
                 .build());
         bindings.promiscuousBind(Binding.builder().with(ReservedBindings.RULE_SET_STATUS.getName())
-                .type(RuleSetStatus.class)
+                .type(RuleSetExecutionStatus.class)
                 .value(ruleResultSet)
                 .build());
 
@@ -246,7 +246,7 @@ public class RulingFamily<T> implements RuleSet<T> {
      * @param ruleSetStatus the RuleSetStatus to keep track of rule execution results (must not be null)
      * @return the result of executing the rules, or null if no result extractor is set
      */
-    protected T extractResult(RuleContext ruleContext, RuleSetStatus ruleSetStatus) {
+    protected T extractResult(RuleContext ruleContext, RuleSetExecutionStatus ruleSetStatus) {
         T result = null;
 
         if (getResultExtractor() != null) {
