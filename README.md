@@ -373,6 +373,7 @@ Beyond the API cleanup, rulii 2.0.0 brings capabilities Ruling-Class never had:
 
 ## Resources
 
+- 💻 GitHub: [github.com/algox/rulii](https://github.com/algox/rulii)
 - 📖 Documentation: [rulii.com](https://rulii.com) (mirror: [rulii.netlify.app](https://rulii.netlify.app/))
 - 📦 Maven Central: [org.rulii:rulii](https://central.sonatype.com/artifact/org.rulii/rulii)
 - 🧪 Sample projects: [rulii-samples](https://github.com/algox/rulii-samples)
